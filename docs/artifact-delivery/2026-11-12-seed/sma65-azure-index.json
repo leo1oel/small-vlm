@@ -1,0 +1,500 @@
+{
+  "status": "partial-closeout",
+  "at": "2026-11-11T09:53:41.599209+00:00",
+  "experiment": "2026-11-07-twopass-reader",
+  "scientific_commit": "16c9545e2cf2d8aaddb06c108df1efe47bf97608",
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/",
+  "optimizer": false,
+  "model_reupload": false,
+  "accepted_public_archives": [
+    {
+      "part": "comparator-n-dist-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-n-dist-a01/fbc5048ca9383c222efd9703ac52c878b78360d4e0ec9043b1b8850ceb5982ec",
+      "manifest_sha256": "fbc5048ca9383c222efd9703ac52c878b78360d4e0ec9043b1b8850ceb5982ec",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-n-dist-a01/fbc5048ca9383c222efd9703ac52c878b78360d4e0ec9043b1b8850ceb5982ec/evidence.tar.gz",
+          "bytes": 1324650,
+          "sha256": "da4f9f5b24c1057f240be979a01f850fa7c51640248be816791a1df3532b5370",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-n-dist-a01/fbc5048ca9383c222efd9703ac52c878b78360d4e0ec9043b1b8850ceb5982ec/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD2517E81DB\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-n-dist-a01/fbc5048ca9383c222efd9703ac52c878b78360d4e0ec9043b1b8850ceb5982ec/MANIFEST.json",
+          "bytes": 8531,
+          "sha256": "fbc5048ca9383c222efd9703ac52c878b78360d4e0ec9043b1b8850ceb5982ec",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-n-dist-a01/fbc5048ca9383c222efd9703ac52c878b78360d4e0ec9043b1b8850ceb5982ec/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD251EA683B\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 26,
+        "bytes": 7858874,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-comparator-n-dist-a01-return-validation.json"
+    },
+    {
+      "part": "comparator-r-sep-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-r-sep-a01/a31b0e68b4dc33cd56bc842d7e075ad209681f8485b5afef3b04c836445027d2",
+      "manifest_sha256": "a31b0e68b4dc33cd56bc842d7e075ad209681f8485b5afef3b04c836445027d2",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-r-sep-a01/a31b0e68b4dc33cd56bc842d7e075ad209681f8485b5afef3b04c836445027d2/evidence.tar.gz",
+          "bytes": 1323516,
+          "sha256": "3aa606cc5792db1a58016df445d00aa863cb79eb87367edf9d61f7d3b344003e",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-r-sep-a01/a31b0e68b4dc33cd56bc842d7e075ad209681f8485b5afef3b04c836445027d2/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD269B4A3A2\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-r-sep-a01/a31b0e68b4dc33cd56bc842d7e075ad209681f8485b5afef3b04c836445027d2/MANIFEST.json",
+          "bytes": 10809,
+          "sha256": "a31b0e68b4dc33cd56bc842d7e075ad209681f8485b5afef3b04c836445027d2",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-r-sep-a01/a31b0e68b4dc33cd56bc842d7e075ad209681f8485b5afef3b04c836445027d2/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD26A6DC621\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 32,
+        "bytes": 7711960,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-comparator-r-sep-a01-return-validation.json"
+    },
+    {
+      "part": "comparator-s-own-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-s-own-a01/8f36243c48baf02cb3e9e93c8e5b0b77ca92bad30426e492a8bf3a6ed7a343df",
+      "manifest_sha256": "8f36243c48baf02cb3e9e93c8e5b0b77ca92bad30426e492a8bf3a6ed7a343df",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-s-own-a01/8f36243c48baf02cb3e9e93c8e5b0b77ca92bad30426e492a8bf3a6ed7a343df/evidence.tar.gz",
+          "bytes": 1593180,
+          "sha256": "2cfabbf32e6f5716bf197232b691da2a28e201a17501d2e2a031230cb3b9553a",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-s-own-a01/8f36243c48baf02cb3e9e93c8e5b0b77ca92bad30426e492a8bf3a6ed7a343df/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD2483997F2\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-s-own-a01/8f36243c48baf02cb3e9e93c8e5b0b77ca92bad30426e492a8bf3a6ed7a343df/MANIFEST.json",
+          "bytes": 9491,
+          "sha256": "8f36243c48baf02cb3e9e93c8e5b0b77ca92bad30426e492a8bf3a6ed7a343df",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-s-own-a01/8f36243c48baf02cb3e9e93c8e5b0b77ca92bad30426e492a8bf3a6ed7a343df/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD248B14F49\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 31,
+        "bytes": 8963489,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-comparator-s-own-a01-return-validation.json"
+    },
+    {
+      "part": "comparator-x-dist-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-x-dist-a01/14fed943248f4ba6e2c202aa8bab5946e2ca5ce5dede29850dbff1000d1435ee",
+      "manifest_sha256": "14fed943248f4ba6e2c202aa8bab5946e2ca5ce5dede29850dbff1000d1435ee",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-x-dist-a01/14fed943248f4ba6e2c202aa8bab5946e2ca5ce5dede29850dbff1000d1435ee/evidence.tar.gz",
+          "bytes": 1324689,
+          "sha256": "151ef1d3537d5b1eed9d790f137bef2afbfe9f7fea1b2e4e58a47a960e82df0c",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-x-dist-a01/14fed943248f4ba6e2c202aa8bab5946e2ca5ce5dede29850dbff1000d1435ee/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD25C88045B\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-x-dist-a01/14fed943248f4ba6e2c202aa8bab5946e2ca5ce5dede29850dbff1000d1435ee/MANIFEST.json",
+          "bytes": 8530,
+          "sha256": "14fed943248f4ba6e2c202aa8bab5946e2ca5ce5dede29850dbff1000d1435ee",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/comparator-x-dist-a01/14fed943248f4ba6e2c202aa8bab5946e2ca5ce5dede29850dbff1000d1435ee/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD25D0062F8\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 26,
+        "bytes": 7843449,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-comparator-x-dist-a01-return-validation.json"
+    },
+    {
+      "part": "figures-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/figures-a01/78859f626099a8f984c27ce259fdf545535cdb289c6749605479832d3ce304de",
+      "manifest_sha256": "78859f626099a8f984c27ce259fdf545535cdb289c6749605479832d3ce304de",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/figures-a01/78859f626099a8f984c27ce259fdf545535cdb289c6749605479832d3ce304de/evidence.tar.gz",
+          "bytes": 502255,
+          "sha256": "31ba2033cc25a1e8b37a66e14396524f60d131a201d85bf586c6d9ce2c1cd9d6",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/figures-a01/78859f626099a8f984c27ce259fdf545535cdb289c6749605479832d3ce304de/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD3EFA4460B\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/figures-a01/78859f626099a8f984c27ce259fdf545535cdb289c6749605479832d3ce304de/MANIFEST.json",
+          "bytes": 6761,
+          "sha256": "78859f626099a8f984c27ce259fdf545535cdb289c6749605479832d3ce304de",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/figures-a01/78859f626099a8f984c27ce259fdf545535cdb289c6749605479832d3ce304de/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD3F00BBB74\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 18,
+        "bytes": 550726,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-figures-a01-return-validation.json"
+    },
+    {
+      "part": "final-p-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/final-p-a01/88e06ffd65627f52346eba878760b18c2eb78c5a5a31d8e76834c7f4666743ef",
+      "manifest_sha256": "88e06ffd65627f52346eba878760b18c2eb78c5a5a31d8e76834c7f4666743ef",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/final-p-a01/88e06ffd65627f52346eba878760b18c2eb78c5a5a31d8e76834c7f4666743ef/evidence.tar.gz",
+          "bytes": 1602450,
+          "sha256": "f6bd2c39e715a863b43faab68f9bb92d1ee708045388578be782b6e81f15f53d",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/final-p-a01/88e06ffd65627f52346eba878760b18c2eb78c5a5a31d8e76834c7f4666743ef/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCDCBD37553\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/final-p-a01/88e06ffd65627f52346eba878760b18c2eb78c5a5a31d8e76834c7f4666743ef/MANIFEST.json",
+          "bytes": 10449,
+          "sha256": "88e06ffd65627f52346eba878760b18c2eb78c5a5a31d8e76834c7f4666743ef",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/final-p-a01/88e06ffd65627f52346eba878760b18c2eb78c5a5a31d8e76834c7f4666743ef/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCDCC462AFD\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 29,
+        "bytes": 8982977,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-final-p-a01-return-validation.json"
+    },
+    {
+      "part": "final-pr-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/final-pr-a01/a64930eb87a055ac5042fd227f68b309b66d49a04e4d66885623127ee62ec710",
+      "manifest_sha256": "a64930eb87a055ac5042fd227f68b309b66d49a04e4d66885623127ee62ec710",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/final-pr-a01/a64930eb87a055ac5042fd227f68b309b66d49a04e4d66885623127ee62ec710/evidence.tar.gz",
+          "bytes": 1599542,
+          "sha256": "2e8cba2dec193a8403865581e19a0c8b3fb1a32e5534674dfa324b969b83f23f",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/final-pr-a01/a64930eb87a055ac5042fd227f68b309b66d49a04e4d66885623127ee62ec710/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCDE931155B\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/final-pr-a01/a64930eb87a055ac5042fd227f68b309b66d49a04e4d66885623127ee62ec710/MANIFEST.json",
+          "bytes": 10674,
+          "sha256": "a64930eb87a055ac5042fd227f68b309b66d49a04e4d66885623127ee62ec710",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/final-pr-a01/a64930eb87a055ac5042fd227f68b309b66d49a04e4d66885623127ee62ec710/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCDE9A7BE88\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 29,
+        "bytes": 8974888,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-final-pr-a01-return-validation.json"
+    },
+    {
+      "part": "formal-n-twopass-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-a01/33cdd7d5f44db9a9303d5d756cdbc1a6439ef6bc3ca5f031336f20d5e6b60f14",
+      "manifest_sha256": "33cdd7d5f44db9a9303d5d756cdbc1a6439ef6bc3ca5f031336f20d5e6b60f14",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-a01/33cdd7d5f44db9a9303d5d756cdbc1a6439ef6bc3ca5f031336f20d5e6b60f14/evidence.tar.gz",
+          "bytes": 2922620,
+          "sha256": "125ab81f798e2323df29e0fa8fd97f8a3a776af796ad21c2fdee67400ed03bba",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-a01/33cdd7d5f44db9a9303d5d756cdbc1a6439ef6bc3ca5f031336f20d5e6b60f14/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD2EEB489D6\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-a01/33cdd7d5f44db9a9303d5d756cdbc1a6439ef6bc3ca5f031336f20d5e6b60f14/MANIFEST.json",
+          "bytes": 3625,
+          "sha256": "33cdd7d5f44db9a9303d5d756cdbc1a6439ef6bc3ca5f031336f20d5e6b60f14",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-a01/33cdd7d5f44db9a9303d5d756cdbc1a6439ef6bc3ca5f031336f20d5e6b60f14/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD2EF3A70FE\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 9,
+        "bytes": 13272225,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-formal-n-twopass-a01-return-validation.json"
+    },
+    {
+      "part": "formal-n-twopass-sep-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-sep-a01/07e93d85149c0e8b51a1dd6855f03199ec1f857b9a773414a634c33690590acf",
+      "manifest_sha256": "07e93d85149c0e8b51a1dd6855f03199ec1f857b9a773414a634c33690590acf",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-sep-a01/07e93d85149c0e8b51a1dd6855f03199ec1f857b9a773414a634c33690590acf/evidence.tar.gz",
+          "bytes": 2930939,
+          "sha256": "5c0248d53a3b1cfc6cda21bcc555427ec1154ec74f8a064ae2643e25dad711b4",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-sep-a01/07e93d85149c0e8b51a1dd6855f03199ec1f857b9a773414a634c33690590acf/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD2F8BF8499\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-sep-a01/07e93d85149c0e8b51a1dd6855f03199ec1f857b9a773414a634c33690590acf/MANIFEST.json",
+          "bytes": 3729,
+          "sha256": "07e93d85149c0e8b51a1dd6855f03199ec1f857b9a773414a634c33690590acf",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/formal-n-twopass-sep-a01/07e93d85149c0e8b51a1dd6855f03199ec1f857b9a773414a634c33690590acf/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD2F96B84BF\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 9,
+        "bytes": 13273943,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-formal-n-twopass-sep-a01-return-validation.json"
+    },
+    {
+      "part": "milestones-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/milestones-a01/4bcaae39284114fabbf89b422589262be5da059088c787c7e82377ef279cf7b4",
+      "manifest_sha256": "4bcaae39284114fabbf89b422589262be5da059088c787c7e82377ef279cf7b4",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/milestones-a01/4bcaae39284114fabbf89b422589262be5da059088c787c7e82377ef279cf7b4/evidence.tar.gz",
+          "bytes": 1294509,
+          "sha256": "0c3451bf7cad3b4207394801a0d3b4f0107f500f1c71439f93b508c1138e9f18",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/milestones-a01/4bcaae39284114fabbf89b422589262be5da059088c787c7e82377ef279cf7b4/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCDF703FA8F\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/milestones-a01/4bcaae39284114fabbf89b422589262be5da059088c787c7e82377ef279cf7b4/MANIFEST.json",
+          "bytes": 22415,
+          "sha256": "4bcaae39284114fabbf89b422589262be5da059088c787c7e82377ef279cf7b4",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/milestones-a01/4bcaae39284114fabbf89b422589262be5da059088c787c7e82377ef279cf7b4/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCDF77BD845\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 65,
+        "bytes": 6109930,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-milestones-a01-return-validation.json"
+    },
+    {
+      "part": "operational-manifests-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/operational-manifests-a01/f8397e7e845d43ad1298f6e3b51da9142d58d6731a684ecd356aee44d519c538",
+      "manifest_sha256": "f8397e7e845d43ad1298f6e3b51da9142d58d6731a684ecd356aee44d519c538",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/operational-manifests-a01/f8397e7e845d43ad1298f6e3b51da9142d58d6731a684ecd356aee44d519c538/evidence.tar.gz",
+          "bytes": 1326439,
+          "sha256": "56ce1eaea51bd4273db221a400b187a6c501509b901c924e6a1e34163d8ee7b4",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/operational-manifests-a01/f8397e7e845d43ad1298f6e3b51da9142d58d6731a684ecd356aee44d519c538/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD1106B6F9A\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/operational-manifests-a01/f8397e7e845d43ad1298f6e3b51da9142d58d6731a684ecd356aee44d519c538/MANIFEST.json",
+          "bytes": 2480,
+          "sha256": "f8397e7e845d43ad1298f6e3b51da9142d58d6731a684ecd356aee44d519c538",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/operational-manifests-a01/f8397e7e845d43ad1298f6e3b51da9142d58d6731a684ecd356aee44d519c538/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD110E63C3B\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 5,
+        "bytes": 9216962,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-operational-manifests-a01-return-validation.json"
+    },
+    {
+      "part": "paired-analysis-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/paired-analysis-a01/1a9b8740a0cf40015e58bc1c4394d8fdaf4a84c38fe9aa26b09c2a814e43d5a3",
+      "manifest_sha256": "1a9b8740a0cf40015e58bc1c4394d8fdaf4a84c38fe9aa26b09c2a814e43d5a3",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/paired-analysis-a01/1a9b8740a0cf40015e58bc1c4394d8fdaf4a84c38fe9aa26b09c2a814e43d5a3/evidence.tar.gz",
+          "bytes": 33133,
+          "sha256": "e4b0742e7e624333d42beed59fff8672431a9f216a9097ba9d7ae0192b962fee",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/paired-analysis-a01/1a9b8740a0cf40015e58bc1c4394d8fdaf4a84c38fe9aa26b09c2a814e43d5a3/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCDFF6D95AF\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/paired-analysis-a01/1a9b8740a0cf40015e58bc1c4394d8fdaf4a84c38fe9aa26b09c2a814e43d5a3/MANIFEST.json",
+          "bytes": 6599,
+          "sha256": "1a9b8740a0cf40015e58bc1c4394d8fdaf4a84c38fe9aa26b09c2a814e43d5a3",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/paired-analysis-a01/1a9b8740a0cf40015e58bc1c4394d8fdaf4a84c38fe9aa26b09c2a814e43d5a3/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCDFFD8EBE6\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 19,
+        "bytes": 195501,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-paired-analysis-a01-return-validation.json"
+    },
+    {
+      "part": "single-diagnostics-complete-a03",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850",
+      "manifest_sha256": "79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850/evidence.tar.gz",
+          "bytes": 390420,
+          "sha256": "105d7792aff8b3422c82ae94e1175bfa716621893ccf21e9ed8ed45685cf5ef5",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD97FB0BE65\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850/MANIFEST.json",
+          "bytes": 9092,
+          "sha256": "79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-diagnostics-complete-a03/79ab789fc7aecc312af32d9853ec1350423fcb7bd077e99123420c8ed0ae1850/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD980119514\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 25,
+        "bytes": 1566295,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-single-diagnostics-complete-a03-return-validation.json"
+    },
+    {
+      "part": "single-p-a03",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-p-a03/ce9c2543b766e01ab77f788e53eca1b076941378b0f257b876db85d8489a79fe",
+      "manifest_sha256": "ce9c2543b766e01ab77f788e53eca1b076941378b0f257b876db85d8489a79fe",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-p-a03/ce9c2543b766e01ab77f788e53eca1b076941378b0f257b876db85d8489a79fe/evidence.tar.gz",
+          "bytes": 141468,
+          "sha256": "1e05c6174cee8d12e5015fcb781e00d55153513d0d2eed61a1d88926c39a8960",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-p-a03/ce9c2543b766e01ab77f788e53eca1b076941378b0f257b876db85d8489a79fe/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD41A0BEC03\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-p-a03/ce9c2543b766e01ab77f788e53eca1b076941378b0f257b876db85d8489a79fe/MANIFEST.json",
+          "bytes": 3474,
+          "sha256": "ce9c2543b766e01ab77f788e53eca1b076941378b0f257b876db85d8489a79fe",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/artifact-returns/closeout-20261111/single-p-a03/ce9c2543b766e01ab77f788e53eca1b076941378b0f257b876db85d8489a79fe/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD41A7C8B0A\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 8,
+        "bytes": 682741,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/single-diagnostics-complete-wandb-started-20261111/azure-single-p-a03-return-validation.json"
+    }
+  ],
+  "all_experiment_closeout_complete": false,
+  "scientific_acceptance": "Owner accepted PR101 comment6786941638",
+  "models": {
+    "status": "complete",
+    "checkpoints": 10,
+    "files": 100,
+    "bytes": 32349477532,
+    "live_metadata_checked_at": "2026-11-11T06:10:35.656863+00:00",
+    "verification": "Live HEAD byte counts and verified_sha256 metadata matched full-download SHA return receipts; no payload redownload.",
+    "prefixes": [
+      "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/n-twopass-s42/",
+      "yiming/small-vlm/runs/seed/2026-11-07-twopass-reader/n-twopass-sep-s42/"
+    ],
+    "checkpoint_steps": [
+      1000,
+      2500,
+      5000,
+      10000,
+      22667
+    ],
+    "original_full_readback_records": [
+      "40f32bd18e02ff41c642d8e54288fe230f6d8b255b134716b691859e243aeb03",
+      "e0d8345eb42121c18d9c81ed33a3976712c9742642486f3ea75596d29b8a7e23"
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "at": "2026-11-12T06:43:40.562909+00:00",
+  "status": "delivery-in-progress",
+  "all_requested_artifacts_verified": false,
+  "acceptance": "All requested experiment artifacts verified on Azure and GitHub PR submitted; no merge, W&B sync or additional scientific acceptance required.",
+  "historical_models": {
+    "checkpoints": 65,
+    "files": 620,
+    "bytes": 231014301023,
+    "status": "verified-present"
+  },
+  "sma65": {
+    "model_checkpoints": 10,
+    "model_files": 100,
+    "model_bytes": 32349477532,
+    "public_archives": 14,
+    "status": "models-and-results-delivered; recovery-state delivery pending"
+  },
+  "sma66": {
+    "accepted_model_checkpoints": 5,
+    "accepted_model_files": 50,
+    "required_model_checkpoints": 15,
+    "paired_readout": "delivered",
+    "remaining": [
+      "10 further model checkpoints",
+      "12 milestone evaluations",
+      "2 single-pass diagnostics",
+      "inference cost",
+      "recovery-state delivery"
+    ]
+  },
+  "sma67": {
+    "pr": 115,
+    "smoke": "f8015c0e1a23860d",
+    "formal_runs_submitted": 0,
+    "formal_runs_required": 2
+  },
+  "sma68": {
+    "pr": 114,
+    "smoke": "ddfdf3c16094ea18",
+    "formal_runs_submitted": 0,
+    "formal_runs_required": 1
+  },
+  "recovery": {
+    "artifact_files": 1129,
+    "recovery_archives": 1115,
+    "historical_public_objects": 14,
+    "status": "deployed-not-submitted",
+    "historical_archive_bytes": 383664229950,
+    "new_state_source_bytes": 259334213536,
+    "historical_public_bytes": 98776740
+  },
+  "files": [
+    {
+      "path": "historical-models-live.json.gz",
+      "bytes": 18196,
+      "sha256": "061ea9c95ca08aa997ae8a48054bfeb06d9849396ac95bdf97c9d82c57d70ba5",
+      "original_bytes": 383335,
+      "original_sha256": "d789f25fd78c87b19179b73fecb8c8bf8d90f2b46a826e0b83e5ca6af7344374"
+    },
+    {
+      "path": "historical-models-expected.json",
+      "bytes": 252290,
+      "sha256": "9de594c9da9dd8dc2415c282ecf9f40e2309c3fc00fc7a418b9ed4e36a13d849",
+      "original_bytes": 252290,
+      "original_sha256": "9de594c9da9dd8dc2415c282ecf9f40e2309c3fc00fc7a418b9ed4e36a13d849"
+    },
+    {
+      "path": "historical-public-records-validation.json",
+      "bytes": 1668,
+      "sha256": "95ac5a28331d63ae0a3968d427ec5c025ee54d62407e4e44c52d76f33e5b5bda",
+      "original_bytes": 1668,
+      "original_sha256": "95ac5a28331d63ae0a3968d427ec5c025ee54d62407e4e44c52d76f33e5b5bda"
+    },
+    {
+      "path": "recovery-preparation.json",
+      "bytes": 357,
+      "sha256": "32e3e04e1a49936cd3ad198714d9120c2f7c510be11736f9f2f2d7c84b2930ca",
+      "original_bytes": 357,
+      "original_sha256": "32e3e04e1a49936cd3ad198714d9120c2f7c510be11736f9f2f2d7c84b2930ca"
+    },
+    {
+      "path": "recovery-deployment.json",
+      "bytes": 2140,
+      "sha256": "ac0ac5b1ba510611a6bbe7180b0138f16a6469adbd0304541861c9f71a289757",
+      "original_bytes": 2140,
+      "original_sha256": "ac0ac5b1ba510611a6bbe7180b0138f16a6469adbd0304541861c9f71a289757"
+    },
+    {
+      "path": "sma65-azure-index.json",
+      "bytes": 31462,
+      "sha256": "6739cc410cc242e44c03791a7a1884c82e6c266453823a831e4cced242473a7e",
+      "original_bytes": 31462,
+      "original_sha256": "6739cc410cc242e44c03791a7a1884c82e6c266453823a831e4cced242473a7e"
+    },
+    {
+      "path": "sma65-model-presence.json",
+      "bytes": 71677,
+      "sha256": "94ea7c6e6576822766a5dfa66e9afbbf7dc04b7cea572ef5c6f59ed04f5f7de5",
+      "original_bytes": 71677,
+      "original_sha256": "94ea7c6e6576822766a5dfa66e9afbbf7dc04b7cea572ef5c6f59ed04f5f7de5"
+    },
+    {
+      "path": "sma66-psep-model-return.json",
+      "bytes": 1624,
+      "sha256": "1503922c8c903b31c8ec1eb712a9d3124ea2d524ccb81d6f6e618b8fceec3cb7",
+      "original_bytes": 1624,
+      "original_sha256": "1503922c8c903b31c8ec1eb712a9d3124ea2d524ccb81d6f6e618b8fceec3cb7"
+    },
+    {
+      "path": "sma66-psep-checkpoints.json",
+      "bytes": 15075,
+      "sha256": "af1c0c80556907bfde3b780a8d1ea489a53b7906ba8b75fb2a6edbfc46a405df",
+      "original_bytes": 15075,
+      "original_sha256": "af1c0c80556907bfde3b780a8d1ea489a53b7906ba8b75fb2a6edbfc46a405df"
+    },
+    {
+      "path": "sma66-paired-azure.json",
+      "bytes": 3107,
+      "sha256": "0db2083429ac4a84fee350cb591074fa83ff26fa0614300ead6b5f21e85694e0",
+      "original_bytes": 3107,
+      "original_sha256": "0db2083429ac4a84fee350cb591074fa83ff26fa0614300ead6b5f21e85694e0"
+    },
+    {
+      "path": "sma67-smoke.json",
+      "bytes": 747,
+      "sha256": "18166f317d034281bb433752cf18e0016ae33be3fea264836624481de52c1416",
+      "original_bytes": 747,
+      "original_sha256": "18166f317d034281bb433752cf18e0016ae33be3fea264836624481de52c1416"
+    },
+    {
+      "path": "sma68-smoke.json",
+      "bytes": 745,
+      "sha256": "428a7d4bd654a47ef9e75a6bae28ba464c9f54d64f4fba8aa903df9a92500e7d",
+      "original_bytes": 745,
+      "original_sha256": "428a7d4bd654a47ef9e75a6bae28ba464c9f54d64f4fba8aa903df9a92500e7d"
+    }
+  ]
+}
