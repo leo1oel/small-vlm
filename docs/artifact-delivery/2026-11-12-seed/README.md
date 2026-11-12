@@ -2,7 +2,7 @@
 
 Delivery is in progress. The owner defines closeout as all requested experiment artifacts verified on Azure and a GitHub PR submitted. PR merge, W&B synchronization and further scientific acceptance are separate states and do not gate this delivery criterion.
 
-The machine-readable [index](index.json) links the captured byte counts and SHA256 receipts. Files larger than 256 KiB use deterministic gzip; the index records both original and stored identities.
+The machine-readable [index](index.json) links the captured byte counts and SHA256 receipts. Bound JSON receipts use deterministic gzip to preserve their exact bytes through repository formatting; the index records both original and stored identities.
 
 | Scope | Verified delivery | Remaining |
 | --- | --- | --- |

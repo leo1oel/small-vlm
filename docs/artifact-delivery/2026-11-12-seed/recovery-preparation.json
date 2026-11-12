@@ -1,9 +1,0 @@
-{
-  "status": "prepared-not-deployed",
-  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/azure-recovery-20261112/a02",
-  "config_sha256": "81d4493087cdb03571f16fbd55983cecdcb898141539d992c152b2ea3b655ed2",
-  "cpu_fixture_tests": 11,
-  "source_files": 1129,
-  "gpus": 0,
-  "supersedes": "a01 deployed but never submitted; preserved"
-}

@@ -59,79 +59,79 @@
       "original_sha256": "d789f25fd78c87b19179b73fecb8c8bf8d90f2b46a826e0b83e5ca6af7344374"
     },
     {
-      "path": "historical-models-expected.json",
-      "bytes": 252290,
-      "sha256": "9de594c9da9dd8dc2415c282ecf9f40e2309c3fc00fc7a418b9ed4e36a13d849",
+      "path": "historical-models-expected.json.gz",
+      "bytes": 12315,
+      "sha256": "199c958afb1ea7f8d1f8f3d2da73050ba08a8baa51e641278f799b4fafcd87b4",
       "original_bytes": 252290,
       "original_sha256": "9de594c9da9dd8dc2415c282ecf9f40e2309c3fc00fc7a418b9ed4e36a13d849"
     },
     {
-      "path": "historical-public-records-validation.json",
-      "bytes": 1668,
-      "sha256": "95ac5a28331d63ae0a3968d427ec5c025ee54d62407e4e44c52d76f33e5b5bda",
+      "path": "historical-public-records-validation.json.gz",
+      "bytes": 633,
+      "sha256": "3f8a4dc5878e1b44dead5f14f1ba70276f58ec8e2e01d8df2751b0a3ad511194",
       "original_bytes": 1668,
       "original_sha256": "95ac5a28331d63ae0a3968d427ec5c025ee54d62407e4e44c52d76f33e5b5bda"
     },
     {
-      "path": "recovery-preparation.json",
-      "bytes": 357,
-      "sha256": "32e3e04e1a49936cd3ad198714d9120c2f7c510be11736f9f2f2d7c84b2930ca",
+      "path": "recovery-preparation.json.gz",
+      "bytes": 266,
+      "sha256": "57a56ff1dbe91cd5fd7f24e95ed6c5afbc17c25f7766548da038c826d472adac",
       "original_bytes": 357,
       "original_sha256": "32e3e04e1a49936cd3ad198714d9120c2f7c510be11736f9f2f2d7c84b2930ca"
     },
     {
-      "path": "recovery-deployment.json",
-      "bytes": 2140,
-      "sha256": "ac0ac5b1ba510611a6bbe7180b0138f16a6469adbd0304541861c9f71a289757",
+      "path": "recovery-deployment.json.gz",
+      "bytes": 922,
+      "sha256": "38bea9623fa1f1a331c30136c39b0715645c1dff8e2c84e29a91d812fdffa53e",
       "original_bytes": 2140,
       "original_sha256": "ac0ac5b1ba510611a6bbe7180b0138f16a6469adbd0304541861c9f71a289757"
     },
     {
-      "path": "sma65-azure-index.json",
-      "bytes": 31462,
-      "sha256": "6739cc410cc242e44c03791a7a1884c82e6c266453823a831e4cced242473a7e",
+      "path": "sma65-azure-index.json.gz",
+      "bytes": 3425,
+      "sha256": "e9119e9e08fa897be876559b81058541a9ba65d03e803a2756e48751aef86170",
       "original_bytes": 31462,
       "original_sha256": "6739cc410cc242e44c03791a7a1884c82e6c266453823a831e4cced242473a7e"
     },
     {
-      "path": "sma65-model-presence.json",
-      "bytes": 71677,
-      "sha256": "94ea7c6e6576822766a5dfa66e9afbbf7dc04b7cea572ef5c6f59ed04f5f7de5",
+      "path": "sma65-model-presence.json.gz",
+      "bytes": 4993,
+      "sha256": "3806b8c7177ef5fcb2ff5bad91cab7c347347f16b348444c5f5cec917dcd89a5",
       "original_bytes": 71677,
       "original_sha256": "94ea7c6e6576822766a5dfa66e9afbbf7dc04b7cea572ef5c6f59ed04f5f7de5"
     },
     {
-      "path": "sma66-psep-model-return.json",
-      "bytes": 1624,
-      "sha256": "1503922c8c903b31c8ec1eb712a9d3124ea2d524ccb81d6f6e618b8fceec3cb7",
+      "path": "sma66-psep-model-return.json.gz",
+      "bytes": 745,
+      "sha256": "74fc71c2404f710e9cae15f61c472330137e4c1332e873f57eb1bb871faab2af",
       "original_bytes": 1624,
       "original_sha256": "1503922c8c903b31c8ec1eb712a9d3124ea2d524ccb81d6f6e618b8fceec3cb7"
     },
     {
-      "path": "sma66-psep-checkpoints.json",
-      "bytes": 15075,
-      "sha256": "af1c0c80556907bfde3b780a8d1ea489a53b7906ba8b75fb2a6edbfc46a405df",
+      "path": "sma66-psep-checkpoints.json.gz",
+      "bytes": 1622,
+      "sha256": "e0bfc715043ba0c0a102bf6fafacafd5688a31f86ec825a891619e9728587e93",
       "original_bytes": 15075,
       "original_sha256": "af1c0c80556907bfde3b780a8d1ea489a53b7906ba8b75fb2a6edbfc46a405df"
     },
     {
-      "path": "sma66-paired-azure.json",
-      "bytes": 3107,
-      "sha256": "0db2083429ac4a84fee350cb591074fa83ff26fa0614300ead6b5f21e85694e0",
+      "path": "sma66-paired-azure.json.gz",
+      "bytes": 992,
+      "sha256": "17ae036868f3575e56055bc9d23c6a9cd14a5197a9b1468de390776954a73870",
       "original_bytes": 3107,
       "original_sha256": "0db2083429ac4a84fee350cb591074fa83ff26fa0614300ead6b5f21e85694e0"
     },
     {
-      "path": "sma67-smoke.json",
-      "bytes": 747,
-      "sha256": "18166f317d034281bb433752cf18e0016ae33be3fea264836624481de52c1416",
+      "path": "sma67-smoke.json.gz",
+      "bytes": 456,
+      "sha256": "7570115241edbc9fdff0d49cfa4309a38cebd51aff3dea1bf5a5d6e99504dd80",
       "original_bytes": 747,
       "original_sha256": "18166f317d034281bb433752cf18e0016ae33be3fea264836624481de52c1416"
     },
     {
-      "path": "sma68-smoke.json",
-      "bytes": 745,
-      "sha256": "428a7d4bd654a47ef9e75a6bae28ba464c9f54d64f4fba8aa903df9a92500e7d",
+      "path": "sma68-smoke.json.gz",
+      "bytes": 449,
+      "sha256": "4624b45c00a4dbaa5cf709afade8ca228d8293c1676f33be83094b8083c4dae5",
       "original_bytes": 745,
       "original_sha256": "428a7d4bd654a47ef9e75a6bae28ba464c9f54d64f4fba8aa903df9a92500e7d"
     }
