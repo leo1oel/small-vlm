@@ -14,7 +14,7 @@ branch: fm/svlm-true-recursive-arm-l
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 commit:
 config: exp-campaign-n-loop
-launcher: VLM_EXPERIMENT=2026-11-11-recursive-encoder devtools/campaign.py submit n-loop --size 0.6b --seed 42
+launcher: VLM_EXPERIMENT=2026-11-11-recursive-encoder VLM_RUNS_ROOT=/gpfs/scrubbed/jiawei/svlm-true-recursive-arm-l devtools/campaign.py submit n-loop --size 0.6b --seed 42
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
 cluster: tillicum
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
@@ -143,9 +143,9 @@ Smoke check before the full run (job id and what it showed): see the Log.
 
 ## Expected outputs
 
-- Checkpoints: `/gpfs/scrubbed/jiawei/svlm-true-recursive-arm-l/campaign-n-loop-0.6b-s42/checkpoint-*`.
-- Logs: `/gpfs/scrubbed/jiawei/vision-distill-stage1/logs/%x-%j.out`.
-- Evaluation outputs: `/gpfs/scrubbed/jiawei/svlm-true-recursive-arm-l/eval/<arm>/`, collected into `results/<arm>/` next to this file.
+- Checkpoints: `/gpfs/scrubbed/jiawei/svlm-true-recursive-arm-l/2026-11-11-recursive-encoder/n-loop/0.6b/s42/cosine/checkpoint-*` (the campaign root `VLM_RUNS_ROOT` points at, `-smoke` beside it for a smoke).
+- Logs: `/gpfs/scrubbed/jiawei/svlm-true-recursive-arm-l/logs/%x-%j.out`, which is `$VLM_RUNS_ROOT/logs`.
+- Evaluation outputs: `/gpfs/scrubbed/jiawei/svlm-true-recursive-arm-l/eval/<condition>/`, collected into `results/<condition>/` next to this file: `k1` ... `k5` for the depth curve, `off` for the anchor's loop-less view, `tier-a` for the trained depth's full tier A.
 
 ## Evaluation plan
 
