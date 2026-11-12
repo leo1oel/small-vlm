@@ -1,0 +1,89 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "psep-rjoint-model-return-records-20261112",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "64f8d5cb0652e012b822cb1064e4417b1a20d8fb",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Full verification receipts for ten Azure checkpoints (P+SEP and R-JOINT), 100 model files; no model payloads reuploaded. P-none return, remaining diagnostics and recovery-state delivery stay pending.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-12T07:19:05.114645+00:00"
+  },
+  "file_count": 11,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 778,
+      "sha256": "0f3b19908512590e85cc05f029e3e254b09a8f0bfb91f3083dc5512878f24c30",
+      "source": "scope"
+    },
+    {
+      "path": "receipts/model-returns/n-reader-joint/checkpoints.json",
+      "bytes": 15075,
+      "sha256": "4f3e837440b5fc4cfb1187de34cb67ac402886af7a1b0886f221ee276efc75a8",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-reader-joint-a10/checkpoints.json"
+    },
+    {
+      "path": "receipts/model-returns/n-reader-joint/collection.json",
+      "bytes": 866,
+      "sha256": "6e5cc284efe74043911ff40f336ba43f3934f24dfc779fb916db55b4c21cbd70",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-reader-joint-a10/collection.json"
+    },
+    {
+      "path": "receipts/model-returns/n-reader-joint/completion.json",
+      "bytes": 287,
+      "sha256": "71c10b31afefabdc957d67cfe370fbd5ff6e45841dac29bcbe77e62a7d55eb6f",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-reader-joint-a10/completion.json"
+    },
+    {
+      "path": "receipts/model-returns/n-reader-joint/return-validation.json",
+      "bytes": 1624,
+      "sha256": "ab739ae6d3d10ca33550aa7773b87053c2c77d7e7fffeb93215f15051d021868",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-reader-joint-a10/return-validation.json"
+    },
+    {
+      "path": "receipts/model-returns/n-reader-joint/staged-checkpoints.json",
+      "bytes": 28773,
+      "sha256": "28dd97a15a2e68ea33019075e17946d8a64cf097a85a910ec0a60af47fe72b23",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-reader-joint-a10/staged-checkpoints.json"
+    },
+    {
+      "path": "receipts/model-returns/n-twopass-rsep/checkpoints.json",
+      "bytes": 15075,
+      "sha256": "af1c0c80556907bfde3b780a8d1ea489a53b7906ba8b75fb2a6edbfc46a405df",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-twopass-rsep-a10/checkpoints.json"
+    },
+    {
+      "path": "receipts/model-returns/n-twopass-rsep/collection.json",
+      "bytes": 866,
+      "sha256": "57359cf41e6d391f7b4a28fbbb7a84d1360e660803a72502dc047c8da211c995",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-twopass-rsep-a10/collection.json"
+    },
+    {
+      "path": "receipts/model-returns/n-twopass-rsep/completion.json",
+      "bytes": 287,
+      "sha256": "19ce0d4d8b8a364b44ea9b4248b0432ff0dab2d8e6173a9af767ad79d9747335",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-twopass-rsep-a10/completion.json"
+    },
+    {
+      "path": "receipts/model-returns/n-twopass-rsep/return-validation.json",
+      "bytes": 1624,
+      "sha256": "1503922c8c903b31c8ec1eb712a9d3124ea2d524ccb81d6f6e618b8fceec3cb7",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-twopass-rsep-a10/return-validation.json"
+    },
+    {
+      "path": "receipts/model-returns/n-twopass-rsep/staged-checkpoints.json",
+      "bytes": 28822,
+      "sha256": "b2ce71fdd4536d1f4e72ead0141185d735cdc31b56b815ad3075173c56c2a6f9",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-twopass-rsep-a10/staged-checkpoints.json"
+    }
+  ],
+  "archive": {
+    "bytes": 11173,
+    "sha256": "884d1f22fcc44ac112f00f63544797b5f566677c88cb7d7aa3bd6209e2249c7e"
+  }
+}

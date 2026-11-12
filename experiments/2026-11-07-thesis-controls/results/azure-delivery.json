@@ -1,6 +1,6 @@
 {
   "status": "partial-closeout",
-  "at": "2026-11-11T09:32:48.213366+00:00",
+  "at": "2026-11-12T07:20:12.346989+00:00",
   "experiment": "2026-11-07-thesis-controls",
   "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
   "account_url": "https://vigstandard.blob.core.windows.net",
@@ -379,15 +379,48 @@
       "files": 24,
       "member_bytes": 401036,
       "full_remote_sha_readback": true
+    },
+    {
+      "part": "psep-rjoint-model-return-records-20261112",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/psep-rjoint-model-return-records-20261112/2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1",
+      "manifest_sha256": "2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/psep-rjoint-model-return-records-20261112/2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1/evidence.tar.gz",
+          "bytes": 11173,
+          "sha256": "884d1f22fcc44ac112f00f63544797b5f566677c88cb7d7aa3bd6209e2249c7e",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/psep-rjoint-model-return-records-20261112/2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF408D4B3ABF0E\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/psep-rjoint-model-return-records-20261112/2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1/MANIFEST.json",
+          "bytes": 4220,
+          "sha256": "2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/psep-rjoint-model-return-records-20261112/2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF408D4BA4F07E\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 11,
+        "bytes": 94077,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/psep-rjoint-azure-20261112/azure-return-validation.json"
     }
   ],
   "all_experiment_closeout_complete": false,
-  "scientific_acceptance": "Pending prescribed paired results and owner review",
+  "scientific_acceptance": "Paired readout delivered; additional scientific review is separate from the owner-defined Azure delivery closeout criterion.",
   "models": {
-    "status": "pending",
-    "checkpoints": 0,
-    "files": 0,
-    "bytes": 0,
+    "status": "partial-verified",
+    "checkpoints": 10,
+    "files": 100,
+    "bytes": 33476929624,
     "required_checkpoints": 15,
     "required_files": 150,
     "checkpoint_steps": [
@@ -398,7 +431,30 @@
       22667
     ],
     "optimizer": false,
-    "deliveries": []
+    "deliveries": [
+      {
+        "arm": "n-twopass-rsep",
+        "run_name": "n-twopass-rsep-s42",
+        "checkpoints": 5,
+        "files": 50,
+        "bytes": 16761951365,
+        "job_id": "713332cf2057c1a0",
+        "record": "results/n-twopass-rsep-s42/checkpoints.json",
+        "record_sha256": "af1c0c80556907bfde3b780a8d1ea489a53b7906ba8b75fb2a6edbfc46a405df",
+        "validation": "setup/evidence/psep-rjoint-azure-20261112/n-twopass-rsep/return-validation.json"
+      },
+      {
+        "arm": "n-reader-joint",
+        "run_name": "n-reader-joint-s42",
+        "checkpoints": 5,
+        "files": 50,
+        "bytes": 16714978259,
+        "job_id": "83002b6512bf51d3",
+        "record": "results/n-reader-joint-s42/checkpoints.json",
+        "record_sha256": "4f3e837440b5fc4cfb1187de34cb67ac402886af7a1b0886f221ee276efc75a8",
+        "validation": "setup/evidence/psep-rjoint-azure-20261112/n-reader-joint/return-validation.json"
+      }
+    ]
   },
-  "closeout_criterion": "Verified Azure data delivery and GitHub PR submitted"
+  "closeout_criterion": "Verified Azure data delivery and GitHub PR submitted; no PR merge, W&B synchronization or further scientific acceptance required."
 }

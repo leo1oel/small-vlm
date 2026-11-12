@@ -49,7 +49,7 @@ jobs:
   - {"id": "dfdcbf1263f83a67", "arm": "imagenet65", "kind": "period-free-imagenet", "state": "COMPLETED"}
   - {"id": "713332cf2057c1a0", "arm": "n-twopass-rsep", "kind": "checkpoint-return", "state": "COMPLETED"}
   - {"id": "4bc0824236bc611e", "arm": "paired-readout", "kind": "compare", "state": "COMPLETED"}
-  - {"id": "83002b6512bf51d3", "arm": "n-reader-joint", "kind": "checkpoint-return"}
+  - {"id": "83002b6512bf51d3", "arm": "n-reader-joint", "kind": "checkpoint-return", "state": "COMPLETED"}
 #  - {id: 123456, arm: baseline, kind: train}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
@@ -754,3 +754,5 @@ Reported training GPU-hours use four GPUs times the final logged training runtim
 
 - 2026-11-12: completed and captured the prescribed paired readout: 13 contrasts, 3 interactions and 15 benchmarks, using only saved judge pass 1 (no judge rerun). The collector was updated to accept the two new single-pass summary/provenance outputs; all 20 output files passed full byte/SHA transfer checks. [Readout](results/paired-a22/readout.md), [capture and Azure receipts](setup/evidence/paired-20261112-a22/record-files.json), [immutable Azure manifest](https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/paired-analysis-a22/9be7fc70fff1a1ca358654c88746829019496e5511d11d5e5b6735ce25f7f2a6/MANIFEST.json). All 24 archive members passed Azure full-byte/SHA readback and reopening.
 - 2026-11-12: the owner defines delivery closeout as all experiment data verified on Azure plus a submitted GitHub PR. W&B sync, PR merge and additional scientific acceptance do not block that delivery criterion. The remaining prescribed diagnostics and recovery-state transfer are retained in scope.
+
+- 2026-11-12: P+SEP and R-JOINT model returns are fully verified on Azure: ten checkpoints, 100 model files, 33476929624 bytes. Both terminal native returns are captured under [delivery evidence](setup/evidence/psep-rjoint-azure-20261112/); their verification archive also passed full Azure byte/SHA readback and all eleven member checks. [Model and archive index](results/azure-delivery.json). P-none return, twelve milestones, two single-pass diagnostics, inference cost and recovery-state delivery remain pending. The owner defines closeout as verified Azure delivery plus a submitted GitHub PR; merge, W&B sync and further scientific review do not gate this delivery criterion.
