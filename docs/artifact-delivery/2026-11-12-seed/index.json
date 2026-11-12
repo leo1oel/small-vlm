@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-12T12:48:24.138185+00:00",
+  "at": "2026-11-12T15:11:13.934048+00:00",
   "status": "delivery-in-progress",
   "all_requested_artifacts_verified": false,
   "acceptance": "All requested experiment artifacts verified on Azure and GitHub PR submitted; no merge, W&B sync or additional scientific acceptance required.",
@@ -30,7 +30,15 @@
       "recovery-state delivery"
     ],
     "accepted_model_bytes": 33476929624,
-    "records_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a"
+    "records_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+    "inference_cost_current": {
+      "job_id": "b0f4e3ca964cb6fb",
+      "state": "running serial NAS checkpoint preparation; GPU evaluation not started",
+      "checkpoints_prepared": 2,
+      "total_checkpoints": 6,
+      "low_utilization_warning": true,
+      "observation": "closeout-continuation-a01/sma66-cost-live-1506.json.gz"
+    }
   },
   "sma67": {
     "pr": 115,
@@ -41,21 +49,10 @@
     "original_smoke": "f8015c0e1a23860d",
     "original_smoke_status": "stopped during input preparation before training; native terminal failed",
     "repair_records_commit": "2e9c38a411fc1f28f8ed85ce39a22ba5978c6ab4",
-    "current_phase": "CPU devbox HDFS mirror copying; a07 GPU direct-read adapters deployed and awaiting complete source",
-    "latest_copy_progress": {
-      "at": "2026-11-12T09:51:59.851677+00:00",
-      "phase": "model-cache-copy",
-      "state": "copying",
-      "copied_bytes": 173387367792,
-      "total_bytes": 585613985799,
-      "elapsed_s": 8970.1,
-      "mib_s": 18.4,
-      "read_workers": 8,
-      "chunk_bytes": 134217728
-    },
+    "current_phase": "CPU HDFS mirror; full smoke/formal and downstream delivery continuation connected",
     "native_terminal": "killed; exact native receipt bound and stale8reader reservation released",
     "prepared_attempt": "a07",
-    "hdfs_route_observed_at": "2026-11-12T13:44:47.699749+00:00"
+    "hdfs_route_observed_at": "2026-11-12T15:07:56.306052+00:00"
   },
   "sma68": {
     "pr": 114,
@@ -66,30 +63,22 @@
     "original_smoke": "ddfdf3c16094ea18",
     "original_smoke_status": "stopped during input preparation before training; native terminal failed",
     "repair_records_commit": "d1f96f503b20e221662dfa0535857d7f5ce54cdb",
-    "current_phase": "CPU devbox HDFS mirror copying; a07 GPU direct-read adapters deployed and awaiting complete source",
-    "latest_copy_progress": {
-      "at": "2026-11-12T09:52:18.831429+00:00",
-      "phase": "model-cache-copy",
-      "state": "copying",
-      "copied_bytes": 172013297008,
-      "total_bytes": 585613985799,
-      "elapsed_s": 8910.1,
-      "mib_s": 18.4,
-      "read_workers": 8,
-      "chunk_bytes": 134217728
-    },
+    "current_phase": "CPU HDFS mirror; full smoke/formal and downstream delivery continuation connected",
     "native_terminal": "worker interruption; failed completion before training",
     "prepared_attempt": "a07",
-    "hdfs_route_observed_at": "2026-11-12T13:44:47.699749+00:00"
+    "hdfs_route_observed_at": "2026-11-12T15:07:56.306052+00:00"
   },
   "recovery": {
     "artifact_files": 1129,
     "recovery_archives": 1115,
     "historical_public_objects": 14,
-    "status": "deployed-not-submitted",
+    "status": "submitted-running-CPU-preparation",
     "historical_archive_bytes": 383664229950,
     "new_state_source_bytes": 259334213536,
-    "historical_public_bytes": 98776740
+    "historical_public_bytes": 98776740,
+    "job_id": "64bba955f90a2282",
+    "gpus": 0,
+    "cpus": 8
   },
   "files": [
     {
@@ -609,10 +598,187 @@
       "original_sha256": "abdb7fccaeb9535c6697094574de8b9882bc01fc77d4ba36d0c8ca97a8cb1743",
       "path": "hdfs-devbox-a07/evidence/coordinator-plan.json.gz",
       "sha256": "f6e763f5f2ca683eb40cda6bb9b6a29982f8e63751b2d4d30a14e3155ac56a51"
+    },
+    {
+      "path": "HISTORY-20261112.md",
+      "bytes": 9459,
+      "sha256": "fbd1b14b7d1561abfb98f308ca65edf28533ab8de4618c0699163a8dec6d75fa",
+      "original_bytes": 9459,
+      "original_sha256": "fbd1b14b7d1561abfb98f308ca65edf28533ab8de4618c0699163a8dec6d75fa"
+    },
+    {
+      "path": "closeout-continuation-a01/README.md",
+      "bytes": 3142,
+      "sha256": "6cffbf964b1f532e170bd0476ee0c3e5ba4ee3e7c0f58fc62528b09b82cb4c8f"
+    },
+    {
+      "path": "closeout-continuation-a01/artifact-package/artifact_core.py.gz",
+      "bytes": 1840,
+      "sha256": "7f120b78393481f51965f9757442c706c2321e341ebd37ae5eba7d14a2f8e300"
+    },
+    {
+      "path": "closeout-continuation-a01/artifact-package/bounded_source_copy.py.gz",
+      "bytes": 1242,
+      "sha256": "55113ce35a2f8f4896832d69cf471add7445df680cfd8f87804c27ee6479043e"
+    },
+    {
+      "path": "closeout-continuation-a01/artifact-package/ranged_copy.py.gz",
+      "bytes": 2688,
+      "sha256": "0a852a4d664cdda845100c240e1282a76fb416075030eb5ee3c57f62fd03d8fd"
+    },
+    {
+      "path": "closeout-continuation-a01/artifact-package/recovery_core.py.gz",
+      "bytes": 1635,
+      "sha256": "3dc14586f3fd028062718cb4b9556bf2467f137e65c104de079c7823e4a33ecb"
+    },
+    {
+      "path": "closeout-continuation-a01/artifact-package/runtime_stage.py.gz",
+      "bytes": 3491,
+      "sha256": "affca4c63721c03ab9a5f262e8609c3e67d6e0359b9319e80210fecedf4477f7"
+    },
+    {
+      "path": "closeout-continuation-a01/artifact-package/submit.py.gz",
+      "bytes": 1207,
+      "sha256": "3b3b616ee0109978e051f18317d3071ae72a8e8aaf33e40e3a1b046b829ba4bb"
+    },
+    {
+      "path": "closeout-continuation-a01/artifact-package/upload.py.gz",
+      "bytes": 1694,
+      "sha256": "3e9927ed7ad40ef8c4b31b6b91c73e90eae8b13cddf1a05e11e112a88f056ded"
+    },
+    {
+      "path": "closeout-continuation-a01/artifact-package/worker.py.gz",
+      "bytes": 2387,
+      "sha256": "38959a90df1bca343755f446223cf0bb40bbe30b599257af407ea790d48110d5"
+    },
+    {
+      "path": "closeout-continuation-a01/artifact_core.py.gz",
+      "bytes": 1840,
+      "sha256": "7f120b78393481f51965f9757442c706c2321e341ebd37ae5eba7d14a2f8e300"
+    },
+    {
+      "path": "closeout-continuation-a01/audit_collect_once.py.gz",
+      "bytes": 3433,
+      "sha256": "aa8be2ecc183d009cf309b65ba8096ec34c4853d68f02759fb4d538bac65590f"
+    },
+    {
+      "path": "closeout-continuation-a01/await_formal_publications_a02_once.py.gz",
+      "bytes": 964,
+      "sha256": "c9f22ed3da28b8d1e766f98c1d034fb5599ef63161937405b565992331890e82"
+    },
+    {
+      "path": "closeout-continuation-a01/bounded_source_copy.py.gz",
+      "bytes": 1242,
+      "sha256": "55113ce35a2f8f4896832d69cf471add7445df680cfd8f87804c27ee6479043e"
+    },
+    {
+      "path": "closeout-continuation-a01/downstream-coordinator/plan.json.gz",
+      "bytes": 414,
+      "sha256": "d76bd104beda9fb5d4d2884bb82d290ae14635e33b96af1e740c82199082b6c0"
+    },
+    {
+      "path": "closeout-continuation-a01/downstream_ops.py.gz",
+      "bytes": 2878,
+      "sha256": "2ff38040e5ad4de84e4e78048d2f5d36d1159ef9dff95b5c19981c5fb302c9e3"
+    },
+    {
+      "path": "closeout-continuation-a01/finish_coordinator.py.gz",
+      "bytes": 2015,
+      "sha256": "eb6400c78c8a0cfa60fff7f34af76de29dea5b4722f688382232223071597717"
+    },
+    {
+      "path": "closeout-continuation-a01/launch-coordinator-a02/plan.json.gz",
+      "bytes": 732,
+      "sha256": "2e1086f117b0823091253a0e4ab2cd8265ed25c6d9bc99d637b1ea52047e015d"
+    },
+    {
+      "path": "closeout-continuation-a01/launch-coordinator-handoff.json.gz",
+      "bytes": 317,
+      "sha256": "2fce79646da7cafd5fef505e9a6cb30a40d6cb2a2a689ea74a4b0fd83468bb1d"
+    },
+    {
+      "path": "closeout-continuation-a01/launch_coordinator_a02.py.gz",
+      "bytes": 3143,
+      "sha256": "5d133b2199df844e98f27d3e92d77e65a43da3f9b204fffdfb75f2d008f2ce50"
+    },
+    {
+      "path": "closeout-continuation-a01/live-snapshot.json.gz",
+      "bytes": 1904,
+      "sha256": "bc2fe422d2fdd6069e2cfc54334638077b4d2235f9b669dfa1f6bc2fb31af1bd"
+    },
+    {
+      "path": "closeout-continuation-a01/prepare_artifacts_once.py.gz",
+      "bytes": 3072,
+      "sha256": "e6f5fed06cb9f8d994193e0f902cd4afb9be2effa3a0864f6b358c295784776e"
+    },
+    {
+      "path": "closeout-continuation-a01/prepare_posttrain_judge_once.py.gz",
+      "bytes": 2368,
+      "sha256": "20d217a881004d7bcc16f8a6585a2a472fc101f299fb9af43b7bd22857e2385b"
+    },
+    {
+      "path": "closeout-continuation-a01/prepare_posttrain_once.py.gz",
+      "bytes": 3041,
+      "sha256": "5fb260e3de1ee76a18408fd4f90df7fdf8ee1cad56039c2f707fea80e2c5b12e"
+    },
+    {
+      "path": "closeout-continuation-a01/publish_master_once.py.gz",
+      "bytes": 3375,
+      "sha256": "621861b11b87b4811367627f5ec2703c42686642286e0da25ad573edd0f5c892"
+    },
+    {
+      "path": "closeout-continuation-a01/publish_results_once.py.gz",
+      "bytes": 3281,
+      "sha256": "35529b7ce4a9f9cff756821b7999a12fbfdb31264d1491f147a4989d3a1fb586"
+    },
+    {
+      "path": "closeout-continuation-a01/recovery-observation.json.gz",
+      "bytes": 453,
+      "sha256": "0ca84acf387de0458c4d5f7e54b2789b464f61711e530ad7be935abf31f60f0f"
+    },
+    {
+      "path": "closeout-continuation-a01/recovery-submission.json.gz",
+      "bytes": 427,
+      "sha256": "9c35bb150cabdd961823f9fedf916ba7cb193ad77395775bbd11bec23e30f0f8"
+    },
+    {
+      "path": "closeout-continuation-a01/robust_observation.py.gz",
+      "bytes": 1026,
+      "sha256": "a846741a3a30043b578625bf579738f3333188bd769626b54ab070c31dfcea97"
+    },
+    {
+      "path": "closeout-continuation-a01/scope.json.gz",
+      "bytes": 193,
+      "sha256": "33cd1e7ed09d6ff6e88e019ea775f384f5a5a8f432125212465c8fc6ee97fd83"
+    },
+    {
+      "path": "closeout-continuation-a01/sma66-cost-live-1506.json.gz",
+      "bytes": 1200,
+      "sha256": "46d82e205825dc74694a4944ceac32517330dab220a12deeacdcff7528646ba1"
+    },
+    {
+      "path": "closeout-continuation-a01/status.json",
+      "bytes": 9634,
+      "sha256": "811ebb53e00b8e5876c95979fe540dcc3b96bced8a5d08ca426da35f9a1195cd"
+    },
+    {
+      "path": "closeout-continuation-a01/test_artifacts.py.gz",
+      "bytes": 2091,
+      "sha256": "3b0611c30db4b807f153ab5bc6eabc3cd2ca87e1edbd22adf5672727a7f591c9"
+    },
+    {
+      "path": "closeout-continuation-a01/test_downstream.py.gz",
+      "bytes": 1909,
+      "sha256": "c8d9861206513a9ddd75f7155f5d20444b01651914c86d8469b09c0baca9f669"
+    },
+    {
+      "path": "closeout-continuation-a01/validation.json.gz",
+      "bytes": 354,
+      "sha256": "e7c9a8a662750e93931d8d86f6d8d3ddf5a9dc9c782315ba88ca53fbefddf96c"
     }
   ],
   "coordinator": {
-    "status": "running mount-recovery successor; same2pool16reader budget; native-killed SMA67 reservation reconciled",
+    "status": "running launch-coordinator-a02; read-only budget errors retain reservations and requery, no scheduler retries",
     "formal_smoke_gate_required": true,
     "max_source_pools": 2,
     "max_source_readers": 16,
@@ -625,13 +791,13 @@
     "existing_sma66": "finite collection, full Azure SHA readback, PR102 publication",
     "recovery": "finite1133object verification and PR116 update",
     "on_new_experiment_gate_failure": "The HDFS successor retains the17 existing closeout entries under one exclusive submission lock; new-work failure does not authorize retries.",
-    "sma67_68_posttrain": "local adapter drafts only; deployment, submission, result return and recovery packaging await formal output and remain outstanding",
+    "sma67_68_posttrain": "finite controller running: waits for terminal formal receipts, then exact final evaluation/judge/model-return/full-output-delivery/PR publication; no downstream job submitted yet",
     "all_project_delivery_complete": false
   },
   "hdfs_input_route": {
     "at": "2026-11-12T13:47:03.186652+00:00",
     "status": "CPU-HDFS-mirror-copying",
-    "snapshot_at": "2026-11-12T13:44:47.699749+00:00",
+    "snapshot_at": "2026-11-12T15:07:56.306052+00:00",
     "mirror": {
       "at": "2026-11-12T13:42:35.182282+00:00",
       "job_id": "devbox-63662-mirror-devbox-a06",
@@ -649,17 +815,16 @@
       "bulk_local_staging": false
     },
     "progress": {
-      "at": "2026-11-12T13:44:47.699749+00:00",
+      "at": "2026-11-12T15:07:03.554933+00:00",
+      "elapsed_seconds": 5068.07105166465,
+      "files": 1076,
       "phase": "azure-to-hdfs",
-      "files": 91,
-      "total_files": 2116,
-      "verified_bytes": 316839640,
-      "source_bytes": 313318893,
-      "total_bytes": 575135408302,
-      "elapsed_seconds": 132.21585734561086,
-      "source_mib_s": 2.25997234445084,
       "readers": 4,
-      "max_rss_kib": 58680
+      "source_bytes": 153886887345,
+      "source_mib_s": 28.957362790804716,
+      "total_bytes": 575135408302,
+      "total_files": 2116,
+      "verified_bytes": 151761888774
     },
     "dataset_files": 2116,
     "dataset_bytes": 575135408302,
@@ -672,7 +837,7 @@
     "hdfs_gpu_training_started": false,
     "formal_runs_submitted": 0,
     "azure_delivery_complete": false,
-    "coordinator": "/private/tmp/small-vlm-launch-20261112/hdfs-devbox-a03/coordinator-a07",
+    "coordinator": "/private/tmp/small-vlm-launch-20261112/finish-114-115-116-a01/launch-coordinator-a02",
     "scientific_scope_unchanged": true,
     "files": [
       {
