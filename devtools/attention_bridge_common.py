@@ -18,7 +18,13 @@ from torch import Tensor
 from transformers.models.qwen3.modeling_qwen3 import apply_rotary_pos_emb, repeat_kv
 
 from vlm.models.gen_rope import build_mixed_mrope_position_ids
-from vlm.models.modeling_vlm import plain_reader_pass, self_distill_two_pass_embeds
+from vlm.models.modeling_vlm import (
+    plain_reader_pass,
+    recursive_encode_eval_depth,
+    recursive_encode_image_rows,
+    recursive_encode_taps,
+    self_distill_two_pass_embeds,
+)
 
 
 def tensor_rms(value: Tensor, dim: int = -1) -> Tensor:
@@ -150,21 +156,47 @@ def run_prepared_backbone(
         router.begin(batch.image_mask)
     if capture is not None:
         capture.begin(batch)
+    # Arm L: keep pass 1's fuse-layer rows, the input of the next encoding iteration.
+    # No hook is registered unless a looped encoder is installed.
+    kept: dict[int, Tensor] = {}
+    tap_handles = recursive_encode_taps(model, kept)
     try:
-        outputs = model.model_forward_with_mrope(
-            mrope_positions,
-            inputs_embeds=batch.inputs_embeds,
-            attention_mask=backbone_mask,
-            use_cache=False,
-            return_dict=True,
-        )
+        try:
+            outputs = model.model_forward_with_mrope(
+                mrope_positions,
+                inputs_embeds=batch.inputs_embeds,
+                attention_mask=backbone_mask,
+                use_cache=False,
+                return_dict=True,
+            )
+        finally:
+            for handle in tap_handles:
+                handle.remove()
         if str(getattr(model.config, "self_distill_eval_path", "single")) == "two_pass":
             # Self-distilled native model: read its weight-shared two-pass path.
+            encoded = outputs.last_hidden_state
+            if getattr(model.model, "recursive_encoder", None) is not None:
+                # Arm L's encoding pass is a loop, so the rows the splice reads are the
+                # last iteration's. This helper runs the two-pass readout itself instead
+                # of going through the model's forward, so WITHOUT this the scorers built
+                # on it would silently read the loop at depth one and every depth of the
+                # elasticity sweep would score the same.
+                encoded = recursive_encode_image_rows(
+                    model,
+                    mrope_positions=mrope_positions,
+                    inputs_embeds=batch.inputs_embeds,
+                    attention_mask=backbone_mask,
+                    position_ids=None,
+                    image_block_ids=batch.image_block_ids,
+                    first_hidden=encoded,
+                    kept=kept,
+                    iterations=recursive_encode_eval_depth(model),
+                )[0][-1]
             with plain_reader_pass(model, batch.image_block_ids):
                 outputs = model.model(
                     inputs_embeds=self_distill_two_pass_embeds(
                         batch.inputs_embeds,
-                        outputs.last_hidden_state,
+                        encoded,
                         batch.image_block_ids,
                         getattr(model.model, "self_distill_teacher", None),
                     ),

@@ -162,6 +162,48 @@ def test_a_trained_loop_changes_the_rows_the_reading_pass_reads_at_every_depth()
         assert not torch.allclose(scored[shallower], scored[deeper], atol=1e-6)
 
 
+def test_the_scorers_shared_forward_runs_the_loop_at_the_depth_it_is_asked_for():
+    """The route every committed scorer takes must loop, and at the depth set for it.
+
+    ``attention_bridge_common.run_prepared_backbone`` runs the two-pass readout ITSELF
+    rather than going through the model's forward, and COCO-1000
+    (``paper_heldout_score.py``), the likelihood suite and the word-level probe all score
+    through it. Without the loop there it reads the encoding pass at depth one however
+    ``--recursive-iterations`` is set: the elasticity sweep would score the same at every
+    K, the anchor would pass trivially, and the arm would be called a pipeline for a
+    tooling reason. This is the same class of bug as audit 3, 3.13
+    (``tests/test_devtools_shared_forward.py``): an analysis devtool that does not run the
+    checkpoint's real forward.
+    """
+    from attention_bridge_common import prepare_backbone_batch, run_prepared_backbone
+
+    base, model = looped(iterations=3)
+    data = batch()
+    scored = {}
+    for name, candidate in (("base", base), ("loop", model)):
+        set_self_distill_eval_path(candidate, "two_pass")
+        prepared = prepare_backbone_batch(
+            candidate, data["input_ids"], data["attention_mask"], data["labels"], data
+        )
+        with torch.no_grad():
+            for depth in (1, 2, 3, 4):
+                if name == "loop":
+                    set_recursive_encode_iterations(candidate, depth)
+                scored[name, depth] = run_prepared_backbone(
+                    candidate.eval(), prepared
+                ).last_hidden_state
+    # Depth 1 is the arm without a loop at all, on this route as on the model's own.
+    torch.testing.assert_close(scored["loop", 1], scored["base", 1], atol=0, rtol=0)
+    for depth in (2, 3, 4):
+        assert not torch.allclose(scored["loop", depth], scored["loop", 1], atol=1e-6), (
+            f"the scorers' shared forward ignores the loop at depth {depth}"
+        )
+        # The base model has no loop, so its own rows cannot move with the depth.
+        torch.testing.assert_close(scored["base", depth], scored["base", 1], atol=0, rtol=0)
+    for shallower, deeper in ((2, 3), (3, 4)):
+        assert not torch.allclose(scored["loop", shallower], scored["loop", deeper], atol=1e-6)
+
+
 def test_the_loop_leaves_the_single_pass_text_rows_exactly_as_pass_one_left_them():
     """An inner iteration's text rows are discarded, so only image rows carry state."""
     base, model = looped(iterations=3)
