@@ -203,4 +203,10 @@ Filled at the results stage.
     Smoke 458820 (1 x H200, `--mode smoke`, 4 steps) runs the loop: `recursive_encoder: 4.2M (100.0% of 4.2M) [trainable]`, exactly the +4.20M the design predicts, the two connectors for layers 14 and 24 with layer 28 sharing the teacher's, and the per-step log carries `recursive_depth` 3, 1, 2, 1 — AdaLoop's draw from (0.184, 0.306, 0.510) — with `recursive_state_change` exactly 0 at the first step, which is the zero start being real.
     `install_recursive_encoder` had refused every run because it read `config.self_distill`, which `load_model` sets only after construction; the requirement now lives in `load_model`'s early config validation.
     Job 459158 scored the smoke checkpoint at `K = 1` and against a loop-less view of the same weights: the rows agree **to the last bit** on every field of all 8 images, so the anchor holds on trained weights and not only at init.
-    `tests/test_recursive_encode.py` is 18 passing tests; the full suite is 1911 passing.
+- 2026-11-12: the launch was held, and 459281 cancelled before it started, because the depth curve would have been a flat line for a tooling reason.
+    `attention_bridge_common.run_prepared_backbone` runs the two-pass readout itself rather than going through the model's forward, and COCO-1000, the likelihood suite and the word-level probe all score through it — so the loop never ran on the route that produces this arm's primary metric, whatever `--recursive-iterations` was set to.
+    Nothing would have failed: the `K = 1..5` sweep would have scored the same NLL five times, drop criterion 2 would have read that flat line as a three-stage pipeline, and the anchor would have passed because neither side looped.
+    What caught it was the scorer's own forward-vs-scorer self-check, which failed at `K = 3` by 0.193 nats while passing at `K = 1` — the model's forward looped and the scorer did not.
+    The loop now runs in that helper too, through the same shared functions; the new test scores the tapped route at `K = 1..4` and fails without the fix.
+    Job 459295 then measured the real thing on the smoke checkpoint: `K = 1` agrees with the loop-less view to the last bit, `K = 2, 3, 4, 5` each move the scored rows, and the self-check passes at all five depths.
+    `tests/test_recursive_encode.py` is 19 passing tests; the full suite is 1911 passing.
