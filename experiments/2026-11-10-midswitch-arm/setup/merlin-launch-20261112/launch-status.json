@@ -1,0 +1,173 @@
+{
+  "status": "deployed-waiting-for-preparation-budget",
+  "scientific_commit": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+  "pr": 114,
+  "formal_runs_submitted": 0,
+  "closeout_criterion": "All experiment data delivered to Azure with verified receipts, and GitHub PR submitted. W&B sync, PR merge and additional scientific acceptance do not gate delivery closeout.",
+  "data_scope": "Checkpoint model files, full public training metrics, raw evaluation data, reproducibility records and retained recovery state; private logs and credentials excluded.",
+  "global_source_stream_limit": 16,
+  "maximum_preparation_pools": 2,
+  "smoke_pool_retained_until_terminal": true,
+  "source_files": [
+    {
+      "path": "README.md",
+      "stored": "sources/README.md",
+      "bytes": 565,
+      "sha256": "15f8a76f0e9bdf1901df5a062d7cebd4e4a50514bc8dbe472f8c7228add55b34",
+      "stored_bytes": 565,
+      "stored_sha256": "15f8a76f0e9bdf1901df5a062d7cebd4e4a50514bc8dbe472f8c7228add55b34"
+    },
+    {
+      "path": "all-inputs.json",
+      "stored": "sources/all-inputs.json.gz",
+      "bytes": 5609421,
+      "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+      "stored_bytes": 833118,
+      "stored_sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691"
+    },
+    {
+      "path": "cache_stage.py",
+      "stored": "sources/cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+      "stored_bytes": 722,
+      "stored_sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "path": "checkpoint_stage.py",
+      "stored": "sources/checkpoint_stage.py",
+      "bytes": 4478,
+      "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+      "stored_bytes": 4478,
+      "stored_sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+    },
+    {
+      "path": "compose_validate.py",
+      "stored": "sources/compose_validate.py",
+      "bytes": 3130,
+      "sha256": "4dfa7d020d6354d149285ea81401a28058bfc8c4b4b7eba2ad4cdda5c9608670",
+      "stored_bytes": 3130,
+      "stored_sha256": "4dfa7d020d6354d149285ea81401a28058bfc8c4b4b7eba2ad4cdda5c9608670"
+    },
+    {
+      "path": "configs/smoke-batch-a01.json",
+      "stored": "sources/configs/smoke-batch-a01.json",
+      "bytes": 6289,
+      "sha256": "55eff92c6568ec1acc87e80e07c4482e949a81cdfaf322cf04ade8b0e4013b05",
+      "stored_bytes": 6289,
+      "stored_sha256": "55eff92c6568ec1acc87e80e07c4482e949a81cdfaf322cf04ade8b0e4013b05"
+    },
+    {
+      "path": "contract.py",
+      "stored": "sources/contract.py",
+      "bytes": 4307,
+      "sha256": "fb30d1b3ab908daf0e847fa5c962b412e648fd778479a333bf54ed79e1a23d1d",
+      "stored_bytes": 4307,
+      "stored_sha256": "fb30d1b3ab908daf0e847fa5c962b412e648fd778479a333bf54ed79e1a23d1d"
+    },
+    {
+      "path": "eval_gate.py",
+      "stored": "sources/eval_gate.py",
+      "bytes": 3357,
+      "sha256": "2b5c45c4234bceda9d333350faaa44b81e38d41d963417d7597f78c0b7657af3",
+      "stored_bytes": 3357,
+      "stored_sha256": "2b5c45c4234bceda9d333350faaa44b81e38d41d963417d7597f78c0b7657af3"
+    },
+    {
+      "path": "hardware.py",
+      "stored": "sources/hardware.py",
+      "bytes": 985,
+      "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+      "stored_bytes": 985,
+      "stored_sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+    },
+    {
+      "path": "input_cache.py",
+      "stored": "sources/input_cache.py",
+      "bytes": 6223,
+      "sha256": "c1f177a43ed01126b0872f56a40c30a8a29e0d574937243be46ee24be541b6d7",
+      "stored_bytes": 6223,
+      "stored_sha256": "c1f177a43ed01126b0872f56a40c30a8a29e0d574937243be46ee24be541b6d7"
+    },
+    {
+      "path": "manifests/smoke-batch-a01.yaml",
+      "stored": "sources/manifests/smoke-batch-a01.yaml",
+      "bytes": 2117,
+      "sha256": "3ef0e6a0c7a4b6451531511a5d60ed6094170a12d428fe4406c0701f02c7b58c",
+      "stored_bytes": 2117,
+      "stored_sha256": "3ef0e6a0c7a4b6451531511a5d60ed6094170a12d428fe4406c0701f02c7b58c"
+    },
+    {
+      "path": "metric_guard.py",
+      "stored": "sources/metric_guard.py",
+      "bytes": 7558,
+      "sha256": "51305baad5856770f8113739a1812f4fc231ed76985d076d9e7059af7e949a09",
+      "stored_bytes": 7558,
+      "stored_sha256": "51305baad5856770f8113739a1812f4fc231ed76985d076d9e7059af7e949a09"
+    },
+    {
+      "path": "models-eval-inputs.json",
+      "stored": "sources/models-eval-inputs.json.gz",
+      "bytes": 561927,
+      "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+      "stored_bytes": 87371,
+      "stored_sha256": "8b01ced47da1231f9499918e5dbee3ee3d25741eb2ff40fdffa54eca48587bd0"
+    },
+    {
+      "path": "protocol_fixture.py",
+      "stored": "sources/protocol_fixture.py",
+      "bytes": 1400,
+      "sha256": "c729af4b7f99e30ff0d1e19c444aa7cdc0c8f0989fadfebd078617fac89e9b58",
+      "stored_bytes": 1400,
+      "stored_sha256": "c729af4b7f99e30ff0d1e19c444aa7cdc0c8f0989fadfebd078617fac89e9b58"
+    },
+    {
+      "path": "ranged_copy.py",
+      "stored": "sources/ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+      "stored_bytes": 7347,
+      "stored_sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "path": "runtime_stage.py",
+      "stored": "sources/runtime_stage.py",
+      "bytes": 11377,
+      "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+      "stored_bytes": 11377,
+      "stored_sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9"
+    },
+    {
+      "path": "scores-inputs.json",
+      "stored": "sources/scores-inputs.json.gz",
+      "bytes": 3036367,
+      "sha256": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+      "stored_bytes": 378470,
+      "stored_sha256": "c813df3ce8482a5afea089af171bac58f0eb25965605f567c5810d98434a104d"
+    },
+    {
+      "path": "shared_cache.py",
+      "stored": "sources/shared_cache.py",
+      "bytes": 6262,
+      "sha256": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c",
+      "stored_bytes": 6262,
+      "stored_sha256": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c"
+    },
+    {
+      "path": "submit.py",
+      "stored": "sources/submit.py",
+      "bytes": 3186,
+      "sha256": "39e2435957240d84d480adafbbbf5a05c5466b243f7b8334b45e2ab72c251078",
+      "stored_bytes": 3186,
+      "stored_sha256": "39e2435957240d84d480adafbbbf5a05c5466b243f7b8334b45e2ab72c251078"
+    },
+    {
+      "path": "worker.py",
+      "stored": "sources/worker.py",
+      "bytes": 17242,
+      "sha256": "3c1cad2933a29040a03d84e856e29170988255bd1d1020c838e6e173e872505b",
+      "stored_bytes": 17242,
+      "stored_sha256": "3c1cad2933a29040a03d84e856e29170988255bd1d1020c838e6e173e872505b"
+    }
+  ]
+}

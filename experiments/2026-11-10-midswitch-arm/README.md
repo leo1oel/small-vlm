@@ -2,7 +2,7 @@
 id: 2026-11-10-midswitch-arm
 title: "Mid-switch arm: N-dist whose image rows run on the language weights after layer 14, the missing cell of the section 6 2x2"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-midswitch-arm)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -12,11 +12,11 @@ pr: https://github.com/leo1oel/small-vlm/pull/114
 linear: SMA-68
 branch: exp/sma-68-2026-11-10-midswitch-arm
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 15b043a2c4a936b1ca3f25e2a4040485caf46239
 config: exp-campaign-n-midswitch (exp-campaign-n-dist with model.visual_expert.layers = 0-13)
 launcher: uv run --no-sync python devtools/campaign.py submit n-midswitch --size 0.6b --seed 42, then devtools/eval_tier_a.sh with PASSES=1; the Tillicum rescoring of the returned checkpoint uses experiments/2026-11-10-midswitch-arm/score.sh and readout.py
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
-cluster:
+cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-11-10-midswitch-arm on seed's cluster; the Tillicum rescoring writes /gpfs/scrubbed/jiawei/svlm-midswitch-arm
 gpu_budget: 1 job x 4 GPUs x 2.5-3.5 h on seed's cluster (about 10-14 GPU-h; merlin's E1.1 N-dist took about 11), plus its smoke and tier-A evaluation (about 1-2 GPU-h) and one CAPEval judge pass; already spent on Tillicum, two 400-step smokes on one H200 and 2.3 MIG slice-hours of comparator scoring
@@ -29,7 +29,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "approved; the arm, its tests, the paired smoke and the comparator rows are ready, and seed launches on its cluster"
+  progress: "Approved on merlin; formal runs 0 of 1 submitted. Native smoke package deployed and validated; queued locally behind the existing two preparation pools."
   eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
@@ -268,3 +268,5 @@ Its image dependence is lower than N-dist's, so it closes −0.121 [−0.179, �
 - 2026-11-11: the captain moved SMA-68 to **Approved** at 07:55Z, while PR 113 was still open; `sync` copied the approval onto PR 114 as `exp:approved`.
     The head approved there (`23623f6b`) and PR 114's head differ only under `experiments/`, so the approval stands: `git diff --name-only 23623f6b <head> -- . ':!experiments'` prints nothing.
     Runner `seed` records `commit:` with its own `sync --no-linear` and launches; nothing is launched from Tillicum.
+
+- 2026-11-12: runner seed prepared the approved native launch and pinned the scientific commit above. [Launch package and validation](setup/merlin-launch-20261112/README.md). The owner defined delivery closeout as all experiment data verified on Azure and a GitHub PR submitted; W&B sync and PR merge do not gate that delivery criterion. Formal runs are still gated on completed smoke evidence.
