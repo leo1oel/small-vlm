@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-12T09:52:38.675706+00:00",
+  "at": "2026-11-12T12:43:15.232681+00:00",
   "status": "delivery-in-progress",
   "all_requested_artifacts_verified": false,
   "acceptance": "All requested experiment artifacts verified on Azure and GitHub PR submitted; no merge, W&B sync or additional scientific acceptance required.",
@@ -41,7 +41,7 @@
     "original_smoke": "f8015c0e1a23860d",
     "original_smoke_status": "stopped during input preparation before training; native terminal failed",
     "repair_records_commit": "2e9c38a411fc1f28f8ed85ce39a22ba5978c6ab4",
-    "current_phase": "worker-local-input-preparation",
+    "current_phase": "old a02 terminated during staging with no model step; a04 HDFS GPU startup awaits complete source",
     "latest_copy_progress": {
       "at": "2026-11-12T09:51:59.851677+00:00",
       "phase": "model-cache-copy",
@@ -52,7 +52,8 @@
       "mib_s": 18.4,
       "read_workers": 8,
       "chunk_bytes": 134217728
-    }
+    },
+    "native_terminal": "killed; exact native receipt bound and stale8reader reservation released"
   },
   "sma68": {
     "pr": 114,
@@ -63,7 +64,7 @@
     "original_smoke": "ddfdf3c16094ea18",
     "original_smoke_status": "stopped during input preparation before training; native terminal failed",
     "repair_records_commit": "d1f96f503b20e221662dfa0535857d7f5ce54cdb",
-    "current_phase": "worker-local-input-preparation",
+    "current_phase": "old a02 terminated during staging with no model step; a04 HDFS GPU startup awaits complete source",
     "latest_copy_progress": {
       "at": "2026-11-12T09:52:18.831429+00:00",
       "phase": "model-cache-copy",
@@ -74,7 +75,8 @@
       "mib_s": 18.4,
       "read_workers": 8,
       "chunk_bytes": 134217728
-    }
+    },
+    "native_terminal": "worker interruption; failed completion before training"
   },
   "recovery": {
     "artifact_files": 1129,
@@ -365,10 +367,66 @@
       "sha256": "b8c842a8a5beaedabfe432d2a39f3af01115f25e846bbb2ab45de89b204cd291",
       "original_bytes": 246,
       "original_sha256": "baf30e8c114b87a89433fb6cb6d93899c2f026dae0bc60c0336a13f02cb2c32e"
+    },
+    {
+      "path": "hdfs-mount-recovery-a04/plan.json.gz",
+      "bytes": 656,
+      "sha256": "83a838425ee4ad94dae0af0cbbd81d67ce84e174ab0e4bb1bbc0a906a0004b97",
+      "original_bytes": 1431,
+      "original_sha256": "e9d362205e85bbef1f71e15b91fa7c2f62a928f9a9f8ba0974f1bcb8f62bddfb"
+    },
+    {
+      "path": "hdfs-mount-recovery-a04/validation.json.gz",
+      "bytes": 325,
+      "sha256": "c1513e24eae266d8665824dc9b5647b3f08928618d5317614de2111866dedfee",
+      "original_bytes": 667,
+      "original_sha256": "b537cfcb8eb4c308282b932d268ee28850259c9bee8a393a276a8eadb69a938a"
+    },
+    {
+      "path": "hdfs-mount-recovery-a04/sma67-terminal.json.gz",
+      "bytes": 507,
+      "sha256": "88c18aae701aaaf9281a66b427f6a1653fddd3ec86e8e28767aa090dcbd89d61",
+      "original_bytes": 953,
+      "original_sha256": "2ad0853736c5d968063a399c334512157f7473ec918fb6982f3c4fc7a40abd9c"
+    },
+    {
+      "path": "hdfs-mount-recovery-a04/latest-mount-observation.json.gz",
+      "bytes": 366,
+      "sha256": "1c27b778db4477566a16a2aa9df521f898a32db18e03b0f0f94262a3a63671e4",
+      "original_bytes": 590,
+      "original_sha256": "2e66c06cf90419fad9f9bf3e1f7e51db745dab95f0efce05566ecced2b9e092e"
+    },
+    {
+      "path": "hdfs-mount-recovery-a04/coordinator/plan.json.gz",
+      "bytes": 827,
+      "sha256": "f1af64c99a153b8859d790cdd8629868db9107ae626d29152c5c57af846bbcfc",
+      "original_bytes": 6955,
+      "original_sha256": "197146b21766896ead9d77215e3ae3cdbc78a65226e33567ac3656b95ff10852"
+    },
+    {
+      "path": "hdfs-mount-recovery-a04/publication-67.json.gz",
+      "bytes": 163,
+      "sha256": "8a39ccd30b095cd8e32cf4f5140e5b0b321750b270ed6f95263d4a8c16ca4193",
+      "original_bytes": 188,
+      "original_sha256": "a78422df7c927d252aca881617fc5359c8ad8c3316a1dbcfc055dcb2051030d9"
+    },
+    {
+      "path": "hdfs-mount-recovery-a04/publication-68.json.gz",
+      "bytes": 163,
+      "sha256": "f5c930c602b73f40d78cfac0868cacdb96b837954449e8aed5f1370f2ae3c104",
+      "original_bytes": 188,
+      "original_sha256": "976908fa4d9ae7d1a1dd8755bab1d4529b5672777f92c9c41bfd36081177163a"
+    },
+    {
+      "path": "hdfs-mount-recovery-a04/submissions/mirror-recap-a02/submission.json.gz",
+      "bytes": 420,
+      "sha256": "521615ed4c1e118e958c4b0a96c1b5c8556538ebe9753e18d92f996210f1ada3",
+      "original_bytes": 643,
+      "original_sha256": "26fab78799b98632ff7409e79805e9daf335c34820cf183f1426edcc19576cc3"
     }
   ],
   "coordinator": {
-    "status": "running HDFS-route successor; waiting for preparation slot",
+    "status": "running mount-recovery successor; same2pool16reader budget; native-killed SMA67 reservation reconciled",
     "formal_smoke_gate_required": true,
     "max_source_pools": 2,
     "max_source_readers": 16,
@@ -385,31 +443,37 @@
     "all_project_delivery_complete": false
   },
   "hdfs_input_route": {
-    "status": "deployed-queued; production mirror not yet submitted",
+    "status": "CPU mount-route recovery submitted; HDFS-backed GPU training not started",
+    "previous_mirror_job": "4e2891147fcf4faa",
+    "previous_failure": "mount target/type assertion before any corpus transfer; actual filesystem view not retained",
+    "current_mirror_job": "97d9b1e8b8a11c8a",
+    "mirror_gpus": 0,
+    "latest_mirror_observation": {
+      "submission.json": {
+        "at": "2026-11-12T12:38:18.665818+00:00",
+        "job_id": "97d9b1e8b8a11c8a",
+        "cli_exit_code": 0,
+        "config_sha256": "77c99a7e3b9abb073246aa4196e704518a1ba65b1df5b8889ae485a3a5ef99fc",
+        "manifest_sha256": "9d5d16d7a6d213c3f7d3b929186838773a738136e8e64cdaca0b427cd631bca1",
+        "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+        "kind": "hdfs-mirror",
+        "arm": "shared-original-corpus",
+        "gpus": 0,
+        "cpus": 8,
+        "seed": null
+      },
+      "native": {
+        "status": 5,
+        "arnold_trial_status": "failed",
+        "arnold_trial_id": "304490017"
+      }
+    },
+    "current_gpu_adapter": "a04-deployed-unsubmitted",
     "training_source_files": 2116,
     "training_source_bytes": 575135408302,
     "worker_local_input_bytes": 10478577497,
-    "manifest_sha256": "be3947e9f1984fd009ceb12f74bf28e9b9087a940198289ee9b971a8ec16dcb1",
     "separate_gpu_benchmark": false,
-    "existing_workers_unchanged": true,
     "hdfs_training_started": false,
-    "pr115": {
-      "at": "2026-11-12T09:51:33.420374+00:00",
-      "files": 44,
-      "hdfs_training_started": false,
-      "head": "ec1ce102646cb064d8ed9e2690031d3ce0d2d930",
-      "pr": 115,
-      "status": "published",
-      "url": "https://github.com/leo1oel/small-vlm/pull/115"
-    },
-    "pr114": {
-      "at": "2026-11-12T09:52:04.210049+00:00",
-      "files": 44,
-      "hdfs_training_started": false,
-      "head": "3ceddeb1c7d34ee00448b6f866c2790edf9d9688",
-      "pr": 114,
-      "status": "published",
-      "url": "https://github.com/leo1oel/small-vlm/pull/114"
-    }
+    "source_readers": 8
   }
 }
