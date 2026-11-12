@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-12T07:21:05.825453+00:00",
+  "at": "2026-11-12T07:56:47.820137+00:00",
   "status": "delivery-in-progress",
   "all_requested_artifacts_verified": false,
   "acceptance": "All requested experiment artifacts verified on Azure and GitHub PR submitted; no merge, W&B sync or additional scientific acceptance required.",
@@ -29,7 +29,8 @@
       "inference cost",
       "recovery-state delivery"
     ],
-    "accepted_model_bytes": 33476929624
+    "accepted_model_bytes": 33476929624,
+    "records_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a"
   },
   "sma67": {
     "pr": 115,
@@ -39,7 +40,19 @@
     "attempt": "a02",
     "original_smoke": "f8015c0e1a23860d",
     "original_smoke_status": "stopped during input preparation before training; native terminal failed",
-    "repair_records_commit": "2e9c38a411fc1f28f8ed85ce39a22ba5978c6ab4"
+    "repair_records_commit": "2e9c38a411fc1f28f8ed85ce39a22ba5978c6ab4",
+    "current_phase": "worker-local-input-preparation",
+    "latest_copy_progress": {
+      "at": "2026-11-12T07:53:59.765134+00:00",
+      "phase": "model-cache-copy",
+      "state": "copying",
+      "copied_bytes": 40099093872,
+      "total_bytes": 585613985799,
+      "elapsed_s": 1890.0,
+      "mib_s": 20.2,
+      "read_workers": 8,
+      "chunk_bytes": 134217728
+    }
   },
   "sma68": {
     "pr": 114,
@@ -49,7 +62,19 @@
     "attempt": "a02",
     "original_smoke": "ddfdf3c16094ea18",
     "original_smoke_status": "stopped during input preparation before training; native terminal failed",
-    "repair_records_commit": "d1f96f503b20e221662dfa0535857d7f5ce54cdb"
+    "repair_records_commit": "d1f96f503b20e221662dfa0535857d7f5ce54cdb",
+    "current_phase": "worker-local-input-preparation",
+    "latest_copy_progress": {
+      "at": "2026-11-12T07:54:18.766743+00:00",
+      "phase": "model-cache-copy",
+      "state": "copying",
+      "copied_bytes": 38992944496,
+      "total_bytes": 585613985799,
+      "elapsed_s": 1830.0,
+      "mib_s": 20.3,
+      "read_workers": 8,
+      "chunk_bytes": 134217728
+    }
   },
   "recovery": {
     "artifact_files": 1129,
@@ -228,6 +253,69 @@
       "sha256": "09fc4cde510d3062c3b1356f53452b4f97664b7d53d7de4d48cdc92f524ed60d",
       "original_bytes": 3299,
       "original_sha256": "6d9bb4fb848a84078c543e05335cfc58c795f47310bbb1fe8a47587f5bd1333b"
+    },
+    {
+      "path": "continuation-20261112/TASK_STATE.json.gz",
+      "bytes": 2938,
+      "sha256": "c0b3748df2aab95c43b06a6c40fd31cb9f6856d0c4625e8cffcec8d16c7123ca",
+      "original_bytes": 7758,
+      "original_sha256": "86793b590ab3961201000c3f97d511399e17cd35858cbd61c22d412857225456"
+    },
+    {
+      "path": "continuation-20261112/audit_recovery_delivery_once.py.gz",
+      "bytes": 2763,
+      "sha256": "f1a7e0769e6eff2467591d161a3c6fdcee821e43dbc2015451927d0cb9df0df2",
+      "original_bytes": 7736,
+      "original_sha256": "77e4d655a1bcf4adacdce7bfed976820f1b13ed6b57403aee8cc63bf6209e85d"
+    },
+    {
+      "path": "continuation-20261112/publish_recovery_delivery_once.py.gz",
+      "bytes": 1844,
+      "sha256": "38c30df97abb86b26dc4c97b41943f54ba73b8e8fb68ee3324915042dec693e9",
+      "original_bytes": 4622,
+      "original_sha256": "c583ab4053056d56c4d5fa23343ce6447bef5d9e998594d03815ef3d6269a1f4"
+    },
+    {
+      "path": "continuation-20261112/await_recovery_delivery_once.py.gz",
+      "bytes": 2239,
+      "sha256": "3bb6762ee3bd9e08b3d2e5f84472ed64b5dc4266a1e6f7dea169375e2bfa6e70",
+      "original_bytes": 5775,
+      "original_sha256": "71fcf1d08991b5e2102cc2e41296c586cb74c9a51be05f7f635276de939aabca"
+    },
+    {
+      "path": "continuation-20261112/await_existing_closeout_continuation_once.py.gz",
+      "bytes": 1688,
+      "sha256": "907aad1153dad7ba731d1c9c9f0f3df36396fb55787056cd157663e7640223b9",
+      "original_bytes": 4462,
+      "original_sha256": "ade4c37186d9c19823d0a094c05d71fbad9380edb95d7c0637a756f1f73873a1"
+    },
+    {
+      "path": "continuation-20261112/recovery-audit-fixture-validation.json.gz",
+      "bytes": 188,
+      "sha256": "02149da577805890897845d512f63ad0936b6f2c511c9ff811b3d9df2b9e14d7",
+      "original_bytes": 239,
+      "original_sha256": "2e25aa53b989609b7f09558db7dc8a4f0cfbbc90eff847cd2394424d401c1110"
+    },
+    {
+      "path": "continuation-20261112/recovery-delivery-wait-a01/plan.json.gz",
+      "bytes": 232,
+      "sha256": "89d0c9a9004d3ae9a7e9c891ea302906507b2c2595566bd3957ed81b98bb19e9",
+      "original_bytes": 314,
+      "original_sha256": "327e063ba330ab8864300edff2c05c31bce9dd0df82d23484226049b8d901c7d"
+    },
+    {
+      "path": "continuation-20261112/existing-closeout-continuation-a01/plan.json.gz",
+      "bytes": 678,
+      "sha256": "7a459d680d10e277b3245a4004e8757346c09d6c9cc4334f7193dc1f1f6a4db4",
+      "original_bytes": 6982,
+      "original_sha256": "a71322a80647431ebbf6e393928c9092e3c4477639f6214c728467895d27950e"
+    },
+    {
+      "path": "continuation-20261112/coordinator-a03/latest-launch-observation.json.gz",
+      "bytes": 2292,
+      "sha256": "da939bfb138d888e1edb1bfed1f51445b77222b4ddb545900e677c871a4f6b88",
+      "original_bytes": 9402,
+      "original_sha256": "be4f7c5d152516d75638bcb993440e149d90cb04fc9b76dd1e6cf9851ba1e440"
     }
   ],
   "coordinator": {
@@ -237,5 +325,12 @@
     "max_source_readers": 16,
     "formal_priority": true,
     "automatic_job_retries": false
+  },
+  "continuation": {
+    "existing_sma66": "finite collection, full Azure SHA readback, PR102 publication",
+    "recovery": "finite1133object verification and PR116 update",
+    "on_new_experiment_gate_failure": "continue only never-invoked existing closeout entries after exclusive-lock handoff; no failed-job retries",
+    "sma67_68_posttrain": "local adapter drafts only; deployment, submission, result return and recovery packaging await formal output and remain outstanding",
+    "all_project_delivery_complete": false
   }
 }
