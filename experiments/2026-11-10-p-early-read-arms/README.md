@@ -278,3 +278,7 @@ Filled at the results stage.
 - 2026-11-12: runner seed prepared the approved native launch and pinned the scientific commit above. [Launch package and validation](setup/merlin-launch-20261112/README.md). The owner defined delivery closeout as all experiment data verified on Azure and a GitHub PR submitted; W&B sync and PR merge do not gate that delivery criterion. Formal runs are still gated on completed smoke evidence.
 
 - 2026-11-12: runner seed stopped original smoke `f8015c0e1a23860d` during input preparation, before any training step, after finding the runner checkpoint-copy manifest omitted the original RawImageProcessor sidecar. A fresh a02 smoke `57ade2be3b0d0f7d` includes and validates all ten original checkpoint files. [Deployed package, six CPU cases, composition and terminal evidence](setup/merlin-launch-repair-a02/). Scientific code, full input manifest, seed, batch and all experiment settings are unchanged. Formal runs remain gated on the complete smoke.
+
+## Seed HDFS input route (2026-11-12)
+
+The owner requested direct HDFS training-data reads without a standalone GPU benchmark. The [deployed a03 operational route](setup/merlin-hdfs-direct-a03/README.md) keeps the scientific commit and complete original dataset identity unchanged. The CPU mirror and subsequent training remain gated; current a02 worker copies are preserved. This record does not mark training or Azure delivery complete.
