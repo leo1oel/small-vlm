@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-12T12:43:15.232681+00:00",
+  "at": "2026-11-12T12:48:24.138185+00:00",
   "status": "delivery-in-progress",
   "all_requested_artifacts_verified": false,
   "acceptance": "All requested experiment artifacts verified on Azure and GitHub PR submitted; no merge, W&B sync or additional scientific acceptance required.",
@@ -423,6 +423,13 @@
       "sha256": "521615ed4c1e118e958c4b0a96c1b5c8556538ebe9753e18d92f996210f1ada3",
       "original_bytes": 643,
       "original_sha256": "26fab78799b98632ff7409e79805e9daf335c34820cf183f1426edcc19576cc3"
+    },
+    {
+      "path": "mirror-a02-native-terminal.json.gz",
+      "bytes": 475,
+      "sha256": "d8bc71e06da6a7fb7a2703e0e51c7dee3634d5b5e8c3101c8e75b4a20daac55c",
+      "original_bytes": 858,
+      "original_sha256": "e62e0139a37b0da3f9ce03bc4140a1a66794c0407da2d2a0069ba4f0c47dd50d"
     }
   ],
   "coordinator": {
@@ -443,7 +450,7 @@
     "all_project_delivery_complete": false
   },
   "hdfs_input_route": {
-    "status": "CPU mount-route recovery submitted; HDFS-backed GPU training not started",
+    "status": "blocked: second CPU mirror failed with no worker entry; detailed startup cause unavailable",
     "previous_mirror_job": "4e2891147fcf4faa",
     "previous_failure": "mount target/type assertion before any corpus transfer; actual filesystem view not retained",
     "current_mirror_job": "97d9b1e8b8a11c8a",
@@ -475,5 +482,17 @@
     "separate_gpu_benchmark": false,
     "hdfs_training_started": false,
     "source_readers": 8
+  },
+  "hdfs_source_blocked": {
+    "status": "native-failed-before-worker-receipt",
+    "job_id": "97d9b1e8b8a11c8a",
+    "trial_id": "304490017",
+    "worker_start_record_present": false,
+    "worker_directory_present": false,
+    "frozen_source_hashes_match": true,
+    "platform_reason_available": false,
+    "exact_root_cause": "unknown",
+    "new_retry_submitted": false,
+    "hdfs_training_started": false
   }
 }
