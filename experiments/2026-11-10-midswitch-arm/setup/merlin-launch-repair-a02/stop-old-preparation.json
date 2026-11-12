@@ -1,0 +1,33 @@
+{
+  "status": "operator-stop-written",
+  "workers": [
+    {
+      "number": "67",
+      "job_id": "f8015c0e1a23860d",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-10-p-early-read-arms/a01-native/jobs/smoke-batch-a01",
+      "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+      "last_phase": {
+        "at": "2026-11-12T06:17:13.568605+00:00",
+        "phase": "all-local-inputs",
+        "event": "start"
+      },
+      "training_started": false,
+      "stop_sha256": "e0a3ce496a367974c51fe4d5c3e053beac2f5ee75f1296f3e2dd0b5bfa765506"
+    },
+    {
+      "number": "68",
+      "job_id": "ddfdf3c16094ea18",
+      "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-10-midswitch-arm/a01-native/jobs/smoke-batch-a01",
+      "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+      "last_phase": {
+        "at": "2026-11-12T06:48:32.044630+00:00",
+        "phase": "all-local-inputs",
+        "event": "start"
+      },
+      "training_started": false,
+      "stop_sha256": "96a4075cfe95f99beb3898cc9db5c85473a0424f92d04d90bcf98c3b949b4592"
+    }
+  ],
+  "worker_sources_modified": false,
+  "files_deleted": 0
+}

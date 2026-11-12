@@ -21,7 +21,7 @@ cluster: merlin
 output_root: $VLM_RUNS_ROOT/2026-11-10-midswitch-arm on seed's cluster; the Tillicum rescoring writes /gpfs/scrubbed/jiawei/svlm-midswitch-arm
 gpu_budget: 1 job x 4 GPUs x 2.5-3.5 h on seed's cluster (about 10-14 GPU-h; merlin's E1.1 N-dist took about 11), plus its smoke and tier-A evaluation (about 1-2 GPU-h) and one CAPEval judge pass; already spent on Tillicum, two 400-step smokes on one H200 and 2.3 MIG slice-hours of comparator scoring
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: [{"id": "ddfdf3c16094ea18", "kind": "smoke", "arm": "n-midswitch"}]
+jobs: [{"id": "b828112a1e115a05", "kind": "smoke", "arm": "n-midswitch"}]
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 tldr:
@@ -29,7 +29,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "Approved on merlin; formal runs 0 of 1 submitted. The four-step and 20-item Tier A smoke is submitted. Formal training requires its complete training, evaluation and judge gates."
+  progress: "Corrected a02 smoke submitted; original attempt stopped before training after a runner processor-sidecar omission was found. Formal runs 0 of 1 submitted; full smoke gates remain required."
   eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
@@ -284,3 +284,5 @@ Its image dependence is lower than N-dist's, so it closes −0.121 [−0.179, �
     Runner `seed` records `commit:` with its own `sync --no-linear` and launches; nothing is launched from Tillicum.
 
 - 2026-11-12: runner seed prepared the approved native launch and pinned the scientific commit above. [Launch package and validation](setup/merlin-launch-20261112/README.md). The owner defined delivery closeout as all experiment data verified on Azure and a GitHub PR submitted; W&B sync and PR merge do not gate that delivery criterion. Formal runs are still gated on completed smoke evidence.
+
+- 2026-11-12: runner seed stopped original smoke `ddfdf3c16094ea18` during input preparation, before any training step, after finding the runner checkpoint-copy manifest omitted the original RawImageProcessor sidecar. A fresh a02 smoke `b828112a1e115a05` includes and validates all ten original checkpoint files. [Deployed package, six CPU cases, composition and terminal evidence](setup/merlin-launch-repair-a02/). Scientific code, full input manifest, seed, batch and all experiment settings are unchanged. Formal runs remain gated on the complete smoke.
