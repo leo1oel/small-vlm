@@ -2,7 +2,7 @@
 id: 2026-11-11-recursive-encoder
 title: "Arm L: the two-pass path's encoding pass looped with shared weights, and whether its depth curve says recursion"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: running
 owner: firstmate (svlm-true-recursive-arm-l)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -12,7 +12,7 @@ pr:
 linear:
 branch: fm/svlm-true-recursive-arm-l
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 8c61ae6c13d1997d2fa42abbce16b267eeab0b66
 config: exp-campaign-n-loop
 launcher: VLM_EXPERIMENT=2026-11-11-recursive-encoder VLM_RUNS_ROOT=/gpfs/scrubbed/jiawei/svlm-true-recursive-arm-l devtools/campaign.py submit n-loop --size 0.6b --seed 42
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
@@ -21,7 +21,14 @@ cluster: tillicum
 output_root: /gpfs/scrubbed/jiawei/svlm-true-recursive-arm-l
 gpu_budget: one 4 x H200 training run of about 35 GPU-hours, plus about 5 GPU-hours of MIG scoring (tier A, the K = 1..5 elasticity sweep, the per-iteration word-level probe and the cost report); about 40 H200-hours, roughly $36
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs:
+  - {id: 459281, kind: train}
+  - {id: 459282, kind: eval-scores}
+  - {id: 459283, kind: eval-captions}
+  - {id: 459284, kind: judge}
+  - {id: 459285, kind: eval-summary}
+  - {id: 458820, kind: smoke}
+  - {id: 459158, kind: smoke-eval}
 result:
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 tldr:
