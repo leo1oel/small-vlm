@@ -262,11 +262,17 @@ Filled at the results stage.
 ## Log
 
 - 2026-11-10: spec, the two options, their tests and configs (`tests/test_twopass_early_read.py` and the affected two-pass, split, campaign and inference files: 389 passed, 7 CUDA-only skipped, CPU job 448228; with the decode-step cut removed, the cached-generation test fails in all four cases, job 448238).
+
 - 2026-11-10: smoke 448242 failed in 3 s before training: the submitting shell had no Lmod `MODULEPATH`, so the job could not load `gcc/13.4.0 cuda/13.0.0`; resubmitted from a login shell as 448282, which completed (Run).
+
 - 2026-11-10: sink check on P's final checkpoint, job 448286 (Run).
+
 - 2026-11-11: proposed on <https://github.com/leo1oel/small-vlm/pull/112>, which moved to <https://github.com/leo1oel/small-vlm/pull/115> when the record was pushed to this experiment's convention branch `exp/sma-67-2026-11-10-p-early-read-arms` (the name `devtools/experiments.py branch_name` gives, which is what links the PR to SMA-67 and where runner seed checks it out). Renaming the old head branch closed PR 112; the commits are the same and no code changed.
+
 - 2026-11-11: both arms were first submitted on Tillicum from a frozen checkout at `3805b474` (448506 Arm A, 448507 Arm M, 4 H200 each), with their tier-A evaluations, judge passes and summaries chained behind them (448589-448596). The owner asked for urgent QoS to beat the queue; the `video` account grants only `debug`, `interactive` and `normal`, so urgent was refused by both `scontrol update` and a test submit, and the jobs stayed on `normal`.
+
 - 2026-11-11: with Slurm's backfill estimate for those jobs at 2026-11-14, the owner redirected the trainings to the seed cluster ("有点晚, 可以交给 seed 也行" — "a bit late, handing it to seed is fine"). All ten Tillicum jobs were cancelled at 00:00:00 elapsed, so none of them billed, and this spec now names runner `seed` on cluster `merlin`. That also removes the cluster confound the Tillicum plan carried, since merlin is where P, N-dist and X-dist trained (Confounds).
+
 - 2026-11-11: Tillicum keeps the code, the smoke evidence, the sink-check harness and `readout.py`, and scores seed's returned checkpoints when they arrive (Evaluation plan).
 
 - 2026-11-12: runner seed prepared the approved native launch and pinned the scientific commit above. [Launch package and validation](setup/merlin-launch-20261112/README.md). The owner defined delivery closeout as all experiment data verified on Azure and a GitHub PR submitted; W&B sync and PR merge do not gate that delivery criterion. Formal runs are still gated on completed smoke evidence.
