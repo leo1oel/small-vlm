@@ -2,7 +2,7 @@
 id: 2026-11-10-p-early-read-arms
 title: "P's early-read split, trained: Arm A (no second-pass text->image reads in layers 1-14) and Arm M (second-pass image rows inserted at layer 15)"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: proposed
+status: approved
 owner: firstmate (svlm-p-early-read-arms); runner seed launches it
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -16,7 +16,7 @@ branch: exp/sma-67-2026-11-10-p-early-read-arms
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
 # The code seed runs is complete at 3805b474 (the arms, their configs and tests); `sync`
 # records the approved PR head here, and it must equal 3805b474 outside experiments/.
-commit:
+commit: 79a9203da45b1bfd79bf597c1824634413a5477f
 config: exp-campaign-n-twopass-cut14 (A), exp-campaign-n-twopass-insert14 (M)
 launcher: devtools/campaign.py submit <n-twopass-cut14|n-twopass-insert14> --size 0.6b --seed 42 --no-eval, then SELF_DISTILL_PATH=two_pass PASSES=1 devtools/eval_tier_a.sh per final checkpoint; on Tillicum afterwards, experiments/2026-11-10-p-early-read-arms/sink_check.sh and readout.py on the returned checkpoints
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
@@ -26,7 +26,7 @@ output_root: $VLM_RUNS_ROOT/2026-11-10-p-early-read-arms
 gpu_budget: 2 jobs x 4 GPUs x about 5-6 h on seed, about 40-48 GPU-h for training (one seed per arm; P's own merlin step time was 0.84 s), plus seed's smoke and two tier-A evaluations (about 3-5 GPU-h) and 2 CAPEval judge passes as CPU jobs; on Tillicum afterwards about 1.5 full-H200 hours of MIG-slice scoring and the sink check. Tillicum already spent 0.2 H200-hours of smoke and 0.06 H200-hours of sink-check harness time.
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 # Seed fills these at launch; Tillicum's smoke and cancelled jobs are in the Log.
-jobs: []
+jobs: [{"id": "f8015c0e1a23860d", "kind": "smoke", "arm": "P-anchor+A+M"}]
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
@@ -36,7 +36,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress:
+  progress: "Approved on merlin; formal runs 0 of 2 submitted. P/A/M smoke submitted and preparing worker-local runtime/data. Full smoke gates precede both formal runs."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -268,3 +268,5 @@ Filled at the results stage.
 - 2026-11-11: both arms were first submitted on Tillicum from a frozen checkout at `3805b474` (448506 Arm A, 448507 Arm M, 4 H200 each), with their tier-A evaluations, judge passes and summaries chained behind them (448589-448596). The owner asked for urgent QoS to beat the queue; the `video` account grants only `debug`, `interactive` and `normal`, so urgent was refused by both `scontrol update` and a test submit, and the jobs stayed on `normal`.
 - 2026-11-11: with Slurm's backfill estimate for those jobs at 2026-11-14, the owner redirected the trainings to the seed cluster ("有点晚, 可以交给 seed 也行" — "a bit late, handing it to seed is fine"). All ten Tillicum jobs were cancelled at 00:00:00 elapsed, so none of them billed, and this spec now names runner `seed` on cluster `merlin`. That also removes the cluster confound the Tillicum plan carried, since merlin is where P, N-dist and X-dist trained (Confounds).
 - 2026-11-11: Tillicum keeps the code, the smoke evidence, the sink-check harness and `readout.py`, and scores seed's returned checkpoints when they arrive (Evaluation plan).
+
+- 2026-11-12: runner seed prepared the approved native launch and pinned the scientific commit above. [Launch package and validation](setup/merlin-launch-20261112/README.md). The owner defined delivery closeout as all experiment data verified on Azure and a GitHub PR submitted; W&B sync and PR merge do not gate that delivery criterion. Formal runs are still gated on completed smoke evidence.
