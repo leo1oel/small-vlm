@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-12T12:41:28.177432+00:00",
-  "status": "production-CPU-recovery-submitted",
+  "at": "2026-11-12T12:48:14.729153+00:00",
+  "status": "blocked-before-complete-HDFS-source",
   "scientific_commit": "79a9203da45b1bfd79bf597c1824634413a5477f",
   "dataset_manifest_sha256": "be3947e9f1984fd009ceb12f74bf28e9b9087a940198289ee9b971a8ec16dcb1",
   "previous_mirror_job": "4e2891147fcf4faa",
@@ -385,6 +385,25 @@
       "sha256": "4cd9412f2b7eaea45c140d7da2f251d9bf7424fac4b7d17f8ce86f305e79037b",
       "original_bytes": 11016,
       "original_sha256": "03c8d8abab141839d8c6af0f0f421fcb90b0a187135c0bb25d068db04b2a4fdc"
+    },
+    {
+      "path": "mirror-a02-native-terminal.json.gz",
+      "bytes": 475,
+      "sha256": "d8bc71e06da6a7fb7a2703e0e51c7dee3634d5b5e8c3101c8e75b4a20daac55c",
+      "original_bytes": 858,
+      "original_sha256": "e62e0139a37b0da3f9ce03bc4140a1a66794c0407da2d2a0069ba4f0c47dd50d"
     }
-  ]
+  ],
+  "hdfs_source_blocked": {
+    "status": "native-failed-before-worker-receipt",
+    "job_id": "97d9b1e8b8a11c8a",
+    "trial_id": "304490017",
+    "worker_start_record_present": false,
+    "worker_directory_present": false,
+    "frozen_source_hashes_match": true,
+    "platform_reason_available": false,
+    "exact_root_cause": "unknown",
+    "new_retry_submitted": false,
+    "hdfs_training_started": false
+  }
 }
