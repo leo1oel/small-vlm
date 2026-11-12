@@ -29,7 +29,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "Corrected a02 smoke submitted; original attempt stopped before training after a runner processor-sidecar omission was found. Formal runs 0 of 1 submitted; full smoke gates remain required."
+  progress: "Original local-copy smoke attempts are terminal before training. The exact corpus is being mirrored and SHA-verified on CPU for direct HDFS reads. a07 smoke/formal continuation and final evaluation/model/recovery delivery are connected; formal runs remain 0 of 1."
   eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
@@ -298,3 +298,5 @@ The old a02 jobs ended during staging, and the first CPU HDFS mirror failed at i
 ## Active HDFS devbox mirror (2026-11-12)
 
 The [a07 direct-read handoff](setup/merlin-hdfs-direct-a07/README.md) is deployed, and the CPU mirror is now copying and fully verifying the original corpus on HDFS. The finite queue will submit the prescribed smoke and smoke-gated formal jobs after the complete dataset receipt. HDFS GPU training and Azure artifact closeout remain outstanding.
+
+- 2026-11-12: the [finite Seed closeout continuation](setup/merlin-closeout-continuation-a01/README.md) is running. It waits for actual full smoke and 22,667-step formal receipts, then performs the prescribed final evaluation, one CAPEval pass, five-checkpoint model return, full output census and CPU archive delivery. Seventeen CPU fixtures passed. All scientific settings are unchanged; HDFS transfer, running workers, completed results and verified Azure delivery remain distinct states.
