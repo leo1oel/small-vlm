@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-12T06:43:40.562909+00:00",
+  "at": "2026-11-12T07:21:05.825453+00:00",
   "status": "delivery-in-progress",
   "all_requested_artifacts_verified": false,
   "acceptance": "All requested experiment artifacts verified on Azure and GitHub PR submitted; no merge, W&B sync or additional scientific acceptance required.",
@@ -13,33 +13,43 @@
     "model_checkpoints": 10,
     "model_files": 100,
     "model_bytes": 32349477532,
-    "public_archives": 14,
-    "status": "models-and-results-delivered; recovery-state delivery pending"
+    "public_archives": 15,
+    "status": "models-and-results-delivered; recovery-state delivery pending",
+    "wandb_sync": "latest attempt failed; not a delivery gate"
   },
   "sma66": {
-    "accepted_model_checkpoints": 5,
-    "accepted_model_files": 50,
+    "accepted_model_checkpoints": 10,
+    "accepted_model_files": 100,
     "required_model_checkpoints": 15,
     "paired_readout": "delivered",
     "remaining": [
-      "10 further model checkpoints",
+      "5 P-none model checkpoints",
       "12 milestone evaluations",
       "2 single-pass diagnostics",
       "inference cost",
       "recovery-state delivery"
-    ]
+    ],
+    "accepted_model_bytes": 33476929624
   },
   "sma67": {
     "pr": 115,
-    "smoke": "f8015c0e1a23860d",
+    "smoke": "57ade2be3b0d0f7d",
     "formal_runs_submitted": 0,
-    "formal_runs_required": 2
+    "formal_runs_required": 2,
+    "attempt": "a02",
+    "original_smoke": "f8015c0e1a23860d",
+    "original_smoke_status": "stopped during input preparation before training; native terminal failed",
+    "repair_records_commit": "2e9c38a411fc1f28f8ed85ce39a22ba5978c6ab4"
   },
   "sma68": {
     "pr": 114,
-    "smoke": "ddfdf3c16094ea18",
+    "smoke": "b828112a1e115a05",
     "formal_runs_submitted": 0,
-    "formal_runs_required": 1
+    "formal_runs_required": 1,
+    "attempt": "a02",
+    "original_smoke": "ddfdf3c16094ea18",
+    "original_smoke_status": "stopped during input preparation before training; native terminal failed",
+    "repair_records_commit": "d1f96f503b20e221662dfa0535857d7f5ce54cdb"
   },
   "recovery": {
     "artifact_files": 1129,
@@ -134,6 +144,98 @@
       "sha256": "4624b45c00a4dbaa5cf709afade8ca228d8293c1676f33be83094b8083c4dae5",
       "original_bytes": 745,
       "original_sha256": "428a7d4bd654a47ef9e75a6bae28ba464c9f54d64f4fba8aa903df9a92500e7d"
+    },
+    {
+      "path": "sma67-smoke-a02-submission.gz",
+      "bytes": 457,
+      "sha256": "f5ee3287c15e787c1c371687f00b3985e0211bfd72bc457a7699b12272de64bc",
+      "original_bytes": 747,
+      "original_sha256": "76b45f14bcf324380e00107f2797a5c73cca57c4922790a739adeac24246c444"
+    },
+    {
+      "path": "sma67-repair-record-publication.gz",
+      "bytes": 160,
+      "sha256": "d187e7f2bd5ef46192dd336c28fac63743a100e28d70955ee1686dd8b8838205",
+      "original_bytes": 184,
+      "original_sha256": "1b7b16e38e46e36524857af35e8b4d14ddd71d07881b41f0e4e025da62dda618"
+    },
+    {
+      "path": "sma68-smoke-a02-submission.gz",
+      "bytes": 449,
+      "sha256": "a4ad94cbde61427bb7b2dc27360ecec4572f1a1f3c80048ad159911d424d5648",
+      "original_bytes": 745,
+      "original_sha256": "85a146b992084564c3f5d20df2cbcbcbe37e12a04d8c9766cef8e511ef5dab0d"
+    },
+    {
+      "path": "sma68-repair-record-publication.gz",
+      "bytes": 159,
+      "sha256": "ce5649e8b5da2171a0d269481cb92c1626464949c45b8ae116b2af5f272bbbc5",
+      "original_bytes": 180,
+      "original_sha256": "463b4f30e543cdc1237560116bb4551ba533f98809c13ad0e8d7cbe7efb4e40e"
+    },
+    {
+      "path": "smoke-processor-sidecar-diagnosis.gz",
+      "bytes": 511,
+      "sha256": "d4b897302afa1b17e02fdc991f0429d68c957b0f6affdc7a78d31af3e60073cc",
+      "original_bytes": 1661,
+      "original_sha256": "c9ef67a4dff0cbf00842ff3cdfcb035ba22a0f91f31a6dd5627ffb00e1165e88"
+    },
+    {
+      "path": "smoke-processor-sidecar-fixture.gz",
+      "bytes": 187,
+      "sha256": "14362ebf15877d0acb96b144d20b4ce765c4e5bd6dbb8d88bfad40a408eebc74",
+      "original_bytes": 338,
+      "original_sha256": "63f38f2f2014556052843a1bce0f5505e3d56322f4910d8b676a31fdb9d30a99"
+    },
+    {
+      "path": "coordinator-a03-plan.gz",
+      "bytes": 1285,
+      "sha256": "d69c71b58ce975383e28231161fd438e2d39913019125428409e94e5f36b9f55",
+      "original_bytes": 9237,
+      "original_sha256": "898b08622fc89358c17b16cabd1aa03bf6d5c349013f925c578a85e2049f4977"
+    },
+    {
+      "path": "coordinator-a03-source.py.gz",
+      "bytes": 3390,
+      "sha256": "25eb8b8d0e289cc5a853e9e332f7d8390060378854ef1f2b5f76c4434215250b",
+      "original_bytes": 9668,
+      "original_sha256": "64216257024003b7dd6b34b804f42f3c575c180a59cf55eed1783b9609cd47f4"
+    },
+    {
+      "path": "sma65-terminal-policy-archive-return.gz",
+      "bytes": 1018,
+      "sha256": "97fee974feed4357963ec8060ee05062779871c386b07956ab4e675b11daebf8",
+      "original_bytes": 3175,
+      "original_sha256": "3f28d417c20feec200b41d63e5678dac6f5d269eb52ac8df91842a3c70c74087"
+    },
+    {
+      "path": "sma66-n-twopass-rsep-return-collection.gz",
+      "bytes": 529,
+      "sha256": "75f8c0f93b57223007e1fe7b67c874087abc5957466502137e6f69adc554fa32",
+      "original_bytes": 866,
+      "original_sha256": "57359cf41e6d391f7b4a28fbbb7a84d1360e660803a72502dc047c8da211c995"
+    },
+    {
+      "path": "sma66-n-reader-joint-return-collection.gz",
+      "bytes": 532,
+      "sha256": "07cd18ee3ac79b5b64e54dcbb116748cf6612ec28a0a78c120832b1799001037",
+      "original_bytes": 866,
+      "original_sha256": "6e5cc284efe74043911ff40f336ba43f3934f24dfc779fb916db55b4c21cbd70"
+    },
+    {
+      "path": "sma66-model-return-receipts-archive.gz",
+      "bytes": 1035,
+      "sha256": "09fc4cde510d3062c3b1356f53452b4f97664b7d53d7de4d48cdc92f524ed60d",
+      "original_bytes": 3299,
+      "original_sha256": "6d9bb4fb848a84078c543e05335cfc58c795f47310bbb1fe8a47587f5bd1333b"
     }
-  ]
+  ],
+  "coordinator": {
+    "status": "running",
+    "formal_smoke_gate_required": true,
+    "max_source_pools": 2,
+    "max_source_readers": 16,
+    "formal_priority": true,
+    "automatic_job_retries": false
+  }
 }
