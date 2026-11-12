@@ -65,4 +65,7 @@ MIG timings are not comparable with full-GPU timings, so benchmark compared arms
 
 ## Tests
 
-Run one light test file on the login node at most, and the full suite in a MIG job, where it takes about a minute.
+Run one light test file on the login node at most, and the full suite in a MIG job, where it takes about eight minutes (1911 passing on 2026-11-12).
+
+Three tests fail on a MIG slice and pass on a full H200, because the subprocess they spawn cannot load the venv's `libcudnn_engines_runtime_compiled.so.9`: `test_eval_tier_a_workers.py::test_captions_do_not_depend_on_the_worker_count`, `test_reader_capture_modes.py::test_geometry_runs_on_a_reloaded_source_separated_checkpoint` and `test_twopass_reader.py::test_the_reader_under_the_throughput_levers_on_cuda[fresh_reader_under_the_default_levers_is_the_plain_two_pass_on_cuda]`.
+They fail identically at older commits, so they are the slice and not a regression; check them on a full GPU (`submit.sh eval --partition=gpu-h200 --gpus=h200:1`) before believing one of them is yours.
