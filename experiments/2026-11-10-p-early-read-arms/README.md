@@ -36,7 +36,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "Original local-copy smoke attempts are terminal before training. The exact corpus is being mirrored and SHA-verified on CPU for direct HDFS reads. a07 smoke/formal continuation and final evaluation/model/recovery delivery are connected; formal runs remain 0 of 2."
+  progress: "CPU HDFS corpus mirror and 16-reader active-input mirror running; initial model/runtime sources are now HDFS-gated. No a07 smoke/formal jobs have been submitted. Original scientific scope and Azure/PR delivery gates are unchanged."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -292,3 +292,5 @@ The old a02 jobs ended during staging, and the first CPU HDFS mirror failed at i
 The [a07 direct-read handoff](setup/merlin-hdfs-direct-a07/README.md) is deployed, and the CPU mirror is now copying and fully verifying the original corpus on HDFS. The finite queue will submit the prescribed smoke and smoke-gated formal jobs after the complete dataset receipt. HDFS GPU training and Azure artifact closeout remain outstanding.
 
 - 2026-11-12: the [finite Seed closeout continuation](setup/merlin-closeout-continuation-a01/README.md) is running. It waits for actual full smoke and 22,667-step formal receipts, then performs the prescribed final evaluation, one CAPEval pass, five-checkpoint model return, full output census and CPU archive delivery. Seventeen CPU fixtures passed. All scientific settings are unchanged; HDFS transfer, running workers, completed results and verified Azure delivery remain distinct states.
+
+- 2026-11-12: [HDFS active-input migration](setup/hdfs-active-inputs-a01/README.md) adds the model/runtime/evaluation source mirror and bounded 16-reader CPU preparation. The GPU route is deployed but awaits complete input receipts and the original smoke gate; full delivery remains pending.
