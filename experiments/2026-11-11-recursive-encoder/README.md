@@ -7,7 +7,7 @@ owner: firstmate (svlm-true-recursive-arm-l)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: Does looping the two-pass path's encoding pass three times on shared weights, with a zero-init multi-layer connector residual between iterations, beat P on COCO-1000 content-token NLL, and does the trained checkpoint's K = 1..5 depth curve behave like a recursion rather than a three-stage pipeline?
-pr:
+pr: https://github.com/leo1oel/small-vlm/pull/117
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear:
 branch: fm/svlm-true-recursive-arm-l
