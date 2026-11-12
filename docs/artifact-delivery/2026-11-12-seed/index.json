@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-12T07:56:47.820137+00:00",
+  "at": "2026-11-12T09:52:38.675706+00:00",
   "status": "delivery-in-progress",
   "all_requested_artifacts_verified": false,
   "acceptance": "All requested experiment artifacts verified on Azure and GitHub PR submitted; no merge, W&B sync or additional scientific acceptance required.",
@@ -43,13 +43,13 @@
     "repair_records_commit": "2e9c38a411fc1f28f8ed85ce39a22ba5978c6ab4",
     "current_phase": "worker-local-input-preparation",
     "latest_copy_progress": {
-      "at": "2026-11-12T07:53:59.765134+00:00",
+      "at": "2026-11-12T09:51:59.851677+00:00",
       "phase": "model-cache-copy",
       "state": "copying",
-      "copied_bytes": 40099093872,
+      "copied_bytes": 173387367792,
       "total_bytes": 585613985799,
-      "elapsed_s": 1890.0,
-      "mib_s": 20.2,
+      "elapsed_s": 8970.1,
+      "mib_s": 18.4,
       "read_workers": 8,
       "chunk_bytes": 134217728
     }
@@ -65,13 +65,13 @@
     "repair_records_commit": "d1f96f503b20e221662dfa0535857d7f5ce54cdb",
     "current_phase": "worker-local-input-preparation",
     "latest_copy_progress": {
-      "at": "2026-11-12T07:54:18.766743+00:00",
+      "at": "2026-11-12T09:52:18.831429+00:00",
       "phase": "model-cache-copy",
       "state": "copying",
-      "copied_bytes": 38992944496,
+      "copied_bytes": 172013297008,
       "total_bytes": 585613985799,
-      "elapsed_s": 1830.0,
-      "mib_s": 20.3,
+      "elapsed_s": 8910.1,
+      "mib_s": 18.4,
       "read_workers": 8,
       "chunk_bytes": 134217728
     }
@@ -316,21 +316,100 @@
       "sha256": "da939bfb138d888e1edb1bfed1f51445b77222b4ddb545900e677c871a4f6b88",
       "original_bytes": 9402,
       "original_sha256": "be4f7c5d152516d75638bcb993440e149d90cb04fc9b76dd1e6cf9851ba1e440"
+    },
+    {
+      "path": "hdfs-direct-a03/plan.json.gz",
+      "bytes": 531,
+      "sha256": "5572b971ce190e620f2798159dc72fc379df0de8cc45cbeebd62e92adca4c14b",
+      "original_bytes": 1227,
+      "original_sha256": "d37fb6266fac4a64737441837c33cb3e6a2c00b9c39757e031181403a6370330"
+    },
+    {
+      "path": "hdfs-direct-a03/validation.json.gz",
+      "bytes": 291,
+      "sha256": "1c2ddeed98e52f296c375ac4cf28c2a405f33fc05c6fcd9d191634ccbdeaf855",
+      "original_bytes": 491,
+      "original_sha256": "dc39cb3a687bdc36f1b65bd067e78e2a58f3a6896ea5f3a95183776eaf763527"
+    },
+    {
+      "path": "hdfs-direct-a03/coordinator/plan.json.gz",
+      "bytes": 866,
+      "sha256": "0948ceb85225cf909f9de393d24802df3ba6125986320c0758744f50bf578a69",
+      "original_bytes": 7327,
+      "original_sha256": "eb439e4b906fb9c625cd8e455c12bdcb2df2a1f2cd3dbe7733897856d66e0566"
+    },
+    {
+      "path": "hdfs-direct-a03/coordinator/current-budget.json.gz",
+      "bytes": 4866,
+      "sha256": "9441bc9a87ab9834388926fed811f6c9dcbc54b801307be60e10819a671c3c3c",
+      "original_bytes": 35150,
+      "original_sha256": "799a1579ed6d7ae7573e2730941e102e9bd3113dfa8e799a3f8b41adb021e94b"
+    },
+    {
+      "path": "hdfs-direct-a03/coordinator/latest-launch-observation.json.gz",
+      "bytes": 2300,
+      "sha256": "e9134a40188b3703aaed3832744e7d67a9265959319a3f151ae6b6e92020a1a3",
+      "original_bytes": 9412,
+      "original_sha256": "92016e984ae521a0240bdd2b60e161d0c15e5ad76e08cb4717895197a44fc265"
+    },
+    {
+      "path": "hdfs-direct-a03/publication-67.json.gz",
+      "bytes": 200,
+      "sha256": "f07cc5616d5d8c095c0188476e71a9db0ae97dc16992f707e8aff0821bbe57c6",
+      "original_bytes": 246,
+      "original_sha256": "c990d5b70af9e070ae2b49b0822a474b059e149d08b77df2cda252d5b3086fd8"
+    },
+    {
+      "path": "hdfs-direct-a03/publication-68.json.gz",
+      "bytes": 201,
+      "sha256": "b8c842a8a5beaedabfe432d2a39f3af01115f25e846bbb2ab45de89b204cd291",
+      "original_bytes": 246,
+      "original_sha256": "baf30e8c114b87a89433fb6cb6d93899c2f026dae0bc60c0336a13f02cb2c32e"
     }
   ],
   "coordinator": {
-    "status": "running",
+    "status": "running HDFS-route successor; waiting for preparation slot",
     "formal_smoke_gate_required": true,
     "max_source_pools": 2,
     "max_source_readers": 16,
     "formal_priority": true,
-    "automatic_job_retries": false
+    "automatic_job_retries": false,
+    "future_input_route": "CPU full-SHA HDFS mirror -> existing approved gates -> direct HDFS training reads",
+    "original_live_workers_preserved": true
   },
   "continuation": {
     "existing_sma66": "finite collection, full Azure SHA readback, PR102 publication",
     "recovery": "finite1133object verification and PR116 update",
-    "on_new_experiment_gate_failure": "continue only never-invoked existing closeout entries after exclusive-lock handoff; no failed-job retries",
+    "on_new_experiment_gate_failure": "The HDFS successor retains the17 existing closeout entries under one exclusive submission lock; new-work failure does not authorize retries.",
     "sma67_68_posttrain": "local adapter drafts only; deployment, submission, result return and recovery packaging await formal output and remain outstanding",
     "all_project_delivery_complete": false
+  },
+  "hdfs_input_route": {
+    "status": "deployed-queued; production mirror not yet submitted",
+    "training_source_files": 2116,
+    "training_source_bytes": 575135408302,
+    "worker_local_input_bytes": 10478577497,
+    "manifest_sha256": "be3947e9f1984fd009ceb12f74bf28e9b9087a940198289ee9b971a8ec16dcb1",
+    "separate_gpu_benchmark": false,
+    "existing_workers_unchanged": true,
+    "hdfs_training_started": false,
+    "pr115": {
+      "at": "2026-11-12T09:51:33.420374+00:00",
+      "files": 44,
+      "hdfs_training_started": false,
+      "head": "ec1ce102646cb064d8ed9e2690031d3ce0d2d930",
+      "pr": 115,
+      "status": "published",
+      "url": "https://github.com/leo1oel/small-vlm/pull/115"
+    },
+    "pr114": {
+      "at": "2026-11-12T09:52:04.210049+00:00",
+      "files": 44,
+      "hdfs_training_started": false,
+      "head": "3ceddeb1c7d34ee00448b6f866c2790edf9d9688",
+      "pr": 114,
+      "status": "published",
+      "url": "https://github.com/leo1oel/small-vlm/pull/114"
+    }
   }
 }
