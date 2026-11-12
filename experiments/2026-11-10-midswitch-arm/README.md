@@ -29,7 +29,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "CPU HDFS corpus mirror and 16-reader active-input mirror running; initial model/runtime sources are now HDFS-gated. No a07 smoke/formal jobs have been submitted. Original scientific scope and Azure/PR delivery gates are unchanged."
+  progress: "Native HDFS CPU mirrors running after terminal developer-mount interruptions; active inputs use 64 bounded readers and corpus 16. Original smoke/formal GPU jobs remain gated on complete input receipts. Azure/PR delivery is pending."
   eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
@@ -302,3 +302,5 @@ The [a07 direct-read handoff](setup/merlin-hdfs-direct-a07/README.md) is deploye
 - 2026-11-12: the [finite Seed closeout continuation](setup/merlin-closeout-continuation-a01/README.md) is running. It waits for actual full smoke and 22,667-step formal receipts, then performs the prescribed final evaluation, one CAPEval pass, five-checkpoint model return, full output census and CPU archive delivery. Seventeen CPU fixtures passed. All scientific settings are unchanged; HDFS transfer, running workers, completed results and verified Azure delivery remain distinct states.
 
 - 2026-11-12: [HDFS active-input migration](setup/hdfs-active-inputs-a01/README.md) adds the model/runtime/evaluation source mirror and bounded 16-reader CPU preparation. The GPU route is deployed but awaits complete input receipts and the original smoke gate; full delivery remains pending.
+
+- 2026-11-13: [Native HDFS and 64-reader continuation](setup/hdfs-native-64-20261113/README.md) preserves verified data and records terminal mount failures, CPU checks and gated continuation. No scientific scope or GPU allocation increase.
