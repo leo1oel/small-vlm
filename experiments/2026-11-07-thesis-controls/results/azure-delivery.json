@@ -371,6 +371,14 @@
         "per_member_sha256_verified": true
       },
       "validation_file": "setup/evidence/training-diagnostics-20261111/azure-formal-n-twopass-rsep-a02-return-validation.json"
+    },
+    {
+      "part": "paired-analysis-a22",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/paired-analysis-a22/9be7fc70fff1a1ca358654c88746829019496e5511d11d5e5b6735ce25f7f2a6",
+      "manifest_sha256": "9be7fc70fff1a1ca358654c88746829019496e5511d11d5e5b6735ce25f7f2a6",
+      "files": 24,
+      "member_bytes": 401036,
+      "full_remote_sha_readback": true
     }
   ],
   "all_experiment_closeout_complete": false,
@@ -391,5 +399,6 @@
     ],
     "optimizer": false,
     "deliveries": []
-  }
+  },
+  "closeout_criterion": "Verified Azure data delivery and GitHub PR submitted"
 }
