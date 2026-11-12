@@ -1,0 +1,13 @@
+# Active input HDFS migration
+
+The original training corpus continues its verified Azure-to-HDFS transfer. A separate CPU process now mirrors the remaining active model, evaluation, checkpoint and runtime inputs to HDFS: 25,895 logical files, 80,011,682,878 original bytes; 13,711 content/identity-addressed objects, 78,387,067,380 bytes after deduplication. It prepares the SMA-67/68 startup subset first.
+
+The new mirror uses one pool with at most 16 source readers. Large files use bounded range reads feeding one sequential HDFS writer; small files use bounded file parallelism. There are no nested reader pools. Source bytes/identity and full HDFS SHA readback are required before publication. Thirteen CPU tests passed for byte identity, concurrency, corruption/interruption rejection, atomic publication, original checkpoint receipt compatibility and cache reuse. A native `hdfs dfs -get -c 512 --ct 8` CPU fixture downloaded and SHA-verified 2,752 bytes to actual ext4 storage.
+
+One 256 MiB sample measured 1.642 MiB/s with eight readers and another measured 2.171 MiB/s with sixteen. Later repeat trials hit the six-minute diagnostic deadline. This supports a bounded provisional increase, not a stable benchmark claim. Existing transfers and workers were preserved. During this exact CPU migration, all reserved reader pools count toward a temporary total of 32; normal admission returns to 16 afterward. No GPU allocation or scientific setting was increased.
+
+SMA-67/68 startup packages now require the verified HDFS corpus and active-input subset. The corpus stays on FUSE; initial models and runtime are copied from HDFS into worker-local storage with full SHA verification. Thirteen never-invoked SMA-66 evaluation entries have isolated HDFS adapters, including checkpoint payloads. Their original control/output identities and active workers are preserved. Local launch/result/publication successors have been started with finite deadlines, receipt gates and no automatic job retries. Actual GPU mount, CLI compatibility and training behavior remain unverified until the originally prescribed smoke runs.
+
+New checkpoint outputs created during future training and their output-delivery stages retain their existing paths; this mirror covers the currently enumerated inputs, not future bytes that do not exist yet. Historical recovery transfer to Azure continues separately. Training, packaging, upload and verified delivery remain distinct states. Complete Azure delivery is still false; the requested acceptance remains verified Azure artifacts plus GitHub PR records.
+
+See [bound sources, public receipts and current observations](status.json). No credentials or private logs are included.
