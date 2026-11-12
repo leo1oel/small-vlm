@@ -21,7 +21,7 @@ cluster: merlin
 output_root: $VLM_RUNS_ROOT/2026-11-10-midswitch-arm on seed's cluster; the Tillicum rescoring writes /gpfs/scrubbed/jiawei/svlm-midswitch-arm
 gpu_budget: 1 job x 4 GPUs x 2.5-3.5 h on seed's cluster (about 10-14 GPU-h; merlin's E1.1 N-dist took about 11), plus its smoke and tier-A evaluation (about 1-2 GPU-h) and one CAPEval judge pass; already spent on Tillicum, two 400-step smokes on one H200 and 2.3 MIG slice-hours of comparator scoring
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: []
+jobs: [{"id": "ddfdf3c16094ea18", "kind": "smoke", "arm": "n-midswitch"}]
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 tldr:
@@ -29,7 +29,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "Approved on merlin; formal runs 0 of 1 submitted. Native smoke package deployed and validated; queued locally behind the existing two preparation pools."
+  progress: "Approved on merlin; formal runs 0 of 1 submitted. The four-step and 20-item Tier A smoke is submitted. Formal training requires its complete training, evaluation and judge gates."
   eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader

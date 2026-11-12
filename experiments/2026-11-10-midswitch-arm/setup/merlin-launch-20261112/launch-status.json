@@ -1,5 +1,5 @@
 {
-  "status": "deployed-waiting-for-preparation-budget",
+  "status": "smoke-submitted",
   "scientific_commit": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
   "pr": 114,
   "formal_runs_submitted": 0,
@@ -169,5 +169,6 @@
       "stored_bytes": 17242,
       "stored_sha256": "3c1cad2933a29040a03d84e856e29170988255bd1d1020c838e6e173e872505b"
     }
-  ]
+  ],
+  "smoke_job_id": "ddfdf3c16094ea18"
 }
