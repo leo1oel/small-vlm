@@ -1214,9 +1214,7 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         if not 0.0 < float(model_cfg.recursive_encode.loss_decay) <= 1.0:
             recursive_errors.append("loss_decay must lie in (0, 1]")
         if recursive_errors:
-            raise ValueError(
-                "invalid recursive_encode config: " + "; ".join(recursive_errors)
-            )
+            raise ValueError("invalid recursive_encode config: " + "; ".join(recursive_errors))
     if reverse_native.enabled:
         reverse_errors = []
         # The approved single-Visual-FFN layerwise Stage-1 checkpoint, by content.
