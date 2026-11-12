@@ -21,3 +21,5 @@ Recovery job `64bba955f90a2282` uses 8 CPU and 0 GPU. Its actual worker has abou
 The [machine-readable index](index.json) remains incomplete until actual verified receipts exist for every group. Native submission, healthy transfer progress and a published PR do not by themselves establish delivery. Separate Tillicum analysis and scientific decision rules retain their existing ownership.
 
 The model/runtime/checkpoint input route and unstarted SMA-66 evaluation adapters have now been prepared for HDFS. [Bound execution records](hdfs-active-inputs-a01/status.json) distinguish source reads from completed full-byte verification. No new SMA-67/68 GPU run has started yet.
+
+Latest execution update (2026-11-13): [native HDFS preparation with 64 bounded input readers](hdfs-native-64-20261113/README.md) supersedes the earlier FUSE CPU transfer attempt. The killed cost task has a same-scope gated replacement; verified prior deliveries remain accepted. Complete Azure/PR closeout is still pending.
