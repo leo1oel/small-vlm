@@ -243,28 +243,42 @@ Its image dependence is lower than N-dist's, so it closes −0.121 [−0.179, �
 ## Log
 
 - 2026-11-10: the captain asked for the controlled experiment and approved training it directly on Tillicum (quoted above; one-time, normally training goes to seed); firstmate dispatched it as a direct PR without a Linear issue.
+
 - 2026-11-10: the arm is a config on the existing `visual_expert.layers` option, with no modeling change (commit `4b32fc24`).
     The new and campaign tests pass on a MIG slice (job 447918 caught a reload test that built the checkpoint without `sdpa_xmodal`, fixed in the test).
     The full suite (job 447928) had 1,894 passed and 5 failed: three CUDA tests failed to load a cuDNN sub-library because the test job had loaded the `cuda/13.0.0` module, and two read this spec while it was still the template; all five pass in job 447949 without the module and with the spec filled. The lint gate passes (job 447951).
+
 - 2026-11-10: the first smoke submissions (447932, 447933) failed in 3 s because the submitting shell had no `MODULEPATH`; resubmitted from a login shell as 447935 and 447936 (Smoke).
+
 - 2026-11-10: launched at `a145b40c` from the task worktree (clean, and later commits touch only `experiments/`): training 447963 on 4 x H200 under `normal` QoS with an 8 h limit; on MIG slices, the Tillicum N-dist anchor's rescoring (447964 COCO-1000, ReCap-256 and ImageNet-100; 447965 POPE and SugarCrepe), SMA-56's read depth on COCO-1000 (447966), and 20 of the anchor's CAPEval captions regenerated at this commit (447967) to check that its committed captions are comparable with M's.
+
 - 2026-11-10: the read-depth rescoring 447966 stopped at `score.sh`'s sha256 check because the hash was mistyped in the submission; resubmitted with the recorded `9ce46a364f38…` as 448039, which completed.
+
 - 2026-11-10: training 447963 waits in a full `gpu-h200` queue (scheduler estimate 2026-11-14); its limit was lowered from 8 h to 4 h so it can backfill (the anchor ran 2 h 26 min, and the launcher still saves and requeues 30 minutes before the wall).
     The worktree went back to the branch rather than hold `a145b40c` for days, so the job's provenance will name a later commit; every commit after `a145b40c` touches only `experiments/`.
+
 - 2026-11-10: the CAPEval anchor check (447967) regenerated the anchor's first 20 CAPEval captions at `a145b40c`, and all 20 equal the committed SMA-56 captions character for character (`results/capeval-anchor-check/comparison.json`), so M's captions at this commit compare with the anchor's committed ones.
+
 - 2026-11-10: a readout dry run (448237, `readout.py --m n-dist-tillicum-s42 --no-capeval` into scratch, plus `capeval()` with the anchor's judge passes standing in for M's) ran every measurement end to end.
     It already gives the cross-cluster check: the Tillicum N-dist anchor closes 0.005 [−0.005, 0.015] of G on content-token NLL against merlin's N-dist, and SMA-56's read depth closes 0.047 [0.008, 0.087].
+
 - 2026-11-10: the cross-cluster anchor passes on all 18 measurements (Results), so M can be read against the merlin-trained cells of the 2x2.
+
 - 2026-11-11: **the run moved to `seed`.** Tillicum's `gpu-h200` queue put the 4-GPU job four days out (estimate 2026-11-14), the owner said that is too late and that seed may take it ("有点晚, 可以交给 seed 也行"), and firstmate relayed that with `urgent` QoS declined for this arm (2x billing, and the arm carries the "B plus part of A" confound).
     Job 447963 was cancelled before it started, so it billed nothing; nothing else was queued, since it was submitted with `--no-eval`.
     The spec moved back to `proposed` with `runner: seed`, `commit:` and `cluster:` cleared and `jobs:` emptied for seed's own ids, and `return_checkpoints` now asks for the four milestones so the returned checkpoints can be rescored here.
     The redirect improves the comparison: N-dist, X-dist, R-SEP and P all trained on merlin, so M trained there too removes the training-cluster term the Tillicum plan had to bound with an anchor.
+
 - 2026-11-11: what carries over to seed, all on this PR: the arm (`exp-campaign-n-midswitch`, the campaign entry `n-midswitch`), its tests, the 400-step paired smoke, the Tillicum comparator rows under `results/`, `score.sh` and `readout.py` for rescoring the returned checkpoint, and the readings set before any training ran.
     What seed does: steps 10 to 12 of the runbook, its own smoke, the one 4-GPU training job, tier A with `PASSES=1`, the checkpoint return, then `collect`.
+
 - 2026-11-11: `branch:` is empty because this PR is firstmate's task branch `fm/svlm-midswitch-arm`, which the Linear identifier cannot be added to once the PR exists; `check` accepts an empty branch (as SMA-6 to SMA-9 have), and the issue links through the PR title instead. If the captain or firstmate would rather have the usual `exp/sma-<n>-<id>` branch, the PR has to be reopened from a renamed branch, which firstmate arranges.
+
 - 2026-11-11: `readout.py` gained `--m-judge`, since M's rows now come from the Tillicum rescoring (`results/n-midswitch-s42/`) while its CAPEval judge pass comes from seed's evaluation (`results/n-midswitch/judge`); the defaults are exactly those two directories.
+
 - 2026-11-11: the PR moved to the convention branch `exp/sma-68-2026-11-10-midswitch-arm`, which is where seed looks and what lets Linear link the issue (`experiments.py branch_name`).
     GitHub cannot retarget an open PR's head, so <https://github.com/leo1oel/small-vlm/pull/114> replaces <https://github.com/leo1oel/small-vlm/pull/113> with the same commits on the new branch, nothing rebased, and 113 is closed pointing at it.
+
 - 2026-11-11: the captain moved SMA-68 to **Approved** at 07:55Z, while PR 113 was still open; `sync` copied the approval onto PR 114 as `exp:approved`.
     The head approved there (`23623f6b`) and PR 114's head differ only under `experiments/`, so the approval stands: `git diff --name-only 23623f6b <head> -- . ':!experiments'` prints nothing.
     Runner `seed` records `commit:` with its own `sync --no-linear` and launches; nothing is launched from Tillicum.
