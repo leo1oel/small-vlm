@@ -29,7 +29,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "Native HDFS CPU mirrors running after terminal developer-mount interruptions; active inputs use 64 bounded readers and corpus 16. Original smoke/formal GPU jobs remain gated on complete input receipts. Azure/PR delivery is pending."
+  progress: "SMA-67 original 4-H100 smoke submitted as de1ab5996432553c; repeated HDFS readback waived by user. CPU upload continues; no training step observed. SMA-68 remains queued in the continuation. Azure/PR closeout pending."
   eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
@@ -304,3 +304,5 @@ The [a07 direct-read handoff](setup/merlin-hdfs-direct-a07/README.md) is deploye
 - 2026-11-12: [HDFS active-input migration](setup/hdfs-active-inputs-a01/README.md) adds the model/runtime/evaluation source mirror and bounded 16-reader CPU preparation. The GPU route is deployed but awaits complete input receipts and the original smoke gate; full delivery remains pending.
 
 - 2026-11-13: [Native HDFS and 64-reader continuation](setup/hdfs-native-64-20261113/README.md) preserves verified data and records terminal mount failures, CPU checks and gated continuation. No scientific scope or GPU allocation increase.
+
+- 2026-11-13: [Metadata-only HDFS startup and original GPU smoke submission](setup/hdfs-fast-start-20261113/README.md); original science unchanged.
