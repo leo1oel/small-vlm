@@ -294,3 +294,7 @@ The owner requested direct HDFS training-data reads without a standalone GPU ben
 ## Seed HDFS mount recovery (2026-11-12)
 
 The old a02 jobs ended during staging, and the first CPU HDFS mirror failed at its mount-type check before copying data. The [isolated a04 recovery](setup/merlin-hdfs-direct-a04/README.md) records actual mount metadata and verifies the HDFS namespace through independent CLI readback. The fresh CPU-only production mirror failed before its worker-start receipt; detailed startup cause is unavailable. HDFS-backed GPU training and artifact delivery remain outstanding.
+
+## Active HDFS devbox mirror (2026-11-12)
+
+The [a07 direct-read handoff](setup/merlin-hdfs-direct-a07/README.md) is deployed, and the CPU mirror is now copying and fully verifying the original corpus on HDFS. The finite queue will submit the prescribed smoke and smoke-gated formal jobs after the complete dataset receipt. HDFS GPU training and Azure artifact closeout remain outstanding.
