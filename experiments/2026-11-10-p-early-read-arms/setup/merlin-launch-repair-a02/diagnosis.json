@@ -1,0 +1,49 @@
+{
+  "at": "2026-11-12T07:01:10.332145+00:00",
+  "status": "operational-regression-confirmed",
+  "prior_evidence": "/tmp/small-vlm-sma65-20261108/a01/checkpoint-processor-diagnosis-a04/diagnosis.json",
+  "affected": [
+    {
+      "experiment": "67",
+      "original_manifest_names": [
+        "checkpoint_complete.json",
+        "config.json",
+        "generation_config.json",
+        "model.safetensors",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "trainer_state.json",
+        "chat_template.jinja"
+      ],
+      "missing": "preprocessor_config.json",
+      "science": "79a9203da45b1bfd79bf597c1824634413a5477f",
+      "source_package": "/tmp/small-vlm-launch-20261112/67/package",
+      "new_package": "/tmp/small-vlm-launch-20261112/67/package-a02",
+      "scientific_code_changed": false,
+      "input_manifest_unchanged": true
+    },
+    {
+      "experiment": "68",
+      "original_manifest_names": [
+        "checkpoint_complete.json",
+        "config.json",
+        "generation_config.json",
+        "model.safetensors",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "trainer_state.json",
+        "chat_template.jinja"
+      ],
+      "missing": "preprocessor_config.json",
+      "science": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+      "source_package": "/tmp/small-vlm-launch-20261112/68/package",
+      "new_package": "/tmp/small-vlm-launch-20261112/68/package-a02",
+      "scientific_code_changed": false,
+      "input_manifest_unchanged": true
+    }
+  ],
+  "original_packages_preserved": true,
+  "current_workers_unmodified": true
+}

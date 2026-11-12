@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-12T07:04:18.054818+00:00",
+  "child_exit_code": null,
+  "elapsed_seconds": 3025.2040067778435,
+  "error_class": "RuntimeError",
+  "exit_code": 2,
+  "failed_arms": [],
+  "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "passed_arms": [],
+  "phase": "all-local-inputs",
+  "status": "failed"
+}

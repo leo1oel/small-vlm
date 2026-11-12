@@ -26,7 +26,7 @@ output_root: $VLM_RUNS_ROOT/2026-11-10-p-early-read-arms
 gpu_budget: 2 jobs x 4 GPUs x about 5-6 h on seed, about 40-48 GPU-h for training (one seed per arm; P's own merlin step time was 0.84 s), plus seed's smoke and two tier-A evaluations (about 3-5 GPU-h) and 2 CAPEval judge passes as CPU jobs; on Tillicum afterwards about 1.5 full-H200 hours of MIG-slice scoring and the sink check. Tillicum already spent 0.2 H200-hours of smoke and 0.06 H200-hours of sink-check harness time.
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 # Seed fills these at launch; Tillicum's smoke and cancelled jobs are in the Log.
-jobs: [{"id": "f8015c0e1a23860d", "kind": "smoke", "arm": "P-anchor+A+M"}]
+jobs: [{"id": "57ade2be3b0d0f7d", "kind": "smoke", "arm": "P-anchor+A+M"}]
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
@@ -36,7 +36,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "Approved on merlin; formal runs 0 of 2 submitted. P/A/M smoke submitted and preparing worker-local runtime/data. Full smoke gates precede both formal runs."
+  progress: "Corrected a02 smoke submitted; original attempt stopped before training after a runner processor-sidecar omission was found. Formal runs 0 of 2 submitted; full smoke gates remain required."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -276,3 +276,5 @@ Filled at the results stage.
 - 2026-11-11: Tillicum keeps the code, the smoke evidence, the sink-check harness and `readout.py`, and scores seed's returned checkpoints when they arrive (Evaluation plan).
 
 - 2026-11-12: runner seed prepared the approved native launch and pinned the scientific commit above. [Launch package and validation](setup/merlin-launch-20261112/README.md). The owner defined delivery closeout as all experiment data verified on Azure and a GitHub PR submitted; W&B sync and PR merge do not gate that delivery criterion. Formal runs are still gated on completed smoke evidence.
+
+- 2026-11-12: runner seed stopped original smoke `f8015c0e1a23860d` during input preparation, before any training step, after finding the runner checkpoint-copy manifest omitted the original RawImageProcessor sidecar. A fresh a02 smoke `57ade2be3b0d0f7d` includes and validates all ten original checkpoint files. [Deployed package, six CPU cases, composition and terminal evidence](setup/merlin-launch-repair-a02/). Scientific code, full input manifest, seed, batch and all experiment settings are unchanged. Formal runs remain gated on the complete smoke.
