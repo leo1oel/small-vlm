@@ -1,0 +1,22 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-11T09:06:51.638223+00:00",
+    "job_id": "dfdcbf1263f83a67",
+    "cli_exit_code": 0,
+    "config_sha256": "124597c2736e16205a4911176477b5efa32cd99197a9dd6e38ed5b962589b399",
+    "manifest_sha256": "6f85109e19603f8df95cbaf2ff7ca41be6cc77cf9bd2a683a1dc707fc8daff25",
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "arm": "imagenet65",
+    "kind": "periodfree-imagenet65",
+    "gpus": 1,
+    "cpus": 8
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304450373"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a17-imagenet65-cache-binding/jobs/imagenet65-a17",
+  "completion": null
+}

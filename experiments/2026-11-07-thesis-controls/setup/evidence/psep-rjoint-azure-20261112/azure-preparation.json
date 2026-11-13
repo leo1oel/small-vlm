@@ -1,0 +1,38 @@
+{
+  "status": "prepared-not-deployed",
+  "directory": "/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/psep-rjoint-model-return-records-20261112",
+  "experiment": "2026-11-07-thesis-controls",
+  "part": "psep-rjoint-model-return-records-20261112",
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/azure-closeout-20261111/psep-rjoint-model-return-records-20261112",
+  "files": [
+    {
+      "name": "MANIFEST.json",
+      "bytes": 4220,
+      "sha256": "2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1"
+    },
+    {
+      "name": "archive_return.py",
+      "bytes": 8527,
+      "sha256": "37010a5a65d6f8adccb0f6c9b1e44efc38d2a9b026be0445270cde52e0ebbabf"
+    },
+    {
+      "name": "config.json",
+      "bytes": 2138,
+      "sha256": "c7360f5f96b38884ae4754d1982aa7e26d1dc68e20906b27c96aaf1e9450fcbe"
+    },
+    {
+      "name": "evidence.tar.gz",
+      "bytes": 11173,
+      "sha256": "884d1f22fcc44ac112f00f63544797b5f566677c88cb7d7aa3bd6209e2249c7e"
+    }
+  ],
+  "archive_members": 11,
+  "archive_bytes": 11173,
+  "member_bytes": 94077,
+  "manifest_sha256": "2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1",
+  "azure_prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/psep-rjoint-model-return-records-20261112/2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1",
+  "native_job_submitted": false,
+  "large_source_bytes_read": 0,
+  "archive_members_sha256_verified": true,
+  "builder_sha256": "11bb1a506f067d396295c840d27626e4379127c064a083cb21c86716e3f80b49"
+}

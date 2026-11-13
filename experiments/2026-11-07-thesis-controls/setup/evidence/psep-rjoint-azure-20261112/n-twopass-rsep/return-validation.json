@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "arm": "n-twopass-rsep",
+  "steps": [
+    1000,
+    2500,
+    5000,
+    10000,
+    22667
+  ],
+  "optimizer": false,
+  "record": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a10-return/jobs/return-n-twopass-rsep-a10/worker/return-record/experiments/2026-11-07-thesis-controls/results/n-twopass-rsep-s42/checkpoints.json",
+  "record_sha256": "af1c0c80556907bfde3b780a8d1ea489a53b7906ba8b75fb2a6edbfc46a405df",
+  "source_manifests": [
+    {
+      "manifest": "inputs/n-twopass-rsep-1000.json",
+      "manifest_sha256": "9d5de328e40e683e0dcb6de9047ce16259fc7dc5d7875aaebea09594444b9139",
+      "step": 1000
+    },
+    {
+      "manifest": "inputs/n-twopass-rsep-2500.json",
+      "manifest_sha256": "e6ec8d0a3bc197144d0b7e861b78d3c93d8110675ccc32a2d24fc7c65c214155",
+      "step": 2500
+    },
+    {
+      "manifest": "inputs/n-twopass-rsep-5000.json",
+      "manifest_sha256": "623b292633197bd0b8e7d4177424eaadff99294f5ee73142e111830f59e2f9ea",
+      "step": 5000
+    },
+    {
+      "manifest": "inputs/n-twopass-rsep-10000.json",
+      "manifest_sha256": "c1ae0326b0e68e61841a2251c1ccf89643a033ab85eb5fb69b5733728b3af360",
+      "step": 10000
+    },
+    {
+      "manifest": "inputs/n-twopass-rsep-22667.json",
+      "manifest_sha256": "4160dc61c7b878436e970cc6d2d970e0ee84fa3ad88fa2fcfda944ee46e0ad26",
+      "step": 22667
+    }
+  ],
+  "azure_verification": "approved uploader verifies byte counts and full downloaded SHA; verified existing blobs follow its recorded SHA reuse protocol",
+  "files": 50
+}

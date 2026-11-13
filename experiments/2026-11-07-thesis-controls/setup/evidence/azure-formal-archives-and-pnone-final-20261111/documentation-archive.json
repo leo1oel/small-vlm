@@ -1,0 +1,35 @@
+[
+  {
+    "deleted_path": "experiments/2026-11-07-thesis-controls/setup/evidence/formals-completed-rce-observer-20261111/74962fe4d3b7caed/train-n-twopass-rsep-metrics.jsonl.gz",
+    "stored_sha256": "071008374ec52f49c62e241a001e0aec8723c8d4e8d33f64452622711e4ec237",
+    "raw_sha256": "ab9ce136e3e99671d6e78635886d91e9c3c1726991ba7ef37e30ebaf2497e480",
+    "bytes": 13264833,
+    "backup": "/tmp/small-vlm-hf-delivery-20261108/git-public-log-copies-azure-20261111/train-n-twopass-rsep-metrics.jsonl.gz",
+    "pointer": "experiments/2026-11-07-thesis-controls/setup/evidence/formals-completed-rce-observer-20261111/74962fe4d3b7caed/train-n-twopass-rsep-metrics.azure.json",
+    "member": "formal/n-twopass-rsep/train-n-twopass-rsep-metrics.jsonl",
+    "manifest": "experiments/2026-11-07-thesis-controls/setup/evidence/azure-formal-archives-and-pnone-final-20261111/formal-n-twopass-rsep-a01/MANIFEST.json",
+    "receipt": "experiments/2026-11-07-thesis-controls/setup/evidence/azure-formal-archives-and-pnone-final-20261111/formal-n-twopass-rsep-a01/return-validation.json"
+  },
+  {
+    "deleted_path": "experiments/2026-11-07-thesis-controls/setup/evidence/formals-completed-rce-observer-20261111/009a9f2f9c26a93f/train-n-reader-joint-metrics.jsonl.gz",
+    "stored_sha256": "8678d0d7810980db53e3f6d3fa2aa9cd0d90bcc5c177bcd4c8cc0744e9301f47",
+    "raw_sha256": "34a954138fc798d0c1bb6fe65711549f81cc4f7dff95e3b5dee41638adbc1308",
+    "bytes": 11545421,
+    "backup": "/tmp/small-vlm-hf-delivery-20261108/git-public-log-copies-azure-20261111/train-n-reader-joint-metrics.jsonl.gz",
+    "pointer": "experiments/2026-11-07-thesis-controls/setup/evidence/formals-completed-rce-observer-20261111/009a9f2f9c26a93f/train-n-reader-joint-metrics.azure.json",
+    "member": "formal/n-reader-joint/train-n-reader-joint-metrics.jsonl",
+    "manifest": "experiments/2026-11-07-thesis-controls/setup/evidence/azure-formal-archives-and-pnone-final-20261111/formal-n-reader-joint-a01/MANIFEST.json",
+    "receipt": "experiments/2026-11-07-thesis-controls/setup/evidence/azure-formal-archives-and-pnone-final-20261111/formal-n-reader-joint-a01/return-validation.json"
+  },
+  {
+    "deleted_path": "experiments/2026-11-07-thesis-controls/setup/evidence/formals-completed-rce-observer-20261111/0fc42bc741299b61/train-n-none-twopass-metrics.jsonl.gz",
+    "stored_sha256": "e2fb362c145dad91a54061bf1914e03da3191ba15592bd1c9921e395c2868220",
+    "raw_sha256": "413778cbe585c9b4ee2591d0d33a2545e64af2c7bed7d9d9502cfe6e4b225797",
+    "bytes": 13263125,
+    "backup": "/tmp/small-vlm-hf-delivery-20261108/git-public-log-copies-azure-20261111/train-n-none-twopass-metrics.jsonl.gz",
+    "pointer": "experiments/2026-11-07-thesis-controls/setup/evidence/formals-completed-rce-observer-20261111/0fc42bc741299b61/train-n-none-twopass-metrics.azure.json",
+    "member": "formal/n-none-twopass/train-n-none-twopass-metrics.jsonl",
+    "manifest": "experiments/2026-11-07-thesis-controls/setup/evidence/azure-formal-archives-and-pnone-final-20261111/formal-n-none-twopass-a01/MANIFEST.json",
+    "receipt": "experiments/2026-11-07-thesis-controls/setup/evidence/azure-formal-archives-and-pnone-final-20261111/formal-n-none-twopass-a01/return-validation.json"
+  }
+]

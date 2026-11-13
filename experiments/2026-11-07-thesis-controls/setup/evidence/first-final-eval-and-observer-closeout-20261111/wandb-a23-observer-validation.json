@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "at": "2026-11-11T06:02:21.839213+00:00",
+  "selection_tests": 10,
+  "observer_accept_reject_checks": 7,
+  "terminal_native_queries": 0,
+  "private_logs_read": false,
+  "credentials_read": false,
+  "scheduler_calls": 0,
+  "source_sha256": "5d6f9c0f921eaad0b475dd738b2044f6c07f44faa65b1b9ad099dd8856962363",
+  "selection_sha256": "08fbe1e38b0732158c63a0f8c0c7c9b594c081106427e35bd67980cfe2f11d18",
+  "test_output_sha256": "cf8d3a2572a7898fcf32a4c2dd1445509b3d59e66061853243c4627f80695068"
+}

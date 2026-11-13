@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "at": "2026-11-13T04:25:43.818899+00:00",
+  "experiment": "2026-11-07-thesis-controls",
+  "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "source_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "remaining-eval-n-twopass-rsep-milestone-2500-a20",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+    "native_jobs": [
+      "87587a0689d19f22"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-13T04:25:29.165637+00:00"
+  },
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-twopass-rsep-milestone-2500-a20/6a22550023cd837aec941ab57d759ba6680886f207b59d0bad47582f089bc5ce",
+  "manifest_sha256": "6a22550023cd837aec941ab57d759ba6680886f207b59d0bad47582f089bc5ce",
+  "objects": [
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-twopass-rsep-milestone-2500-a20/6a22550023cd837aec941ab57d759ba6680886f207b59d0bad47582f089bc5ce/evidence.tar.gz",
+      "bytes": 163704,
+      "sha256": "306ad4412e98e139884acdb96e6fdf87706362fdd672ee4be23dc94fdc5dede5",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-twopass-rsep-milestone-2500-a20/6a22550023cd837aec941ab57d759ba6680886f207b59d0bad47582f089bc5ce/evidence.tar.gz",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF413E2DB24E50\"",
+      "version_id": null
+    },
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-twopass-rsep-milestone-2500-a20/6a22550023cd837aec941ab57d759ba6680886f207b59d0bad47582f089bc5ce/MANIFEST.json",
+      "bytes": 3782,
+      "sha256": "6a22550023cd837aec941ab57d759ba6680886f207b59d0bad47582f089bc5ce",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-twopass-rsep-milestone-2500-a20/6a22550023cd837aec941ab57d759ba6680886f207b59d0bad47582f089bc5ce/MANIFEST.json",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF413E2E7FE653\"",
+      "version_id": null
+    }
+  ],
+  "archive_reopen": {
+    "files": 9,
+    "bytes": 765151,
+    "per_member_sha256_verified": true
+  },
+  "checkpoint_payloads_reuploaded": false,
+  "hf_uploaded": false,
+  "scientific_acceptance": "pending prescribed paired comparison and owner review",
+  "all_experiment_closeout_complete": false
+}

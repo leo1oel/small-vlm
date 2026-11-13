@@ -219,6 +219,11 @@ Armed, the forward recomputes the class forward's plain read with the same opera
 Every second-pass call site passes the pass's image rows; text-only calls pass none, and cached decode steps read the prompt's image keys from a per-layer boolean record kept from the prefill, which `generate` clears.
 Pinned by `tests/test_twopass_reader.py`.
 
+`self_distill.second_pass_separate_sources` (SMA-66, requires the reader) makes it R-SEP proper: the plain read of text queries also drops the image keys, so second-pass text reads text keys in one softmax and image keys only through the separate softmax and W_O; image rows and text before the first image key keep the plain read.
+A fresh reader then leaves the second pass's text rows independent of the image, but the loss is not: on the image-first caption template the last image row predicts the first caption token, and it still reads the image rows as in P.
+It is structural and serialized (`self_distill_second_pass_separate_sources`), checked against the run config on load like the other teacher options.
+Pinned by `tests/test_thesis_controls.py`.
+
 Two more options split the second pass at a layer n, behavior only, saved in `config.json` so scoring and generation run what training ran (the P early-read arms, `experiments/2026-11-10-p-early-read-arms`).
 `self_distill.second_pass_text_image_cut_layers: n` (Arm A) gives layers 1..n an attention pre-hook, installed by `second_pass_early_read` inside `plain_reader_pass`, that removes every text-query edge to an image key except each sample's first image row, the attention sink; it edits the mask the call carries, or builds the causal one where SDPA would run causal.
 The prefill keeps the cut keys on the model (`_self_distill_cut_record`), cached decode steps cut the same prompt keys, and `generate` clears the record.

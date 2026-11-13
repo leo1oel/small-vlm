@@ -1192,6 +1192,11 @@ class SourceRoutedAttentionConfig:
     # Replace mixed+image compensation with text-only + image-only messages.
     # Reuses Q/K/V and the conditional O, but executes two ordinary-width SDPAs.
     conditional_separate_sources: bool = False
+    # With separate sources: keep the native joint softmax mass instead (R-SEP's
+    # joint-mass control). One softmax over every key, its text part through the
+    # native O and its image part through the zero-initialized reader O, so it
+    # differs from separate sources only in how each source's message is weighted.
+    conditional_joint_mass: bool = False
     # Read image states through existing text K/V; preserve visual construction.
     conditional_text_kv_image_read: bool = False
     # Later readers use post-block states from this 1-based layer; 0 disables.
@@ -1372,6 +1377,10 @@ class SelfDistillConfig:
     R-SEP's separate image softmax over the same Q, K and V, written through a
     per-layer W_O that starts at zero, so a fresh reader leaves the two-pass path
     exactly as it was; the single pass never runs it. Both default off.
+    ``second_pass_separate_sources`` (requires the reader) makes it R-SEP proper:
+    the text queries' plain read in the second pass drops the image keys, so text
+    reads text and image in two separate softmaxes and a fresh reader starts the
+    second pass's text blind to the image. Default off.
 
     Two more split why the two-pass path reads the image well (the P early-read
     arms), acting on the second pass only, in training and at inference alike, with
@@ -1392,6 +1401,7 @@ class SelfDistillConfig:
     teacher_connector: bool = False
     single_pass_ce: bool = True
     second_pass_image_reader: bool = False
+    second_pass_separate_sources: bool = False
     second_pass_text_image_cut_layers: int = 0
     second_pass_image_insert_layer: int = 0
 

@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "at": "2026-11-13T06:07:50.255253+00:00",
+  "experiment": "2026-11-07-thesis-controls",
+  "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "source_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "remaining-eval-n-reader-joint-milestone-1000-a20",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+    "native_jobs": [
+      "d5429b35c18ceb73"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-13T06:07:19.225982+00:00"
+  },
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-reader-joint-milestone-1000-a20/1a90bcc0e555585e83775a31dd1dcad40fff450ed02e3be0ece3a2501affbead",
+  "manifest_sha256": "1a90bcc0e555585e83775a31dd1dcad40fff450ed02e3be0ece3a2501affbead",
+  "objects": [
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-reader-joint-milestone-1000-a20/1a90bcc0e555585e83775a31dd1dcad40fff450ed02e3be0ece3a2501affbead/evidence.tar.gz",
+      "bytes": 179514,
+      "sha256": "7ad8a91174c90e518e78e816b83762268f72dcd204fca0c65c9bc860c3e77a38",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-reader-joint-milestone-1000-a20/1a90bcc0e555585e83775a31dd1dcad40fff450ed02e3be0ece3a2501affbead/evidence.tar.gz",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF414C71AC47F1\"",
+      "version_id": null
+    },
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-reader-joint-milestone-1000-a20/1a90bcc0e555585e83775a31dd1dcad40fff450ed02e3be0ece3a2501affbead/MANIFEST.json",
+      "bytes": 4458,
+      "sha256": "1a90bcc0e555585e83775a31dd1dcad40fff450ed02e3be0ece3a2501affbead",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-reader-joint-milestone-1000-a20/1a90bcc0e555585e83775a31dd1dcad40fff450ed02e3be0ece3a2501affbead/MANIFEST.json",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF414C72184C16\"",
+      "version_id": null
+    }
+  ],
+  "archive_reopen": {
+    "files": 11,
+    "bytes": 833910,
+    "per_member_sha256_verified": true
+  },
+  "checkpoint_payloads_reuploaded": false,
+  "hf_uploaded": false,
+  "scientific_acceptance": "pending prescribed paired comparison and owner review",
+  "all_experiment_closeout_complete": false
+}

@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "repo": "funnyhappy2/small-vlm-results",
+  "private": true,
+  "revision": "b336e5e49197092a09d84e65d17c8ab68e7dd944",
+  "files": [
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261111-a08/SMA66-PSEP-RJOINT-formal/MANIFEST.json",
+      "bytes": 6463,
+      "sha256": "4b37bcdcd748908933c194eeca604e6586316d44d3c4ec96a4726ea1cb6e59a5",
+      "revision": "b336e5e49197092a09d84e65d17c8ab68e7dd944",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261111-a08/SMA66-PSEP-RJOINT-formal/evidence.tar.gz",
+      "bytes": 5517342,
+      "sha256": "309ce0173e5d455a998d9ba08f3e1132d3abc0ba8d6a3e47db31fd763ce33f29",
+      "revision": "b336e5e49197092a09d84e65d17c8ab68e7dd944",
+      "full_remote_readback": true
+    }
+  ],
+  "full_fixed_revision_byte_sha_readback": true,
+  "source_large_bytes_read": 0,
+  "quota_at_commit": {
+    "private_limit_bytes": 1000000000000,
+    "used_bytes": 948753178015
+  },
+  "at": "2026-11-11T05:40:36.113032+00:00",
+  "scope": {
+    "experiment": "SMA66",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "included": "P+SEP and R-JOINT completed formal public metrics and passed terminal gates.",
+    "prior_delivery": "3ce8d38c084d6c4c3de9c3f9c3be79518d536860",
+    "excluded": "No model weights, optimizer, private logs, credentials or FreeMorph repository. Prescribed remaining evaluations continue; scientific acceptance of the new controls is pending.",
+    "source_large_bytes_read": 0,
+    "new_gpu_jobs": 0,
+    "oversize_preparation_preserved": "a07 exceeded the local 8 MiB metadata bound before any secret read, Hub write, deployment or job. These two fresh subsets preserve every original archive member without re-running inference or judging."
+  },
+  "archive_member_files": 17,
+  "archive_reopen_full_bytes_sha256_verified": true,
+  "new_gpu_jobs": 0,
+  "prior_snapshot_preserved": {
+    "revision": "3ce8d38c084d6c4c3de9c3f9c3be79518d536860",
+    "repo_files": 34,
+    "all_file_identities_unchanged": true
+  },
+  "delivery": {
+    "sdk": "huggingface-hub==1.30.0",
+    "upload_file_threads": 1,
+    "new_objects": 2,
+    "model_objects_reuploaded": 0,
+    "science_runs": 0
+  }
+}

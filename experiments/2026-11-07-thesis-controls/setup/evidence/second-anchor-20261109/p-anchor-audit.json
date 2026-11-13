@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "arm": "n-twopass",
+  "job_id": "2ecf91352bf318e4",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "steps": 4,
+  "world": 4,
+  "seed": 42,
+  "full_horizon": 22667,
+  "full_public_metrics_finite": true,
+  "original_anchor": {
+    "actual": 12.35725212097168,
+    "reference": 12.357720375061035,
+    "relative_error": 3.789162362829043e-05,
+    "tolerance": 0.0001
+  },
+  "peak_memory_gib": 39.45206832885742,
+  "original_precision": true,
+  "formal_allowed": false,
+  "new_arm_smokes_and_judges_complete": false
+}

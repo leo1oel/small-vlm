@@ -1,0 +1,308 @@
+{
+  "README.md": {
+    "bytes": 981,
+    "sha256": "8c62ffd3d817f3559f0f728515081a198f2e2271c80e2c0983e16ab697f09bb6",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/README.md",
+    "stored_name": "README.md",
+    "stored_bytes": 981,
+    "stored_sha256": "8c62ffd3d817f3559f0f728515081a198f2e2271c80e2c0983e16ab697f09bb6",
+    "compression": null
+  },
+  "cache_stage.py": {
+    "bytes": 722,
+    "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/cache_stage.py",
+    "stored_name": "cache_stage.py",
+    "stored_bytes": 722,
+    "stored_sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "compression": null
+  },
+  "checkpoint_stage.py": {
+    "bytes": 4478,
+    "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/checkpoint_stage.py",
+    "stored_name": "checkpoint_stage.py",
+    "stored_bytes": 4478,
+    "stored_sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "compression": null
+  },
+  "configs/return-n-none-twopass-a10.json": {
+    "bytes": 8173,
+    "sha256": "dac82ffb60183bcefea8a55ec63b3839db6d77072f47038bd08c1bf3ff99b3bb",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/configs/return-n-none-twopass-a10.json",
+    "stored_name": "return-n-none-twopass-a10.json",
+    "stored_bytes": 8173,
+    "stored_sha256": "dac82ffb60183bcefea8a55ec63b3839db6d77072f47038bd08c1bf3ff99b3bb",
+    "compression": null
+  },
+  "configs/return-n-reader-joint-a10.json": {
+    "bytes": 8173,
+    "sha256": "c08b19521d2aa5f1f26dd60778455296d2fb7a0b654f3a62925dd25eb00543d3",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/configs/return-n-reader-joint-a10.json",
+    "stored_name": "return-n-reader-joint-a10.json",
+    "stored_bytes": 8173,
+    "stored_sha256": "c08b19521d2aa5f1f26dd60778455296d2fb7a0b654f3a62925dd25eb00543d3",
+    "compression": null
+  },
+  "configs/return-n-twopass-rsep-a10.json": {
+    "bytes": 8173,
+    "sha256": "fefa80c098b455eda973c290ff1fcb8a3b38a85939bfdfce19ccfe425f6c609b",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/configs/return-n-twopass-rsep-a10.json",
+    "stored_name": "return-n-twopass-rsep-a10.json",
+    "stored_bytes": 8173,
+    "stored_sha256": "fefa80c098b455eda973c290ff1fcb8a3b38a85939bfdfce19ccfe425f6c609b",
+    "compression": null
+  },
+  "contract.py": {
+    "bytes": 3145,
+    "sha256": "2512dc27d5716e98124e4f04d78d875283777f2c105502c8c48af2e851875977",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/contract.py",
+    "stored_name": "contract.py",
+    "stored_bytes": 3145,
+    "stored_sha256": "2512dc27d5716e98124e4f04d78d875283777f2c105502c8c48af2e851875977",
+    "compression": null
+  },
+  "input_cache.py": {
+    "bytes": 6201,
+    "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/input_cache.py",
+    "stored_name": "input_cache.py",
+    "stored_bytes": 6201,
+    "stored_sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "compression": null
+  },
+  "inputs/n-none-twopass-1000.json": {
+    "bytes": 2466,
+    "sha256": "d471f7dabb4068c3f35a090467a1deeb401e9c2ce4212cfababea2455917117f",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-none-twopass-1000.json",
+    "stored_name": "n-none-twopass-1000.json",
+    "stored_bytes": 2466,
+    "stored_sha256": "d471f7dabb4068c3f35a090467a1deeb401e9c2ce4212cfababea2455917117f",
+    "compression": null
+  },
+  "inputs/n-none-twopass-10000.json": {
+    "bytes": 2469,
+    "sha256": "c3a5edfcc757eb1a7ceee190335288beb2f2c23b3a4fa93173375e6de39cf95a",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-none-twopass-10000.json",
+    "stored_name": "n-none-twopass-10000.json",
+    "stored_bytes": 2469,
+    "stored_sha256": "c3a5edfcc757eb1a7ceee190335288beb2f2c23b3a4fa93173375e6de39cf95a",
+    "compression": null
+  },
+  "inputs/n-none-twopass-22667.json": {
+    "bytes": 2471,
+    "sha256": "e21d052b785a221c06a76306a22bd140a07a7cd75761e330d43e66c0bd501dfc",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-none-twopass-22667.json",
+    "stored_name": "n-none-twopass-22667.json",
+    "stored_bytes": 2471,
+    "stored_sha256": "e21d052b785a221c06a76306a22bd140a07a7cd75761e330d43e66c0bd501dfc",
+    "compression": null
+  },
+  "inputs/n-none-twopass-2500.json": {
+    "bytes": 2468,
+    "sha256": "98e662dd73d7b780c2ec4ddc82d4a51bf210befe89781e3ba0bcbb6c0c0c5988",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-none-twopass-2500.json",
+    "stored_name": "n-none-twopass-2500.json",
+    "stored_bytes": 2468,
+    "stored_sha256": "98e662dd73d7b780c2ec4ddc82d4a51bf210befe89781e3ba0bcbb6c0c0c5988",
+    "compression": null
+  },
+  "inputs/n-none-twopass-5000.json": {
+    "bytes": 2468,
+    "sha256": "c3fa8eeaaa69d0b6ab1a8c575299994a893f1630f765221e8b69fa6c8961dcf4",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-none-twopass-5000.json",
+    "stored_name": "n-none-twopass-5000.json",
+    "stored_bytes": 2468,
+    "stored_sha256": "c3fa8eeaaa69d0b6ab1a8c575299994a893f1630f765221e8b69fa6c8961dcf4",
+    "compression": null
+  },
+  "inputs/n-reader-joint-1000.json": {
+    "bytes": 2466,
+    "sha256": "e52c1e910019088023d7ff489856916c03d5cda2cbb176dc43110378045e666d",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-reader-joint-1000.json",
+    "stored_name": "n-reader-joint-1000.json",
+    "stored_bytes": 2466,
+    "stored_sha256": "e52c1e910019088023d7ff489856916c03d5cda2cbb176dc43110378045e666d",
+    "compression": null
+  },
+  "inputs/n-reader-joint-10000.json": {
+    "bytes": 2469,
+    "sha256": "98ac48e9fc6338ebc8ca38bf1ef5e46298176f6b7421cb7b20f17c22c8186742",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-reader-joint-10000.json",
+    "stored_name": "n-reader-joint-10000.json",
+    "stored_bytes": 2469,
+    "stored_sha256": "98ac48e9fc6338ebc8ca38bf1ef5e46298176f6b7421cb7b20f17c22c8186742",
+    "compression": null
+  },
+  "inputs/n-reader-joint-22667.json": {
+    "bytes": 2471,
+    "sha256": "26f3ed1f1d3329bbb5eb136d5d71c100d321a0c686bc5217b4d1326fe10ea144",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-reader-joint-22667.json",
+    "stored_name": "n-reader-joint-22667.json",
+    "stored_bytes": 2471,
+    "stored_sha256": "26f3ed1f1d3329bbb5eb136d5d71c100d321a0c686bc5217b4d1326fe10ea144",
+    "compression": null
+  },
+  "inputs/n-reader-joint-2500.json": {
+    "bytes": 2468,
+    "sha256": "a6441fa06e505f2aff83765c5478f7a836d48c3b223adb3f4e0e1b05717e4963",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-reader-joint-2500.json",
+    "stored_name": "n-reader-joint-2500.json",
+    "stored_bytes": 2468,
+    "stored_sha256": "a6441fa06e505f2aff83765c5478f7a836d48c3b223adb3f4e0e1b05717e4963",
+    "compression": null
+  },
+  "inputs/n-reader-joint-5000.json": {
+    "bytes": 2468,
+    "sha256": "65757461e5057f0ff34101616e5bebc55b82f6a13998f9c0418dc2eb07fc14a0",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-reader-joint-5000.json",
+    "stored_name": "n-reader-joint-5000.json",
+    "stored_bytes": 2468,
+    "stored_sha256": "65757461e5057f0ff34101616e5bebc55b82f6a13998f9c0418dc2eb07fc14a0",
+    "compression": null
+  },
+  "inputs/n-twopass-rsep-1000.json": {
+    "bytes": 2466,
+    "sha256": "9d5de328e40e683e0dcb6de9047ce16259fc7dc5d7875aaebea09594444b9139",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-twopass-rsep-1000.json",
+    "stored_name": "n-twopass-rsep-1000.json",
+    "stored_bytes": 2466,
+    "stored_sha256": "9d5de328e40e683e0dcb6de9047ce16259fc7dc5d7875aaebea09594444b9139",
+    "compression": null
+  },
+  "inputs/n-twopass-rsep-10000.json": {
+    "bytes": 2469,
+    "sha256": "c1ae0326b0e68e61841a2251c1ccf89643a033ab85eb5fb69b5733728b3af360",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-twopass-rsep-10000.json",
+    "stored_name": "n-twopass-rsep-10000.json",
+    "stored_bytes": 2469,
+    "stored_sha256": "c1ae0326b0e68e61841a2251c1ccf89643a033ab85eb5fb69b5733728b3af360",
+    "compression": null
+  },
+  "inputs/n-twopass-rsep-22667.json": {
+    "bytes": 2471,
+    "sha256": "4160dc61c7b878436e970cc6d2d970e0ee84fa3ad88fa2fcfda944ee46e0ad26",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-twopass-rsep-22667.json",
+    "stored_name": "n-twopass-rsep-22667.json",
+    "stored_bytes": 2471,
+    "stored_sha256": "4160dc61c7b878436e970cc6d2d970e0ee84fa3ad88fa2fcfda944ee46e0ad26",
+    "compression": null
+  },
+  "inputs/n-twopass-rsep-2500.json": {
+    "bytes": 2468,
+    "sha256": "e6ec8d0a3bc197144d0b7e861b78d3c93d8110675ccc32a2d24fc7c65c214155",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-twopass-rsep-2500.json",
+    "stored_name": "n-twopass-rsep-2500.json",
+    "stored_bytes": 2468,
+    "stored_sha256": "e6ec8d0a3bc197144d0b7e861b78d3c93d8110675ccc32a2d24fc7c65c214155",
+    "compression": null
+  },
+  "inputs/n-twopass-rsep-5000.json": {
+    "bytes": 2468,
+    "sha256": "623b292633197bd0b8e7d4177424eaadff99294f5ee73142e111830f59e2f9ea",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/inputs/n-twopass-rsep-5000.json",
+    "stored_name": "n-twopass-rsep-5000.json",
+    "stored_bytes": 2468,
+    "stored_sha256": "623b292633197bd0b8e7d4177424eaadff99294f5ee73142e111830f59e2f9ea",
+    "compression": null
+  },
+  "manifests/return-n-none-twopass-a10.yaml": {
+    "bytes": 2090,
+    "sha256": "93de4b35384929956c5a800fa18b07457edd01f860522fed0d5cc974c143b85e",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/manifests/return-n-none-twopass-a10.yaml",
+    "stored_name": "return-n-none-twopass-a10.yaml",
+    "stored_bytes": 2090,
+    "stored_sha256": "93de4b35384929956c5a800fa18b07457edd01f860522fed0d5cc974c143b85e",
+    "compression": null
+  },
+  "manifests/return-n-reader-joint-a10.yaml": {
+    "bytes": 2092,
+    "sha256": "cb80d0dd17ae6bb5d915c2cffeba3192e1231f6d0ec2c55393191b74a6fccfce",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/manifests/return-n-reader-joint-a10.yaml",
+    "stored_name": "return-n-reader-joint-a10.yaml",
+    "stored_bytes": 2092,
+    "stored_sha256": "cb80d0dd17ae6bb5d915c2cffeba3192e1231f6d0ec2c55393191b74a6fccfce",
+    "compression": null
+  },
+  "manifests/return-n-twopass-rsep-a10.yaml": {
+    "bytes": 2088,
+    "sha256": "f4deea5f533bfaad8799a1001f52d5954a9c4cfd3a760829deb3e226c6d4d0c5",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/manifests/return-n-twopass-rsep-a10.yaml",
+    "stored_name": "return-n-twopass-rsep-a10.yaml",
+    "stored_bytes": 2088,
+    "stored_sha256": "f4deea5f533bfaad8799a1001f52d5954a9c4cfd3a760829deb3e226c6d4d0c5",
+    "compression": null
+  },
+  "ranged_copy.py": {
+    "bytes": 7347,
+    "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/ranged_copy.py",
+    "stored_name": "ranged_copy.py",
+    "stored_bytes": 7347,
+    "stored_sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "compression": null
+  },
+  "runtime_stage.py": {
+    "bytes": 11377,
+    "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/runtime_stage.py",
+    "stored_name": "runtime_stage.py",
+    "stored_bytes": 11377,
+    "stored_sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "compression": null
+  },
+  "submit.py": {
+    "bytes": 2118,
+    "sha256": "44ec9a4104a9e175a8744daf762d7e1577761303b1926f3dfe969b9986c8dda9",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/submit.py",
+    "stored_name": "submit.py",
+    "stored_bytes": 2118,
+    "stored_sha256": "44ec9a4104a9e175a8744daf762d7e1577761303b1926f3dfe969b9986c8dda9",
+    "compression": null
+  },
+  "test_return.py": {
+    "bytes": 3809,
+    "sha256": "499a0c893dd3a6aa1bc529f6b6d9170ca2831729ac769f0d2c49e1e70b0a3538",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/test_return.py",
+    "stored_name": "test_return.py",
+    "stored_bytes": 3809,
+    "stored_sha256": "499a0c893dd3a6aa1bc529f6b6d9170ca2831729ac769f0d2c49e1e70b0a3538",
+    "compression": null
+  },
+  "test_runtime_cap.py": {
+    "bytes": 1721,
+    "sha256": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/test_runtime_cap.py",
+    "stored_name": "test_runtime_cap.py",
+    "stored_bytes": 1721,
+    "stored_sha256": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "compression": null
+  },
+  "upload_from_cache.py": {
+    "bytes": 2564,
+    "sha256": "33f09a5f5bbf3916ea54011808d0fefd2826320dc8c6a39dd65a8addb7c765ed",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/upload_from_cache.py",
+    "stored_name": "upload_from_cache.py",
+    "stored_bytes": 2564,
+    "stored_sha256": "33f09a5f5bbf3916ea54011808d0fefd2826320dc8c6a39dd65a8addb7c765ed",
+    "compression": null
+  },
+  "validation.json": {
+    "bytes": 1428,
+    "sha256": "4afa753cf575b8e757e8b3d28009fbc0d13474647a7eef2ad5d60c8de2d0f563",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/validation.json",
+    "stored_name": "validation.json",
+    "stored_bytes": 1428,
+    "stored_sha256": "4afa753cf575b8e757e8b3d28009fbc0d13474647a7eef2ad5d60c8de2d0f563",
+    "compression": null
+  },
+  "worker.py": {
+    "bytes": 4616,
+    "sha256": "bd877c87960d1c91ed745908a9932e334a8837a328aa49d05e6c99821a4c1f4a",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/checkpoint-return-a10/worker.py",
+    "stored_name": "worker.py",
+    "stored_bytes": 4616,
+    "stored_sha256": "bd877c87960d1c91ed745908a9932e334a8837a328aa49d05e6c99821a4c1f4a",
+    "compression": null
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "posteval-a20-identity.json": {
+    "bytes": 32978,
+    "sha256": "24f539c5209a83bf79f9c936e3088061454c390452089f28d2afddb526bbc384"
+  },
+  "deployment-posteval-a20.json": {
+    "bytes": 4127,
+    "sha256": "dc950300711666ea0945624fdf018bcc69d32ec28d97d910d79b396dd1973651",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-posteval-a20.json",
+    "stored_name": "deployment-posteval-a20.json",
+    "stored_bytes": 4127,
+    "stored_sha256": "dc950300711666ea0945624fdf018bcc69d32ec28d97d910d79b396dd1973651",
+    "compression": null
+  },
+  "compare-a22-identity.json": {
+    "bytes": 7033,
+    "sha256": "82a7417823a1ec476a5fe621163716fc86aada55248befaed647bcabcd0752c1"
+  },
+  "deployment-compare-a22.json": {
+    "bytes": 3045,
+    "sha256": "d036a6d83bda6133f39f6ddfcbcda18f1ed18d89598ae53cdf28f7f56ddcc8ea",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-compare-a22.json",
+    "stored_name": "deployment-compare-a22.json",
+    "stored_bytes": 3045,
+    "stored_sha256": "d036a6d83bda6133f39f6ddfcbcda18f1ed18d89598ae53cdf28f7f56ddcc8ea",
+    "compression": null
+  },
+  "posteval-a20-n-twopass-rsep-configs.json": {
+    "bytes": 3195,
+    "sha256": "bca080a47d3c377795adc2634297f5a1b87eec5e75d9ba027486d47a52b1e930",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/posteval-a20-n-twopass-rsep-configs.json",
+    "stored_name": "posteval-a20-n-twopass-rsep-configs.json",
+    "stored_bytes": 3195,
+    "stored_sha256": "bca080a47d3c377795adc2634297f5a1b87eec5e75d9ba027486d47a52b1e930",
+    "compression": null
+  },
+  "posteval-a20-n-reader-joint-configs.json": {
+    "bytes": 2803,
+    "sha256": "c929627f0347f02fa54038bde1459fdbd29f6571ad61e3ece7c54fdc72945035",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/posteval-a20-n-reader-joint-configs.json",
+    "stored_name": "posteval-a20-n-reader-joint-configs.json",
+    "stored_bytes": 2803,
+    "stored_sha256": "c929627f0347f02fa54038bde1459fdbd29f6571ad61e3ece7c54fdc72945035",
+    "compression": null
+  },
+  "posteval-a20-n-none-twopass-configs.json": {
+    "bytes": 3195,
+    "sha256": "527b027c5b7c7b4176f7d8ca61e2406362ac2b1d3df0d580ee3d4cbaa9cb314b",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/posteval-a20-n-none-twopass-configs.json",
+    "stored_name": "posteval-a20-n-none-twopass-configs.json",
+    "stored_bytes": 3195,
+    "stored_sha256": "527b027c5b7c7b4176f7d8ca61e2406362ac2b1d3df0d580ee3d4cbaa9cb314b",
+    "compression": null
+  },
+  "future-entrypoints-a20-a22-identity.json": {
+    "bytes": 2974,
+    "sha256": "6786ee026503c1e5cceeb04df19322f528146bcdf63a2dbe48017fe65ed3422d"
+  }
+}

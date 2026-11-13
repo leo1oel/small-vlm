@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "repo": "funnyhappy2/small-vlm-results",
+  "private": true,
+  "revision": "76c6c8cbdeaf3cb9c3f48eeeed304ebd9665889f",
+  "files": [
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261110-a04/SMA66-complete-smoke-release/MANIFEST.json",
+      "bytes": 11541,
+      "sha256": "726e101a813fbad70c66b75a4b0888232bfc099c3ea5749b37b9e20621e481bc",
+      "revision": "76c6c8cbdeaf3cb9c3f48eeeed304ebd9665889f",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261110-a04/SMA66-complete-smoke-release/evidence.tar.gz",
+      "bytes": 42945,
+      "sha256": "1f51c2581e40d0d67ffbaa85c463a949ec51161e3efec51e3c496e703f9ff942",
+      "revision": "76c6c8cbdeaf3cb9c3f48eeeed304ebd9665889f",
+      "full_remote_readback": true
+    }
+  ],
+  "full_fixed_revision_byte_sha_readback": true,
+  "source_large_bytes_read": 0,
+  "quota_at_commit": {
+    "private_limit_bytes": 1000000000000,
+    "used_bytes": 841052502943
+  },
+  "at": "2026-11-10T07:07:37.018761+00:00",
+  "scope": {
+    "experiment": "SMA66",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "included": "Remaining P-none smoke evaluation, R-joint and P-none one-pass smoke judges, and the complete smoke release gate.",
+    "prior_delivery": "16c0b5f6bab6c4b6bde91c74b2eda9b2a76ae4e7",
+    "excluded": "No model payloads, optimizer, private logs, credentials or FreeMorph repository. No scientific acceptance or formal training completion claimed.",
+    "source_large_bytes_read": 0,
+    "new_gpu_jobs": 0
+  },
+  "archive_member_files": 34,
+  "archive_reopen_full_bytes_sha256_verified": true,
+  "new_gpu_jobs": 0,
+  "prior_snapshot_preserved": {
+    "revision": "16c0b5f6bab6c4b6bde91c74b2eda9b2a76ae4e7",
+    "repo_files": 28,
+    "all_file_identities_unchanged": true
+  },
+  "delivery": {
+    "sdk": "huggingface-hub==1.30.0",
+    "upload_file_threads": 1,
+    "new_objects": 2,
+    "model_objects_reuploaded": 0,
+    "science_runs": 0
+  }
+}

@@ -226,3 +226,81 @@ def test_refusals(tmp_path):
         install_from_args(model, "e", None)
     with pytest.raises(ValueError, match="self-distilled"):
         ExtraPasses(self_distilled(self_distill=False), "e")
+
+
+def pass_one_at_depth(model, batch, depth):
+    """Pass 1's rows at ``depth`` (layer output, 0 = stem) through the final norm."""
+    if depth == 0:
+        return model.model.norm(batch.inputs_embeds)
+    kept = []
+
+    def keep(_module, _args, output):
+        kept.append(output[0] if isinstance(output, tuple) else output)
+
+    handle = model.model.layers[depth - 1].register_forward_hook(keep)
+    try:
+        pass_one(model, batch)
+    finally:
+        handle.remove()
+    (output,) = kept
+    return model.model.norm(output)
+
+
+@pytest.mark.parametrize("name", ARMS)
+def test_depth_schedules_read_pass_one_rows_at_that_depth(name):
+    model, data = arm(name), inputs()
+    batch = batch_for(model, data)
+    committed = hidden(model, data)
+    depth = len(model.model.layers)
+    torch.testing.assert_close(hidden(model, data, f"d{depth}"), committed, atol=0, rtol=0)
+    for k in range(depth):
+        got = hidden(model, data, f"d{k}")
+        expected = reading(model, batch, pass_one_at_depth(model, batch, k))
+        torch.testing.assert_close(got, expected)
+        assert not torch.allclose(got, committed, atol=1e-4)
+    torch.testing.assert_close(hidden(model, data), committed, atol=0, rtol=0)
+    assert getattr(model, "_second_pass_intervention", None) is None
+
+
+def test_depth_schedule_runs_on_the_model_forward_route_with_maps(tmp_path):
+    model, data = arm("own_teacher"), inputs()
+    batch = batch_for(model, data)
+    rows = batch.image_block_ids.ge(0)
+    width = int(model.config.hidden_size)
+    ridge = 0.5 * torch.cat([torch.eye(width), torch.zeros(1, width)])
+    ridge += 0.05 * torch.randn(width + 1, width)
+    torch.save({"schedule": "d1", "ridge": ridge}, tmp_path / "d1.pt")
+    probe = install_from_args(model, "d1-ridge", tmp_path / "d1.pt")
+    try:
+        assert probe.describe() == {
+            "schedule": "d1",
+            "passes": 2,
+            "map": "ridge",
+            "pass1_depth": 1,
+        }
+        with torch.no_grad():
+            got = model(**data).logits
+    finally:
+        probe.remove()
+    source = pass_one_at_depth(model, batch, 1)
+    mapped = pass_one(model, batch).masked_scatter(
+        rows.unsqueeze(-1), source[rows] @ ridge[:-1] + ridge[-1]
+    )
+    expected = model.lm_head(reading(model, batch, mapped))
+    torch.testing.assert_close(got, expected, atol=1e-5, rtol=1e-4)
+    seen = []
+    hidden(model, data, "d1", recorder=lambda s, t: seen.append((s, t)))
+    ((source_rows, target_rows),) = seen
+    torch.testing.assert_close(source_rows, source[rows].float())
+    torch.testing.assert_close(target_rows, pass_one(model, batch)[rows].float())
+
+
+def test_depth_refusals():
+    model = arm("own_teacher")
+    depth = len(model.model.layers)
+    assert parse_condition("d14-ridge") == ("d14", "ridge")
+    for bad in ("d", "d-1", "d01", "d1e", "de"):
+        with pytest.raises(ValueError):
+            parse_condition(bad)
+    with pytest.raises(ValueError, match="exceeds"):
+        ExtraPasses(model, f"d{depth + 1}")

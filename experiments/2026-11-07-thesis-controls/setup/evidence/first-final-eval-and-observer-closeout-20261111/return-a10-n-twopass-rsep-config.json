@@ -1,0 +1,41 @@
+{
+  "status": "fresh-validated-not-submitted",
+  "arm": "n-twopass-rsep",
+  "files": [
+    {
+      "name": "inputs/n-twopass-rsep-1000.json",
+      "bytes": 2466,
+      "sha256": "9d5de328e40e683e0dcb6de9047ce16259fc7dc5d7875aaebea09594444b9139"
+    },
+    {
+      "name": "inputs/n-twopass-rsep-2500.json",
+      "bytes": 2468,
+      "sha256": "e6ec8d0a3bc197144d0b7e861b78d3c93d8110675ccc32a2d24fc7c65c214155"
+    },
+    {
+      "name": "inputs/n-twopass-rsep-5000.json",
+      "bytes": 2468,
+      "sha256": "623b292633197bd0b8e7d4177424eaadff99294f5ee73142e111830f59e2f9ea"
+    },
+    {
+      "name": "inputs/n-twopass-rsep-10000.json",
+      "bytes": 2469,
+      "sha256": "c1ae0326b0e68e61841a2251c1ccf89643a033ab85eb5fb69b5733728b3af360"
+    },
+    {
+      "name": "inputs/n-twopass-rsep-22667.json",
+      "bytes": 2471,
+      "sha256": "4160dc61c7b878436e970cc6d2d970e0ee84fa3ad88fa2fcfda944ee46e0ad26"
+    },
+    {
+      "name": "configs/return-n-twopass-rsep-a10.json",
+      "bytes": 8173,
+      "sha256": "fefa80c098b455eda973c290ff1fcb8a3b38a85939bfdfce19ccfe425f6c609b"
+    },
+    {
+      "name": "manifests/return-n-twopass-rsep-a10.yaml",
+      "bytes": 2088,
+      "sha256": "f4deea5f533bfaad8799a1001f52d5954a9c4cfd3a760829deb3e226c6d4d0c5"
+    }
+  ]
+}

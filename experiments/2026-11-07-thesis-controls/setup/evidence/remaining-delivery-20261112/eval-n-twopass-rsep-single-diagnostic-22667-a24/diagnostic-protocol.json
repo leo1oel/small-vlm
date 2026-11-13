@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "manifest_sha256": "d3acf996ed2605af17bb7eedef5ef2c61d4fee320694c7a0b36cdbdde6344b67",
+  "manifest_bytes": 763336,
+  "caption_train_exclusion_proven": false,
+  "overlap_status": "UNPROVEN",
+  "images": 1000,
+  "allow_unverified_overlap": true,
+  "protocol": "approved Tier-A COCO validation",
+  "scientific_acceptance": false
+}

@@ -1,0 +1,82 @@
+{
+  "posteval-a20-identity.json": {
+    "bytes": 32978,
+    "sha256": "24f539c5209a83bf79f9c936e3088061454c390452089f28d2afddb526bbc384"
+  },
+  "eval-n-reader-joint-final-22667-a20-submission.json": {
+    "bytes": 769,
+    "sha256": "2c371ae5f9ace1e4ea0231748d74d703840eb8c2ab34176a690a360353988fa4",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/posteval-a20/eval-n-reader-joint-final-22667-a20/submission.json",
+    "stored_name": "eval-n-reader-joint-final-22667-a20-submission.json",
+    "stored_bytes": 769,
+    "stored_sha256": "2c371ae5f9ace1e4ea0231748d74d703840eb8c2ab34176a690a360353988fa4",
+    "compression": null
+  },
+  "eval-n-reader-joint-final-22667-a20-nas-budget-release.json": {
+    "bytes": 25397,
+    "sha256": "0e899be4e989ff408055ad0fc92fd7ceb9f5b027da8561325408f28f753510ac",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/posteval-a20/eval-n-reader-joint-final-22667-a20/nas-budget-release.json",
+    "stored_name": "eval-n-reader-joint-final-22667-a20-nas-budget-release.json",
+    "stored_bytes": 25397,
+    "stored_sha256": "0e899be4e989ff408055ad0fc92fd7ceb9f5b027da8561325408f28f753510ac",
+    "compression": null
+  },
+  "posteval-a20-deployment.json": {
+    "bytes": 4127,
+    "sha256": "dc950300711666ea0945624fdf018bcc69d32ec28d97d910d79b396dd1973651",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-posteval-a20.json",
+    "stored_name": "posteval-a20-deployment.json",
+    "stored_bytes": 4127,
+    "stored_sha256": "dc950300711666ea0945624fdf018bcc69d32ec28d97d910d79b396dd1973651",
+    "compression": null
+  },
+  "result-files.json": {
+    "bytes": 18601,
+    "sha256": "ea4146b5d3833c5cda87cce0a48b8bf715e533d9836e2803b1ddd1c3ba079ad4",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/status-records/rjoint-final-and-nnone-results-20261111/result-files.json",
+    "stored_name": "result-files.json",
+    "stored_bytes": 18601,
+    "stored_sha256": "ea4146b5d3833c5cda87cce0a48b8bf715e533d9836e2803b1ddd1c3ba079ad4",
+    "compression": null
+  },
+  "completed-collection.json": {
+    "bytes": 24506,
+    "sha256": "f2a913f7d44d2eaf078bc6653bc7c7a0ab9708aa8eca970118e883c110ac7bf9",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/collection.json",
+    "stored_name": "completed-collection.json",
+    "stored_bytes": 24506,
+    "stored_sha256": "f2a913f7d44d2eaf078bc6653bc7c7a0ab9708aa8eca970118e883c110ac7bf9",
+    "compression": null
+  },
+  "completed-completion.json": {
+    "bytes": 311,
+    "sha256": "9178256dcd6cb92b02b3094e8a0f4af43cb915278cbbe7fa3f480cfe3f0b40a9",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/completion.json",
+    "stored_name": "completed-completion.json",
+    "stored_bytes": 311,
+    "stored_sha256": "9178256dcd6cb92b02b3094e8a0f4af43cb915278cbbe7fa3f480cfe3f0b40a9",
+    "compression": null
+  },
+  "completed-evaluation-validation.json": {
+    "bytes": 11312,
+    "sha256": "e31da518982315d0aabf72add453a02a510345cb99458c9d888730e2e4f93933",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/evaluation-validation.json",
+    "stored_name": "completed-evaluation-validation.json",
+    "stored_bytes": 11312,
+    "stored_sha256": "e31da518982315d0aabf72add453a02a510345cb99458c9d888730e2e4f93933",
+    "compression": null
+  },
+  "completed-processor-validation.json": {
+    "bytes": 276,
+    "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/processor-validation.json",
+    "stored_name": "completed-processor-validation.json",
+    "stored_bytes": 276,
+    "stored_sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "compression": null
+  },
+  "documentation-storage.json": {
+    "bytes": 1273,
+    "sha256": "132dab2241519c41d265ab289468d22f3c3116ec2dc2450afadfa19dd0296f87"
+  }
+}

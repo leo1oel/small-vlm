@@ -1,0 +1,22 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-10T06:31:03.130183+00:00",
+    "job_id": "8335a77bc11fbe80",
+    "cli_exit_code": 0,
+    "config_sha256": "5d58a313222e63240b73e1aeaf5f48509643b2e3c5a397225f11609261c03203",
+    "manifest_sha256": "7bbff87e901dbb66aedc7f15ee346301111981e4e9c57da054a6a33d63842e4e",
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "kind": "smoke-judge",
+    "arm": "n-reader-joint",
+    "gpus": 0,
+    "cpus": 4
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304406560"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a04-smoke-judge/jobs/judge-n-reader-joint-a04",
+  "completion": null
+}

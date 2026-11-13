@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "at": "2026-11-08T17:18:58.819499+00:00",
+  "tests": 12,
+  "modules": [
+    "test_eval_gate"
+  ],
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "native_jobs": 0,
+  "credential_reads": 0,
+  "large_source_reads": 0,
+  "files": {
+    "worker.py": "24f1ba08143d62a90317b86ac95e406b481014f017526ce1a108dbeea0b13d93",
+    "submit.py": "022affec1c9a5283c437d16daf805622c223daea3cb513a5de0ba49b9dbfb12c",
+    "public_python_observer.py": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786",
+    "observe_python.sh": "93d1d89ba344477de6672e2c8320884bc942d040bb4efd0f94695e8035062b9e",
+    "contract_eval.py": "4fcd28c5a92000ca9a766250b61dd0e3fcafcda924ff5947d3820b8ffe9447b0",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "eval_gate.py": "38266dc8b78024372fe58f306cb3a5024bad771af8be893cd7f089111d3ff1b5",
+    "README.md": "3ed5e5f3362089be964795161d1f45af4e6be336da896b4fef1b3134a847a55c",
+    "scores-inputs.json": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+    "models-eval-inputs.json": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "test_eval_gate.py": "bc422c8c531b0a8acde22cd1fb98bdb8a70f987a01532c612e044a66af4bdf5c",
+    "checkpoint_stage.py": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "centroid-train-inputs.json": "3164cdf133ebace599d4134fed8c1501fa0ebfb89b6efeb1d58a82d6e1a91cbb",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "processor_contract.py": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83"
+  }
+}

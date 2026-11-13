@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "arm": "n-reader-joint",
+  "steps": [
+    1000,
+    2500,
+    5000,
+    10000,
+    22667
+  ],
+  "optimizer": false,
+  "record": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a10-return/jobs/return-n-reader-joint-a10/worker/return-record/experiments/2026-11-07-thesis-controls/results/n-reader-joint-s42/checkpoints.json",
+  "record_sha256": "4f3e837440b5fc4cfb1187de34cb67ac402886af7a1b0886f221ee276efc75a8",
+  "source_manifests": [
+    {
+      "manifest": "inputs/n-reader-joint-1000.json",
+      "manifest_sha256": "e52c1e910019088023d7ff489856916c03d5cda2cbb176dc43110378045e666d",
+      "step": 1000
+    },
+    {
+      "manifest": "inputs/n-reader-joint-2500.json",
+      "manifest_sha256": "a6441fa06e505f2aff83765c5478f7a836d48c3b223adb3f4e0e1b05717e4963",
+      "step": 2500
+    },
+    {
+      "manifest": "inputs/n-reader-joint-5000.json",
+      "manifest_sha256": "65757461e5057f0ff34101616e5bebc55b82f6a13998f9c0418dc2eb07fc14a0",
+      "step": 5000
+    },
+    {
+      "manifest": "inputs/n-reader-joint-10000.json",
+      "manifest_sha256": "98ac48e9fc6338ebc8ca38bf1ef5e46298176f6b7421cb7b20f17c22c8186742",
+      "step": 10000
+    },
+    {
+      "manifest": "inputs/n-reader-joint-22667.json",
+      "manifest_sha256": "26f3ed1f1d3329bbb5eb136d5d71c100d321a0c686bc5217b4d1326fe10ea144",
+      "step": 22667
+    }
+  ],
+  "azure_verification": "approved uploader verifies byte counts and full downloaded SHA; verified existing blobs follow its recorded SHA reuse protocol",
+  "files": 50
+}

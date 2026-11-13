@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-10T05:53:42.584844+00:00",
+  "status": "passed",
+  "phase": "completed",
+  "exit_code": 0,
+  "child_exit_code": 0,
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "arm": "n-reader-joint",
+  "kind": "smoke-evaluation",
+  "elapsed_seconds": 1672.6340951696038,
+  "scientific_acceptance": false
+}

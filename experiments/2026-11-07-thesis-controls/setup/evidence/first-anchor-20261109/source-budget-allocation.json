@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-08T18:04:25.326481+00:00",
+  "source": "coordinator 01a1b98e-bd38-7bb1-b938-1046ba302047 explicit 18:00 allocation",
+  "reason": "HF a06 complete verified local staging releases its four source streams",
+  "maximum_read_streams": 16,
+  "maximum_bulk_preparations": 2,
+  "queued_submissions_reserve_capacity": true,
+  "worker_code_configs_unchanged": true,
+  "first_anchor_requires_full_hf_staging_marker": true,
+  "submitter": "/tmp/small-vlm-sma66-20261109/a01/submit_anchor_budget16_once.py",
+  "unsubmitted_previous_submitter_preserved": true
+}

@@ -1,0 +1,67 @@
+{
+  "submission.json": {
+    "bytes": 757,
+    "sha256": "ac64066b18ee4101243fbef99679a41989133fc58180c9ad6da6f5ba026b7790",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/anchor-submissions/n-reader-sep/submission.json"
+  },
+  "nas-budget-release.json": {
+    "bytes": 10178,
+    "sha256": "c2d1d5f7b8d574cf3ea6c3a3a2f3243ddaeeaf39437cfd45fe68784faeb81edc",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/anchor-submissions/n-reader-sep/nas-budget-release.json"
+  },
+  "config.json": {
+    "bytes": 7146,
+    "sha256": "38b4538989ae7ba25926a92610ea91110015e6f2237f080a207524c111d29959",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/anchor-package-a01/configs/anchor-n-reader-sep-a01.json"
+  },
+  "manifest.yaml": {
+    "bytes": 2143,
+    "sha256": "c18b96835c6856e392624979cc657536fa43ef13e3afbb1932418fdfc7974b82",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/anchor-package-a01/manifests/anchor-n-reader-sep-a01.yaml"
+  },
+  "observation.json": {
+    "bytes": 7088,
+    "sha256": "8c03aee4aa71f599d643f1150412573c3c5c5363317da30c9bfb25e27522bf34",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261109T043601Z/summary.json"
+  },
+  "n-twopass-start.json": {
+    "bytes": 265,
+    "sha256": "15c9b5e4de4a6d480160a048a2f11fd9768e3a2e262f2ba6b7a9e61593305c99"
+  },
+  "n-twopass-phases.jsonl": {
+    "bytes": 1357,
+    "sha256": "7a422eb11a04f3bf0d6901e861b6da58ec9b3cff7f7498b4b7bfe2b2817ac926"
+  },
+  "n-twopass-completion.json": {
+    "bytes": 313,
+    "sha256": "dd379b45fb0aeea2fef8760bdf58ac5a312f24139f507978a6dcb7a340762fa1"
+  },
+  "n-twopass-shared-input-verification.json": {
+    "bytes": 720,
+    "sha256": "e90074953f65cc8e701593412e8ba7a8733df4851043e2c1137856c8f3b32a75"
+  },
+  "n-twopass-anchor-gate.json": {
+    "bytes": 1120,
+    "sha256": "d5f31c6cbedde030af225617cd5486d80a7e295c9bd626154ae1406bea827ae5"
+  },
+  "n-twopass-models-cache.json": {
+    "bytes": 545,
+    "sha256": "4094fbc3636e6033747b5de81fa42cde77f88b8d8f3a9497b8ed032277338408"
+  },
+  "n-twopass-train-n-twopass-step1.json": {
+    "bytes": 689,
+    "sha256": "920ee6dec4bca31f6e9b515386a17578718a09cd9e8d2de12669f9fd9f6cf2ee"
+  },
+  "n-twopass-train-n-twopass-metrics.jsonl": {
+    "bytes": 2166,
+    "sha256": "51a47ffc5f9ff235507073d93c6ad6ec5f61b89380aebee42cc238033255fb6e"
+  },
+  "n-twopass-n-twopass-training-verification.json": {
+    "bytes": 5965,
+    "sha256": "cbbe303c4b2c9d0b3a0fb0192b52b1a230e2a0b4a3786b06be4158325707af55"
+  },
+  "p-anchor-audit.json": {
+    "bytes": 549,
+    "sha256": "e5520ca6fe8965dc492abfce0d5ea86b69bd1cf37d26f047eb1e30f43b9563fe"
+  }
+}

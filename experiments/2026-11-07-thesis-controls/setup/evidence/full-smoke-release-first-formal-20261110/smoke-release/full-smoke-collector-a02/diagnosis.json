@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-10T06:47:24.783993+00:00",
+  "status": "diagnosed-observation-only",
+  "old_collector_sha256": "248091ad89c45b5100dc00989bc2a0cc1d7633347aab8ea842ea40e8f967183f",
+  "reproduced_error": "TypeError",
+  "cause": "processor receipt files is a name-to-SHA mapping; the collector assumed path/SHA list records",
+  "gate_absent": true,
+  "reconciliation_sha256": "62f8dd14059a6f424fdfc7aa4846d87e23fe078766452e919672854e38efca27",
+  "scientific_changes": 0,
+  "smoke_reruns": 0,
+  "validation": "full SHA of both original checkpoint sidecars plus every evaluation/judge result; all gates unchanged"
+}

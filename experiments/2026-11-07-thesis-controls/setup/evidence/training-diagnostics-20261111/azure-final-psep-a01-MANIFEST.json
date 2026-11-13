@@ -1,0 +1,152 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "final-psep-a01",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "763ad691f921f682bc2702b77ea86de2ac5da6b0",
+    "native_jobs": [
+      "561758a660741c3c"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T08:28:50.778516+00:00"
+  },
+  "file_count": 21,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 684,
+      "sha256": "228965b3d64075427c6e0f208bba1db034e9e46d181678410bd28d27054a9208",
+      "source": "scope"
+    },
+    {
+      "path": "receipts/judge-n-twopass-rsep-s42-twopass-a15/collection.json",
+      "bytes": 11119,
+      "sha256": "ef298d9861e0a8dd0f5ded15e9efba41fcd833aab9cb36c7f61dc7b4b25906e5",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/collection.json"
+    },
+    {
+      "path": "receipts/judge-n-twopass-rsep-s42-twopass-a15/completion.json",
+      "bytes": 229,
+      "sha256": "080bd49de460e2e11d94d4edead208be25016184e9587a531c447106af202cc6",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/completion.json"
+    },
+    {
+      "path": "receipts/judge-n-twopass-rsep-s42-twopass-a15/judge-validation.json",
+      "bytes": 1884,
+      "sha256": "f747ab6b7402e3b96300a383844999670d082780e0c27172f4c83116687bca15",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/judge-validation.json"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/capeval-caption-stats.json",
+      "bytes": 257,
+      "sha256": "668568b261b1363e2ae4037c375c3e483e7b07ffe4c43030ff9bac7abc84a592",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/capeval-caption-stats.json"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/capeval-captions.json",
+      "bytes": 1193975,
+      "sha256": "8b162da547dfcf36ebb823900ec2b92b0182fa3d96860500bf19246826d6e363",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/capeval-captions.json"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/capeval-captions.metadata.json",
+      "bytes": 1323,
+      "sha256": "07c611aa72a377f8cfa033691be2787ce86204e038ad448debfad8b9ab006ac8",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/capeval-captions.metadata.json"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/coco1000.json",
+      "bytes": 674309,
+      "sha256": "e04b5a1a04697de4d180add2687e2828c5f297eb7ffc699485534552c2870505",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/coco1000.json"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/judge/pass-1/judge_errors.json",
+      "bytes": 186,
+      "sha256": "87171e905187064060bf3ce97184cf59c897130c00800ea8ad506416143961d4",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/judge/pass-1/judge_errors.json"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/judge/pass-1/judge_metadata.json",
+      "bytes": 683,
+      "sha256": "b30cbc0c498bfe0d76e857c93ae7321dd3b12558c3750fa9b8d99339d851abfb",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/judge/pass-1/judge_metadata.json"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/judge/pass-1/metrics.json",
+      "bytes": 7659,
+      "sha256": "6e2ee6a87b0998191fc64a46e0ae738bc8568d079c8a33eae5cc22e791424a39",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/judge/pass-1/metrics.json"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/judge/pass-1/verdicts.jsonl",
+      "bytes": 54671,
+      "sha256": "1cb12a773d4e2aa8af3ba3640a5fa931715b16b9e2129f1ac6391d0847dea4ea",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/judge/pass-1/verdicts.jsonl"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/likelihood/imagenet100_zeroshot.json",
+      "bytes": 1444,
+      "sha256": "362f29239c3deede87a7443ae1022bd454336ed4d764473c2b8a4bbb9495f4d6",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/likelihood/imagenet100_zeroshot.json"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/likelihood/imagenet100_zeroshot.jsonl",
+      "bytes": 261029,
+      "sha256": "42272c8b7fda1896e7bb8f8daa1ac45d9a056988186cedc3e3ca32e704fc2bd7",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/likelihood/imagenet100_zeroshot.jsonl"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/likelihood/pope.json",
+      "bytes": 3592,
+      "sha256": "222ffa9c2fac099b3165700cc05f1fc9ac3173b3dfa8aa77e04fde975a15d6db",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/likelihood/pope.json"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/likelihood/pope.jsonl",
+      "bytes": 3156044,
+      "sha256": "dc826482093236a5fcd2836f3d75f1d00a803f8c490658a24416b3199383e1f9",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/likelihood/pope.jsonl"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/likelihood/sugarcrepe.json",
+      "bytes": 5453,
+      "sha256": "b47664843bd6a0b4e0d674811bc83e2eea78ca59b78cac7b2c43b278de8c3521",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/likelihood/sugarcrepe.json"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/likelihood/sugarcrepe.jsonl",
+      "bytes": 3428081,
+      "sha256": "f6db260990d951c035b3400953eebf3d9861dce5a51ad6bc179cd53c8bf58c5c",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/likelihood/sugarcrepe.jsonl"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/recap256.header.json",
+      "bytes": 452,
+      "sha256": "5adccb61e07d6b54a5e6b0564a8744f796eabc4c5be7245f0adbed3c251da995",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/recap256.header.json"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/recap256.jsonl",
+      "bytes": 81553,
+      "sha256": "ddcb05ff1e31ac95c2176a4c733df8f1d94d3d7f3b7f066df1967f231451e312",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/recap256.jsonl"
+    },
+    {
+      "path": "results/judge-n-twopass-rsep-s42-twopass-a15/tier_a.json",
+      "bytes": 11209,
+      "sha256": "cb6e7695b6c56850545c2f29ceaf4d5187b345fa14482cb0fcab3a3f30ade34b",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-twopass-rsep-s42-twopass-a15/outputs/tier_a.json"
+    }
+  ],
+  "archive": {
+    "bytes": 1573585,
+    "sha256": "fda3094926a508ebf82bea3a9c475bd81a131a8e2ddbbf98e229cf8128f162e8"
+  }
+}

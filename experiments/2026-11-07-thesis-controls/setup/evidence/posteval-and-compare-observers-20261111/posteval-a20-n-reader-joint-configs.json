@@ -1,0 +1,82 @@
+{
+  "status": "fresh-validated-not-submitted",
+  "arm": "n-reader-joint",
+  "jobs": 5,
+  "files": [
+    {
+      "name": "inputs/n-reader-joint-1000.json",
+      "bytes": 2466,
+      "sha256": "e52c1e910019088023d7ff489856916c03d5cda2cbb176dc43110378045e666d"
+    },
+    {
+      "name": "inputs/n-reader-joint-2500.json",
+      "bytes": 2468,
+      "sha256": "a6441fa06e505f2aff83765c5478f7a836d48c3b223adb3f4e0e1b05717e4963"
+    },
+    {
+      "name": "inputs/n-reader-joint-5000.json",
+      "bytes": 2468,
+      "sha256": "65757461e5057f0ff34101616e5bebc55b82f6a13998f9c0418dc2eb07fc14a0"
+    },
+    {
+      "name": "inputs/n-reader-joint-10000.json",
+      "bytes": 2469,
+      "sha256": "98ac48e9fc6338ebc8ca38bf1ef5e46298176f6b7421cb7b20f17c22c8186742"
+    },
+    {
+      "name": "inputs/n-reader-joint-22667.json",
+      "bytes": 2471,
+      "sha256": "26f3ed1f1d3329bbb5eb136d5d71c100d321a0c686bc5217b4d1326fe10ea144"
+    },
+    {
+      "name": "configs/eval-n-reader-joint-final-22667-a20.json",
+      "bytes": 8809,
+      "sha256": "a784d357e92683d4827a492ab10e023954d50d7b37124bd0655b894ffd25b249"
+    },
+    {
+      "name": "manifests/eval-n-reader-joint-final-22667-a20.yaml",
+      "bytes": 2164,
+      "sha256": "bd9c6b0d9cf4a97200c6e7fb78476a53e93298391d0ea270aa8214501130fc1a"
+    },
+    {
+      "name": "configs/eval-n-reader-joint-milestone-1000-a20.json",
+      "bytes": 8806,
+      "sha256": "2057391ed3d751ec6fefb08790a49c1de1aaf6e17c93090b58953a6176cf9521"
+    },
+    {
+      "name": "manifests/eval-n-reader-joint-milestone-1000-a20.yaml",
+      "bytes": 2165,
+      "sha256": "07e832907a4e6dae912f8101ce61cd131638942ef28def5db24f3d214d05ccd8"
+    },
+    {
+      "name": "configs/eval-n-reader-joint-milestone-2500-a20.json",
+      "bytes": 8806,
+      "sha256": "75c405a0af3eb730e4809ba3237eb02bd49c1572c7617f0a63932f185b8a1a34"
+    },
+    {
+      "name": "manifests/eval-n-reader-joint-milestone-2500-a20.yaml",
+      "bytes": 2165,
+      "sha256": "4eefcc3088170607e76673fd1bfedf92989da931ea5710c8176d9db1e95b43d6"
+    },
+    {
+      "name": "configs/eval-n-reader-joint-milestone-5000-a20.json",
+      "bytes": 8806,
+      "sha256": "58c8442fac1edd64c708817def51cdc29801c463833b6fb327c164bbd160ae47"
+    },
+    {
+      "name": "manifests/eval-n-reader-joint-milestone-5000-a20.yaml",
+      "bytes": 2165,
+      "sha256": "66032f924ef0ef808deb4b0db91f2ff9763d0aa5bab1c1109ed168b560d9968d"
+    },
+    {
+      "name": "configs/eval-n-reader-joint-milestone-10000-a20.json",
+      "bytes": 8810,
+      "sha256": "0d4770311fef1c27819407fde569c03d974c352e72b8ee6d9ec9f512ec618149"
+    },
+    {
+      "name": "manifests/eval-n-reader-joint-milestone-10000-a20.yaml",
+      "bytes": 2168,
+      "sha256": "4f0acee4f87619f84b610a940270b2360017ec2cbd6d88ed6c47e8e33e53b665"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "audit-collection.json": {
+    "bytes": 17409,
+    "sha256": "6ecb904e4d5656087336a6d2a9101edf8eebb8a08a8aa373e87ee5905ee0645f",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/collection.json",
+    "stored_name": "audit-collection.json",
+    "stored_bytes": 17409,
+    "stored_sha256": "6ecb904e4d5656087336a6d2a9101edf8eebb8a08a8aa373e87ee5905ee0645f",
+    "compression": null
+  },
+  "audit-posthoc-validation.json": {
+    "bytes": 7413,
+    "sha256": "99816f0fc18f4ba4df41288e26d19ae6a79a552621cb96bb2c3c66630efc6852",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/posthoc-validation.json",
+    "stored_name": "audit-posthoc-validation.json",
+    "stored_bytes": 7413,
+    "stored_sha256": "99816f0fc18f4ba4df41288e26d19ae6a79a552621cb96bb2c3c66630efc6852",
+    "compression": null
+  },
+  "audit-completion.json": {
+    "bytes": 312,
+    "sha256": "362b3dfb09fa14167381df8e8eba18883b71629aa19f0258e5abf949792511d0",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/completion.json",
+    "stored_name": "audit-completion.json",
+    "stored_bytes": 312,
+    "stored_sha256": "362b3dfb09fa14167381df8e8eba18883b71629aa19f0258e5abf949792511d0",
+    "compression": null
+  },
+  "audit-processor-validation.json": {
+    "bytes": 276,
+    "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/processor-validation.json",
+    "stored_name": "audit-processor-validation.json",
+    "stored_bytes": 276,
+    "stored_sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "compression": null
+  },
+  "audit-source-files.json": {
+    "bytes": 15397,
+    "sha256": "f688b4a0c9ca17611ae93d82a5c01757eacc7f7a2c75df5fb66fb5ba3b0b04ad",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/source-files.json",
+    "stored_name": "audit-source-files.json",
+    "stored_bytes": 15397,
+    "stored_sha256": "f688b4a0c9ca17611ae93d82a5c01757eacc7f7a2c75df5fb66fb5ba3b0b04ad",
+    "compression": null
+  },
+  "audit-request.json": {
+    "bytes": 19598,
+    "sha256": "bda03dbd30437ca16a883814b3a2b54ea98d1282f90c03d570ace94de61ce2c2",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/request.json",
+    "stored_name": "audit-request.json",
+    "stored_bytes": 19598,
+    "stored_sha256": "bda03dbd30437ca16a883814b3a2b54ea98d1282f90c03d570ace94de61ce2c2",
+    "compression": null
+  },
+  "audit-audit-execution.json": {
+    "bytes": 187,
+    "sha256": "2c6cab4d0427415d10aa2d249446e571edf863d0f16ce06c1b22fa17ff148acc",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/audit-execution.json",
+    "stored_name": "audit-audit-execution.json",
+    "stored_bytes": 187,
+    "stored_sha256": "2c6cab4d0427415d10aa2d249446e571edf863d0f16ce06c1b22fa17ff148acc",
+    "compression": null
+  },
+  "validate_eval.py": {
+    "bytes": 4920,
+    "sha256": "6c2d8838e8c32f5d4fb8fe067b6323a37ced96d33c918d00c4575948c33f0a57",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/validate_eval.py",
+    "stored_name": "validate_eval.py",
+    "stored_bytes": 4920,
+    "stored_sha256": "6c2d8838e8c32f5d4fb8fe067b6323a37ced96d33c918d00c4575948c33f0a57",
+    "compression": null
+  },
+  "header_judge_contract.py": {
+    "bytes": 1589,
+    "sha256": "a90476e0223988293a3e6b32b42df11199433d7c6260fbc9aa4c2340c0af0ce5",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/header_judge_contract.py",
+    "stored_name": "header_judge_contract.py",
+    "stored_bytes": 1589,
+    "stored_sha256": "a90476e0223988293a3e6b32b42df11199433d7c6260fbc9aa4c2340c0af0ce5",
+    "compression": null
+  },
+  "test_header_judge_contract.py": {
+    "bytes": 2461,
+    "sha256": "3aeb64a33c2bfa6c326d4c85cfea8288c2da8ae66f4ec435afafee09d6377588",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/test_header_judge_contract.py",
+    "stored_name": "test_header_judge_contract.py",
+    "stored_bytes": 2461,
+    "stored_sha256": "3aeb64a33c2bfa6c326d4c85cfea8288c2da8ae66f4ec435afafee09d6377588",
+    "compression": null
+  },
+  "validation.json": {
+    "bytes": 336,
+    "sha256": "092fcda2487527024ad6f2aba9b9b0e5631dc849a5160e423b4c90cf9f868f12",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/validation.json",
+    "stored_name": "validation.json",
+    "stored_bytes": 336,
+    "stored_sha256": "092fcda2487527024ad6f2aba9b9b0e5631dc849a5160e423b4c90cf9f868f12",
+    "compression": null
+  },
+  "result-files.json": {
+    "bytes": 12550,
+    "sha256": "480ad3f31fd90abc2db6cff9d29b980315391af256cbd71dafad1a11da27f58c"
+  }
+}

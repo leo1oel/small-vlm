@@ -1,0 +1,30 @@
+{
+  "at": "2026-11-10T04:21:38.384019+00:00",
+  "status": "passed",
+  "scope": "three future config source lists against exact approved Git objects",
+  "cases": [
+    {
+      "arm": "n-twopass-rsep",
+      "source_count": 33,
+      "approved_head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+      "all_source_hashes_match": true
+    },
+    {
+      "arm": "n-reader-joint",
+      "source_count": 33,
+      "approved_head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+      "all_source_hashes_match": true
+    },
+    {
+      "arm": "n-none-twopass",
+      "source_count": 33,
+      "approved_head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+      "all_source_hashes_match": true
+    }
+  ],
+  "after_sha256": "fe80aef740ca0715e7c995526ecba037f540e6a7b7af6a54261370e4a6c792bc",
+  "frozen_worker_changes": 0,
+  "scientific_changes": 0,
+  "scheduler_calls": 0,
+  "remote_writes": 0
+}

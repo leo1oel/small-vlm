@@ -1,0 +1,45 @@
+{
+  "status": "fresh-validated-not-submitted",
+  "files": [
+    {
+      "name": "inputs/x-dist.json",
+      "bytes": 2951,
+      "sha256": "d509a8fa329433631b5474d073565a6af577e8ce35e022c834bf1f403d0f0472"
+    },
+    {
+      "name": "inputs/p+r-two-pass.json",
+      "bytes": 2469,
+      "sha256": "95b1a5411c38ca20ff1e65e80304330b4bd8ce9155d731064239842c17542a76"
+    },
+    {
+      "name": "inputs/p+sep-two-pass.json",
+      "bytes": 2471,
+      "sha256": "4160dc61c7b878436e970cc6d2d970e0ee84fa3ad88fa2fcfda944ee46e0ad26"
+    },
+    {
+      "name": "inputs/p-none-two-pass.json",
+      "bytes": 2471,
+      "sha256": "e21d052b785a221c06a76306a22bd140a07a7cd75761e330d43e66c0bd501dfc"
+    },
+    {
+      "name": "inputs/r-sep.json",
+      "bytes": 3253,
+      "sha256": "aa10f3ef302eab2d2e429386429dfdf675065369774b0969346ee366dc5938b9"
+    },
+    {
+      "name": "inputs/r-joint.json",
+      "bytes": 2471,
+      "sha256": "26f3ed1f1d3329bbb5eb136d5d71c100d321a0c686bc5217b4d1326fe10ea144"
+    },
+    {
+      "name": "configs/inference-cost-a16.json",
+      "bytes": 13836,
+      "sha256": "09b597eed68c10b605a90195443228c0c46fef3a745f0beee3ee916bb1374490"
+    },
+    {
+      "name": "manifests/inference-cost-a16.yaml",
+      "bytes": 2137,
+      "sha256": "95b07ff74b9b9f2164b031c44aba379d99292cdf387a4e8ba3890c23a09e6134"
+    }
+  ]
+}
