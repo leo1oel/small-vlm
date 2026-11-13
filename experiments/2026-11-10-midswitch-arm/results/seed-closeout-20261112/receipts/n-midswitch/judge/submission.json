@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-13T14:21:49.892870+00:00",
+  "job_id": "a255615826857f4a",
+  "cli_exit_code": 0,
+  "config_sha256": "db6f7cc2b917c3087a512d70e1183158fc57e11368c3b50667281364de40fbf7",
+  "manifest_sha256": "6834baf04b9ded8c0c2400ee4b17a4fa1fbf894ecd19b9209880e8606e5fbccc",
+  "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+  "kind": "tier-a-judge",
+  "arm": "n-midswitch",
+  "gpus": 0,
+  "cpus": 4
+}

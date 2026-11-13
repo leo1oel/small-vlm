@@ -1,0 +1,24 @@
+{
+  "arm": "n-midswitch",
+  "at": "2026-11-13T12:00:15.317375+00:00",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm-recovery-a12/n-midswitch/0.6b/s42/cosine/checkpoint-22667",
+  "full_evaluation_and_checkpoint_return_required": true,
+  "global_step": 22667,
+  "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+  "status": "passed",
+  "step1": {
+    "epoch": 1.1353340947640662e-06,
+    "grad_norm": 266.6734619140625,
+    "learning_rate": 0.0,
+    "loss": 11.258867263793945,
+    "num_input_tokens_seen": 35202,
+    "peak_memory_allocated_gib": 22.811216831207275,
+    "samples_seen": 60.0,
+    "samples_seen_session": 60.0,
+    "step": 1,
+    "total_flos": 130692885250048.0,
+    "train_runtime": 50.3558,
+    "train_tokens_per_second": 699.066
+  },
+  "train_gpus": 4
+}

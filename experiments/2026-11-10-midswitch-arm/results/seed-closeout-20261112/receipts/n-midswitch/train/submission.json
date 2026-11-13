@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-13T08:15:56.672979+00:00",
+  "job_id": "77ec73d30bd8e670",
+  "cli_exit_code": 0,
+  "config_sha256": "92d8858a6953c3ac2ee47b711bc7655fbe061af13443b83f2cc3a08fe363759c",
+  "manifest_sha256": "78b2f728d49dc4f38aad94481c407f30e9a6b9f19246c12737f4380877c16ccb",
+  "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+  "kind": "train",
+  "arm": "n-midswitch",
+  "gpus": 4,
+  "cpus": 32,
+  "seed": 42
+}

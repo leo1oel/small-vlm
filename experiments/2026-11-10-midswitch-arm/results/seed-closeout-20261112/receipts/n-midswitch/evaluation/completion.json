@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-13T14:20:40.566520+00:00",
+  "status": "passed",
+  "phase": "completed",
+  "exit_code": 0,
+  "child_exit_code": 0,
+  "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+  "arm": "n-midswitch",
+  "kind": "posttrain-eval",
+  "elapsed_seconds": 2330.6219667331316,
+  "scientific_acceptance": false
+}

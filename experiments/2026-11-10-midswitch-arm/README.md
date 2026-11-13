@@ -2,7 +2,7 @@
 id: 2026-11-10-midswitch-arm
 title: "Mid-switch arm: N-dist whose image rows run on the language weights after layer 14, the missing cell of the section 6 2x2"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-midswitch-arm)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -21,7 +21,7 @@ cluster: merlin
 output_root: $VLM_RUNS_ROOT/2026-11-10-midswitch-arm on seed's cluster; the Tillicum rescoring writes /gpfs/scrubbed/jiawei/svlm-midswitch-arm
 gpu_budget: 1 job x 4 GPUs x 2.5-3.5 h on seed's cluster (about 10-14 GPU-h; merlin's E1.1 N-dist took about 11), plus its smoke and tier-A evaluation (about 1-2 GPU-h) and one CAPEval judge pass; already spent on Tillicum, two 400-step smokes on one H200 and 2.3 MIG slice-hours of comparator scoring, then 0.9 MIG slice-hours scoring M's returned checkpoint
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
-jobs: [{"id": "b828112a1e115a05", "kind": "smoke", "arm": "n-midswitch"}]
+jobs: [{"id": "77ec73d30bd8e670", "kind": "train", "arm": "n-midswitch"}, {"id": "8115ca21c2dfe052", "kind": "evaluation", "arm": "n-midswitch"}, {"id": "a255615826857f4a", "kind": "judge", "arm": "n-midswitch"}, {"id": "55c3c5e8d5c25dd0", "kind": "return", "arm": "n-midswitch"}, {"id": "f80fab9c095462b0", "kind": "artifact-return", "arm": "all-approved-arms"}]
 result: "M closes -0.195 [-0.253, -0.144] of G on COCO-1000 content-token NLL, 0.066 [0.051, 0.082] nats worse than N-dist, against P's 0.945: A and B are both needed, the single pass itself is the limit; CAPEval coverage level with N-dist and precision 3-5 pp lower (one judge pass; the paired test waits for the per-image verdicts)"
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 tldr:
@@ -29,7 +29,7 @@ tldr:
   answer: "No. Switching the image rows to the language weights halfway up a single pass makes the model slightly worse than the plain single pass: it closes -20% [-25%, -14%] of the gap, where the two-pass model closes 95% [91%, 98%]. It also uses the image less, and is level with or below the plain single pass on every other measurement."
   meaning: "The two-pass gain needs both things at once: text reading a fully encoded image, and image rows processed by the language weights. Each alone closes at most 5% of the gap; together they close 95%. Caption quality agrees: in one judge pass the switched model's captions cover as much as the plain single pass's, but are 3-5 points less precise."
   needs_decision:
-  progress: "Seed finished the 22,667-step run, the final evaluation and the one CAPEval judge pass, and verified all five checkpoints on Azure; its output archive is still uploading. The Tillicum readout is done; only the paired CAPEval test waits, for the per-image judge verdicts to reach git."
+  progress: "Seed delivery complete: 1 approved arms at 22,667 steps, one final evaluation and one 300-image CAPEval judge pass each; all model and recovery data delivered to Azure with full SHA verification."
   eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
@@ -406,3 +406,15 @@ The prescribed midswitch arm completed training, the final GPU evaluation (inclu
 | n-midswitch |               4.740563 |               4.913892 |   42.1450 |   35.1831 |
 
 [Bound result and model-delivery receipts](results/seed-delivery-progress-20261113-a02/status.json). [Model paths](results/seed-delivery-progress-20261113-a02/n-midswitch/checkpoints.json). Separate Tillicum readout and scientific decision rules retain their existing ownership.
+
+## Seed delivery completed
+
+All prescribed Seed arms reached 22,667 steps at the approved commit, seed 42 and four H100s per arm. Each final checkpoint passed the complete Tier-A checks and one 300-image CAPEval judge pass.
+
+| Arm | COCO content-token NLL | COCO caption-token NLL | CAPEval C | CAPEval P |
+| --- | ---: | ---: | ---: | ---: |
+| n-midswitch | 4.740563 | 4.913892 | 42.145000 | 35.183100 |
+
+All five retained checkpoints per arm are available through the standard `checkpoints.json` records. Recovery/optimizer state, smoke outputs, training metrics and public evaluation records are covered by the immutable Azure manifest. The manifest accounts for every eligible file in the terminal output census; private diagnostics, credentials, runtime caches, external links and preparation partials are explicitly excluded.
+
+[Exact results, sample-level outputs and bound delivery receipts](results/seed-closeout-20261112/audit.json). [Azure delivery index](results/azure-delivery.json). The superseded smoke-only task entry and the prior scientific result text are preserved in [the dated metadata snapshot](results/seed-closeout-20261112/previous-frontmatter.json). The Seed handoff is complete under the owner's Azure-plus-PR criterion. This does not assert the separate Tillicum readout, sink checks or scientific decision rule has been accepted.
