@@ -25,3 +25,5 @@ The model/runtime/checkpoint input route and unstarted SMA-66 evaluation adapter
 Latest execution update (2026-11-13): [native HDFS preparation with 64 bounded input readers](hdfs-native-64-20261113/README.md) supersedes the earlier FUSE CPU transfer attempt. The killed cost task has a same-scope gated replacement; verified prior deliveries remain accepted. Complete Azure/PR closeout is still pending.
 
 Latest update: [HDFS startup without repeated full readback](hdfs-fast-start-20261113/README.md), original SMA-67 four-GPU smoke submitted; uploads and Azure closeout remain in progress.
+
+Latest: [Complete HDFS inputs and resumed original smoke/evaluation queue](hdfs-ready-resume-20261113/README.md). SMA-66 cost recovery is delivered; the complete project closeout remains pending.
