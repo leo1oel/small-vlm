@@ -1,0 +1,463 @@
+{
+  "formal": {
+    "checkpoints": [
+      {
+        "files": [
+          "chat_template.jinja",
+          "config.json",
+          "generation_config.json",
+          "model.safetensors",
+          "preprocessor_config.json",
+          "processor_config.json",
+          "tokenizer.json",
+          "tokenizer_config.json",
+          "training_args.bin"
+        ],
+        "name": "checkpoint-0",
+        "trainer_state": null
+      }
+    ],
+    "config": {
+      "arm": "n-midswitch",
+      "code_sources": {
+        "devtools/campaign.py": "aec48b992b4642dedc079d1a8a77dd22f465fffb7be26e245c2d33524f88753c",
+        "devtools/clusters/merlin.sh": "180de55293c8ab36c64effbd8a999a8cc22d592cd07f4d36e88851ed61ca66c5",
+        "devtools/eval_capeval_caption.py": "bafe763151c15c65cc0edcdbe5f93ef49527a6f8a970c1039ded3ee3e4ae9533",
+        "devtools/eval_capeval_judge.py": "8b3747dadd1c5fc339b7bd6b8763711649ac69f6ed75f4342f88dd7cdc201f2f",
+        "devtools/eval_capeval_judge.slurm": "a81721ffe03d65e3587d67758f74f979a5ca4636bfc8b0a0210bbe1f7b249a3d",
+        "devtools/eval_stats.py": "734478013791301f0788838bcf6f9c969d5f72aa3247baf1912aa01d828825f8",
+        "devtools/eval_tier_a.sh": "30cbea195cf2313344ba656c5d15ca0b54192dfe2de11f2791565562f89cb861",
+        "devtools/eval_tier_a.slurm": "13d5192be83f24ba0c0b89b9caa5f28c2bccc30e853384c7dd1738153abbd0b4",
+        "devtools/likelihood_suite.py": "9f8578fdd66c0a1b785a448b7ccdb6a2636a7a4d2df9c8ba36c6c48841d10d86",
+        "devtools/paper_heldout_eval.py": "73f46ef60ad6a1f9dade4a514e608af6bb0efa3105aa121b34e63139e2858111",
+        "devtools/paper_heldout_score.py": "ac99ac5673ac482920c1a7798e1c26c523d7d7ec80eda2b00ef4d8b32a04385f",
+        "devtools/public_training_metrics.py": "7b8401e05d7a3f44a08b155adb3577a5e2fbf56fc38f401d8c728dc67844f06f",
+        "devtools/read_shock_score.py": "2b2fd850739040c14243a6b9aed59c9dae564a2469eee7273159414adb465a1f",
+        "devtools/train_campaign.py": "3a78f4792157fadb627d4fe56bc82a701268392e16cf6fa5c2585c23aa7d3b29",
+        "devtools/train_campaign.slurm": "541969af4f3cddd727a4bbef7a36dc522b33adb70b81907450c3df3bb2d580b6",
+        "src/vlm/config/config_schema.py": "e2436a4f1830da7c749d6bb7b9c712ea15a92ad1a9c7ebb976da5b9e2abeaf5f",
+        "src/vlm/config/exp-campaign-n-midswitch.yaml": "9d4e291b77d98bbace20d43e1ee6056678af1f16cfa095b81bbff15561bf53aa",
+        "src/vlm/config/exp-campaign-n-reader-sep.yaml": "641281b4006e0d0cf300ee0f2193d59a8f73c022e2b9a1dda221b4a75128a035",
+        "src/vlm/config/exp-campaign-n-twopass-sep.yaml": "c083ea4764b58bdbdd24e59ae46b15823e035044111221e58510e88cd5b583a8",
+        "src/vlm/config/exp-campaign-n-twopass.yaml": "2f2e111e3755178a2ef69cc11ae70002e2ef6d2d1df05e9ebb0c5ab7530edfd5",
+        "src/vlm/models/modeling_vlm.py": "439b4246b53a8ddcb0184647127855d0e7a08b89ca0adca375b7041ac2ca46c4",
+        "src/vlm/train/optimizer.py": "d14b5a3aec3f00deb7a08150e7006d784760692ca0987ce80b29a428711a624d",
+        "src/vlm/train/set_trainable.py": "e2f5f248e6e013f64fac23ce2fbab2680e96d732bd610c15595f21ecc6730dc8",
+        "src/vlm/train/throughput.py": "8815ceffc1030adb935cbb69413a2621e15746800d414e050dc4d6936a3916ee",
+        "src/vlm/train/vlm_trainer.py": "f9509b0d8b5131073ed571a43ad182687d93c2cb6754f79a1b547e8ce41356d7",
+        "src/vlm/vlm.py": "252e4238a8e78f4a01cf268195f6d010f78fedb027b2099b29ac4a733946277d",
+        "tests/test_midswitch_arm.py": "324bb9332e07a3fb15c42c740482c92675385a30bdb7e59fee0023bd2c20f0ea",
+        "tests/test_twopass_reader.py": "a12aa90cf50b5cafb92796dd75911af8f2800cdd22c70827058a043b3b18e049",
+        "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+      },
+      "dataset_manifest_sha256": "be3947e9f1984fd009ceb12f74bf28e9b9087a940198289ee9b971a8ec16dcb1",
+      "gpus": 4,
+      "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+      "input_transport_revision": "ready-hdfs-a02",
+      "kind": "train",
+      "seed": 42
+    },
+    "config_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-10-midswitch-arm/a11-direct-formal/configs/train-n-midswitch-a11.json",
+    "hardware.json": {
+      "cuda": "13.0",
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA H100 80GB HBM3",
+          "total_memory": 84942979072,
+          "uuid": "b5555eff-b8fa-be4b-311a-d9276820fe2c"
+        },
+        {
+          "index": 1,
+          "name": "NVIDIA H100 80GB HBM3",
+          "total_memory": 84942979072,
+          "uuid": "0ca0b350-9681-4ae2-c9d0-b3ee8b723de1"
+        },
+        {
+          "index": 2,
+          "name": "NVIDIA H100 80GB HBM3",
+          "total_memory": 84942979072,
+          "uuid": "d82b1f08-c82b-4ae8-cc0c-d949a35cedae"
+        },
+        {
+          "index": 3,
+          "name": "NVIDIA H100 80GB HBM3",
+          "total_memory": 84942979072,
+          "uuid": "5c48a713-7cdc-214c-4c37-38ae466b1344"
+        }
+      ],
+      "host": "n124-174-050",
+      "status": "passed",
+      "torch": "2.14.1+cu130"
+    },
+    "plans": [
+      {
+        "argv": [
+          "n-midswitch",
+          "--size",
+          "0.6b",
+          "--seed",
+          "42",
+          "--mode",
+          "full",
+          "--root",
+          "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm"
+        ],
+        "arm": "n-midswitch",
+        "config": "exp-campaign-n-midswitch",
+        "deepspeed": null,
+        "grad_accum": 2,
+        "hub_online": false,
+        "max_steps": 22667,
+        "mode": "full",
+        "nproc": 4,
+        "out": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm/n-midswitch/0.6b/s42/cosine",
+        "overrides": [
+          "model=qwen3-0.6b-siglip2-naflex-arm-e-attn-copy-transplant",
+          "model.vision_distill_transplant.checkpoint=/tmp/small-vlm-inputs/7e007997c86d36a9ba8ad24bce6add1b9fbcdc7b8c0a29f13f6a39aecd1ad407/checkpoints/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520",
+          "trainer.milestone_save_steps=[0,1000,2500,5000,10000,22667]",
+          "dataset.batch_token_budget=8000",
+          "trainer.gradient_accumulation_steps=2",
+          "trainer.deepspeed=null",
+          "trainer.max_steps=22667",
+          "trainer.seed=42",
+          "dataset.stream_seed_offset=0",
+          "trainer.output_dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm/n-midswitch/0.6b/s42/cosine",
+          "trainer.run_name=n-midswitch-0p6b-s42-cosine",
+          "hydra.run.dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm/n-midswitch/0.6b/s42/cosine/hydra"
+        ],
+        "pass_steps": null,
+        "passes": 1,
+        "run": "n-midswitch-0p6b-s42-cosine",
+        "schedule": "cosine",
+        "seed": 42,
+        "segment_steps": null,
+        "size": "0.6b",
+        "throughput": "default",
+        "token_budget": 8000,
+        "world": 4
+      }
+    ],
+    "precision": {
+      "compute": "bf16 autocast",
+      "master_weights": "fp32 parameters",
+      "promoted_elements": 155583488,
+      "trainable_elements_by_dtype": {
+        "torch.float32": 684917760
+      }
+    },
+    "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm/n-midswitch/0.6b/s42/cosine",
+    "train-n-midswitch-observed-metrics.jsonl": [
+      {
+        "at": "2026-11-13T04:50:14.322629+00:00",
+        "metrics": {
+          "epoch": 1.1353340947640662e-06,
+          "grad_norm": 267.49359130859375,
+          "learning_rate": 0.0,
+          "loss": 11.260964393615723,
+          "num_input_tokens_seen": 35202,
+          "peak_memory_allocated_gib": 22.811216831207275,
+          "samples_seen": 60.0,
+          "samples_seen_session": 60.0,
+          "step": 1,
+          "total_flos": 130692885250048.0,
+          "train_runtime": 47.4456,
+          "train_tokens_per_second": 741.944
+        },
+        "nonfinite_fields": []
+      }
+    ],
+    "train-n-midswitch-startup.jsonl": [
+      {
+        "component": "visual_expert",
+        "count": "88.1M (100.0% of 88.1M)",
+        "kind": "parameters",
+        "state": "trainable"
+      },
+      {
+        "flex_applied": true,
+        "kind": "throughput",
+        "source_reader_sdpa": false
+      },
+      {
+        "group": "model",
+        "kind": "optimizer",
+        "lr": 2e-05,
+        "weight_decay": 0.0
+      },
+      {
+        "group": "connector",
+        "kind": "optimizer",
+        "lr": 2e-05,
+        "weight_decay": 0.0
+      }
+    ]
+  },
+  "smoke": {
+    "checkpoints": [
+      {
+        "files": [
+          "chat_template.jinja",
+          "checkpoint_complete.json",
+          "config.json",
+          "energon_state_rank0.pt",
+          "energon_state_rank1.pt",
+          "energon_state_rank2.pt",
+          "energon_state_rank3.pt",
+          "generation_config.json",
+          "model.safetensors",
+          "optimizer.pt",
+          "preprocessor_config.json",
+          "processor_config.json",
+          "rng_state_0.pth",
+          "rng_state_1.pth",
+          "rng_state_2.pth",
+          "rng_state_3.pth",
+          "scheduler.pt",
+          "tokenizer.json",
+          "tokenizer_config.json",
+          "trainer_state.json",
+          "training_args.bin"
+        ],
+        "name": "checkpoint-4",
+        "trainer_state": 4
+      }
+    ],
+    "config": {
+      "arm": "n-midswitch",
+      "code_sources": {
+        "devtools/campaign.py": "aec48b992b4642dedc079d1a8a77dd22f465fffb7be26e245c2d33524f88753c",
+        "devtools/clusters/merlin.sh": "180de55293c8ab36c64effbd8a999a8cc22d592cd07f4d36e88851ed61ca66c5",
+        "devtools/eval_capeval_caption.py": "bafe763151c15c65cc0edcdbe5f93ef49527a6f8a970c1039ded3ee3e4ae9533",
+        "devtools/eval_capeval_judge.py": "8b3747dadd1c5fc339b7bd6b8763711649ac69f6ed75f4342f88dd7cdc201f2f",
+        "devtools/eval_capeval_judge.slurm": "a81721ffe03d65e3587d67758f74f979a5ca4636bfc8b0a0210bbe1f7b249a3d",
+        "devtools/eval_stats.py": "734478013791301f0788838bcf6f9c969d5f72aa3247baf1912aa01d828825f8",
+        "devtools/eval_tier_a.sh": "30cbea195cf2313344ba656c5d15ca0b54192dfe2de11f2791565562f89cb861",
+        "devtools/eval_tier_a.slurm": "13d5192be83f24ba0c0b89b9caa5f28c2bccc30e853384c7dd1738153abbd0b4",
+        "devtools/likelihood_suite.py": "9f8578fdd66c0a1b785a448b7ccdb6a2636a7a4d2df9c8ba36c6c48841d10d86",
+        "devtools/paper_heldout_eval.py": "73f46ef60ad6a1f9dade4a514e608af6bb0efa3105aa121b34e63139e2858111",
+        "devtools/paper_heldout_score.py": "ac99ac5673ac482920c1a7798e1c26c523d7d7ec80eda2b00ef4d8b32a04385f",
+        "devtools/public_training_metrics.py": "7b8401e05d7a3f44a08b155adb3577a5e2fbf56fc38f401d8c728dc67844f06f",
+        "devtools/read_shock_score.py": "2b2fd850739040c14243a6b9aed59c9dae564a2469eee7273159414adb465a1f",
+        "devtools/train_campaign.py": "3a78f4792157fadb627d4fe56bc82a701268392e16cf6fa5c2585c23aa7d3b29",
+        "devtools/train_campaign.slurm": "541969af4f3cddd727a4bbef7a36dc522b33adb70b81907450c3df3bb2d580b6",
+        "src/vlm/config/config_schema.py": "e2436a4f1830da7c749d6bb7b9c712ea15a92ad1a9c7ebb976da5b9e2abeaf5f",
+        "src/vlm/config/exp-campaign-n-midswitch.yaml": "9d4e291b77d98bbace20d43e1ee6056678af1f16cfa095b81bbff15561bf53aa",
+        "src/vlm/config/exp-campaign-n-reader-sep.yaml": "641281b4006e0d0cf300ee0f2193d59a8f73c022e2b9a1dda221b4a75128a035",
+        "src/vlm/config/exp-campaign-n-twopass-sep.yaml": "c083ea4764b58bdbdd24e59ae46b15823e035044111221e58510e88cd5b583a8",
+        "src/vlm/config/exp-campaign-n-twopass.yaml": "2f2e111e3755178a2ef69cc11ae70002e2ef6d2d1df05e9ebb0c5ab7530edfd5",
+        "src/vlm/models/modeling_vlm.py": "439b4246b53a8ddcb0184647127855d0e7a08b89ca0adca375b7041ac2ca46c4",
+        "src/vlm/train/optimizer.py": "d14b5a3aec3f00deb7a08150e7006d784760692ca0987ce80b29a428711a624d",
+        "src/vlm/train/set_trainable.py": "e2f5f248e6e013f64fac23ce2fbab2680e96d732bd610c15595f21ecc6730dc8",
+        "src/vlm/train/throughput.py": "8815ceffc1030adb935cbb69413a2621e15746800d414e050dc4d6936a3916ee",
+        "src/vlm/train/vlm_trainer.py": "f9509b0d8b5131073ed571a43ad182687d93c2cb6754f79a1b547e8ce41356d7",
+        "src/vlm/vlm.py": "252e4238a8e78f4a01cf268195f6d010f78fedb027b2099b29ac4a733946277d",
+        "tests/test_midswitch_arm.py": "324bb9332e07a3fb15c42c740482c92675385a30bdb7e59fee0023bd2c20f0ea",
+        "tests/test_twopass_reader.py": "a12aa90cf50b5cafb92796dd75911af8f2800cdd22c70827058a043b3b18e049",
+        "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+      },
+      "dataset_manifest_sha256": "be3947e9f1984fd009ceb12f74bf28e9b9087a940198289ee9b971a8ec16dcb1",
+      "gpus": 4,
+      "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+      "input_transport_revision": "ready-hdfs-a02",
+      "kind": "smoke",
+      "seed": 42
+    },
+    "config_path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-10-midswitch-arm/a09-ready-hdfs/configs/smoke-batch-a08.json",
+    "hardware.json": {
+      "cuda": "13.0",
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA H100 80GB HBM3",
+          "total_memory": 84942979072,
+          "uuid": "7f94b844-8b50-c872-360c-3b0723445b4a"
+        },
+        {
+          "index": 1,
+          "name": "NVIDIA H100 80GB HBM3",
+          "total_memory": 84942979072,
+          "uuid": "1b1b37b9-b8c0-c1dd-995e-e7b68c134ea7"
+        },
+        {
+          "index": 2,
+          "name": "NVIDIA H100 80GB HBM3",
+          "total_memory": 84942979072,
+          "uuid": "cd1880df-3db5-8c3e-ef91-061e42e143af"
+        },
+        {
+          "index": 3,
+          "name": "NVIDIA H100 80GB HBM3",
+          "total_memory": 84942979072,
+          "uuid": "2ae2df67-3b9f-eedf-4842-28be51cafdae"
+        }
+      ],
+      "host": "n124-253-230",
+      "status": "passed",
+      "torch": "2.14.1+cu130"
+    },
+    "plans": [
+      {
+        "argv": [
+          "n-midswitch",
+          "--size",
+          "0.6b",
+          "--seed",
+          "42",
+          "--mode",
+          "smoke",
+          "--root",
+          "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm-smoke-a08"
+        ],
+        "arm": "n-midswitch",
+        "config": "exp-campaign-n-midswitch",
+        "deepspeed": null,
+        "grad_accum": 2,
+        "hub_online": false,
+        "max_steps": 22667,
+        "mode": "smoke",
+        "nproc": 4,
+        "out": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm-smoke-a08/n-midswitch/0.6b/s42/cosine-smoke",
+        "overrides": [
+          "model=qwen3-0.6b-siglip2-naflex-arm-e-attn-copy-transplant",
+          "model.vision_distill_transplant.checkpoint=/tmp/small-vlm-inputs/7e007997c86d36a9ba8ad24bce6add1b9fbcdc7b8c0a29f13f6a39aecd1ad407/checkpoints/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520",
+          "dataset.batch_token_budget=8000",
+          "trainer.gradient_accumulation_steps=2",
+          "trainer.deepspeed=null",
+          "trainer.max_steps=22667",
+          "trainer.seed=42",
+          "dataset.stream_seed_offset=0",
+          "trainer.milestone_save_steps=[]",
+          "trainer.save_steps=1000000",
+          "trainer.output_dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm-smoke-a08/n-midswitch/0.6b/s42/cosine-smoke",
+          "trainer.run_name=n-midswitch-0p6b-s42-cosine-smoke",
+          "hydra.run.dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm-smoke-a08/n-midswitch/0.6b/s42/cosine-smoke/hydra"
+        ],
+        "pass_steps": null,
+        "passes": 1,
+        "run": "n-midswitch-0p6b-s42-cosine-smoke",
+        "schedule": "cosine",
+        "seed": 42,
+        "segment_steps": 4,
+        "size": "0.6b",
+        "throughput": "default",
+        "token_budget": 8000,
+        "world": 4
+      }
+    ],
+    "precision": {
+      "compute": "bf16 autocast",
+      "master_weights": "fp32 parameters",
+      "promoted_elements": 155583488,
+      "trainable_elements_by_dtype": {
+        "torch.float32": 684917760
+      }
+    },
+    "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm-smoke-a08/n-midswitch/0.6b/s42/cosine-smoke",
+    "train-n-midswitch-observed-metrics.jsonl": [
+      {
+        "at": "2026-11-13T04:19:52.787416+00:00",
+        "metrics": {
+          "epoch": 1.1353340947640662e-06,
+          "grad_norm": 266.6734619140625,
+          "learning_rate": 0.0,
+          "loss": 11.258867263793945,
+          "num_input_tokens_seen": 35202,
+          "peak_memory_allocated_gib": 22.811216831207275,
+          "samples_seen": 60.0,
+          "samples_seen_session": 60.0,
+          "step": 1,
+          "total_flos": 130692885250048.0,
+          "train_runtime": 53.9788,
+          "train_tokens_per_second": 652.145
+        },
+        "nonfinite_fields": []
+      },
+      {
+        "at": "2026-11-13T04:19:55.977997+00:00",
+        "metrics": {
+          "epoch": 2.2706681895281325e-06,
+          "grad_norm": 266.3975524902344,
+          "learning_rate": 2.9368575624082232e-08,
+          "loss": 11.030746459960938,
+          "num_input_tokens_seen": 70662,
+          "peak_memory_allocated_gib": 27.180967807769775,
+          "samples_seen": 113.0,
+          "samples_seen_session": 113.0,
+          "step": 2,
+          "step_time_s": 3.2282045371830463,
+          "tflops_per_gpu": 10.302128248761573,
+          "total_flos": 263694734852096.0,
+          "train_runtime": 57.2063,
+          "train_tokens_per_second": 1235.213
+        },
+        "nonfinite_fields": []
+      },
+      {
+        "at": "2026-11-13T04:19:56.430505+00:00",
+        "metrics": {
+          "epoch": 3.4060022842921987e-06,
+          "grad_norm": 287.64508056640625,
+          "learning_rate": 5.8737151248164464e-08,
+          "loss": 11.340963363647461,
+          "num_input_tokens_seen": 107146,
+          "peak_memory_allocated_gib": 27.823769569396973,
+          "samples_seen": 163.0,
+          "samples_seen_session": 163.0,
+          "step": 3,
+          "step_time_s": 0.43700117245316505,
+          "tflops_per_gpu": 18.28393271138136,
+          "total_flos": 398694289506304.0,
+          "train_runtime": 57.6432,
+          "train_tokens_per_second": 1858.779
+        },
+        "nonfinite_fields": []
+      },
+      {
+        "at": "2026-11-13T04:19:56.860949+00:00",
+        "metrics": {
+          "epoch": 4.541336379056265e-06,
+          "grad_norm": 273.2221374511719,
+          "learning_rate": 8.810572687224672e-08,
+          "loss": 11.054484367370605,
+          "num_input_tokens_seen": 143043,
+          "peak_memory_allocated_gib": 27.750430583953857,
+          "samples_seen": 216.0,
+          "samples_seen_session": 216.0,
+          "step": 4,
+          "step_time_s": 0.4309304403141141,
+          "tflops_per_gpu": 24.626905761530953,
+          "total_flos": 534122611081216.0,
+          "train_runtime": 58.0742,
+          "train_tokens_per_second": 2463.108
+        },
+        "nonfinite_fields": []
+      }
+    ],
+    "train-n-midswitch-startup.jsonl": [
+      {
+        "component": "visual_expert",
+        "count": "88.1M (100.0% of 88.1M)",
+        "kind": "parameters",
+        "state": "trainable"
+      },
+      {
+        "flex_applied": true,
+        "kind": "throughput",
+        "source_reader_sdpa": false
+      },
+      {
+        "group": "model",
+        "kind": "optimizer",
+        "lr": 2e-05,
+        "weight_decay": 0.0
+      },
+      {
+        "group": "connector",
+        "kind": "optimizer",
+        "lr": 2e-05,
+        "weight_decay": 0.0
+      }
+    ]
+  }
+}

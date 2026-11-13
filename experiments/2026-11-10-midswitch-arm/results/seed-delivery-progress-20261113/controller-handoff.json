@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-13T13:33:24.287774+00:00",
+  "controller": {
+    "at": "2026-11-13T13:33:24.285913+00:00",
+    "manual_recovery": "68 evaluation: reuse verified outputs, add centroid input, continue centroid and captions",
+    "pid": 44210,
+    "previous_controller": "a08",
+    "source": "/tmp/small-vlm-launch-20261112/finish-114-115-116-a01/finish_coordinator_a09.py",
+    "source_sha256": "d3c4097075e2c0082d6aee9d13cbc6eed35519e85e9705201dbebc7ed11bfc62",
+    "status": "started"
+  },
+  "new_config_sha256": "c830edfe5081176c6ed0bf839754525d4cae7b07f82baeb1b1d7db56451f4188",
+  "old_package_preserved": "/tmp/small-vlm-launch-20261112/finish-114-115-116-a01/68/posttrain/n-midswitch/evaluation-failed-a01",
+  "status": "completed"
+}

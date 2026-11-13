@@ -1,0 +1,265 @@
+{
+  "at": "2026-11-12T16:44:09.890883+00:00",
+  "status": "native-HDFS-CPU-mirrors-running",
+  "configured_readers": {
+    "active_inputs": 64,
+    "corpus": 16
+  },
+  "temporary_global_reader_cap": 96,
+  "gpus": 0,
+  "live": {
+    "assets": {
+      "batch_receipts": 1,
+      "process_alive": true,
+      "progress.jsonl": [
+        {
+          "at": "2026-11-12T16:42:33.640239+00:00",
+          "elapsed_seconds": 166.51459136232734,
+          "files": 1,
+          "local_free_bytes": 333388759040,
+          "phase": "source-to-local",
+          "readers": 64,
+          "source_bytes": 6992266464,
+          "verified_bytes": 8320860160
+        },
+        {
+          "at": "2026-11-12T16:43:03.862667+00:00",
+          "elapsed_seconds": 196.73702723905444,
+          "files": 1,
+          "local_free_bytes": 332608077824,
+          "phase": "source-to-local",
+          "readers": 64,
+          "source_bytes": 8049027720,
+          "verified_bytes": 8320860160
+        }
+      ],
+      "start.json": {
+        "at": "2026-11-12T16:39:47.274758+00:00",
+        "backend": "native-HDFS-CLI-payloads",
+        "filesystem": {
+          "fstype": "ext4",
+          "options": "rw,noatime",
+          "source": "/dev/nvme0n1p1[/tiger/tce/k8s/run/kubelet-root/pods/9a0574b9-3b47-4766-b177-98b31801be9f/volumes/kubernetes.io~empty-dir/tmp-mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master]",
+          "target": "/tmp"
+        },
+        "gpus": 0,
+        "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+        "pid": 1381676,
+        "readers": 64
+      }
+    },
+    "corpus": {
+      "batch_receipts": 0,
+      "process_alive": true,
+      "progress.jsonl": [
+        {
+          "at": "2026-11-12T16:42:30.015128+00:00",
+          "elapsed_seconds": 185.35535540431738,
+          "files": 0,
+          "local_free_bytes": 333737242624,
+          "phase": "native-readback-existing",
+          "readers": 16,
+          "source_bytes": 0,
+          "verified_bytes": 0
+        },
+        {
+          "at": "2026-11-12T16:43:00.536653+00:00",
+          "elapsed_seconds": 215.87687797099352,
+          "files": 0,
+          "local_free_bytes": 332694028288,
+          "phase": "native-readback-existing",
+          "readers": 16,
+          "source_bytes": 0,
+          "verified_bytes": 0
+        }
+      ],
+      "start.json": {
+        "at": "2026-11-12T16:39:24.814167+00:00",
+        "backend": "native-HDFS-CLI-payloads",
+        "filesystem": {
+          "fstype": "ext4",
+          "options": "rw,noatime",
+          "source": "/dev/nvme0n1p1[/tiger/tce/k8s/run/kubelet-root/pods/9a0574b9-3b47-4766-b177-98b31801be9f/volumes/kubernetes.io~empty-dir/tmp-mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master]",
+          "target": "/tmp"
+        },
+        "gpus": 0,
+        "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+        "pid": 1381010,
+        "readers": 16
+      }
+    }
+  },
+  "cost_previous": {
+    "job_id": "b0f4e3ca964cb6fb",
+    "trial": 304490205,
+    "state": "killed",
+    "phase": "checkpoint-cache-p-none-two-pass",
+    "evaluation_started": false
+  },
+  "cost_recovery": "a17 prepared and queued; HDFS READY-all and ordinary preparation-budget gates apply",
+  "GPU_mount_and_training_verified": false,
+  "all_requested_artifacts_verified": false,
+  "files": [
+    {
+      "path": "validation.json.gz",
+      "bytes": 161,
+      "sha256": "24ef8f31621a8793cb2aecd6f86cdb620cb98bbc93f8dc541853593541af9b54",
+      "original_bytes": 191,
+      "original_sha256": "32b39086003f60dfd3e855a320aaede78d91824617b238f910ec3e07daaf09b9"
+    },
+    {
+      "path": "fixture.json.gz",
+      "bytes": 150,
+      "sha256": "f4ed9ab3df38b5f4651935d49df97d5e54d484580aa756f5a3c6fb6fe898dd30",
+      "original_bytes": 209,
+      "original_sha256": "016e8a237140cbd4a0b5ba17b06105672b89308820177fc785e7216aa2ffffa2"
+    },
+    {
+      "path": "route-repoint.json.gz",
+      "bytes": 2411,
+      "sha256": "3b1bc491f270f69547bdcb7d81ff1c1a4d4175c047e354bd6b76a5e6ea36c38b",
+      "original_bytes": 18776,
+      "original_sha256": "9bd2a708383de4239e7957eaa297dead5132e53381c73f6fd03e8da3c71ba8d4"
+    },
+    {
+      "path": "controller-handoff.json.gz",
+      "bytes": 607,
+      "sha256": "4dce83cda52e729c39858be909b05fb7331307fd8c448a143907366200dcc581",
+      "original_bytes": 1370,
+      "original_sha256": "d127f27e4d783c3fc229e52762950de707016325e55bd8360f62f3352199843d"
+    },
+    {
+      "path": "hdfs_inputs.py.gz",
+      "bytes": 1871,
+      "sha256": "0b8f3e4af0b23cf85e8186ec09edf76e5cd27651fbc9f8f0d13fd8fd741f3c61",
+      "original_bytes": 4733,
+      "original_sha256": "e10efc625349db547617594566e0557201c32c578a786c1f2cd8a3dbb31b1476"
+    },
+    {
+      "path": "corpus-start/submission.json.gz",
+      "bytes": 425,
+      "sha256": "3d322565339076b48907b55abdb4b4f7324fae0d964ce408ab47c72c9d722279",
+      "original_bytes": 688,
+      "original_sha256": "c3e8556bc63cc2a9f6a3fffa6177a8cb675969897f0252ab9a34240f7d980316"
+    },
+    {
+      "path": "assets-start/submission.json.gz",
+      "bytes": 379,
+      "sha256": "5e1d44e5708e5f736900ce9f2e1c4c778e6d68047739b57be360ee6a9aa388bb",
+      "original_bytes": 626,
+      "original_sha256": "09b8d7979888f065ce4e74aeb0a210f2b84b6bd1f36f88cf1fb0a36d6e606fbb"
+    },
+    {
+      "path": "corpus-package/config.json.gz",
+      "bytes": 752,
+      "sha256": "2a36604c54f229542150841f59752991b7bf8f4b774e532b8ca18bf6ccdb50c6",
+      "original_bytes": 1973,
+      "original_sha256": "9407998d8c4daf45df92a52d665a9eba470d9a789256b4bce1e56dc0a02385b6"
+    },
+    {
+      "path": "assets-package/config.json.gz",
+      "bytes": 675,
+      "sha256": "6470442412a422af3422cc8f219a4661810a2d4f170808693c913fa97d7442f0",
+      "original_bytes": 1787,
+      "original_sha256": "7ca98eb079f1cada63048ba32f969892c59f703d23022b6994b0e4cddb3c0002"
+    },
+    {
+      "path": "assets-package/native_worker.py.gz",
+      "bytes": 4208,
+      "sha256": "0ba9c87c4965830f237fae73afc8a44775e7516c6afbd56ef2388ae74c00d3b5",
+      "original_bytes": 12837,
+      "original_sha256": "712a74d3acdc1bb937cc3bd393358e095e0e34a02c80f35a4b19ddd12d694ffd"
+    },
+    {
+      "path": "assets-package/local_copy.py.gz",
+      "bytes": 2417,
+      "sha256": "bf79ebbfc2222b7bb4cc3cec4fab82deb2e96863b5f26bbc48b5387a02a67495",
+      "original_bytes": 7598,
+      "original_sha256": "342835724c982870ae63fe6e6a9197d782534feb90ca6bed52c1151437b9ed52"
+    },
+    {
+      "path": "assets-package/azure_source.py.gz",
+      "bytes": 2171,
+      "sha256": "95eb9f0a919a0bba5b72e03fd7389862cb4318decc34d9d588ff7c6aec07770b",
+      "original_bytes": 5665,
+      "original_sha256": "b42df36131edbc3213129c16600c43eac8614c04152a73ffe2c6abb8c3c59a1e"
+    },
+    {
+      "path": "fixture-progress.jsonl.gz",
+      "bytes": 891,
+      "sha256": "a6b99b8301b73c4bd2129d1755e120e6bf49806dcab0b4b6724c2f2d6ac5764a",
+      "original_bytes": 3544,
+      "original_sha256": "4a50c57a27a4cd54fec15bd90399f986cf763228f13848b8808bac3210cc8d52"
+    },
+    {
+      "path": "mount-proof.json.gz",
+      "bytes": 364,
+      "sha256": "a8b436f1ae40e64e8fd3db997aa34aa97ea430f5d18f898eace930dc66aebaf2",
+      "original_bytes": 665,
+      "original_sha256": "a4cec42d8184038c9bedcdc5e1332af30198938e8b189176c725c594a1fc9835"
+    },
+    {
+      "path": "second-diagnosis.json.gz",
+      "bytes": 511,
+      "sha256": "c196c8549e756bfff48d1621d50e0513eb0bba28c047e9f947a059d603891560",
+      "original_bytes": 1291,
+      "original_sha256": "f359230e7563a183672120d35b637bc68707762fe8f9b9de355afab09d143ba2"
+    },
+    {
+      "path": "cost-recovery-ready.json.gz",
+      "bytes": 269,
+      "sha256": "64669cc460e71e91442dbf5910d4ae99ce10a0633bc31e7aee4b8307c7f3d00a",
+      "original_bytes": 465,
+      "original_sha256": "14c853ae8c4705e7ecb8366df04cbce98d8a444d9bb4bec2d96ccc2e4f787e84"
+    },
+    {
+      "path": "cost-deployment.json.gz",
+      "bytes": 305,
+      "sha256": "0b7593ab20e61f60cca86dde22e81a79a803d9fe47fdc065272ba645dc9a807b",
+      "original_bytes": 430,
+      "original_sha256": "25a5ad1ce1c3d2e14f99b81377a6b6c9ecc4d8e40ff868d902cd9780765ba313"
+    },
+    {
+      "path": "launch_coordinator_a04.py.gz",
+      "bytes": 3614,
+      "sha256": "c770a6f03080d927389905c00b048d2bf8a592266e930feb4ee2f9f44025083d",
+      "original_bytes": 11164,
+      "original_sha256": "84e37c41e87bd21a92a3c644b88ca5697d4dd1b5ddbf19aa1840c7b19975a05a"
+    },
+    {
+      "path": "finish_coordinator_a03.py.gz",
+      "bytes": 2018,
+      "sha256": "5f47fc71f8d26af9e50920214a0a35dcb9bcccc78dfd3e09fd95158b7aa75762",
+      "original_bytes": 6280,
+      "original_sha256": "49855692b3e6b8dca5eae051cb4259889c9a3e3586363d697873c73c7b422c54"
+    },
+    {
+      "path": "await_formal_publications_a04_once.py.gz",
+      "bytes": 964,
+      "sha256": "3c49cf3686ec9bf0a7fb813d143b54210501a073d8c8264e84d5aa16613bb8c4",
+      "original_bytes": 2166,
+      "original_sha256": "8641f68425b0e9c8905d5aedd412a502f2dc4042bc4b1274ec0781e33d703260"
+    },
+    {
+      "path": "collect_deliver_sma66_a02_once.py.gz",
+      "bytes": 3057,
+      "sha256": "c4bd15d46e91681782e685868dfed076cdf2e77c6e5e775553f9626e9c006aa2",
+      "original_bytes": 9379,
+      "original_sha256": "9ee054e9eb452201f858c3efea6ad51c16b0376c836c4214c714ea1899f990d4"
+    },
+    {
+      "path": "await_sma66_publication_a02_once.py.gz",
+      "bytes": 737,
+      "sha256": "4155f4d506645229e6d4478588eadfeb679e43b2dbb6bfa00eafdbe5fe83eed9",
+      "original_bytes": 1527,
+      "original_sha256": "a2e50eb0d9342448050576d0533cfd36fcbc76079e77546db53fe5598ad8ea1f"
+    },
+    {
+      "path": "live.json.gz",
+      "bytes": 704,
+      "sha256": "dfa6f5172578fa8617f89a67246a474b883737f501ae4e246f2543ddc2196f8b",
+      "original_bytes": 2541,
+      "original_sha256": "d677d98c761ae52db7ae85e48ad6e366eee380e50afb92dda43aaaf4602429a8"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "at": "2026-11-12T18:06:45.217168+00:00",
+  "status": "original-SMA67-four-GPU-smoke-submitted",
+  "job_id": "de1ab5996432553c",
+  "trial": 304496182,
+  "gpus": 4,
+  "submission": {
+    "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-10-p-early-read-arms/a08-hdfs-all-inputs/jobs/smoke-batch-a07",
+    "receipt": {
+      "arm": "n-twopass",
+      "at": "2026-11-12T18:01:56.427058+00:00",
+      "cli_exit_code": 0,
+      "config_sha256": "00a7c6f334378fa17c5024d7b353a74a2e9b690167cf08af51a4f94bbb3c9bc2",
+      "cpus": 32,
+      "gpus": 4,
+      "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+      "job_id": "de1ab5996432553c",
+      "kind": "smoke",
+      "manifest_sha256": "72ea882976f205e5784ae2880b7e03a5102fba6262df3b35a41951803157fa56",
+      "seed": 42
+    },
+    "status": "submitted"
+  },
+  "launch_validation": "metadata-only-user-requested",
+  "hdfs_full_readback": false,
+  "training_step_observed": false,
+  "scientific_scope_unchanged": true,
+  "all_requested_artifacts_verified": false,
+  "files": [
+    {
+      "path": "startup-policy.json.gz",
+      "bytes": 347,
+      "sha256": "d26f5684160fd513a5011cf43635a7ed4df7b8b9826833f5aa2c3cc53285f5ab"
+    },
+    {
+      "path": "fast-validation.json.gz",
+      "bytes": 183,
+      "sha256": "90d24b0c57251951acb53c722766da3d2ed0edbd3a5f429d53414e50f746b0d6"
+    },
+    {
+      "path": "directory-census.json.gz",
+      "bytes": 971,
+      "sha256": "e74c04d4482def6771cb630c79ce7c9c785234fd221d679e7daead6ad590bdb6"
+    },
+    {
+      "path": "gpu-fast-update/completion.json.gz",
+      "bytes": 21179,
+      "sha256": "0a8ec6a65ab668e3efcea639fdc47acb794064ccbb551f094a77559fc310e7be"
+    },
+    {
+      "path": "controller-fast-start/submission.json.gz",
+      "bytes": 512,
+      "sha256": "7883f99264063a5dcb3b915062de3fa6c5229a95a40af4f4b5efc02080df1bdd"
+    },
+    {
+      "path": "corpus-start/submission.json.gz",
+      "bytes": 685,
+      "sha256": "ede4a6a753eb801aed831f9e50e749b184471129c33e6cb5e229f037a5d51ed6"
+    },
+    {
+      "path": "assets-start/submission.json.gz",
+      "bytes": 623,
+      "sha256": "c6d4f494a8726dd69622ad4ee0612686bedeb5387e5c17cd5e28b1f4c7de0d6d"
+    },
+    {
+      "path": "corpus-package/config.json.gz",
+      "bytes": 2659,
+      "sha256": "b1d3d5377f9ee21fe5bc8b5e87df5b031eb5c909eb46416ee6a606f3fd923bff"
+    },
+    {
+      "path": "assets-package/config.json.gz",
+      "bytes": 2456,
+      "sha256": "2ad199c457ae47f6363324192764eb30603e821e7e5509a4b7199edff0117cb6"
+    },
+    {
+      "path": "short_worker.py.gz",
+      "bytes": 14834,
+      "sha256": "d9a996748e57b873058cdddcdf4c6961dd3ebfe9ef0e45389bf79475229cdb1b"
+    },
+    {
+      "path": "hdfs_route_fast.py.gz",
+      "bytes": 2869,
+      "sha256": "609eacec625da8dd366c28b013673cc275040fd2b136cacea5d6fb44619708cc"
+    },
+    {
+      "path": "latest-progress.json.gz",
+      "bytes": 691,
+      "sha256": "a8da0922d15c0aeea94c2d0a95baa5bbc69ab6f3d01b67c16c46c7006ee764b4"
+    },
+    {
+      "path": "budget-dedup-proof.json.gz",
+      "bytes": 296,
+      "sha256": "3dfcf89923e7a97780a08074200a0c635ff1cbc2cda9c4239650105e8a4488bc"
+    },
+    {
+      "path": "sma67-submission.json.gz",
+      "bytes": 626,
+      "sha256": "8314c86424deeeba61f4d77e63378a1065562f318deb71fdec70fdde342030db"
+    },
+    {
+      "path": "launch-observation.json.gz",
+      "bytes": 11616,
+      "sha256": "1f3e44f272e7e5195a95774fb985ac5b23b807fc7125a62da95706774a390d6c"
+    }
+  ]
+}

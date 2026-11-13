@@ -484,6 +484,21 @@ def test_sma65_arms_differ_by_the_objective_and_the_reader_alone(arm):
     assert recipe["model.self_distill.enabled"] and recipe["model.self_distill.teacher_norms"]
 
 
+def test_midswitch_differs_from_n_dist_by_the_visual_attention_layers_alone():
+    # The section 6 2x2's mid-switch arm is N-dist's recipe (Stage-1 transplant, data
+    # order, slice, schedule, CE only) with ARM-E's visual Q/K/V/O kept in layers 1-14
+    # only, so image rows run the text projections from layer 15 on.
+    assert campaign.ARMS["n-midswitch"].experiment == "midswitch"
+    base, recipe = _recipe("n-dist", "0.6b"), _recipe("n-midswitch", "0.6b")
+    assert set(recipe) == set(base)
+    changed = {key: value for key, value in recipe.items() if value != base[key]}
+    assert changed == {"model.visual_expert.layers": list(range(14))}
+    assert base["model.visual_expert.layers"] is None
+    assert recipe["model.visual_expert.attention"] and not recipe["model.visual_expert.norm"]
+    assert recipe["model.cross_modal_mask.mode"] == "image_encoder"
+    assert not recipe["model.vision_distill_transplant.continue_distillation"]
+
+
 # SMA-66's two reader controls and the only Hydra key each changes from its comparator.
 SMA66_READERS = {
     "n-twopass-rsep": ("n-twopass-sep", {"self_distill.second_pass_separate_sources": True}),

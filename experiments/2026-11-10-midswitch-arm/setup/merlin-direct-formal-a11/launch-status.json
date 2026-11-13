@@ -1,0 +1,68 @@
+{
+  "at": "2026-11-13T04:33:10.817489+00:00",
+  "authorization": "explicit-owner-direct-start",
+  "azure_delivery_complete": false,
+  "evaluation_complete": false,
+  "files": [
+    {
+      "bytes": 917,
+      "path": "owner-direct-launch.json",
+      "sha256": "2251d80f7e00efaf20940c7087b852d2a6228d9e6489136d11ce324dfe001103"
+    },
+    {
+      "bytes": 835,
+      "path": "hardware.py",
+      "sha256": "edb4b988fda6c9fa7edaa220b66f5011435836dc574b036b2ab1b386ba41792d"
+    },
+    {
+      "bytes": 438,
+      "path": "existing-smoke-step1.json",
+      "sha256": "0c8e66260bd15f9ff23d0fe280d9956e7c6d7ad477792a89b53324d0053386c0"
+    },
+    {
+      "bytes": 8310,
+      "path": "configs/train-n-midswitch-a11.json",
+      "sha256": "891ac9d9a6712bf83573b5dae355ccfea2f9dd9e8a6e62aac1b9b3380e079fa9"
+    },
+    {
+      "bytes": 2486,
+      "path": "manifests/train-n-midswitch-a11.yaml",
+      "sha256": "5376ae70cba651530f52a28b7761b393cb693118ec3409698f8f239d4a075868"
+    },
+    {
+      "bytes": 628,
+      "path": "receipts/train-n-midswitch-a11.json",
+      "sha256": "3bb4bb9ad41f9f645b229b83b8a20a12a9e96a9fbd3e4ed0343203155edb0035"
+    },
+    {
+      "bytes": 265,
+      "path": "hardware-fixture.json",
+      "sha256": "7d310bd248b001b5d7a9222606fee5c870f4707c521d42cf52a53e6a6c349c7e"
+    }
+  ],
+  "formal_jobs": [
+    {
+      "arm": "n-midswitch",
+      "at": "2026-11-13T04:33:03.457273+00:00",
+      "cli_exit_code": 0,
+      "config_sha256": "891ac9d9a6712bf83573b5dae355ccfea2f9dd9e8a6e62aac1b9b3380e079fa9",
+      "cpus": 32,
+      "gpus": 4,
+      "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+      "job_id": "5582be57b86fb56d",
+      "kind": "train",
+      "manifest_sha256": "5376ae70cba651530f52a28b7761b393cb693118ec3409698f8f239d4a075868",
+      "seed": 42
+    }
+  ],
+  "gpus_per_job": 4,
+  "host_or_gpu_uuid_blacklist": false,
+  "previous_smoke_training_steps": 4,
+  "scientific_commit": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+  "seed": 42,
+  "smoke_gate_complete": false,
+  "status": "formal-jobs-submitted",
+  "train_steps": 22667,
+  "training_complete": false,
+  "training_data": "HDFS FUSE direct reads; no full corpus precopy"
+}

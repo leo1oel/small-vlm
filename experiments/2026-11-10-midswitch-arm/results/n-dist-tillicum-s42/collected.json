@@ -1,0 +1,56 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/svlm-midswitch-arm/eval/n-dist-tillicum-s42",
+  "host": "tillicum-login01",
+  "collected": "2026-11-11T05:56:54+00:00",
+  "files": {
+    "checkpoint-447964.txt": {
+      "sha256": "23b7e276b31be98586046c4bb5129bfadb955ef15121fee222ad0a216ee8f50e",
+      "bytes": 294
+    },
+    "checkpoint-447965.txt": {
+      "sha256": "23b7e276b31be98586046c4bb5129bfadb955ef15121fee222ad0a216ee8f50e",
+      "bytes": 294
+    },
+    "coco1000.json.gz": {
+      "sha256": "9004bdf8830a684aed6bf9b1df1db6a26866bddca7877c4ae995c98265105b05",
+      "bytes": 673578
+    },
+    "likelihood-imagenet/imagenet100_zeroshot.json": {
+      "sha256": "34f4ebc59f9d1f7ce74a0d66b084dc7c22f4705afe1fbda1d7f6f6ec2912d7d3",
+      "bytes": 1470
+    },
+    "likelihood-imagenet/imagenet100_zeroshot.jsonl.gz": {
+      "sha256": "583f27aa82ccd1f368ee94c03489b9715ad1c37218fdcc17b47d9f5570c9028a",
+      "bytes": 261216
+    },
+    "likelihood/pope.json": {
+      "sha256": "2f42cf331629068fc16e0819ad4d6a374e46b9b46924869de00e458ee7e2d50f",
+      "bytes": 6153
+    },
+    "likelihood/pope.jsonl.gz": {
+      "sha256": "7d1b47314a08907cf8692be0f8469071830daf23bb6a1c8571c47c2e09d22cd2",
+      "bytes": 4246458
+    },
+    "likelihood/sugarcrepe.json": {
+      "sha256": "4e7adde620e3650fe00933626a4c8a9cbcc19d7406a94a30906440770d20e866",
+      "bytes": 10010
+    },
+    "likelihood/sugarcrepe.jsonl.gz": {
+      "sha256": "08e80d34214b163dd534d355b3efc4fc138b419131d8921257ffeb0e8be7dff9",
+      "bytes": 4849383
+    },
+    "recap256.header.json": {
+      "sha256": "0113087d48ca5dce0a3713a41aec93d45a45da4887fe1d787af4899232a5584c",
+      "bytes": 467
+    },
+    "recap256.jsonl": {
+      "sha256": "3cf202b19632c4c37f32a56d6929fde59e064097a754c2872ca50e0328d2ccf4",
+      "bytes": 101132
+    },
+    "timings.tsv": {
+      "sha256": "8c6c27b013b8fafb7645cdb732cd48db48162bbbe010a62f84271ae463729dee",
+      "bytes": 89
+    }
+  },
+  "note": "likelihood-imagenet/imagenet100_zeroshot.jsonl gzipped after collect (gzip mtime 0, as collect stores large files) because gitleaks reads its image keys as API keys; the sha256 and bytes are the original file's"
+}

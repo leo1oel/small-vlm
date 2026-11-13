@@ -1,0 +1,20 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/svlm-midswitch-arm/returned/seed/2026-11-10-midswitch-arm/n-midswitch/checkpoint-22667",
+  "saved_gate": 1.0,
+  "base_gate": 1.0,
+  "dtype": "fp32",
+  "conditions": [
+    "image",
+    "text_blocked",
+    "text_only",
+    "gray",
+    "shuffled"
+  ],
+  "gates": [],
+  "max_caption_tokens": 0,
+  "validation": {
+    "key": "000003369564",
+    "model_loss": 1.6524676084518433,
+    "scorer": 1.652467736494627
+  }
+}
