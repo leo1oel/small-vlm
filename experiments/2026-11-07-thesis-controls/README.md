@@ -51,6 +51,22 @@ jobs:
   - {"id": "4bc0824236bc611e", "arm": "paired-readout", "kind": "compare", "state": "COMPLETED"}
   - {"id": "83002b6512bf51d3", "arm": "n-reader-joint", "kind": "checkpoint-return", "state": "COMPLETED"}
 #  - {id: 123456, arm: baseline, kind: train}
+  - {"id": "f93458eab7a18846", "arm": "n-none-twopass", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "d4bc16d6b2f88397", "arm": "n-none-twopass", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "baf22910e13ff7c0", "arm": "n-none-twopass", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "5b534ce3ddceb72e", "arm": "n-none-twopass", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "be860043fdea8f32", "arm": "n-none-twopass", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "d5429b35c18ceb73", "arm": "n-reader-joint", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "3f9945c1ef6dbba8", "arm": "n-reader-joint", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "39542d186a411b11", "arm": "n-reader-joint", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "c1d536c529d23831", "arm": "n-reader-joint", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "75b533a0e830db55", "arm": "n-twopass-rsep", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "951833be7f563a95", "arm": "n-twopass-rsep", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "87587a0689d19f22", "arm": "n-twopass-rsep", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "463d6e57bec86d69", "arm": "n-twopass-rsep", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "b3da2b9673920f23", "arm": "n-twopass-rsep", "kind": "posttrain-eval", "state": "COMPLETED"}
+  - {"id": "ea9fadd82b99759b", "arm": "inference-cost", "kind": "inference-cost", "state": "COMPLETED"}
+  - {"id": "8765f6b8c146e307", "arm": "n-none-twopass", "kind": "checkpoint-return", "state": "COMPLETED"}
 result: # one line, filled at the results stage
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
@@ -756,3 +772,5 @@ Reported training GPU-hours use four GPUs times the final logged training runtim
 - 2026-11-12: the owner defines delivery closeout as all experiment data verified on Azure plus a submitted GitHub PR. W&B sync, PR merge and additional scientific acceptance do not block that delivery criterion. The remaining prescribed diagnostics and recovery-state transfer are retained in scope.
 
 - 2026-11-12: P+SEP and R-JOINT model returns are fully verified on Azure: ten checkpoints, 100 model files, 33476929624 bytes. Both terminal native returns are captured under [delivery evidence](setup/evidence/psep-rjoint-azure-20261112/); their verification archive also passed full Azure byte/SHA readback and all eleven member checks. [Model and archive index](results/azure-delivery.json). P-none return, twelve milestones, two single-pass diagnostics, inference cost and recovery-state delivery remain pending. The owner defines closeout as verified Azure delivery plus a submitted GitHub PR; merge, W&B sync and further scientific review do not gate this delivery criterion.
+
+- 2026-11-13: all remaining prescribed SMA66 evaluations and model returns are collected and verified on Azure: twelve milestones, two single-pass diagnostics, inference cost and the P-none five-checkpoint return. The three arms now have all fifteen model checkpoints and 150 files delivered. [Exact results and Azure receipts](setup/evidence/remaining-delivery-20261112/). The single-pass diagnostics retain their original `UNPROVEN` train-exclusion annotation and are not promoted to held-out evidence. Recovery-state Azure delivery and the consolidated delivery index remain pending; no model, seed or scientific setting changed.

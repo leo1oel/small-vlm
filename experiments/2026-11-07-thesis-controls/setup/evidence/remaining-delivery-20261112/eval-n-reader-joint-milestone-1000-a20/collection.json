@@ -1,0 +1,117 @@
+{
+  "at": "2026-11-13T06:07:18.852582+00:00",
+  "status": "passed",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "arm": "n-reader-joint",
+  "profile": "milestone",
+  "step": 1000,
+  "job_id": "d5429b35c18ceb73",
+  "files": [
+    {
+      "name": "centroid_probe.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-reader-joint-s42-1000/centroid_probe.json",
+      "bytes": 1072,
+      "sha256": "a4c86f92d7d1f53c726614758eb6101576ba500c4cdf9ec5e62955a598d57527",
+      "source_stat": [
+        10485933,
+        5348026385640136,
+        1072,
+        1794549872504979000,
+        1794549872549143531,
+        33152
+      ],
+      "transport_bytes": 505,
+      "transport_sha256": "5146ff5a182d56fe736000913be36926fdfae23559a012ec3214c3bcf9330000"
+    },
+    {
+      "name": "coco1000.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-reader-joint-s42-1000/coco1000.json",
+      "bytes": 674416,
+      "sha256": "15d04af415e13c2d18b6fb27eb45394358411292e3d67244a112902ecef39210",
+      "source_stat": [
+        10485933,
+        5348026385623437,
+        674416,
+        1794549594758094000,
+        1794549594758094000,
+        33152
+      ],
+      "transport_bytes": 186676,
+      "transport_sha256": "75543cd08a48238f1586c41e3e7fea9ac67ab56f6ee5be09edca90137ace1a82"
+    },
+    {
+      "name": "geometry.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-reader-joint-s42-1000/geometry.json",
+      "bytes": 61341,
+      "sha256": "0c3c65bb745c1952481e5d8846185dca168362025297235843e96c27e743582a",
+      "source_stat": [
+        10485933,
+        5348026385636204,
+        61341,
+        1794549789433534000,
+        1794549789590594389,
+        33152
+      ],
+      "transport_bytes": 16960,
+      "transport_sha256": "63bf2b0250896e3cdef8dd5066549b88396f84a71389e4600eabd0ef916d8f1f"
+    },
+    {
+      "name": "recap256.header.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-reader-joint-s42-1000/recap256.header.json",
+      "bytes": 416,
+      "sha256": "e036cb5bf3c7b20f8faa7653f0d6aecc9c2b9b2cefd418c019d684ead4f6f0dc",
+      "source_stat": [
+        10485933,
+        5348026385626708,
+        416,
+        1794549640636146000,
+        1794549640636146000,
+        33152
+      ],
+      "transport_bytes": 279,
+      "transport_sha256": "f1a3b58c61aa00f46bb90c4ef20df850deb3e75dce46858c45d67fb1e4c6e59a"
+    },
+    {
+      "name": "recap256.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-reader-joint-s42-1000/recap256.jsonl",
+      "bytes": 81537,
+      "sha256": "2d89502bc3782a5369f7eb8e67ec51b034f5868cd5db789f90e09dd3755fa2b5",
+      "source_stat": [
+        10485933,
+        5348026385626718,
+        81537,
+        1794549695790136000,
+        1794549695790136000,
+        33152
+      ],
+      "transport_bytes": 23396,
+      "transport_sha256": "0ac440efb991a4f39f15a491ad5b777471a96141807eed7f30a709254608b0fc"
+    },
+    {
+      "name": "tier_a.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-reader-joint-s42-1000/tier_a.json",
+      "bytes": 7368,
+      "sha256": "624a06017763ac391d791a3d40d76db1317adf10721b566953f053ed5ced8bcf",
+      "source_stat": [
+        10485933,
+        5348026385640637,
+        7368,
+        1794549882673905000,
+        1794549882749910026,
+        33152
+      ],
+      "transport_bytes": 2474,
+      "transport_sha256": "b2290a1d2a09727b57829d9730b6f55d58a56b1331a964639384eb00f3bcb78c"
+    }
+  ],
+  "evidence_sha256": {
+    "completion.json": "4433fc587ebca7e928c5b80834d41cb0b32ecb82a1acd13b6659a6fa760b3da2",
+    "evaluation-validation.json": "123028d39ab87f6affc8435947722c4dc514bde21a7ecceec8c6396f53b8ea1f",
+    "processor-validation.json": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb"
+  },
+  "native_queries": 0,
+  "scheduler_mutations": 0,
+  "worker_mutations": 0,
+  "scientific_acceptance": false,
+  "pending_judge_passes": 0
+}

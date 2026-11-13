@@ -1,0 +1,67 @@
+{
+  "eval_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-twopass-rsep-s42-single-a24",
+  "measurements": [
+    "coco1000"
+  ],
+  "coco1000": {
+    "n_images": 1000,
+    "caption_token": {
+      "nll_correct": 12.880755566048522,
+      "nll_shuffled": 12.911585768283178,
+      "nll_blank": 10.479627623424026,
+      "nll_correct_ci95": [
+        12.780913004977942,
+        12.979482051383487
+      ],
+      "gap_shuffled": 0.030830202234654776,
+      "gap_shuffled_ci95": [
+        -0.07807064303793458,
+        0.1371928748134485
+      ],
+      "gap_blank": -2.4011279426244965,
+      "gap_blank_ci95": [
+        -2.537494112728547,
+        -2.265511220200206
+      ]
+    },
+    "content_token": {
+      "nll_correct": 13.275514694515447,
+      "nll_shuffled": 13.305116373631844,
+      "nll_blank": 10.81750953180887,
+      "nll_correct_ci95": [
+        13.170116339090894,
+        13.379083597711995
+      ],
+      "gap_shuffled": 0.029601679116396246,
+      "gap_shuffled_ci95": [
+        -0.08472192483289077,
+        0.14180080699035055
+      ],
+      "gap_blank": -2.458005162706576,
+      "gap_blank_ci95": [
+        -2.597698363962457,
+        -2.3187133095382824
+      ]
+    },
+    "with_eos": {
+      "nll_correct": 13.302896005069648,
+      "nll_shuffled": 13.345997000893787,
+      "nll_blank": 10.98066077165558,
+      "nll_correct_ci95": [
+        13.208188902833355,
+        13.397248342524506
+      ],
+      "gap_shuffled": 0.04310099582413865,
+      "gap_shuffled_ci95": [
+        -0.05987307017020726,
+        0.1442943467993187
+      ],
+      "gap_blank": -2.3222352334140677,
+      "gap_blank_ci95": [
+        -2.4566998771240858,
+        -2.189826371350605
+      ]
+    },
+    "primary": "caption_token"
+  }
+}
