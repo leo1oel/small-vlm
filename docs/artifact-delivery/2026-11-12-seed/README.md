@@ -1,27 +1,25 @@
 # Seed Azure delivery closeout
 
-Delivery remains in progress under the owner-defined Azure-plus-PR criterion. Merge and separate scientific acceptance are not delivery requirements.
+All three SMA-67/68 formal runs completed 22,667 steps. Historical recovery and SMA-66 delivery are complete; the new-arm post-training outputs remain in progress under the owner-defined Azure-plus-PR criterion.
 
 ## Current verified state
 
 | Scope | State | Remaining work |
 | --- | --- | --- |
-| Historical models | 65 checkpoints / 620 files verified present in the recorded audit | No model re-upload required |
-| SMA65 | Models and public results delivered | Recovery bundle below |
-| SMA66 / #102 | 15 checkpoints / 150 model files and all 16 prescribed remaining outputs verified on Azure and published | Recovery bundle below |
-| SMA67 / #115 | Two formal arms training on HDFS | Final training, evaluations and complete artifact delivery |
-| SMA68 / #114 | Recovery a12 is genuinely training past step 1 | Final training, evaluation and complete artifact delivery |
-| Historical / SMA65 / SMA66 recovery | All 1,129 payloads staged and SHA verified; Azure upload with full-object readback in progress | Finish remaining blobs, verify manifest and publish audit |
+| Historical models | 65 checkpoints / 620 files verified in the recorded audit | None |
+| SMA-65 | Models, public results and shared recovery delivered | None |
+| SMA-66 / #102 | 15 checkpoints / 150 model files, all 16 prescribed output parts and shared recovery delivered | None |
+| SMA-67 / #115 | Both 22,667-step runs and both final GPU evaluations passed; 10 checkpoints / 100 model files delivered | Two submitted CPU judges, output/recovery archives, audit and final PR records |
+| SMA-68 / #114 | The recovered run completed 22,667 steps | Submitted final GPU evaluation and model return, then judge, output/recovery archives, audit and final PR records |
+| Historical / SMA-65 / SMA-66 recovery | 622,266,311,898 payload bytes; 1,129 payloads plus four metadata objects; full Azure byte/SHA and restoration verification passed | None; recorded in PR #116 |
 
 ## Remaining queue
 
-1. Complete and verify all historical/SMA65/SMA66 recovery objects on Azure, then publish the bound audit.
-2. Finish SMA67 and SMA68 training, one prescribed final evaluation and one CAPEval judge pass per arm.
-3. Return all five retained model checkpoints per arm, archive every eligible formal/smoke/recovery output, and verify complete Azure coverage.
-4. Publish results to #114/#115 and mark #116 complete only after all delivery audits pass.
+1. Complete one original 300-image CAPEval judge pass for each SMA-67 arm.
+2. Complete SMA-68 final evaluation, one CAPEval judge pass and five-checkpoint return.
+3. Archive all eligible retained SMA-67/68 outputs and recovery states, verify full Azure coverage, and publish final results to #115/#114.
+4. Mark #116 complete after those final delivery audits and PR records pass.
 
-The active controller advances completed arms independently. Twenty-four CPU checks passed; the remaining-list publication bug and the nonexistent-smoke archive-root bug are fixed in the future closeout entrypoints. Running training/upload jobs are unchanged.
+The judge preparation failure used four unrelated SMA-66 files absent from the pinned SMA-67 commit. The corrected packages use each experiment's approved evaluation sources plus exact judge dependencies. Both SMA-67 judge jobs and SMA-68 post-training jobs have native submission receipts. Controller a08 is active and isolates preparation failures to the affected arm without replaying uncertain submissions. The scientific heads, arms, seed, evaluation counts and resource allocations are unchanged.
 
-[Exact progress and bound receipts](index.json). [Current evidence](closeout-progress-20261113/). [Earlier progress snapshots](HISTORY-20261113-progress.md).
-
-Recovery delivery verified: 1,129 data objects plus four metadata objects. All uploaded objects have full Azure byte/SHA readback receipts; the audit independently downloaded the exact Azure manifest and matched every object identity. The recovery bundle covers historical experiments and SMA-65/66. New SMA-67/68 results and recovery states are separate remaining work. [Audit and bound receipts](recovery-delivery-a01/audit.json.gz).
+[Current machine-readable status](index.json), [bound public evidence](posttrain-progress-20261113/), [recovery audit](recovery-delivery-a01/audit.json.gz), and [previous dated snapshot](HISTORY-20261113-before-posttrain.md). Merge, W&B sync and separate scientific acceptance are not delivery requirements.
