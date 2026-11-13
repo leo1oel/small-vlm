@@ -1,0 +1,55 @@
+{
+  "collected": "2026-11-13T14:19:23+00:00",
+  "files": {
+    "checkpoint-463220.txt": {
+      "bytes": 277,
+      "sha256": "02fd3104de416e0951adf48c3941d0454ee54ea84ad29cde49a221652c925f4b"
+    },
+    "checkpoint-463221.txt": {
+      "bytes": 277,
+      "sha256": "02fd3104de416e0951adf48c3941d0454ee54ea84ad29cde49a221652c925f4b"
+    },
+    "coco1000.json.gz": {
+      "bytes": 673766,
+      "sha256": "946dc614c5282356f386c1e0882ec4112bcf293211335dcebfaa3ca347ae6167"
+    },
+    "likelihood-imagenet/imagenet100_zeroshot.json": {
+      "bytes": 1458,
+      "sha256": "302277544ae6f23b4270fcbb65e3ca1443a0c8125307340e7133a3a71ecf5f89"
+    },
+    "likelihood-imagenet/imagenet100_zeroshot.jsonl.gz": {
+      "bytes": 261081,
+      "sha256": "5310f3f6a242408a4390484255ff92511f0e651e1a5c89fa7908401e20019ced"
+    },
+    "likelihood/pope.json": {
+      "bytes": 6141,
+      "sha256": "6e190f05203a4b97182f8dcfb3eff7405f5c803d4849e2f62055e5ef00c6c564"
+    },
+    "likelihood/pope.jsonl.gz": {
+      "bytes": 4244196,
+      "sha256": "c77596733bc068de1d8559d9cb9e9f549be2345d2e9db662d736bfc477903e3d"
+    },
+    "likelihood/sugarcrepe.json": {
+      "bytes": 9977,
+      "sha256": "c8483e9a7e2896c7ca4d082d19067ea6a508bd8683b3cca7ad1e4d5f9954e85a"
+    },
+    "likelihood/sugarcrepe.jsonl.gz": {
+      "bytes": 4848929,
+      "sha256": "8b6cadec0919d0abccc4064d51663e11b2306275f406442b856ada0701173662"
+    },
+    "recap256.header.json": {
+      "bytes": 453,
+      "sha256": "df9c5824a5bdf20c2c6ba8cdb9b91b8071f9ed2e1ec6ac980916f38ab252e24f"
+    },
+    "recap256.jsonl": {
+      "bytes": 101145,
+      "sha256": "dd7cb5a13b62ca667d4b6f744c0ee2dc5c4e9893b18d6960133425e55c6e325f"
+    },
+    "timings.tsv": {
+      "bytes": 89,
+      "sha256": "d56e1af118b9ca8897fe294ce877eccdc867efc071aaa8173c938b41a9c14b63"
+    }
+  },
+  "host": "tillicum-login01",
+  "source": "/gpfs/scrubbed/jiawei/svlm-midswitch-arm/eval/n-midswitch-s42"
+}

@@ -19,17 +19,17 @@ launcher: uv run --no-sync python devtools/campaign.py submit n-midswitch --size
 cluster: merlin
 # Absolute path on the runner's cluster, normally $VLM_RUNS_ROOT/<id>.
 output_root: $VLM_RUNS_ROOT/2026-11-10-midswitch-arm on seed's cluster; the Tillicum rescoring writes /gpfs/scrubbed/jiawei/svlm-midswitch-arm
-gpu_budget: 1 job x 4 GPUs x 2.5-3.5 h on seed's cluster (about 10-14 GPU-h; merlin's E1.1 N-dist took about 11), plus its smoke and tier-A evaluation (about 1-2 GPU-h) and one CAPEval judge pass; already spent on Tillicum, two 400-step smokes on one H200 and 2.3 MIG slice-hours of comparator scoring
+gpu_budget: 1 job x 4 GPUs x 2.5-3.5 h on seed's cluster (about 10-14 GPU-h; merlin's E1.1 N-dist took about 11), plus its smoke and tier-A evaluation (about 1-2 GPU-h) and one CAPEval judge pass; already spent on Tillicum, two 400-step smokes on one H200 and 2.3 MIG slice-hours of comparator scoring, then 0.9 MIG slice-hours scoring M's returned checkpoint
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: [{"id": "b828112a1e115a05", "kind": "smoke", "arm": "n-midswitch"}]
-result: # one line, filled at the results stage
+result: "Primary reading (CAPEval and the centroid probe pending from seed): M closes -0.195 [-0.253, -0.144] of G on COCO-1000 content-token NLL, 0.066 [0.051, 0.082] nats worse than N-dist, against P's 0.945; A and B are both needed, the single pass itself is the limit"
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 tldr:
   question: When a single-pass native model's image rows switch to the language weights halfway up, does it get most of the two-pass model's gain on caption likelihood, or does the single pass itself stay the limit?
-  answer:
-  meaning:
+  answer: "No. Switching the image rows to the language weights halfway up a single pass makes the model slightly worse than the plain single pass: it closes -20% [-25%, -14%] of the gap, where the two-pass model closes 95% [91%, 98%]. It also uses the image less, and is level with or below the plain single pass on every other measurement."
+  meaning: "The two-pass gain needs both things at once: text reading a fully encoded image, and image rows processed by the language weights. Each alone closes at most 5% of the gap; together they close 95%. Caption quality (CAPEval) is still pending."
   needs_decision:
-  progress: "Seed training completed 22,667 steps; all five retained model checkpoints / 50 files verified on Azure. Final evaluation continues from ten verified score files after adding the missing 5000-image centroid input; captions, one CAPEval pass and complete output archive remain."
+  progress: "Seed trained all 22,667 steps and verified the five checkpoints on Azure; the primary readout is done on Tillicum from the returned final checkpoint. Still pending from seed: captions, the one CAPEval judge pass and the centroid probe."
   eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
@@ -224,8 +224,60 @@ The readings in Question and hypothesis decide the answer; the other measurement
 
 ## Results
 
-M's own results are filled when its run finishes.
-The two parts that do not depend on M are below; both come from the readout dry run (job 448237, `results/` rows at `a145b40c`), and the final `readout.json` recomputes them on the same draws.
+**Primary reading: A and B are both needed, and the single pass itself is the limit.**
+M closes −0.195 [−0.253, −0.144] of G on COCO-1000 content-token NLL, against P's 0.945 [0.913, 0.977], so share(M) / share(P) is −0.206 [−0.268, −0.152].
+That is the second pre-registered reading (at or below 0.15 of G), and no interval straddles either threshold.
+The result is stronger than that reading: M is not a little better than N-dist, it is worse, by 0.066 [0.051, 0.082] nats (margin 0.012), and it lands below C1's untrained estimate of 0.155 as well.
+Running the upper image rows on the language weights, while text reads them at the same layer, takes away from what the single pass already had.
+This is a partial readout: CAPEval (one judge pass) and the centroid probe are still being rerun by seed, and their rows are pending below.
+
+M's rows are the Tillicum rescoring of seed's returned final checkpoint (`checkpoint-22667`, `model.safetensors` sha256 `1ed41682…`, fetched from Azure and verified against `results/seed-delivery-progress-20261113/checkpoints.json`), scored on H200 MIG slices with `score.sh` at `593e13e2` (jobs 463220 and 463221, rows in `results/n-midswitch-s42/`).
+`readout.py --no-capeval` (job 463270) wrote [`results/readout.md`](results/readout.md) and `results/readout.json`, with every comparator on the same paired bootstrap draws (1,000 COCO-1000 images).
+
+The 2x2 in shares of G on COCO-1000 content-token NLL (N-dist 0, X-dist 1):
+
+| Text reads                         | Image rows on image-specific weights only | Image rows on the language weights                |
+| ---------------------------------- | ----------------------------------------- | ------------------------------------------------- |
+| a half-encoded image (single pass) | N-dist: 0                                 | **M: −0.195 [−0.253, −0.144]** (B plus part of A) |
+| a fully encoded image              | SMA-56 read depth: 0.047 [0.008, 0.087]   | P (SMA-65): 0.945 [0.913, 0.977]                  |
+
+Neither difference alone closes more than 5% of G, and together they close 95%: the interaction, (P − M) − (read depth − N-dist), is 1.092 [1.010, 1.181] of G.
+
+M against N-dist (merlin) on the rest of the readout, paired 95% CI, SMA-64's verdict at the SMA-64/65/66 margins:
+
+| Measurement                               | N-dist |      M |      P | M − N-dist                            | Share of G closed by M  |
+| ----------------------------------------- | -----: | -----: | -----: | ------------------------------------- | ----------------------- |
+| COCO-1000 content-token NLL (primary)     | 4.6743 | 4.7406 | 4.3527 | +0.0662 [+0.0507, +0.0824] worse      | −0.195 [−0.253, −0.144] |
+| COCO-1000 caption-token NLL               | 4.8627 | 4.9139 | 4.5731 | +0.0512 [+0.0364, +0.0663] worse      | −0.172 [−0.235, −0.118] |
+| COCO-1000 content-token shuffled gap      | 0.8175 | 0.6235 | 1.1942 | −0.1940 [−0.2132, −0.1745] worse      | −0.475 [−0.545, −0.412] |
+| ReCap-256 NLL                             | 1.3944 | 1.3998 | 1.3638 | +0.0053 [+0.0040, +0.0067] worse      | −0.177 [−0.230, −0.130] |
+| ReCap-256 shuffled gap                    | 0.2512 | 0.2354 | 0.3027 | −0.0158 [−0.0183, −0.0134] worse      | −0.305 [−0.369, −0.250] |
+| POPE AUROC, image only                    | 0.6644 | 0.6479 | 0.6627 | −0.0165 [−0.0225, −0.0108] worse      | (G not resolved)        |
+| POPE AUROC, text-referenced, no period    | 0.7418 | 0.7293 | 0.7617 | −0.0125 [−0.0192, −0.0061] worse      | −0.640 [−1.444, −0.283] |
+| SugarCrepe accuracy (pooled)              | 0.7568 | 0.7478 | 0.7972 | −0.0089 [−0.0149, −0.0031] unresolved | −0.250 [−0.479, −0.079] |
+| SugarCrepe, both captions end in a period | 0.7677 | 0.7654 | 0.8110 | −0.0023 [−0.0087, +0.0041] matches    | −0.056 [−0.236, 0.094]  |
+| ImageNet-100 top-1, period-free           |  0.180 |  0.137 |  0.268 | −0.043 [−0.059, −0.027] worse         | −0.381 [−0.584, −0.229] |
+| CAPEval C and P (one judge pass)          |        |        |        | pending (seed's rerun)                |                         |
+| Centroid probe                            |        |        |        | pending (seed's rerun)                |                         |
+
+All 18 measurements and the other contrasts (M against the Tillicum anchor, X-dist, P and R-SEP) are in `results/readout.md`.
+M is better than N-dist on none of them: 12 are worse at the margin, 4 unresolved and 2 match (the SugarCrepe pairs whose captions both end in a period).
+The shuffled gaps show where the likelihood goes: M's captions depend less on the image (content-token gap 0.62 against N-dist's 0.82), so with the upper image rows on the text projections, text takes less from the image, rather than reading the same amount at a different cost.
+Against the Tillicum anchor as the zero point the share is the same, −0.199 [−0.257, −0.150], so the cluster term is not what moves it.
+
+Checks on M's rows.
+The scorer's cross-entropy on COCO-1000's first image equals the full model forward exactly (4.28446 both, `first_image_full_forward_validation`), and the returned `config.json` records `visual_expert_layers` 0-13.
+M's ReCap-256 deficit against N-dist, +0.0053 nats, matches its training-loss deficit against the Tillicum N-dist anchor late in training (+0.0048 over steps 10,001-22,667 and +0.0044 over the last 500, the same samples at every step), so the rescored checkpoint behaves as it trained.
+Every one of the 22,667 logged losses is finite, and the final 500-step mean loss is 1.396 against the anchor's 1.392.
+
+Caveats.
+One seed, as for every cell of the 2x2.
+M is "B plus part of A", not a clean B: layers 1-14 still encode the image on the image weights, and text in those layers reads keys and values the image projections made.
+M also has 88.1M fewer parameters than N-dist, since image and text rows share one set of Q/K/V/O in layers 15-28, so a capacity or interference cost in the shared projections is a competing reading of the deficit; P shares every weight between image and text rows and still closes 95%, so sharing alone does not cost this much once text reads a fully encoded image.
+Seed's own tier-A records for M (COCO-1000, ReCap-256, POPE, SugarCrepe, ImageNet-100, geometry) are SHA-bound on its cluster (`results/seed-delivery-progress-20261113/evaluation-resume-evidence.json`) but not yet collected here; once they are, they cross-check these rows.
+One cross-check already holds: the ImageNet-100 per-image rows scored here are byte-identical to seed's (`imagenet100_zeroshot.jsonl`, sha256 `5310f3f6…` in both), so the two clusters' scorers agree exactly on M's checkpoint.
+
+The two parts below do not depend on M; both came from the readout dry run (job 448237, `results/` rows at `a145b40c`), and job 463270's `readout.json` recomputes them on the same draws with the same values.
 
 ### The cluster term is small, measured on both N-dists
 
@@ -310,6 +362,8 @@ The [a07 direct-read handoff](setup/merlin-hdfs-direct-a07/README.md) is deploye
 - 2026-11-13: [Complete HDFS input readiness and a08 continuation](setup/hdfs-ready-resume-20261113/README.md), with original scope and per-job GPU allocation preserved.
 
 - 2026-11-13: the owner explicitly requested direct formal training and removal of the historical host/GPU UUID blacklist. 1 original formal arm(s) are submitted at the approved science commit, seed 42, four H100s each and 22,667 steps. The complete smoke gate is not claimed as passed; the observed SMA68 step-1 loss 11.258867263793945 is retained as an anchor. Runtime hardware capability and finite-metric checks remain. [Exact launch policy, configs and native receipts](setup/merlin-direct-formal-a11/launch-status.json). Evaluation and full Azure delivery remain required.
+
+- 2026-11-13: the results stage started on what seed had delivered, at firstmate's request: `checkpoint-22667` fetched from Azure on the Tillicum login node with every file's sha256 checked, scored on two MIG slices at `593e13e2` (463220 COCO-1000, ReCap-256 and ImageNet-100 in 35 min; 463221 POPE and SugarCrepe in 19 min), collected into `results/n-midswitch-s42/`, and read out with `readout.py --no-capeval` (463270, debug QoS, CPU only). The primary reading is in Results; CAPEval and the centroid probe wait for seed's rerun.
 
 ## Seed recovery a12
 
