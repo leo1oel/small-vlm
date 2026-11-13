@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-13T09:05:56.147122+00:00",
+  "at": "2026-11-13T10:51:07.025571+00:00",
   "status": "SMA66-results-delivered-training-and-recovery-in-progress",
   "all_requested_artifacts_verified": false,
   "acceptance": "All requested experiment artifacts verified on Azure and GitHub PR submitted; no merge, W&B sync or additional scientific acceptance required.",
@@ -14,7 +14,7 @@
     "model_files": 100,
     "model_bytes": 32349477532,
     "public_archives": 15,
-    "status": "models-and-results-delivered; recovery-state delivery pending",
+    "status": "models-results-and-recovery-delivered",
     "wandb_sync": "latest attempt failed; not a delivery gate"
   },
   "sma66": {
@@ -22,18 +22,17 @@
     "accepted_model_files": 150,
     "required_model_checkpoints": 15,
     "paired_readout": "delivered",
-    "remaining": [
-      "recovery-state delivery"
-    ],
+    "remaining": [],
     "accepted_model_bytes": 33476929624,
     "records_commit": "8e25fa3ca86f177012005f3522b56bb3a412f881",
     "inference_cost_current": {
       "state": "delivered",
       "job_id": "ea9fadd82b99759b"
     },
-    "status": "models-and-all-prescribed-results-delivered; recovery-state pending",
-    "current_phase": "All model/result deliverables verified and published; shared recovery bundle pending",
-    "prescribed_output_parts_delivered": 16
+    "status": "models-results-and-recovery-delivered",
+    "current_phase": "Complete under the Azure-plus-PR criterion",
+    "prescribed_output_parts_delivered": 16,
+    "recovery_state": "delivered"
   },
   "sma67": {
     "pr": 115,
@@ -114,7 +113,7 @@
     "artifact_files": 1129,
     "recovery_archives": 1115,
     "historical_public_objects": 14,
-    "status": "uploading-and-verifying-Azure-objects",
+    "status": "delivered-full-SHA-verified",
     "historical_archive_bytes": 383664229950,
     "new_state_source_bytes": 259334213536,
     "historical_public_bytes": 98776740,
@@ -128,7 +127,9 @@
     "manifest_sha256": "93f54a97288e412059960aa919de853651e52ddc9977fa3bb734fab482d62168",
     "source_reads_finished": true,
     "full_archive_staging_SHA_verified": true,
-    "all_remote_objects_verified": false
+    "all_remote_objects_verified": false,
+    "azure_prefix": "yiming/small-vlm/runs/seed/artifact-returns/recovery-20261112/93f54a97288e412059960aa919de853651e52ddc9977fa3bb734fab482d62168",
+    "azure_objects": 1133
   },
   "files": [
     {
@@ -951,6 +952,62 @@
       "sha256": "c316067f139042be2b9466950185b5119e60459797f82ac2e05008943b0ffaa3",
       "original_bytes": 3487,
       "original_sha256": "da774b60243af3227e50e29ad41ac30cfe6bbfaaa034b349c1b4ecfe2a5d4254"
+    },
+    {
+      "path": "recovery-delivery-a01/MANIFEST.json.gz",
+      "bytes": 100662,
+      "sha256": "9980b3ae694fa728dcbce59475325cd4eb0f2329b4374115f09ef285dc832ee0",
+      "original_bytes": 812118,
+      "original_sha256": "93f54a97288e412059960aa919de853651e52ddc9977fa3bb734fab482d62168"
+    },
+    {
+      "path": "recovery-delivery-a01/audit.json.gz",
+      "bytes": 699,
+      "sha256": "5e302d3b56f0b11896787e08270d9b3862de204fa4771bf2a6bd16d55d55cfbd",
+      "original_bytes": 1297,
+      "original_sha256": "15ce622b2a227732a4792bd5d9623adf69f1cf1f9de1edecbfcd82676334f90c"
+    },
+    {
+      "path": "recovery-delivery-a01/completion.json.gz",
+      "bytes": 164,
+      "sha256": "301ffbfb1faa1406b71bfad5bd1417e275d14f05ba65095190a79edc7bb88b48",
+      "original_bytes": 192,
+      "original_sha256": "327a7346d6abeccf941087f611ee8304792a8da695ee5d26b7377a71f896dbce"
+    },
+    {
+      "path": "recovery-delivery-a01/return-validation.json.gz",
+      "bytes": 42886,
+      "sha256": "68ef08e00f6fcc1db95717318b6ea1679252478803a26c3f0a13b21f8d8ff035",
+      "original_bytes": 525537,
+      "original_sha256": "2ff349b0e7a7688a141cf3ed2139fed80999b54bc81981b0be0e58292b220ee5"
+    },
+    {
+      "path": "recovery-delivery-a01/source-preflight.json.gz",
+      "bytes": 83,
+      "sha256": "210b6c6e372ecf1c6f0567b0b4b79c533eca59008446800a08415bdbd841be24",
+      "original_bytes": 74,
+      "original_sha256": "91f2a9d39af3489d491cb05ed882fd40f0e7464ab565c019ee4260d4ab7733f3"
+    },
+    {
+      "path": "recovery-delivery-a01/staged-archives.json.gz",
+      "bytes": 258,
+      "sha256": "f1a95fb8ffeb10c56e25de23ac8ca98c77a3397dd52ab3fffbe697ba109e0a0f",
+      "original_bytes": 378,
+      "original_sha256": "afd20df4498ecbe0b0f20925077a40726d970b836db9a2ef5f95f5531764d720"
+    },
+    {
+      "path": "recovery-delivery-a01/submission.json.gz",
+      "bytes": 267,
+      "sha256": "7751b254f66b463940db4d5689bf1e1a326b3e0d2509e87f62632c3411fe3090",
+      "original_bytes": 370,
+      "original_sha256": "04227c53b063d74bea79c15ffcdb4f6cbf1e049a4d8c66bc597282fcaf24bf99"
+    },
+    {
+      "path": "recovery-delivery-a01/worker-disk.json.gz",
+      "bytes": 170,
+      "sha256": "34d400e840b8afeceae1f1dbeb9731ec24841016d4ab454417687af4cdf3eab4",
+      "original_bytes": 216,
+      "original_sha256": "d53266d80d5d841db0bea1fb02d6c9ff1fb0734db7dd72bbd734cf7ef0867a31"
     }
   ],
   "coordinator": {

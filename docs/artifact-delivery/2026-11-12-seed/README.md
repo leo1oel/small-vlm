@@ -23,3 +23,5 @@ Delivery remains in progress under the owner-defined Azure-plus-PR criterion. Me
 The active controller advances completed arms independently. Twenty-four CPU checks passed; the remaining-list publication bug and the nonexistent-smoke archive-root bug are fixed in the future closeout entrypoints. Running training/upload jobs are unchanged.
 
 [Exact progress and bound receipts](index.json). [Current evidence](closeout-progress-20261113/). [Earlier progress snapshots](HISTORY-20261113-progress.md).
+
+Recovery delivery verified: 1,129 data objects plus four metadata objects. All uploaded objects have full Azure byte/SHA readback receipts; the audit independently downloaded the exact Azure manifest and matched every object identity. The recovery bundle covers historical experiments and SMA-65/66. New SMA-67/68 results and recovery states are separate remaining work. [Audit and bound receipts](recovery-delivery-a01/audit.json.gz).
