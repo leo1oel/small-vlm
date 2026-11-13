@@ -2,7 +2,7 @@
 id: 2026-11-07-thesis-controls
 title: 'Controls for the two-pass and separate-softmax thesis at 0.6B: R-SEP proper in the second pass, R-SEP with the joint softmax mass, and N-none run twice'
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-thesis-arms)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -67,17 +67,17 @@ jobs:
   - {"id": "b3da2b9673920f23", "arm": "n-twopass-rsep", "kind": "posttrain-eval", "state": "COMPLETED"}
   - {"id": "ea9fadd82b99759b", "arm": "inference-cost", "kind": "inference-cost", "state": "COMPLETED"}
   - {"id": "8765f6b8c146e307", "arm": "n-none-twopass", "kind": "checkpoint-return", "state": "COMPLETED"}
-result: # one line, filled at the results stage
+result: "P+SEP − P is worse on COCO content-token NLL (+0.226 [+0.198, +0.254] nats), CAPEval P (−3.7 pp) and SugarCrepe, so the separate softmax and two passes do not add (sub-additive on 5 of 6 benchmarks); R-SEP's gain splits between its normalization and its own output map (both count); without the visual prior the second pass hurts (P-none − N-none +0.064 nats)."
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
 # progress and eta extend the Status line while it runs (sync counts Slurm jobs itself); setup is the key configuration at a glance, one row per setting.
 tldr:
   question: The paper's thesis is that the tower beats the same distilled layers inside the native model through two properties that need no encoder parameters, running the image through the stack before text reads it (two passes) and a read of the image that does not compete with text in one softmax (R-SEP); do the two add up when combined properly, is R-SEP's gain the separate normalization or its new output map, and does the second pass help without the visual prior?
-  answer: "The paired readout is complete: P+SEP worsens COCO content-token NLL versus P by 0.2261 [0.1984, 0.2535] and CAPEval P by 3.7405 pp [1.2273, 6.2921]. Separate softmax and the new output map each contribute to R-SEP; the two-pass benefit depends on the visual prior."
-  meaning: "The registered single-seed, existing-judge-pass-1 comparisons support sub-additivity of separate softmax and two passes, and a super-additive interaction with the visual prior. Technical comparison validation passed; scientific acceptance remains separate from the owner-defined Azure-and-PR delivery criterion."
+  answer: "No, they do not add. Giving the second pass a separate image softmax loses most of what the second pass gained: COCO content-token NLL is 0.23 nats worse than plain two-pass [0.20, 0.25] and CAPEval precision 3.7 pp lower [1.2, 6.3], leaving it level with the one-pass separate-softmax model. That model's own gain comes from both its separate normalization and its separate output projection for the image read, the projection being the larger share on 4 of the 5 benchmarks where it gains. Without the visual prior the second pass hurts (COCO +0.06 nats [0.04, 0.09], CAPEval coverage −4.9 pp [−8.2, −1.7])."
+  meaning: "The thesis's two properties overlap instead of adding: in two passes the plain shared read already carries the gain, so the two-pass line continues without a separate image read and the paper should not state the decomposition as a sum. The second property is better stated as giving the image read its own output path, of which the separate normalization is one part, and serial composition only helps when there is a pretrained visual encoding to finish."
   needs_decision:
-  progress: "All three trainings, final Tier A, comparator rescoring and the paired readout are complete. The paired archive is now verified on Azure. P+SEP model returns are complete; R-JOINT returns are running. Twelve milestones, two single-pass diagnostics, inference cost, remaining model returns and recovery-state delivery remain queued. W&B synchronization does not gate delivery closeout."
-  eta: Remaining completion depends on native queueing and prescribed evaluation jobs.
+  progress: "all done on merlin: three trainings, their evaluations and milestones, comparator rescoring, the paired readout, inference cost and all fifteen checkpoint returns; the readout reproduced on Tillicum from the committed files"
+  eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
     Arms: three native controls, one run each; the two-pass model whose second-pass text reads text and image in separate softmaxes (no mixed read), the one-pass separate-softmax reader with the shared softmax's weighting kept, and the two-pass model started without the visual prior; compared with the native, tower, separate-softmax, two-pass and no-prior models already trained on the same cluster
@@ -87,7 +87,7 @@ tldr:
     LR schedule: 2e-5 for every group, 3% warmup, cosine to 0
     Precision: fp32 master weights, bf16 autocast
     Seeds: 42 (one run per arm)
-    Compute: seed cluster (merlin), 4 H100 per run, about 69 GPU-h training plus about 12 GPU-h smoke and evaluation
+    Compute: seed cluster (merlin), 4 H100 per run, 65.5 GPU-h training (estimate 69) plus smoke and evaluation
 # Checkpoints the runner uploads to Azure for later analysis (devtools/checkpoint_return.py): always the final one of every run, plus these steps; optimizer: true adds optimizer and resume state.
 return_checkpoints: {steps: [1000, 2500, 5000, 10000], optimizer: false}
 # W&B (project small-vlm, group = id; runs are named <id>/<arm>): `experiments.py wandb <id>` and `sync` fill runs with each arm's run URL; report is an optional W&B report URL.
@@ -600,23 +600,142 @@ P − P-none against X-dist − X-none, and their interaction, are reported with
 
 ## Results
 
-### Final Tier A collected; paired readout pending
+**The two properties do not add; the separate image softmax undoes most of the second pass's gain.**
+P+SEP − P is worse on content-token COCO NLL (+0.226 [+0.198, +0.254] nats), CAPEval P (−3.7 [−6.3, −1.2] pp) and SugarCrepe (−0.018 [−0.026, −0.011]). It matches P on CAPEval C and image-only POPE, and is unresolved on period-free ImageNet-100 (−0.016 [−0.033, +0.002]).
+By rule 1 that is "worse on a benchmark of B": the two properties do not compose in this form.
+The interaction (P+SEP − P) − (R-SEP − N-dist) is sub-additive on five of the six benchmarks of B (unresolved on CAPEval C). On content NLL, CAPEval P and SugarCrepe it changes sign, and on ImageNet-100 in its point value: the separate softmax helps one pass and hurts two.
+P+SEP ends at R-SEP's level, not P's: P+SEP − R-SEP matches on content NLL (−0.015 [−0.031, +0.000]), CAPEval C and SugarCrepe, so of P's content-NLL gain over N-dist (−0.322) P+SEP keeps −0.095, little more than R-SEP's −0.080.
+It trails X-dist on content NLL, ImageNet-100 and SugarCrepe, so it is not a tower.
+Removing the mixed read is better than SMA-65's R-CE form in two passes (P+SEP − P+R: content NLL −0.310 [−0.345, −0.277], SugarCrepe +0.015 [+0.007, +0.023]), but neither second-pass reader beats P.
 
-All three arms completed 22,667 steps and the prescribed final GPU evaluation and approved one-pass CAPEval judging (300 images each). The following are descriptive point values; linked records contain item intervals and full per-item artifacts. This is a technical collection milestone, not scientific acceptance.
+**R-SEP's one-pass gain is split between the normalization and the output map.**
+Both halves of the ladder count on B and neither is worse anywhere:
 
-| Model                                                    | COCO content NLL | COCO caption NLL | ReCap NLL | CAPEval C | CAPEval P | POPE image AUROC | SugarCrepe pooled | ImageNet-100 period-free |
-| -------------------------------------------------------- | ---------------: | ---------------: | --------: | --------: | --------: | ---------------: | ----------------: | -----------------------: |
-| [P+SEP](results/n-twopass-rsep-s42-twopass/tier_a.json)  |           4.5788 |           4.8081 |    1.3592 |   44.7444 |   45.1912 |           0.6612 |            0.7789 |                   0.2520 |
-| [R-JOINT](results/n-reader-joint-s42/tier_a.json)        |           4.6276 |           4.8316 |    1.3747 |   42.1383 |   44.4656 |           0.6741 |            0.7633 |                   0.2430 |
-| [P-none](results/n-none-twopass-s42-twopass/tier_a.json) |           4.8972 |           5.0576 |    1.4552 |   30.2573 |   24.2933 |           0.5971 |            0.7369 |                   0.0440 |
+- R-SEP − R-JOINT (the normalization alone) is better on content NLL, ImageNet-100 and SugarCrepe.
+- R-JOINT − N-dist (the image part of the same joint read moved from the native O to its own W_O) is better on content NLL, ImageNet-100 and CAPEval P.
 
-One training seed (42) per arm; CAPEval uses the owner-approved first judge pass as primary. Image intervals do not include training-seed variance or a measured judge-pass variance. COCO overlap remains explicitly `UNPROVEN`; no train-exclusion claim is made. The registered 13 contrasts and three interactions will supply the scientific readout after the five existing SMA-65 paths finish their period-free ImageNet rescore. No new arms, seeds or repeat judging were added.
+Rule 2's "both carry part of it" applies, and the split per benchmark is below.
+The output-map step is the larger share on content NLL (58%), ImageNet-100 (70%), CAPEval P (95%) and image-only POPE (75%), and the normalization on SugarCrepe (70%).
+The expectation that the normalization carries most of R-SEP's gain is not supported.
 
-The [Azure delivery index](results/azure-delivery.json) lists eleven fully verified public-result/training/manifest archives under `https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/`. Model-only checkpoint returns, twelve milestones, two single-pass diagnostics, inference cost and W&B delivery remain outstanding. Original checkpoints and all accepted outputs are preserved.
+**The second pass needs the visual prior.**
+P − N-dist is better on five of the six benchmarks of B. P-none − N-none is better on none, and worse on content NLL (+0.064 [+0.044, +0.085]), CAPEval C (−4.9 [−8.2, −1.7] pp) and image-only POPE (−0.016 [−0.023, −0.009]).
+This is rule 3's "serial composition needs an encoding worth finishing". Without a prior the second pass hurts, as the tower's depth does (X-none − N-none +0.027 nats content-token, +0.028 caption-token).
+The prior interaction on content NLL is super-additive (−0.386 [−0.419, −0.353]).
+P-none is not a match for X-none: it trails it on content NLL (+0.038 [+0.018, +0.058]) and is unresolved on ImageNet-100, CAPEval and SugarCrepe.
+The prior helps the native two-pass model at least as much as it helps the tower: (P − P-none) − (X-dist − X-none) is unresolved on content NLL, ImageNet-100 and CAPEval, super-additive on caption-token NLL, ReCap and SugarCrepe, and additive on image-only POPE.
 
-### Training diagnostics
+Every number is from merlin (4 H100 per run, seed runner) at the approved commit 9acf895e, seed 42, final checkpoints, with CAPEval on the saved first judge pass (owner decision, Log 2026-11-10). Every contrast is within that cluster.
+Readout and every paired comparison: [readout.md](results/paired-a22/readout.md), [readout.json](results/paired-a22/readout.json); per-arm tier A in `results/<arm>/tier_a.json` (this experiment's arms and rescored comparators) and SMA-65's `results/<arm>/` on its branch.
 
-All 22,667 public full-precision rows per arm were matched to their accepted byte/SHA identities. The original step-880 guard values were recomputed exactly; all three passed. Training loss is distinct from held-out NLL.
+### Benchmarks
+
+The benchmark set B in bold.
+CAPEval is judge pass 1 for every arm, so the comparators' C and P differ from their three-pass means in the Design's table.
+Period-free ImageNet-100 is the merlin rescore. For SMA-65's five directories it is recovered exactly from the paired differences against this experiment's arms.
+
+| Model (path)          | **COCO content NLL ↓** | COCO caption NLL ↓ | ReCap NLL ↓ | **CAPEval C** | **CAPEval P** | **POPE AUROC, image only** | **SugarCrepe** | **ImageNet-100, period-free** | ImageNet-100, committed |
+| --------------------- | ---------------------: | -----------------: | ----------: | ------------: | ------------: | -------------------------: | -------------: | ----------------------------: | ----------------------: |
+| N-none (E1.1)         |                 4.8329 |             4.9771 |      1.4286 |          35.2 |          26.9 |                      0.613 |          0.746 |                         0.062 |                   0.053 |
+| X-none (E1.1)         |                 4.8595 |             5.0051 |      1.4346 |          32.1 |          26.6 |                      0.601 |          0.743 |                         0.059 |                   0.046 |
+| N-dist (SMA-58)       |                 4.6743 |             4.8627 |      1.3944 |          41.2 |          40.3 |                      0.664 |          0.757 |                         0.180 |                   0.170 |
+| X-dist (SMA-58)       |                 4.3339 |             4.5656 |      1.3642 |          45.2 |          47.2 |                      0.665 |          0.792 |                         0.294 |                   0.210 |
+| R-CE (SMA-60)         |                 4.6463 |             4.8577 |      1.3746 |          44.6 |          42.6 |                      0.680 |          0.765 |                         0.266 |                   0.245 |
+| R-SEP (SMA-60)        |                 4.5941 |             4.8105 |      1.3727 |          42.8 |          44.7 |                      0.677 |          0.779 |                         0.270 |                   0.237 |
+| **R-JOINT** (this)    |                 4.6276 |             4.8316 |      1.3747 |          42.1 |          44.5 |                      0.674 |          0.763 |                         0.243 |                   0.218 |
+| P two-pass (SMA-65)   |                 4.3527 |             4.5731 |      1.3638 |          44.4 |          48.9 |                      0.663 |          0.797 |                         0.268 |                   0.185 |
+| P+R two-pass (SMA-65) |                 4.8892 |             5.0548 |      1.3558 |          47.1 |          45.8 |                      0.657 |          0.764 |                         0.259 |                   0.183 |
+| **P+SEP** two-pass    |                 4.5788 |             4.8081 |      1.3592 |          44.7 |          45.2 |                      0.661 |          0.779 |                         0.252 |                   0.203 |
+| **P-none** two-pass   |                 4.8972 |             5.0576 |      1.4552 |          30.3 |          24.3 |                      0.597 |          0.737 |                         0.044 |                   0.040 |
+
+### Decision readout (paired 95% CI, verdict by the pre-registered rule)
+
+Primary contrasts on the benchmark set B; signs as in the Design, positive favouring the first-named arm on accuracies and CAPEval, negative on NLL.
+The secondary measurements (caption-token NLL, both shuffled gaps, ReCap-256, the referenced POPE AUROCs and the committed ImageNet-100 top-1) and the secondary and reported contrasts are in [readout.md](results/paired-a22/readout.md).
+
+| Benchmark                   | P+SEP − P                          | P+SEP − X-dist                  | R-SEP − R-JOINT                 | R-JOINT − N-dist                | P-none − N-none                    | P-none − X-none                    |
+| --------------------------- | ---------------------------------- | ------------------------------- | ------------------------------- | ------------------------------- | ---------------------------------- | ---------------------------------- |
+| COCO-1000 content-token NLL | +0.226 [+0.198, +0.254] worse      | +0.245 [+0.217, +0.272] worse   | −0.034 [−0.051, −0.017] better  | −0.047 [−0.063, −0.030] better  | +0.064 [+0.044, +0.085] worse      | +0.038 [+0.018, +0.058] worse      |
+| ImageNet-100, period-free   | −0.016 [−0.033, +0.002] unresolved | −0.042 [−0.060, −0.024] worse   | +0.027 [+0.009, +0.045] better  | +0.063 [+0.043, +0.084] better  | −0.018 [−0.030, −0.007] unresolved | −0.015 [−0.027, −0.004] unresolved |
+| CAPEval C (pp)              | +0.3 [−1.8, +2.5] matches          | −0.5 [−2.8, +1.8] unresolved    | +0.7 [−1.9, +3.3] matches       | +1.0 [−1.4, +3.3] matches       | −4.9 [−8.2, −1.7] worse            | −1.8 [−4.7, +1.1] unresolved       |
+| CAPEval P (pp)              | −3.7 [−6.3, −1.2] worse            | −2.0 [−4.6, +0.7] unresolved    | +0.2 [−2.7, +3.1] unresolved    | +4.2 [+1.4, +7.0] better        | −2.6 [−5.5, +0.4] unresolved       | −2.3 [−5.3, +0.7] unresolved       |
+| POPE AUROC, image only      | −0.002 [−0.007, +0.004] matches    | −0.004 [−0.010, +0.001] matches | +0.003 [−0.002, +0.009] matches | +0.010 [+0.003, +0.016] matches | −0.016 [−0.023, −0.009] worse      | −0.004 [−0.010, +0.002] matches    |
+| SugarCrepe (pooled)         | −0.018 [−0.026, −0.011] worse      | −0.013 [−0.021, −0.006] worse   | +0.015 [+0.009, +0.021] better  | +0.007 [+0.000, +0.013] matches | −0.009 [−0.015, −0.002] unresolved | −0.007 [−0.013, +0.000] unresolved |
+
+The three interactions, (D − C) − (B − A), positive meaning the first-named factor does more in the second row:
+
+| Benchmark                   | Separate softmax × two passes: (P+SEP − P) − (R-SEP − N-dist) | Two passes × prior: (P − N-dist) − (P-none − N-none) | Prior × architecture: (P − P-none) − (X-dist − X-none) |
+| --------------------------- | ------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------ |
+| COCO-1000 content-token NLL | +0.306 [+0.275, +0.339] sub-additive                          | −0.386 [−0.419, −0.353] super-additive               | −0.019 [−0.042, +0.004] unresolved                     |
+| ImageNet-100, period-free   | −0.106 [−0.132, −0.080] sub-additive                          | +0.106 [+0.082, +0.130] super-additive               | −0.011 [−0.030, +0.008] unresolved                     |
+| CAPEval C (pp)              | −1.3 [−4.6, +2.0] unresolved                                  | +8.2 [+3.9, +12.3] super-additive                    | +1.0 [−3.2, +4.9] unresolved                           |
+| CAPEval P (pp)              | −8.1 [−12.0, −4.3] sub-additive                               | +11.3 [+7.2, +15.3] super-additive                   | +4.1 [−0.2, +8.4] unresolved                           |
+| POPE AUROC, image only      | −0.014 [−0.023, −0.006] sub-additive                          | +0.014 [+0.005, +0.024] super-additive               | +0.001 [−0.005, +0.008] additive                       |
+| SugarCrepe (pooled)         | −0.040 [−0.050, −0.031] sub-additive                          | +0.049 [+0.040, +0.059] super-additive               | +0.012 [+0.004, +0.020] super-additive                 |
+
+R-SEP's single-pass gain split along the ladder, R-SEP − N-dist = (R-JOINT − N-dist) + (R-SEP − R-JOINT), on the benchmarks where R-SEP − N-dist counts:
+
+| Benchmark                   | R-SEP − N-dist | Output map: R-JOINT − N-dist | Normalization: R-SEP − R-JOINT |
+| --------------------------- | -------------: | ---------------------------: | -----------------------------: |
+| COCO-1000 content-token NLL |         −0.080 |                 −0.047 (58%) |                   −0.034 (42%) |
+| ImageNet-100, period-free   |         +0.090 |                 +0.063 (70%) |                   +0.027 (30%) |
+| CAPEval P (pp)              |           +4.4 |                   +4.2 (95%) |                      +0.2 (5%) |
+| POPE AUROC, image only      |         +0.013 |                 +0.010 (75%) |                   +0.003 (25%) |
+| SugarCrepe (pooled)         |         +0.022 |                 +0.007 (30%) |                   +0.015 (70%) |
+
+By rule 1 the next experiment is the split arm in the second pass; rule 2 names the split arm, O(t) + W_O(alpha_I i), as the follow-up in the single pass ("Variants considered and not run").
+Neither is launched or proposed here.
+
+### What the readout does not say
+
+- **ReCap moves the other way.**
+    On ReCap-256, held-out captions of the training distribution, both second-pass readers beat P: P+SEP − P −0.0046 [−0.0063, −0.0029] nats and shuffled gap +0.060 [+0.056, +0.064], better past the 0.003 margin. P+R is the lowest ReCap NLL of all eleven models (1.3558).
+    The losses are on COCO's short captions and the benchmarks, so in two passes the separate read fits the long training captions and transfers worse, rather than reading the image worse everywhere.
+- **R-JOINT − R-CE is mixed**: better on content NLL (−0.019 [−0.034, −0.003]) and caption NLL, worse on CAPEval C (−2.5 [−5.0, −0.1] pp) and ImageNet-100 (−0.023 [−0.040, −0.006]).
+    The output-map share above is moving the image values off the native O under the joint mass. R-CE, which adds the same W_O read while keeping them in O, still did nothing in SMA-60, so the share is not "a new output map" in general.
+- **One seed per arm**, against single-seed comparators: the intervals cover image resampling, not training-seed variation, and each interaction combines four single-seed runs.
+- **One judge pass.**
+    CAPEval uses each arm's saved first pass (owner decision 6759855593, Log 2026-11-10), so its intervals carry no judge noise. The 2.0 pp margin was set from seed spread and the same-seed SMA-58 rerun, which already include it.
+- **The comparators trained at older commits**, on bit-identical code paths (Design, "Reusing the comparators"). R-CE, N-none and X-none were rescored at the approved commit and reproduce their committed COCO-1000 rows exactly and ReCap-256 within 0.001 (R-CE's COCO and ReCap differences exactly zero).
+- **COCO-1000's train exclusion is `UNPROVEN`**, as for every arm and comparator here; the comparisons are paired on the same images.
+
+### Learning curves and the single pass (diagnostics)
+
+Milestone COCO-1000 and ReCap-256 ([results/](results/), `<arm>-<step>/tier_a.json`), no checkpoint selection:
+
+| Arm (path)      | Content NLL at 1k / 2.5k / 5k / 10k / 22.7k | ReCap NLL at 1k / 2.5k / 5k / 10k / 22.7k |
+| --------------- | ------------------------------------------- | ----------------------------------------- |
+| P+SEP two-pass  | 4.659 / 4.676 / 4.611 / 4.582 / 4.579       | 1.898 / 1.689 / 1.562 / 1.449 / 1.359     |
+| R-JOINT         | 4.640 / 4.627 / 4.604 / 4.591 / 4.628       | 1.896 / 1.692 / 1.568 / 1.456 / 1.375     |
+| P-none two-pass | 4.872 / 4.844 / 4.877 / 4.865 / 4.897       | 1.937 / 1.751 / 1.636 / 1.532 / 1.455     |
+
+ReCap falls throughout for all three. COCO content NLL keeps falling for P+SEP, turns up after 10k steps for R-JOINT and is flat to rising for P-none; caption-token NLL rises after 1k steps for all three.
+The single pass of the two-pass arms (COCO-1000 only, [n-twopass-rsep-s42-single-a24](results/n-twopass-rsep-s42-single-a24/tier_a.json), [n-none-twopass-s42-single-a24](results/n-none-twopass-s42-single-a24/tier_a.json)) does not caption on its own, as P's does not (SMA-65), since none of them trains a single-pass loss. Content NLL is 13.28 for P+SEP and 8.53 for P-none, against P's 11.10.
+These rows keep their `UNPROVEN` train-exclusion annotation and are not held-out evidence.
+
+### Inference cost per image
+
+One H100 on merlin, one job, 100 COCO-1000 images (about 250 image rows each), bf16; [inference-cost.json](results/inference-cost.json).
+
+| Arm-path        | Parameters used | Image-row FLOPs, minimal (first image) | Prefill FLOPs as run | Prefill (ms) | Decode step (ms) | Scoring forward (ms) |
+| --------------- | --------------: | -------------------------------------: | -------------------: | -----------: | ---------------: | -------------------: |
+| X-dist          |         952.6M¹ |                                458.2 G |              564.4 G |         69.2 |             25.7 |                 65.0 |
+| R-SEP           |          831.7M |                                231.9 G |              362.0 G |         59.4 |             45.6 |                 54.4 |
+| R-JOINT         |          831.7M |                                231.9 G |              362.0 G |         60.6 |             46.8 |                 55.2 |
+| P+R two-pass    |          833.9M |                                457.6 G |              594.6 G |         90.1 |             45.8 |                 85.1 |
+| P+SEP two-pass  |          833.9M |                                457.6 G |              594.6 G |         90.4 |             47.6 |                 85.4 |
+| P-none two-pass |          775.2M |                                457.6 G |              551.6 G |         76.4 |             29.3 |                 71.6 |
+
+¹ Stored; 776.5M are used, since 176.2M of the tower's text attention reads no image row (SMA-64).
+
+R-JOINT costs what R-SEP costs, and P+SEP what P+R costs. P-none has P's architecture: two passes at X-dist's image-row FLOPs, with 1.1x X-dist's prefill time on this H100.
+Every source-routed reader nearly doubles the decode step against X-dist and P-none (46-48 ms against 26-29 ms), since it adds a second attention per layer over the cached image keys.
+
+### Training
+
+All three runs finished 22,667 steps with their step-1 anchors met (P+SEP 3.4752, R-JOINT 4.4895, P-none 9.7659, each its smoke's at 1e-4), and both anchor smokes met their references (P 12.35725 against 12.35772, R-SEP 3.46967 exactly; Log 2026-11-09, 2026-11-10).
+The post-warmup gradient guard passed for all three.
+Training cost came within the estimates: P+SEP 25.3 GPU-h (estimate 26.4), R-JOINT 19.4 (19.5), P-none 20.9 (22.7).
 
 | Model   | Mean reported step (s) | Median step (s) | Peak CUDA (GiB) | Reported training GPU-h |
 | ------- | ---------------------: | --------------: | --------------: | ----------------------: |
@@ -631,6 +750,31 @@ Reported training GPU-hours use four GPUs times the final logged training runtim
 ![Original post-warmup gradient checks](figures/post-warmup-gradient-check.png)
 
 ![Reported training resource use](figures/training-resources.png)
+
+W&B: the runner's offline runs for group `2026-11-07-thesis-controls` have not been uploaded (the prepared CPU upload is not submitted; Log 2026-11-11), so `wandb.runs` is empty and the curves above are drawn from the logged trainer metrics.
+
+### Reproduction on Tillicum
+
+The committed readout was rerun on Tillicum in a CPU job (2026-11-13): the approved commit's `compare.sh`, `readout.py` and `eval_stats.py`, run only on files in git.
+The inputs were this experiment's six collected directories, SMA-65's five merlin directories from its branch, and each arm's judge pass 1.
+SMA-65's ImageNet-100 rows came from main's Tillicum rescore of the same five checkpoints ([2026-11-10-sma65-tillicum-readout](../2026-11-10-sma65-tillicum-readout/README.md)), so no GPU job was needed.
+Seed's merlin rescore of those rows (Run, "Period-free ImageNet-100 rows of SMA-65's directories") was not collected into `results/`.
+The rerun's `readout.md` equals seed's byte for byte except four ImageNet-100 cells that involve X-dist, whose Tillicum period-free top-1 is one image lower (0.293 against 0.294):
+
+- P+SEP − X-dist, period-free: −0.041 against −0.042.
+- X-dist − X-none, period-free: +0.234 against +0.235.
+- The prior × architecture interaction: −0.010 against −0.011.
+- One CI end of two committed-form cells moves by 0.001.
+
+Every verdict and every outcome is the same.
+The rescore anchors hold. Recovered from the paired differences, merlin's rescored committed top-1 of P, P+R, N-dist, X-dist and R-SEP (0.185, 0.183, 0.170, 0.210, 0.237) lands within 0.002 of SMA-65's own (0.185, 0.183, 0.170, 0.211, 0.237).
+Its period-free top-1 (0.268, 0.259, 0.180, 0.294, 0.270) equals Tillicum's except X-dist's single image.
+Script: [setup/readout_repro_tillicum.sh](setup/readout_repro_tillicum.sh); output: [results/readout-tillicum/readout.md](results/readout-tillicum/readout.md) and its [diff against merlin's](results/readout-tillicum/diff-vs-merlin.txt).
+
+### Delivery
+
+All fifteen checkpoints of the three arms (1k, 2.5k, 5k, 10k and 22,667 steps, no optimizer state), every evaluation and the paired readout are on Azure under `data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/`, each verified by size and sha256 ([azure-delivery.json](results/azure-delivery.json)).
+Only the recovery-state transfer is outstanding, and no result depends on it.
 
 ## Log
 
@@ -769,8 +913,17 @@ Reported training GPU-hours use four GPUs times the final logged training runtim
 - 2026-11-11 (2026-11-11T10:12:32.058241+00:00): submitted once the following prescribed closeout jobs: `return-n-twopass-rsep-a10 / 713332cf2057c1a0`. The native receipts and exact config/manifest identities are recorded under [this batch](setup/evidence/psep-model-return-started-20261111/collection.json). The mirrored operational packages include validated prepared configurations; only actual receipt-backed submissions are added to jobs. This records submission, not worker start or completion. The scientific checkout stays at `9acf895e`; settings, retained checkpoints and evaluation paths are unchanged. Model returns exclude optimizer state. New final CAPEval judges, when listed, use the owner-approved single saved pass. Each queued preparation reserves capacity, with at most two bulk preparation pools and sixteen total source readers; healthy jobs are not restarted.
 
 - 2026-11-12: completed and captured the prescribed paired readout: 13 contrasts, 3 interactions and 15 benchmarks, using only saved judge pass 1 (no judge rerun). The collector was updated to accept the two new single-pass summary/provenance outputs; all 20 output files passed full byte/SHA transfer checks. [Readout](results/paired-a22/readout.md), [capture and Azure receipts](setup/evidence/paired-20261112-a22/record-files.json), [immutable Azure manifest](https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/paired-analysis-a22/9be7fc70fff1a1ca358654c88746829019496e5511d11d5e5b6735ce25f7f2a6/MANIFEST.json). All 24 archive members passed Azure full-byte/SHA readback and reopening.
+
 - 2026-11-12: the owner defines delivery closeout as all experiment data verified on Azure plus a submitted GitHub PR. W&B sync, PR merge and additional scientific acceptance do not block that delivery criterion. The remaining prescribed diagnostics and recovery-state transfer are retained in scope.
 
 - 2026-11-12: P+SEP and R-JOINT model returns are fully verified on Azure: ten checkpoints, 100 model files, 33476929624 bytes. Both terminal native returns are captured under [delivery evidence](setup/evidence/psep-rjoint-azure-20261112/); their verification archive also passed full Azure byte/SHA readback and all eleven member checks. [Model and archive index](results/azure-delivery.json). P-none return, twelve milestones, two single-pass diagnostics, inference cost and recovery-state delivery remain pending. The owner defines closeout as verified Azure delivery plus a submitted GitHub PR; merge, W&B sync and further scientific review do not gate this delivery criterion.
 
 - 2026-11-13: all remaining prescribed SMA66 evaluations and model returns are collected and verified on Azure: twelve milestones, two single-pass diagnostics, inference cost and the P-none five-checkpoint return. The three arms now have all fifteen model checkpoints and 150 files delivered. [Exact results and Azure receipts](setup/evidence/remaining-delivery-20261112/). The single-pass diagnostics retain their original `UNPROVEN` train-exclusion annotation and are not promoted to held-out evidence. Recovery-state Azure delivery and the consolidated delivery index remain pending; no model, seed or scientific setting changed.
+
+- 2026-11-13 (firstmate, svlm-thesis-arms): results.
+    Seed's delivery (8e25fa3c) holds every prescribed output: three trainings, final tier A with one judge pass each, twelve milestones, two single-pass diagnostics, comparator rescoring, SMA-65's period-free ImageNet-100 rescore, the paired readout (a22) and inference cost, and all fifteen checkpoints verified on Azure.
+    Filled Results and the TL;DR from seed's readout and reran it on Tillicum from the committed files (Results, "Reproduction on Tillicum"). Every verdict reproduced.
+    The ~1 GPU-h Tillicum rescore of SMA-65's ImageNet-100 rows was not run, since main's SMA-65 Tillicum readout already scored those five checkpoints with the period-free field.
+    Merged origin/main into the branch (conflict in `devtools/eval_stats.py`: main's `_paired_rows` and period-free SugarCrepe folded into this PR's `ITEM_ACCURACIES` loop, `compare`'s outputs unchanged).
+    On the merged head a CPU job ran the template check (fresh), the full suite (1930 passed, 16 CUDA-only skipped), the lint gate and `experiments.py check`, all clean.
+    The approved commit's code and every result are unchanged.
