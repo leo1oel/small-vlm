@@ -34,7 +34,7 @@ result: "A and M are both worse than P on COCO-1000 content-token NLL, +0.141 [+
 tldr:
   question: The native model run twice (encode the image, then read the encoded rows again as plain tokens) closes 94.5% of the gap to the separate-tower model on COCO caption likelihood. Is that because its lower language layers process the encoded image again, or because text reads the image from the first layer on?
   answer: "Mostly the early reading. Trained the same way, a copy whose caption text cannot read the image in the lower half closes 53% [48, 59] of the gap instead of 94.5%, 0.14 nats per content token worse than the full model. A copy that also skips the lower half's processing of the image closes 19% [12, 25], 0.26 nats worse. Both differences are far outside the 0.012-nat margin."
-  meaning: "Of the owner's table, the row 'early reading is needed' holds: most of the two-pass model's caption gain needs text to read the encoded image from the first layers, and the lower layers' processing of the image adds a further part when text cannot read early. The choice benchmarks disagree: both copies match or beat the full model on POPE yes/no questions and ImageNet zero-shot, so the early reading pays off in caption likelihood, not in those choices. The paired CAPEval comparison waits on the two per-image judge files from the runner."
+  meaning: "Of the owner's table, the row 'early reading is needed' holds: most of the two-pass model's caption gain needs text to read the encoded image from the first layers, and the lower layers' processing of the image adds a further part when text cannot read early. The choice benchmarks disagree: both copies match or beat the full model on POPE yes/no questions and ImageNet zero-shot, so the early reading pays off in caption likelihood, not in those choices. Judged caption quality, paired over the same 300 images, leans the same way but more weakly: the copy that also skips the lower half's processing writes captions 3.3 points [0.8, 5.9] less precise than the full model's, while the other copy's coverage matches the full model's and its precision, 2.4 points lower [-0.1, 5.1], is unresolved."
   needs_decision:
   progress:
   eta:
@@ -371,9 +371,9 @@ The arms trained on merlin like P and every comparator, on P's data in P's order
 Both arms start far below P's two-pass read shock (step-1 CE 8.35 and 8.21 against 12.36, as on Tillicum's smoke) and sit just above P from the first thousand steps on, ending 0.007 (A) and 0.011 (M) nats above P over the last 1,000 steps (1.3667 and 1.3715 against 1.3600).
 Seed's W&B runs are not linked in this record.
 
-### CAPEval (not yet paired)
+### CAPEval, paired
 
-Seed committed only its one-pass summaries for A and M, so CAPEval is reported unpaired, with seed's two-level intervals; P's three judge passes are on the SMA-65 branch.
+C and P with their two-level intervals (images and judge passes); A and M have seed's one judge pass each (`results/<arm>-s42-twopass/judge/pass-1/`), P has its three seed-runner passes (SMA-65 branch), N-dist and X-dist their three SMA-64 Tillicum passes.
 
 | Arm    | Passes | C                    | P                    | Looping captions | At the 2,048-token cap |
 | ------ | -----: | -------------------- | -------------------- | ---------------: | ---------------------: |
@@ -383,16 +383,29 @@ Seed committed only its one-pass summaries for A and M, so CAPEval is reported u
 | A      |      1 | 45.93 [43.24, 48.61] | 45.49 [42.62, 48.36] |           54/300 |                 35/300 |
 | M      |      1 | 45.23 [42.85, 47.63] | 44.57 [41.86, 47.43] |           44/300 |                 34/300 |
 
-A's coverage is within P's pass range (44.4-46.2) and its precision below P's lowest pass (47.2); M is lower on both.
-The intervals overlap, and without per-image judge rows no paired contrast or verdict at the 2.0 pp margin can be drawn.
-Seed's per-image verdicts (`eval/<arm>-s42-twopass/judge/pass-1/verdicts.jsonl`) have been asked for; once they are under `results/<arm>-s42-twopass/judge/pass-1/`, `readout.py` pairs them with P's, N-dist's and X-dist's passes without change.
+Paired contrasts over the 300 images (`eval_stats`' two-level paired bootstrap), in pp, with SMA-64's verdict at the 2.0 pp margin:
+
+| Contrast     | C                               | P                               |
+| ------------ | ------------------------------- | ------------------------------- |
+| A − P        | +0.65 [−1.78, +3.16] matches    | −2.42 [−5.05, +0.12] unresolved |
+| M − P        | −0.05 [−2.45, +2.35] unresolved | −3.34 [−5.92, −0.77] worse      |
+| M − A        | −0.70 [−3.36, +1.95] unresolved | −0.92 [−3.54, +1.79] unresolved |
+| A − N-dist   | +4.45 [+1.77, +7.11] better     | +4.48 [+1.60, +7.38] better     |
+| M − N-dist   | +3.75 [+1.46, +6.06] better     | +3.56 [+0.86, +6.33] better     |
+| A − X-dist   | −0.85 [−3.25, +1.44] unresolved | −0.07 [−2.64, +2.52] unresolved |
+| M − X-dist   | −1.55 [−3.74, +0.61] unresolved | −0.99 [−3.20, +1.32] unresolved |
+
+CAPEval does not change the reading: M's precision is worse than P's at the margin, which agrees with "bad" for M, and A's precision is 2.4 pp below P's but unresolved, with its coverage matching P's, so for A CAPEval is weaker evidence than the caption likelihood and does not contradict it.
+Both arms beat N-dist on C and P and are unresolved against X-dist, and M − A is unresolved on both, so CAPEval does not resolve the price of the lower layers' processing that M − A measures on the NLLs.
+The A and M passes are one judge pass each against P's three; the judge-pass noise is in the two-level intervals.
+The two verdict files are seed's ([PR 116](https://github.com/leo1oel/small-vlm/pull/116), branch `docs/seed-azure-closeout-20261112`), copied with their judge metadata, and their sha256 equal seed's `judge-validation.json` records (verdicts `c2806ede…` for A, `f3fbec06…` for M).
 
 ### Caveats
 
 - One seed per arm, as every comparator.
 - Seed started the formal runs directly at the owner's request, without its complete smoke gate, and the new arms have no merlin step-1 anchor (Log); the identical tokens and samples seen, the step-1 CEs matching Tillicum's smoke pattern, and the exact score reproduction on Tillicum are the checks that remain.
 - M − A also contains M's insertion choice (RMS-matched second-pass inputs at layer 15, no new parameters), so it is not a clean price for (i).
-- CAPEval is unpaired until seed's per-image judge files arrive.
+- CAPEval has one judge pass per new arm (the owner's rule), against three for P, N-dist and X-dist.
 
 ## Log
 
@@ -452,3 +465,5 @@ Both prescribed arms completed training, the final GPU evaluation and one 300-im
 - 2026-11-13: seed's smoke `57ade2be3b0d0f7d` moved here from `jobs:`; the formal runs started without its complete gate (above), and `jobs:` now lists seed's two trainings, two evaluations and two judge passes.
 
 - 2026-11-13: on Tillicum, both final checkpoints fetched and sha256-verified from seed's return records (`fetch_final.py`), scored on MIG slices (jobs 463179-463181 for A, 463185-463187 for M, all completed, 3.3 MIG-h), collected into `results/<arm>-s42-twopass/` (`collect.sh`, restored from `3805b474`, and `experiments.py collect --into sink`), and read out by CPU job 463274 (`readout.py`, extended with the sink check, the cluster anchor and seed's unpaired CAPEval summaries); figure from `training_curves.py`. Status moved to `results` by hand, since the runner is off Slurm. Seed's per-image CAPEval verdicts were requested for the paired CAPEval comparison.
+
+- 2026-11-13: seed's per-image CAPEval verdicts for A and M ([PR 116](https://github.com/leo1oel/small-vlm/pull/116)) copied into `results/<arm>-s42-twopass/judge/pass-1/` with their judge metadata, sha256 checked against seed's `judge-validation.json`, and `readout.py --p-capeval <P's SMA-65 judge passes>` rerun as CPU job 463704 (debug QoS); every non-CAPEval number in `readout.json` is unchanged, and the CAPEval contrasts are now paired.

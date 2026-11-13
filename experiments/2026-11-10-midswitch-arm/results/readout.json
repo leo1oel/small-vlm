@@ -2869,7 +2869,7 @@
         "r-sep": "experiments/2026-11-10-sma65-tillicum-readout/results/n-reader-sep-s42/likelihood/imagenet100_zeroshot.jsonl.gz",
         "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/imagenet100_zeroshot.jsonl.gz",
         "n-dist-t": "experiments/2026-11-10-midswitch-arm/results/n-dist-tillicum-s42/likelihood-imagenet/imagenet100_zeroshot.jsonl.gz",
-        "m": "experiments/2026-11-10-midswitch-arm/results/n-midswitch-s42/likelihood-imagenet/imagenet100_zeroshot.jsonl"
+        "m": "experiments/2026-11-10-midswitch-arm/results/n-midswitch-s42/likelihood-imagenet/imagenet100_zeroshot.jsonl.gz"
       },
       "scores": {
         "n-dist": {
@@ -3045,7 +3045,7 @@
         "r-sep": "experiments/2026-11-10-sma65-tillicum-readout/results/n-reader-sep-s42/likelihood/imagenet100_zeroshot.jsonl.gz",
         "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/imagenet100_zeroshot.jsonl.gz",
         "n-dist-t": "experiments/2026-11-10-midswitch-arm/results/n-dist-tillicum-s42/likelihood-imagenet/imagenet100_zeroshot.jsonl.gz",
-        "m": "experiments/2026-11-10-midswitch-arm/results/n-midswitch-s42/likelihood-imagenet/imagenet100_zeroshot.jsonl"
+        "m": "experiments/2026-11-10-midswitch-arm/results/n-midswitch-s42/likelihood-imagenet/imagenet100_zeroshot.jsonl.gz"
       },
       "scores": {
         "n-dist": {
@@ -3232,6 +3232,381 @@
     },
     "call": "A and B are both needed; the single pass itself is the limit",
     "intervals_straddling_a_threshold": []
+  },
+  "capeval": {
+    "margin_pp": 2.0,
+    "sources": {
+      "m": "experiments/2026-11-10-midswitch-arm/results/n-midswitch/judge",
+      "n-dist-t": "experiments/2026-10-20-readdepth-selfret-2x2-0p6b/results/n-dist/judge",
+      "n-dist": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/n-dist-s42/judge",
+      "x-dist": "experiments/2026-10-14-p1a-e11-factorial-0p6b/results/x-dist-s42/judge"
+    },
+    "summaries": {
+      "m": {
+        "n_images": 300,
+        "n_passes": 1,
+        "draws": 10000,
+        "C": {
+          "mean_over_passes": 42.145005011693954,
+          "per_pass": [
+            42.145
+          ],
+          "pass_spread": 0.0,
+          "ci95_two_level": [
+            39.35568268942325,
+            45.008042168729446
+          ]
+        },
+        "P": {
+          "mean_over_passes": 35.18312985571587,
+          "per_pass": [
+            35.1831
+          ],
+          "pass_spread": 0.0,
+          "ci95_two_level": [
+            32.32381911029634,
+            38.10304416885782
+          ]
+        },
+        "yes_rate": {
+          "mean_over_passes": 14.827931840962245,
+          "per_pass": [
+            14.8279
+          ],
+          "pass_spread": 0.0,
+          "ci95_two_level": [
+            13.671365049745615,
+            16.02687370331365
+          ]
+        }
+      },
+      "n-dist-t": {
+        "n_images": 300,
+        "n_passes": 3,
+        "draws": 10000,
+        "C": {
+          "mean_over_passes": 43.01815346920592,
+          "per_pass": [
+            42.3522,
+            44.0895,
+            42.6128
+          ],
+          "pass_spread": 1.7373872368860646,
+          "ci95_two_level": [
+            40.469511498155214,
+            45.61742200414857
+          ]
+        },
+        "P": {
+          "mean_over_passes": 38.40044736868884,
+          "per_pass": [
+            38.8608,
+            37.4507,
+            38.8898
+          ],
+          "pass_spread": 1.4390174259828399,
+          "ci95_two_level": [
+            35.53760686509132,
+            41.31575170062911
+          ]
+        },
+        "yes_rate": {
+          "mean_over_passes": 16.51408842855552,
+          "per_pass": [
+            16.4584,
+            16.5119,
+            16.572
+          ],
+          "pass_spread": 0.11359839625793455,
+          "ci95_two_level": [
+            15.340436819540585,
+            17.68603523681944
+          ]
+        }
+      },
+      "n-dist": {
+        "n_images": 300,
+        "n_passes": 3,
+        "draws": 10000,
+        "C": {
+          "mean_over_passes": 43.41017930727253,
+          "per_pass": [
+            41.8978,
+            43.4013,
+            44.9315
+          ],
+          "pass_spread": 3.033745405947215,
+          "ci95_two_level": [
+            40.759710616550095,
+            46.1365250849449
+          ]
+        },
+        "P": {
+          "mean_over_passes": 38.55925555430067,
+          "per_pass": [
+            39.9362,
+            38.368,
+            37.3736
+          ],
+          "pass_spread": 2.5626169962248113,
+          "ci95_two_level": [
+            35.70163636020278,
+            41.35579768110598
+          ]
+        },
+        "yes_rate": {
+          "mean_over_passes": 16.725693284330102,
+          "per_pass": [
+            16.7324,
+            16.6522,
+            16.7925
+          ],
+          "pass_spread": 0.14032743067156872,
+          "ci95_two_level": [
+            15.535591972356626,
+            17.905197295805678
+          ]
+        }
+      },
+      "x-dist": {
+        "n_images": 300,
+        "n_passes": 3,
+        "draws": 10000,
+        "C": {
+          "mean_over_passes": 46.85376990756208,
+          "per_pass": [
+            46.5286,
+            47.8583,
+            46.1744
+          ],
+          "pass_spread": 1.6839291680588033,
+          "ci95_two_level": [
+            44.38480142209326,
+            49.32499152206315
+          ]
+        },
+        "P": {
+          "mean_over_passes": 45.93960419311818,
+          "per_pass": [
+            46.345,
+            44.9037,
+            46.5702
+          ],
+          "pass_spread": 1.66652993710575,
+          "ci95_two_level": [
+            43.208266843971636,
+            48.74299957022495
+          ]
+        },
+        "yes_rate": {
+          "mean_over_passes": 21.519100122508075,
+          "per_pass": [
+            21.5636,
+            21.4901,
+            21.5035
+          ],
+          "pass_spread": 0.07350484463748685,
+          "ci95_two_level": [
+            20.135867177331107,
+            22.909901110244896
+          ]
+        }
+      }
+    },
+    "contrasts": {
+      "m - n-dist-t, every pass": {
+        "C": {
+          "difference": -0.8731484575119666,
+          "ci95": [
+            -4.108772295791304,
+            2.382736584963706
+          ],
+          "excludes_zero": false
+        },
+        "P": {
+          "difference": -3.2173175129729685,
+          "ci95": [
+            -6.366865254015938,
+            -0.0833249055852931
+          ],
+          "excludes_zero": true
+        },
+        "yes_rate": {
+          "difference": -1.6861565875932758,
+          "ci95": [
+            -2.644952240040762,
+            -0.7365468363267177
+          ],
+          "excludes_zero": true
+        },
+        "n_images": 300,
+        "passes": [
+          3,
+          1
+        ],
+        "draws": 10000
+      },
+      "m - n-dist-t, pass 1": {
+        "C": {
+          "difference": -0.20715001670564703,
+          "ci95": [
+            -3.3741760988512914,
+            3.006580019371689
+          ],
+          "excludes_zero": false
+        },
+        "P": {
+          "difference": -3.677709525792494,
+          "ci95": [
+            -6.947285569692981,
+            -0.5185965899739705
+          ],
+          "excludes_zero": true
+        },
+        "yes_rate": {
+          "difference": -1.6304710992315403,
+          "ci95": [
+            -2.579655130096128,
+            -0.6966641496900426
+          ],
+          "excludes_zero": true
+        },
+        "n_images": 300,
+        "passes": [
+          1,
+          1
+        ],
+        "draws": 10000
+      },
+      "m - n-dist, every pass": {
+        "C": {
+          "difference": -1.265174295578575,
+          "ci95": [
+            -4.2102864526459856,
+            1.6601621011458132
+          ],
+          "excludes_zero": false
+        },
+        "P": {
+          "difference": -3.3761256985848007,
+          "ci95": [
+            -6.223772397284023,
+            -0.5059374771868492
+          ],
+          "excludes_zero": true
+        },
+        "yes_rate": {
+          "difference": -1.8977614433678571,
+          "ci95": [
+            -2.8689579269493017,
+            -0.9649865688456896
+          ],
+          "excludes_zero": true
+        },
+        "n_images": 300,
+        "passes": [
+          3,
+          1
+        ],
+        "draws": 10000
+      },
+      "m - n-dist, pass 1": {
+        "C": {
+          "difference": 0.24724356832609828,
+          "ci95": [
+            -2.5392148178828613,
+            3.120511029127825
+          ],
+          "excludes_zero": false
+        },
+        "P": {
+          "difference": -4.753074291014592,
+          "ci95": [
+            -7.6520404697500854,
+            -1.9203030090612052
+          ],
+          "excludes_zero": true
+        },
+        "yes_rate": {
+          "difference": -1.9044437019712657,
+          "ci95": [
+            -2.8654428674884205,
+            -0.9828496289716439
+          ],
+          "excludes_zero": true
+        },
+        "n_images": 300,
+        "passes": [
+          1,
+          1
+        ],
+        "draws": 10000
+      },
+      "m - x-dist, every pass": {
+        "C": {
+          "difference": -4.7087648958681285,
+          "ci95": [
+            -7.566274372428991,
+            -1.8576678409584984
+          ],
+          "excludes_zero": true
+        },
+        "P": {
+          "difference": -10.75647433740231,
+          "ci95": [
+            -13.779239178882683,
+            -7.716507009501475
+          ],
+          "excludes_zero": true
+        },
+        "yes_rate": {
+          "difference": -6.6911682815458295,
+          "ci95": [
+            -7.815130593945041,
+            -5.574918580018431
+          ],
+          "excludes_zero": true
+        },
+        "n_images": 300,
+        "passes": [
+          3,
+          1
+        ],
+        "draws": 10000
+      },
+      "m - x-dist, pass 1": {
+        "C": {
+          "difference": -4.383561643835613,
+          "ci95": [
+            -7.154441100362,
+            -1.653453785327788
+          ],
+          "excludes_zero": true
+        },
+        "P": {
+          "difference": -11.161836394463649,
+          "ci95": [
+            -14.148023004519269,
+            -8.211424766604296
+          ],
+          "excludes_zero": true
+        },
+        "yes_rate": {
+          "difference": -6.735716672235215,
+          "ci95": [
+            -7.8730595375341865,
+            -5.621307017467579
+          ],
+          "excludes_zero": true
+        },
+        "n_images": 300,
+        "passes": [
+          1,
+          1
+        ],
+        "draws": 10000
+      }
+    }
   },
   "m_rows": "experiments/2026-11-10-midswitch-arm/results/n-midswitch-s42"
 }

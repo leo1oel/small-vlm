@@ -3145,7 +3145,7 @@
       "x-dist": "experiments/2026-11-06-twopass-benchmarks/results/x-dist-s42/judge",
       "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/judge",
       "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/judge",
-      "p": "/gpfs/scrubbed/jiawei/svlm-p-early-read-arms/p-capeval/experiments/2026-11-07-twopass-reader/results/n-twopass-s42-twopass/judge"
+      "p": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-capeval-pair-67-68/p-capeval/experiments/2026-11-07-twopass-reader/results/n-twopass-s42-twopass/judge"
     },
     "p_source": "origin/exp/sma-65-2026-11-07-twopass-reader:experiments/2026-11-07-twopass-reader/results/n-twopass-s42-twopass/judge",
     "scores": {
@@ -3237,6 +3237,82 @@
           ]
         }
       },
+      "a": {
+        "n_images": 300,
+        "n_passes": 1,
+        "draws": 10000,
+        "C": {
+          "mean_over_passes": 45.93384563982626,
+          "per_pass": [
+            45.9338
+          ],
+          "pass_spread": 0.0,
+          "ci95_two_level": [
+            43.242871721478004,
+            48.6137938593276
+          ]
+        },
+        "P": {
+          "mean_over_passes": 45.49025312772767,
+          "per_pass": [
+            45.4903
+          ],
+          "pass_spread": 0.0,
+          "ci95_two_level": [
+            42.617181567326256,
+            48.355215441414934
+          ]
+        },
+        "yes_rate": {
+          "mean_over_passes": 20.895422652856666,
+          "per_pass": [
+            20.8954
+          ],
+          "pass_spread": 0.0,
+          "ci95_two_level": [
+            19.462381074250843,
+            22.32665031002565
+          ]
+        }
+      },
+      "m": {
+        "n_images": 300,
+        "n_passes": 1,
+        "draws": 10000,
+        "C": {
+          "mean_over_passes": 45.23220848646842,
+          "per_pass": [
+            45.2322
+          ],
+          "pass_spread": 0.0,
+          "ci95_two_level": [
+            42.84672022628719,
+            47.63325352987801
+          ]
+        },
+        "P": {
+          "mean_over_passes": 44.570837642192345,
+          "per_pass": [
+            44.5708
+          ],
+          "pass_spread": 0.0,
+          "ci95_two_level": [
+            41.855157183940356,
+            47.430602815775735
+          ]
+        },
+        "yes_rate": {
+          "mean_over_passes": 20.16037420648179,
+          "per_pass": [
+            20.1604
+          ],
+          "pass_spread": 0.0,
+          "ci95_two_level": [
+            18.82267659508879,
+            21.542268155333957
+          ]
+        }
+      },
       "p": {
         "n_images": 300,
         "n_passes": 3,
@@ -3283,6 +3359,244 @@
       }
     },
     "contrasts": {
+      "a - p": {
+        "C": {
+          "difference": 0.6526339235995096,
+          "ci95": [
+            -1.7763358196544667,
+            3.161122514630929
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "P": {
+          "difference": -2.4226239495955824,
+          "ci95": [
+            -5.054038256384722,
+            0.11689632703049119
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "yes_rate": {
+          "difference": -0.7951887738055454,
+          "ci95": [
+            -1.7224239067606808,
+            0.08657115286676542
+          ],
+          "excludes_zero": false
+        },
+        "n_images": 300,
+        "passes": [
+          3,
+          1
+        ],
+        "draws": 10000
+      },
+      "m - p": {
+        "C": {
+          "difference": -0.04900322975832694,
+          "ci95": [
+            -2.452457273502849,
+            2.346466726928618
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "P": {
+          "difference": -3.342039435130907,
+          "ci95": [
+            -5.915532487297406,
+            -0.7661630157094433
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "yes_rate": {
+          "difference": -1.530237220180421,
+          "ci95": [
+            -2.454912479813356,
+            -0.609950294233798
+          ],
+          "excludes_zero": true
+        },
+        "n_images": 300,
+        "passes": [
+          3,
+          1
+        ],
+        "draws": 10000
+      },
+      "m - a": {
+        "C": {
+          "difference": -0.7016371533578365,
+          "ci95": [
+            -3.3636720484560274,
+            1.948156384658055
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "P": {
+          "difference": -0.9194154855353247,
+          "ci95": [
+            -3.5375888706441154,
+            1.7885139062759166
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "yes_rate": {
+          "difference": -0.7350484463748757,
+          "ci95": [
+            -1.669844506289047,
+            0.22330774681489715
+          ],
+          "excludes_zero": false
+        },
+        "n_images": 300,
+        "passes": [
+          1,
+          1
+        ],
+        "draws": 10000
+      },
+      "a - n-dist": {
+        "C": {
+          "difference": 4.450384229869691,
+          "ci95": [
+            1.769423485169751,
+            7.111322153350613
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "P": {
+          "difference": 4.476566654834066,
+          "ci95": [
+            1.603304574295592,
+            7.384762059159827
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "yes_rate": {
+          "difference": 3.8846196681144924,
+          "ci95": [
+            2.908293171011435,
+            4.842640941157386
+          ],
+          "excludes_zero": true
+        },
+        "n_images": 300,
+        "passes": [
+          3,
+          1
+        ],
+        "draws": 10000
+      },
+      "m - n-dist": {
+        "C": {
+          "difference": 3.7487470765118545,
+          "ci95": [
+            1.463540858044816,
+            6.057102725133812
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "P": {
+          "difference": 3.5571511692987414,
+          "ci95": [
+            0.8634848729168342,
+            6.334850236133948
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "yes_rate": {
+          "difference": 3.149571221739617,
+          "ci95": [
+            2.2364592161904313,
+            4.073610864982352
+          ],
+          "excludes_zero": true
+        },
+        "n_images": 300,
+        "passes": [
+          3,
+          1
+        ],
+        "draws": 10000
+      },
+      "a - x-dist": {
+        "C": {
+          "difference": -0.8531016817017516,
+          "ci95": [
+            -3.245950518188664,
+            1.4374819141986213
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "P": {
+          "difference": -0.0720016362097411,
+          "ci95": [
+            -2.637174520954912,
+            2.522041035452448
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "yes_rate": {
+          "difference": -0.42098229201469906,
+          "ci95": [
+            -1.3521057008837538,
+            0.49527156113154386
+          ],
+          "excludes_zero": false
+        },
+        "n_images": 300,
+        "passes": [
+          3,
+          1
+        ],
+        "draws": 10000
+      },
+      "m - x-dist": {
+        "C": {
+          "difference": -1.554738835059588,
+          "ci95": [
+            -3.7368929891243607,
+            0.6074764361053682
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "P": {
+          "difference": -0.9914171217450658,
+          "ci95": [
+            -3.198601370337307,
+            1.316389010535092
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "yes_rate": {
+          "difference": -1.1560307383895747,
+          "ci95": [
+            -2.003224442145432,
+            -0.3089316505852519
+          ],
+          "excludes_zero": true
+        },
+        "n_images": 300,
+        "passes": [
+          3,
+          1
+        ],
+        "draws": 10000
+      },
       "p - n-dist": {
         "C": {
           "difference": 3.7977503062701814,
@@ -3386,66 +3700,7 @@
         "draws": 10000
       }
     },
-    "seed_summaries_unpaired": {
-      "a": {
-        "n_images": 300,
-        "n_passes": 1,
-        "C": {
-          "mean_over_passes": 45.93384563982626,
-          "ci95_two_level": [
-            43.242871721478004,
-            48.6137938593276
-          ]
-        },
-        "P": {
-          "mean_over_passes": 45.49025312772767,
-          "ci95_two_level": [
-            42.617181567326256,
-            48.355215441414934
-          ]
-        },
-        "captions": {
-          "n_captions": 300,
-          "max_new_tokens": 2048,
-          "looping": 54,
-          "looping_rule": "a word 12-gram occurs >= 5 times",
-          "mean_words": 648.2,
-          "at_cap": 35,
-          "at_cap_rule": "re-tokenized caption has >= 2037 tokens",
-          "mean_tokens": 895.9
-        },
-        "source": "experiments/2026-11-10-p-early-read-arms/results/seed-delivery-progress-20261113/n-twopass-cut14/tier_a.json"
-      },
-      "m": {
-        "n_images": 300,
-        "n_passes": 1,
-        "C": {
-          "mean_over_passes": 45.23220848646842,
-          "ci95_two_level": [
-            42.84672022628719,
-            47.63325352987801
-          ]
-        },
-        "P": {
-          "mean_over_passes": 44.570837642192345,
-          "ci95_two_level": [
-            41.855157183940356,
-            47.430602815775735
-          ]
-        },
-        "captions": {
-          "n_captions": 300,
-          "max_new_tokens": 2048,
-          "looping": 44,
-          "looping_rule": "a word 12-gram occurs >= 5 times",
-          "mean_words": 687.5633333333334,
-          "at_cap": 34,
-          "at_cap_rule": "re-tokenized caption has >= 2037 tokens",
-          "mean_tokens": 917.6466666666666
-        },
-        "source": "experiments/2026-11-10-p-early-read-arms/results/seed-delivery-progress-20261113/n-twopass-insert14/tier_a.json"
-      }
-    }
+    "seed_summaries_unpaired": {}
   },
   "reading_table": {
     "rule": "good = matches or beats P on COCO-1000 content-token NLL at the 0.012-nat margin, bad = worse, otherwise unresolved",

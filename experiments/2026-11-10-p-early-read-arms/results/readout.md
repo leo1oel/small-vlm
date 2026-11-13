@@ -97,17 +97,19 @@ A is **bad** and M is **bad** against P on COCO-1000 content-token NLL (good = m
 | --- | ---: | ---: | ---: |
 | N-dist | 3 | 41.48 [39.13, 43.84] | 41.01 [38.11, 43.95] |
 | X-dist | 3 | 46.79 [44.47, 49.14] | 45.56 [42.93, 48.21] |
+| A (cut 1-14) | 1 | 45.93 [43.24, 48.61] | 45.49 [42.62, 48.36] |
+| M (insert at 15) | 1 | 45.23 [42.85, 47.63] | 44.57 [41.86, 47.43] |
 | P, two-pass | 3 | 45.28 [43.00, 47.59] | 47.91 [45.23, 50.65] |
 
 | Contrast (margin 2.0 pp) | C | P |
 | --- | --- | --- |
+| A (cut 1-14) - P, two-pass | +0.65 [-1.78, +3.16] matches | -2.42 [-5.05, +0.12] unresolved |
+| M (insert at 15) - P, two-pass | -0.05 [-2.45, +2.35] unresolved | -3.34 [-5.92, -0.77] worse |
+| M (insert at 15) - A (cut 1-14) | -0.70 [-3.36, +1.95] unresolved | -0.92 [-3.54, +1.79] unresolved |
+| A (cut 1-14) - N-dist | +4.45 [+1.77, +7.11] better | +4.48 [+1.60, +7.38] better |
+| M (insert at 15) - N-dist | +3.75 [+1.46, +6.06] better | +3.56 [+0.86, +6.33] better |
+| A (cut 1-14) - X-dist | -0.85 [-3.25, +1.44] unresolved | -0.07 [-2.64, +2.52] unresolved |
+| M (insert at 15) - X-dist | -1.55 [-3.74, +0.61] unresolved | -0.99 [-3.20, +1.32] unresolved |
 | P, two-pass - N-dist | +3.80 [+1.37, +6.30] better | +6.90 [+3.93, +9.80] better |
 | P, two-pass - X-dist | -1.51 [-3.75, +0.69] unresolved | +2.35 [-0.18, +4.89] matches |
 | X-dist - N-dist | +5.30 [+2.87, +7.76] better | +4.55 [+1.71, +7.44] better |
-
-## CAPEval, seed's one-pass summaries (no per-image rows committed: unpaired)
-
-| Arm | Images | Passes | C | P |
-| --- | ---: | ---: | ---: | ---: |
-| A (cut 1-14) | 300 | 1 | 45.93 [43.24, 48.61] | 45.49 [42.62, 48.36] |
-| M (insert at 15) | 300 | 1 | 45.23 [42.85, 47.63] | 44.57 [41.86, 47.43] |
