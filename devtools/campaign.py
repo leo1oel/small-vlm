@@ -776,6 +776,28 @@ def _arms() -> list[Arm]:
             ("0.6b",),
             stage1="transplant",
         ),
+        # P early-read split: P whose second-pass text cannot read the image in layers
+        # 1-14 (A), and A whose second-pass image rows also skip those layers (M).
+        Arm(
+            "n-twopass-cut14",
+            "exp-campaign-n-twopass-cut14",
+            "P-early",
+            "1b",
+            "n-twopass whose second-pass text reads no image row but the sink in layers 1-14",
+            NATIVE_DIST,
+            ("0.6b",),
+            stage1="transplant",
+        ),
+        Arm(
+            "n-twopass-insert14",
+            "exp-campaign-n-twopass-insert14",
+            "P-early",
+            "1b",
+            "n-twopass-cut14 whose second-pass image rows skip layers 1-14, inserted at 15",
+            NATIVE_DIST,
+            ("0.6b",),
+            stage1="transplant",
+        ),
         # The section 6 2x2's missing cell: one pass, image rows on the language weights
         # after layer 14 (visual Q/K/V/O only in layers 1-14), otherwise N-dist.
         Arm(

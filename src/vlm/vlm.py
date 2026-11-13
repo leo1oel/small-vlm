@@ -1195,6 +1195,19 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
                 self_distill_errors.append("single_pass_ce=false requires kl_weight=0")
             if trainer_cfg.aux_exit_layers:
                 self_distill_errors.append("single_pass_ce=false cannot stack with aux exits")
+        cut = int(self_distill.second_pass_text_image_cut_layers)
+        insert = int(self_distill.second_pass_image_insert_layer)
+        if cut < 0 or insert < 0:
+            self_distill_errors.append("the second-pass cut and insertion layers must be >= 0")
+        if insert and insert != cut:
+            self_distill_errors.append(
+                "second_pass_image_insert_layer needs second_pass_text_image_cut_layers at the "
+                "same layer"
+            )
+        if cut and self_distill.second_pass_image_reader:
+            self_distill_errors.append(
+                "the second-pass early-read split cannot stack with second_pass_image_reader"
+            )
         if self_distill.second_pass_separate_sources and not self_distill.second_pass_image_reader:
             self_distill_errors.append(
                 "second_pass_separate_sources requires second_pass_image_reader=true"
@@ -1207,10 +1220,12 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         self_distill.second_pass_image_reader
         or self_distill.second_pass_separate_sources
         or not self_distill.single_pass_ce
+        or self_distill.second_pass_text_image_cut_layers
+        or self_distill.second_pass_image_insert_layer
     ):
         raise ValueError(
-            "invalid self_distill config: second_pass_image_reader, "
-            "second_pass_separate_sources and single_pass_ce=false require enabled=true"
+            "invalid self_distill config: second_pass_image_reader, second_pass_separate_sources, "
+            "single_pass_ce=false and the second-pass cut and insertion require enabled=true"
         )
     if reverse_native.enabled:
         reverse_errors = []
@@ -3171,6 +3186,24 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
     model.config.self_distill_two_pass_ce_weight = float(self_distill.two_pass_ce_weight)
     model.config.self_distill_kl_weight = float(self_distill.kl_weight)
     model.config.self_distill_single_pass_ce = bool(self_distill.single_pass_ce)
+    # The P early-read split changes what the second pass computes, at inference too,
+    # so a checkpoint carries it (config.json) and a run cannot change it on reload.
+    for option in ("second_pass_text_image_cut_layers", "second_pass_image_insert_layer"):
+        field = f"self_distill_{option}"
+        wanted = int(getattr(self_distill, option))
+        held = getattr(model.config, field, None)
+        if held is not None and int(held) != wanted:
+            raise ValueError(f"model.self_distill.{option} differs from the checkpoint's {held}")
+        setattr(model.config, field, wanted)
+    if self_distill.enabled:
+        from .models.modeling_vlm import self_distill_early_read_layers
+
+        cut, _ = self_distill_early_read_layers(model.config)
+        if cut >= len(model.model.layers):
+            raise ValueError(
+                f"model.self_distill.second_pass_text_image_cut_layers={cut} must lie inside "
+                f"the {len(model.model.layers)}-layer stack"
+            )
     log.info(model.config)
 
     total_params = sum(p.numel() for p in model.parameters())

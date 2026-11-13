@@ -1,0 +1,23 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-12T07:07:37.793978+00:00",
+    "job_id": "57ade2be3b0d0f7d",
+    "cli_exit_code": 0,
+    "config_sha256": "302cd13997e4d2de0a121b8c8d8b1f968b6076868788c179fb837698209d7862",
+    "manifest_sha256": "ad5f74b1a07b8d8abae0a6989308ea71abc0fb9fd7bab9d7ef43e3036155bbba",
+    "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+    "kind": "smoke",
+    "arm": "n-twopass",
+    "seed": 42,
+    "gpus": 4,
+    "cpus": 32
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304482122"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-10-p-early-read-arms/a02-native/jobs/smoke-batch-a02",
+  "completion": null
+}

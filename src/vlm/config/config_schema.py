@@ -1381,6 +1381,17 @@ class SelfDistillConfig:
     the text queries' plain read in the second pass drops the image keys, so text
     reads text and image in two separate softmaxes and a fresh reader starts the
     second pass's text blind to the image. Default off.
+
+    Two more split why the two-pass path reads the image well (the P early-read
+    arms), acting on the second pass only, in training and at inference alike, with
+    no parameters. ``second_pass_text_image_cut_layers`` = n (Arm A at 14): in the
+    second pass's first n layers, text queries read no image key but each sample's
+    first image row, which holds the attention sink; the image rows still run every
+    layer, so text reads the encoded image from layer n + 1 on. ``second_pass_image_insert_layer``
+    = n (Arm M at 14, with the cut at the same n): the image rows but that first one
+    also skip the second pass's first n layers, entering layer n + 1 as their
+    second-pass inputs (the spliced rows through the connector) rescaled to the RMS
+    of the rows they replace, so no layer below n + 1 processes them. 0 is off for both.
     """
 
     enabled: bool = False
@@ -1391,6 +1402,8 @@ class SelfDistillConfig:
     single_pass_ce: bool = True
     second_pass_image_reader: bool = False
     second_pass_separate_sources: bool = False
+    second_pass_text_image_cut_layers: int = 0
+    second_pass_image_insert_layer: int = 0
 
 
 @dataclass

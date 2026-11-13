@@ -1,0 +1,16 @@
+defaults:
+  - exp-campaign-n-twopass-cut14
+  - _self_
+
+# P early-read Arm M: Arm A whose second-pass image rows also skip layers 1-14 of 28.
+# Entering layer 15 they are their second-pass inputs (the spliced first-pass rows
+# through S-own's connector), each rescaled to the RMS of the row it replaces, so no
+# layer below 15 processes them for text or for later image rows, and text has no
+# image to read there but the attention sink (each sample's first image row, kept as
+# in Arm A). No new parameters. Nothing else differs from Arm A.
+model:
+  self_distill:
+    second_pass_image_insert_layer: 14
+
+trainer:
+  run_name: campaign-n-twopass-insert14

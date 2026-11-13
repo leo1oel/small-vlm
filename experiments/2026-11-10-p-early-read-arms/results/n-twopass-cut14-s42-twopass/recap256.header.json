@@ -1,0 +1,20 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/svlm-p-early-read-arms/ckpt/n-twopass-cut14/checkpoint-22667",
+  "saved_gate": 1.0,
+  "base_gate": 1.0,
+  "dtype": "fp32",
+  "conditions": [
+    "image",
+    "text_only",
+    "gray",
+    "shuffled"
+  ],
+  "gates": [],
+  "max_caption_tokens": 0,
+  "self_distill_path": "two_pass",
+  "validation": {
+    "key": "000003369564",
+    "model_loss": 1.6377304792404175,
+    "scorer": 1.6377305199774048
+  }
+}
