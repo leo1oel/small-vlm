@@ -1,25 +1,15 @@
 # Seed Azure delivery closeout
 
-All three SMA-67/68 formal runs completed 22,667 steps. Historical recovery and SMA-66 delivery are complete; the new-arm post-training outputs remain in progress under the owner-defined Azure-plus-PR criterion.
+All requested training and retained model-checkpoint deliveries are complete. Historical recovery and SMA-66 are closed under the Azure-plus-PR criterion. SMA-68 evaluation and the complete SMA-67/68 output archives remain in progress.
 
-## Current verified state
-
-| Scope | State | Remaining work |
+| Scope | Verified state | Remaining work |
 | --- | --- | --- |
-| Historical models | 65 checkpoints / 620 files verified in the recorded audit | None |
-| SMA-65 | Models, public results and shared recovery delivered | None |
-| SMA-66 / #102 | 15 checkpoints / 150 model files, all 16 prescribed output parts and shared recovery delivered | None |
-| SMA-67 / #115 | Both 22,667-step runs and both final GPU evaluations passed; 10 checkpoints / 100 model files delivered | Two submitted CPU judges, output/recovery archives, audit and final PR records |
-| SMA-68 / #114 | The recovered run completed 22,667 steps | Submitted final GPU evaluation and model return, then judge, output/recovery archives, audit and final PR records |
-| Historical / SMA-65 / SMA-66 recovery | 622,266,311,898 payload bytes; 1,129 payloads plus four metadata objects; full Azure byte/SHA and restoration verification passed | None; recorded in PR #116 |
+| Historical / SMA-65 / SMA-66 | All previously requested models/results and the 622.27 GB, 1,133-object recovery bundle delivered and recorded | None |
+| SMA-67 / #115 | Both 22,667-step runs, full GPU evaluations, both 300-image CAPEval judges and ten checkpoint returns complete; scores/model paths published | Running 133.51 GB output/recovery archive, full Azure verification and final PR records |
+| SMA-68 / #114 | 22,667-step training and five checkpoint returns complete; model paths published; ten completed score files verified and retained | Resumed centroid/captions, one judge pass, full output/recovery archive, verification and final PR records |
 
-## Remaining queue
+The first SMA-68 final-evaluation job stopped because its input preparation omitted the 5,000 ImageNet training images required by the single-pass centroid probe. The successor stages that exact existing HDFS subset, requires complete local SHA verification, and continues only centroid and captions. COCO-1000, ReCap-256, all likelihood outputs and geometry are bound by their original byte counts/SHA and preserved. Ten CPU recovery checks passed. No training, completed measurement, seed or scientific head was changed.
 
-1. Complete one original 300-image CAPEval judge pass for each SMA-67 arm.
-2. Complete SMA-68 final evaluation, one CAPEval judge pass and five-checkpoint return.
-3. Archive all eligible retained SMA-67/68 outputs and recovery states, verify full Azure coverage, and publish final results to #115/#114.
-4. Mark #116 complete after those final delivery audits and PR records pass.
+Controller a09 advances the remaining jobs through complete Azure verification and final PR publication, with no automatic native submission replay. The not-yet-started SMA-68 archive entrypoint reuses the HDFS runtime preparation already exercised by its completed CPU checkpoint-return job; the frozen SMA-67 archive job remains unchanged.
 
-The judge preparation failure used four unrelated SMA-66 files absent from the pinned SMA-67 commit. The corrected packages use each experiment's approved evaluation sources plus exact judge dependencies. Both SMA-67 judge jobs and SMA-68 post-training jobs have native submission receipts. Controller a08 is active and isolates preparation failures to the affected arm without replaying uncertain submissions. The scientific heads, arms, seed, evaluation counts and resource allocations are unchanged.
-
-[Current machine-readable status](index.json), [bound public evidence](posttrain-progress-20261113/), [recovery audit](recovery-delivery-a01/audit.json.gz), and [previous dated snapshot](HISTORY-20261113-before-posttrain.md). Merge, W&B sync and separate scientific acceptance are not delivery requirements.
+[Current machine-readable status](index.json), [recovery and continuation receipts](closeout-recovery-20261113/), [historical recovery audit](recovery-delivery-a01/audit.json.gz), and [previous snapshot](HISTORY-20261113-before-eval-recovery.md). Overall delivery remains incomplete until both new-arm archive audits and final result records pass. Merge, W&B sync and separate scientific acceptance are not delivery gates.

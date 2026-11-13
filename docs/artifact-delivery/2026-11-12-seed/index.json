@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-13T12:54:35.189155+00:00",
-  "status": "all-training-complete-new-arm-evaluation-and-delivery-in-progress",
+  "at": "2026-11-13T13:39:02.167492+00:00",
+  "status": "all-training-and-models-delivered-68-evaluation-and-new-output-archives-in-progress",
   "all_requested_artifacts_verified": false,
   "acceptance": "All requested experiment artifacts verified on Azure and GitHub PR submitted; no merge, W&B sync or additional scientific acceptance required.",
   "historical_models": {
@@ -43,12 +43,12 @@
     "original_smoke": "f8015c0e1a23860d",
     "original_smoke_status": "stopped during input preparation before training; native terminal failed",
     "repair_records_commit": "2e9c38a411fc1f28f8ed85ce39a22ba5978c6ab4",
-    "current_phase": "Final GPU evaluations and 10 model checkpoints / 100 files delivered; two single-pass CPU judges submitted",
+    "current_phase": "All final evaluations and both single-pass CAPEval judges complete; full output archive running",
     "hdfs_route_observed_at": "2026-11-12T15:07:56.306052+00:00",
-    "status": "training-complete-posttrain-delivery-in-progress",
+    "status": "training-evaluation-models-delivered-archive-in-progress",
     "formal_runs_complete": 2,
     "host_or_gpu_uuid_blacklist": false,
-    "records_commit": "49092bd2fb89ea23df332f13cfab6ca341cb1bf6",
+    "records_commit": "47c9a6541952aeff5d9d87d0cbbdcf06682c3bf4",
     "latest_observed_at": "2026-11-13T12:54:35.189155+00:00",
     "formal_jobs": [
       {
@@ -159,10 +159,22 @@
     "model_checkpoints": 10,
     "model_files": 100,
     "remaining": [
-      "one prescribed CAPEval judge pass per arm",
-      "all eligible output/recovery archives and independent Azure audit",
-      "final result PR publication"
-    ]
+      "full output/recovery archive Azure verification",
+      "independent final audit and final PR records"
+    ],
+    "judge_passes_complete": 2,
+    "archive_job": {
+      "arm": "all-approved-arms",
+      "at": "2026-11-13T13:09:56.617172+00:00",
+      "cli_exit_code": 0,
+      "config_sha256": "194e2ee2708725088186ec9798046bbc5b0cd5eff56decd5fc2e3dd86ac74165",
+      "cpus": 8,
+      "gpus": 0,
+      "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+      "job_id": "6aee4ebb808a6f4a",
+      "kind": "all-artifact-return",
+      "manifest_sha256": "b3c563d4de3bcde754019cd565d42a3dd1360cfadefc3ea14a076ab002e0f7c7"
+    }
   },
   "sma68": {
     "pr": 114,
@@ -173,12 +185,12 @@
     "original_smoke": "ddfdf3c16094ea18",
     "original_smoke_status": "stopped during input preparation before training; native terminal failed",
     "repair_records_commit": "d1f96f503b20e221662dfa0535857d7f5ce54cdb",
-    "current_phase": "Training completed; final GPU evaluation and five-checkpoint CPU return submitted",
+    "current_phase": "Preserved ten validated score files; missing centroid input repaired; bounded successor continues centroid and captions",
     "hdfs_route_observed_at": "2026-11-12T15:07:56.306052+00:00",
-    "status": "training-complete-posttrain-delivery-in-progress",
+    "status": "training-models-delivered-evaluation-continuation-in-progress",
     "formal_runs_complete": 1,
     "host_or_gpu_uuid_blacklist": false,
-    "records_commit": "eae66b911e6684b5e7a525072f002f902cb3cb35",
+    "records_commit": "593e13e28fba4ba0df1160b989eec8437256c7c2",
     "latest_observed_at": "2026-11-13T12:54:35.189155+00:00",
     "formal_jobs": [
       {
@@ -209,11 +221,26 @@
       }
     ],
     "remaining": [
-      "final evaluation and one CAPEval judge pass",
-      "five retained checkpoint deliveries",
-      "all eligible output/recovery archives and independent Azure audit",
-      "final result PR publication"
-    ]
+      "centroid and caption completion",
+      "one 300-image CAPEval judge pass",
+      "full output/recovery archive Azure verification",
+      "independent final audit and final PR records"
+    ],
+    "model_checkpoints": 5,
+    "model_files": 50,
+    "evaluation_recovery_job": {
+      "arm": "n-midswitch",
+      "at": "2026-11-13T13:33:59.459568+00:00",
+      "cli_exit_code": 0,
+      "config_sha256": "c830edfe5081176c6ed0bf839754525d4cae7b07f82baeb1b1d7db56451f4188",
+      "cpus": 8,
+      "gpus": 1,
+      "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+      "job_id": "8115ca21c2dfe052",
+      "kind": "posttrain-eval",
+      "manifest_sha256": "0f09a26119177547af18847a4d89f9dab983887ec55d2afb10434c2ae30d7251"
+    },
+    "evaluation_failure_job": "a20bdd11adfd7322"
   },
   "recovery": {
     "artifact_files": 1129,
@@ -1158,10 +1185,87 @@
       "sha256": "26fac7b2a95e6695d873bab4cb1c34a8e2ace6686ed1c683220655087868b92c",
       "original_bytes": 667,
       "original_sha256": "4bf83275f3ad60837dfc0cd006042d0ca70bb0604e9862b324ef2f97813b3cfd"
+    },
+    {
+      "path": "closeout-recovery-20261113/sma67-progress-publication.json.gz",
+      "bytes": 227,
+      "sha256": "72616349302f0f3008a322f332b4fda7ba48a71b85a8c6f6d24e4b19e7896ac3",
+      "original_bytes": 326,
+      "original_sha256": "dc9032bfd7c547b44f0ee2464c8ffd9d5dfcbe5f2916df9b2e3eb15911286aa9"
+    },
+    {
+      "path": "closeout-recovery-20261113/sma68-progress-publication.json.gz",
+      "bytes": 223,
+      "sha256": "843c93607a82a68cc9065734844c5333e34394f3336a06497936f30e2c97d4bb",
+      "original_bytes": 307,
+      "original_sha256": "ffbf2e1cd0b6626fd70c1876dbb33f138a1c8c50d4746b838ae245fba64ecd71"
+    },
+    {
+      "path": "closeout-recovery-20261113/live-snapshot.json.gz",
+      "bytes": 1351,
+      "sha256": "cc0fa75eb6da752037f08d7d544aa2f6e5fc49032bf110a7a2a065e0f4271eb6",
+      "original_bytes": 7523,
+      "original_sha256": "4415cc2e2444c395bb397518f62c1bc00659a563be9243fbae1e9e0698629382"
+    },
+    {
+      "path": "closeout-recovery-20261113/68-resume-evidence.json.gz",
+      "bytes": 1141,
+      "sha256": "468190629d89a2dc25139410f0ee5b2f755ceb750757f4f6c40068edad0bc5c5",
+      "original_bytes": 2725,
+      "original_sha256": "18ac2331ba5a9d49d16d1300e7fe8bbb88f50483c0052ae2e6244d12a5295b01"
+    },
+    {
+      "path": "closeout-recovery-20261113/recovery-validation.json.gz",
+      "bytes": 259,
+      "sha256": "8003082a9bd9687e9a4b0f2953c991d319c6ddd5d929013880354041ad24719c",
+      "original_bytes": 339,
+      "original_sha256": "cf431af58f1cfed2ad10e7afb141d112f9ef9993999be5088e6f657689f16877"
+    },
+    {
+      "path": "closeout-recovery-20261113/controller-start.json.gz",
+      "bytes": 297,
+      "sha256": "6bfda88fa00071e02e2d8850def648de6a82d89e0b78b32db11435198a79096b",
+      "original_bytes": 414,
+      "original_sha256": "c00a76463cd351ae062658005fe9dcee195bf057ac49bdfb11d7e8863c8f054f"
+    },
+    {
+      "path": "closeout-recovery-20261113/future-68-hdfs-runtime.json.gz",
+      "bytes": 549,
+      "sha256": "19727c69063a5c182d2e1f71518cc7eb02a52a28ae7881c263a26e9f4486218d",
+      "original_bytes": 840,
+      "original_sha256": "1910241d49661263e063fa0328ffcf95ea381ab45b7dac23d1703a4294f6ac3d"
+    },
+    {
+      "path": "closeout-recovery-20261113/finish_coordinator_a09.py.gz",
+      "bytes": 2484,
+      "sha256": "b33e7ef9a873ce6edeb9cf8449a756c57ea1b29dc949c9314defe6851ffa1e52",
+      "original_bytes": 8331,
+      "original_sha256": "d3c4097075e2c0082d6aee9d13cbc6eed35519e85e9705201dbebc7ed11bfc62"
+    },
+    {
+      "path": "closeout-recovery-20261113/prepare_artifacts_once.py.gz",
+      "bytes": 3158,
+      "sha256": "daa120a6a44f3296109643eaa964844cb836f69fc675600aef567a1c5c671a28",
+      "original_bytes": 8088,
+      "original_sha256": "22aae244e38f20b0977b7971e69062d6110833752d29bd6512f76ac3f8c41c65"
+    },
+    {
+      "path": "closeout-recovery-20261113/publish_master_once.py.gz",
+      "bytes": 3467,
+      "sha256": "94fbbdc0d315b57c2d3250cd231be22081a19c6217880e88d4f1c8a505469f3a",
+      "original_bytes": 9385,
+      "original_sha256": "79edfbe7113ea2c44e07e869759c77471fed4136731cd248f1e370802d8632d2"
+    },
+    {
+      "path": "closeout-recovery-20261113/downstream_ops.py.gz",
+      "bytes": 3313,
+      "sha256": "5a8e7a88928a78a71ebb93c21c7a36e8bc667162c4d547944f9ddeb0ec522d7d",
+      "original_bytes": 9963,
+      "original_sha256": "d4df02af224946af6f3017845525562820c65d667ea82a34b2bd14cb04c16745"
     }
   ],
   "coordinator": {
-    "status": "active: final evaluation, judge, model return, archive delivery, audit and PR publication",
+    "status": "active: remaining evaluation, judge, complete output archives, final audits and PR publication",
     "formal_smoke_gate_required": false,
     "max_source_pools": 8,
     "max_source_readers": 64,
@@ -1169,18 +1273,20 @@
     "automatic_job_retries": false,
     "future_input_route": "Training corpus via direct HDFS reads; runtime/model/benchmark caches on actual worker local disk",
     "original_live_workers_preserved": true,
-    "active_version": "a08",
-    "latest_handoff_at": "2026-11-13T12:51:25.577824+00:00",
+    "active_version": "a09",
+    "latest_handoff_at": "2026-11-13T13:33:24.285913+00:00",
     "read_only_preflight_retry": true,
     "native_submission_replayed": false,
     "cpu_checks_passed": 24,
-    "isolates_preparation_failures_by_arm": true
+    "isolates_preparation_failures_by_arm": true,
+    "latest_recovery_cpu_checks": 10,
+    "manual_evaluation_recoveries": 1
   },
   "continuation": {
     "existing_sma66": "completed: all prescribed Azure deliverables and PR102 records",
     "recovery": "completed: 1133 objects fully verified and PR116 records",
     "on_new_experiment_gate_failure": "Preserve exact failure evidence and block only the affected arm; no automatic replay; independent authorized arms continue.",
-    "sma67_68_posttrain": "all three formal runs complete; SMA67 GPU evaluations and models delivered; CPU judges submitted; SMA68 final evaluation and model return submitted",
+    "sma67_68_posttrain": "All three formal runs and 15 model returns complete; SMA67 all evaluations complete and archive submitted; SMA68 resumes only centroid and captions before the single judge and archive.",
     "all_project_delivery_complete": false
   },
   "hdfs_input_route": {
