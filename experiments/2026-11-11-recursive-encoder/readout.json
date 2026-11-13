@@ -1,0 +1,1573 @@
+{
+  "arms": {
+    "k1": {
+      "label": "Arm L, K = 1"
+    },
+    "k2": {
+      "label": "Arm L, K = 2"
+    },
+    "k3": {
+      "label": "Arm L, K = 3"
+    },
+    "k4": {
+      "label": "Arm L, K = 4"
+    },
+    "k5": {
+      "label": "Arm L, K = 5"
+    },
+    "arm-l": {
+      "label": "Arm L, trained depth"
+    },
+    "n-dist": {
+      "label": "N-dist"
+    },
+    "x-dist": {
+      "label": "X-dist"
+    },
+    "s-own": {
+      "label": "S-own, two-pass"
+    },
+    "p": {
+      "label": "P, two-pass"
+    }
+  },
+  "measurements": {
+    "COCO-1000 content-token NLL": {
+      "source": "coco",
+      "field": "content_nll",
+      "sign": -1,
+      "margin": 0.012,
+      "in_decision_set": true,
+      "n_items": 1000,
+      "points": {
+        "k1": 4.359526697664808,
+        "k2": 4.35305292358356,
+        "k3": 4.353965548490277,
+        "k4": 4.353874898636022,
+        "k5": 4.353047312860134,
+        "arm-l": 4.353965548490277,
+        "n-dist": 4.674314942244442,
+        "x-dist": 4.333903550902578,
+        "s-own": 4.422290650504279,
+        "p": 4.352684714416521
+      },
+      "ci95": {
+        "k1": [
+          4.28835238446549,
+          4.4309427596975
+        ],
+        "k2": [
+          4.281275564405043,
+          4.42475076820967
+        ],
+        "k3": [
+          4.282137750912876,
+          4.425573843596989
+        ],
+        "k4": [
+          4.282058881398446,
+          4.425575750915897
+        ],
+        "k5": [
+          4.281314957919292,
+          4.42475967592623
+        ],
+        "arm-l": [
+          4.282137750912876,
+          4.425573843596989
+        ],
+        "n-dist": [
+          4.595572154886243,
+          4.753944793935217
+        ],
+        "x-dist": [
+          4.261710595700702,
+          4.405266259991278
+        ],
+        "s-own": [
+          4.349148446929137,
+          4.495196438397005
+        ],
+        "p": [
+          4.280668094823837,
+          4.4241342024926125
+        ]
+      },
+      "contrasts": {
+        "arm-l - p": {
+          "difference": 0.0012808340737562318,
+          "ci95": [
+            -0.005654128149950033,
+            0.008212831317796418
+          ],
+          "excludes_zero": false
+        },
+        "n-dist - p": {
+          "difference": 0.3216302278279217,
+          "ci95": [
+            0.29139201945719945,
+            0.3510934368980297
+          ],
+          "excludes_zero": true
+        },
+        "x-dist - p": {
+          "difference": -0.018781163513942545,
+          "ci95": [
+            -0.02988757258284356,
+            -0.0075339574534744585
+          ],
+          "excludes_zero": true
+        },
+        "s-own - p": {
+          "difference": 0.06960593608775856,
+          "ci95": [
+            0.05554594990116257,
+            0.08335061499752769
+          ],
+          "excludes_zero": true
+        },
+        "k1 - p": {
+          "difference": 0.006841983248287775,
+          "ci95": [
+            -7.285616857484151e-05,
+            0.01359836267234331
+          ],
+          "excludes_zero": false
+        },
+        "k2 - p": {
+          "difference": 0.0003682091670391685,
+          "ci95": [
+            -0.006468012331984019,
+            0.007131899966410568
+          ],
+          "excludes_zero": false
+        },
+        "k3 - p": {
+          "difference": 0.0012808340737562318,
+          "ci95": [
+            -0.005654128149950033,
+            0.008212831317796418
+          ],
+          "excludes_zero": false
+        },
+        "k4 - p": {
+          "difference": 0.0011901842195012335,
+          "ci95": [
+            -0.00587153051296192,
+            0.008257603567705392
+          ],
+          "excludes_zero": false
+        },
+        "k5 - p": {
+          "difference": 0.0003625984436137486,
+          "ci95": [
+            -0.00666656427157124,
+            0.007396695357547989
+          ],
+          "excludes_zero": false
+        },
+        "k1 - k3": {
+          "difference": 0.005561149174531543,
+          "ci95": [
+            0.0013275944353209558,
+            0.009804215945095816
+          ],
+          "excludes_zero": true
+        },
+        "k2 - k3": {
+          "difference": -0.0009126249067170633,
+          "ci95": [
+            -0.002584880873606088,
+            0.0007715607871743076
+          ],
+          "excludes_zero": false
+        },
+        "k4 - k3": {
+          "difference": -9.064985425499827e-05,
+          "ci95": [
+            -0.0014340661995958736,
+            0.0012839555724404976
+          ],
+          "excludes_zero": false
+        },
+        "k5 - k3": {
+          "difference": -0.0009182356301424832,
+          "ci95": [
+            -0.0024590286985980646,
+            0.000644105653367899
+          ],
+          "excludes_zero": false
+        },
+        "k2 - k1": {
+          "difference": -0.006473774081248607,
+          "ci95": [
+            -0.010375144393628587,
+            -0.0025783253572799992
+          ],
+          "excludes_zero": true
+        },
+        "k3 - k1": {
+          "difference": -0.005561149174531543,
+          "ci95": [
+            -0.009804215945095817,
+            -0.0013275944353209564
+          ],
+          "excludes_zero": true
+        },
+        "k4 - k1": {
+          "difference": -0.005651799028786542,
+          "ci95": [
+            -0.009994237818283014,
+            -0.001282864676092422
+          ],
+          "excludes_zero": true
+        },
+        "k5 - k1": {
+          "difference": -0.0064793848046740266,
+          "ci95": [
+            -0.010902144131683222,
+            -0.0021150768522192167
+          ],
+          "excludes_zero": true
+        }
+      },
+      "verdicts": {
+        "arm-l - p": "matches",
+        "n-dist - p": "worse",
+        "x-dist - p": "better",
+        "s-own - p": "worse",
+        "k1 - p": "unresolved",
+        "k2 - p": "matches",
+        "k3 - p": "matches",
+        "k4 - p": "matches",
+        "k5 - p": "matches",
+        "k1 - k3": "matches",
+        "k2 - k3": "matches",
+        "k4 - k3": "matches",
+        "k5 - k3": "matches",
+        "k2 - k1": "matches",
+        "k3 - k1": "matches",
+        "k4 - k1": "matches",
+        "k5 - k1": "matches"
+      },
+      "files": {
+        "k1": "experiments/2026-11-11-recursive-encoder/results/k1/coco1000.json.gz",
+        "k2": "experiments/2026-11-11-recursive-encoder/results/k2/coco1000.json.gz",
+        "k3": "experiments/2026-11-11-recursive-encoder/results/k3/coco1000.json.gz",
+        "k4": "experiments/2026-11-11-recursive-encoder/results/k4/coco1000.json.gz",
+        "k5": "experiments/2026-11-11-recursive-encoder/results/k5/coco1000.json.gz",
+        "arm-l": "experiments/2026-11-11-recursive-encoder/results/tier-a/coco1000.json.gz",
+        "n-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/n-dist-s42/coco1000.json.gz",
+        "x-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/x-dist-s42/coco1000.json.gz",
+        "s-own": "experiments/2026-11-10-sma65-tillicum-readout/results/n-selfdistill-own-s42-twopass/coco1000.json.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/coco1000.json.gz"
+      }
+    },
+    "COCO-1000 caption-token NLL": {
+      "source": "coco",
+      "field": "caption_nll",
+      "sign": -1,
+      "margin": 0.012,
+      "in_decision_set": false,
+      "n_items": 1000,
+      "points": {
+        "k1": 4.579886194501049,
+        "k2": 4.57499902092703,
+        "k3": 4.576087305356927,
+        "k4": 4.576163997550544,
+        "k5": 4.575267370522321,
+        "arm-l": 4.576087305356927,
+        "n-dist": 4.86273657871728,
+        "x-dist": 4.565601192994889,
+        "s-own": 4.658651820870544,
+        "p": 4.573053384400127
+      },
+      "ci95": {
+        "k1": [
+          4.51572497381359,
+          4.64378063113138
+        ],
+        "k2": [
+          4.5104040879160525,
+          4.639765698096939
+        ],
+        "k3": [
+          4.511538199999085,
+          4.64064380977544
+        ],
+        "k4": [
+          4.51162533089116,
+          4.640833258968542
+        ],
+        "k5": [
+          4.510565324937474,
+          4.6399371084561185
+        ],
+        "arm-l": [
+          4.511538199999085,
+          4.64064380977544
+        ],
+        "n-dist": [
+          4.79216867989137,
+          4.933827675088632
+        ],
+        "x-dist": [
+          4.500912821791395,
+          4.630357616570722
+        ],
+        "s-own": [
+          4.593445364732754,
+          4.724253125065091
+        ],
+        "p": [
+          4.508490147044448,
+          4.637819446236786
+        ]
+      },
+      "contrasts": {
+        "arm-l - p": {
+          "difference": 0.003033920956799996,
+          "ci95": [
+            -0.003542903248082441,
+            0.009696160205553302
+          ],
+          "excludes_zero": false
+        },
+        "n-dist - p": {
+          "difference": 0.2896831943171536,
+          "ci95": [
+            0.25861346191651763,
+            0.319947298903314
+          ],
+          "excludes_zero": true
+        },
+        "x-dist - p": {
+          "difference": -0.0074521914052372296,
+          "ci95": [
+            -0.01806409324730582,
+            0.0032810500410567506
+          ],
+          "excludes_zero": false
+        },
+        "s-own - p": {
+          "difference": 0.0855984364704172,
+          "ci95": [
+            0.0717555503487703,
+            0.09931451722686024
+          ],
+          "excludes_zero": true
+        },
+        "k1 - p": {
+          "difference": 0.006832810100922515,
+          "ci95": [
+            0.00015295641274863938,
+            0.013266930742301829
+          ],
+          "excludes_zero": true
+        },
+        "k2 - p": {
+          "difference": 0.0019456365269032716,
+          "ci95": [
+            -0.00457717401016775,
+            0.008532623617321365
+          ],
+          "excludes_zero": false
+        },
+        "k3 - p": {
+          "difference": 0.003033920956799996,
+          "ci95": [
+            -0.003542903248082441,
+            0.009696160205553302
+          ],
+          "excludes_zero": false
+        },
+        "k4 - p": {
+          "difference": 0.003110613150417052,
+          "ci95": [
+            -0.003665897781298244,
+            0.009954809992981616
+          ],
+          "excludes_zero": false
+        },
+        "k5 - p": {
+          "difference": 0.0022139861221939228,
+          "ci95": [
+            -0.004499573103129872,
+            0.009066619695773668
+          ],
+          "excludes_zero": false
+        },
+        "k1 - k3": {
+          "difference": 0.003798889144122519,
+          "ci95": [
+            -0.00014383425263624335,
+            0.007813042203276452
+          ],
+          "excludes_zero": false
+        },
+        "k2 - k3": {
+          "difference": -0.0010882844298967242,
+          "ci95": [
+            -0.002713310731046814,
+            0.0005510085376208894
+          ],
+          "excludes_zero": false
+        },
+        "k4 - k3": {
+          "difference": 7.669219361705615e-05,
+          "ci95": [
+            -0.0012252350310197446,
+            0.0014443570787352699
+          ],
+          "excludes_zero": false
+        },
+        "k5 - k3": {
+          "difference": -0.0008199348346060731,
+          "ci95": [
+            -0.002308527274391281,
+            0.0006591098168308383
+          ],
+          "excludes_zero": false
+        },
+        "k2 - k1": {
+          "difference": -0.0048871735740192435,
+          "ci95": [
+            -0.008516946135030401,
+            -0.001186395049626521
+          ],
+          "excludes_zero": true
+        },
+        "k3 - k1": {
+          "difference": -0.003798889144122519,
+          "ci95": [
+            -0.007813042203276454,
+            0.0001438342526362413
+          ],
+          "excludes_zero": false
+        },
+        "k4 - k1": {
+          "difference": -0.003722196950505463,
+          "ci95": [
+            -0.007814712174151084,
+            0.000421777812193122
+          ],
+          "excludes_zero": false
+        },
+        "k5 - k1": {
+          "difference": -0.004618823978728592,
+          "ci95": [
+            -0.008739928078767112,
+            -0.0004738511408147755
+          ],
+          "excludes_zero": true
+        }
+      },
+      "verdicts": {
+        "arm-l - p": "matches",
+        "n-dist - p": "worse",
+        "x-dist - p": "matches",
+        "s-own - p": "worse",
+        "k1 - p": "unresolved",
+        "k2 - p": "matches",
+        "k3 - p": "matches",
+        "k4 - p": "matches",
+        "k5 - p": "matches",
+        "k1 - k3": "matches",
+        "k2 - k3": "matches",
+        "k4 - k3": "matches",
+        "k5 - k3": "matches",
+        "k2 - k1": "matches",
+        "k3 - k1": "matches",
+        "k4 - k1": "matches",
+        "k5 - k1": "matches"
+      },
+      "files": {
+        "k1": "experiments/2026-11-11-recursive-encoder/results/k1/coco1000.json.gz",
+        "k2": "experiments/2026-11-11-recursive-encoder/results/k2/coco1000.json.gz",
+        "k3": "experiments/2026-11-11-recursive-encoder/results/k3/coco1000.json.gz",
+        "k4": "experiments/2026-11-11-recursive-encoder/results/k4/coco1000.json.gz",
+        "k5": "experiments/2026-11-11-recursive-encoder/results/k5/coco1000.json.gz",
+        "arm-l": "experiments/2026-11-11-recursive-encoder/results/tier-a/coco1000.json.gz",
+        "n-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/n-dist-s42/coco1000.json.gz",
+        "x-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/x-dist-s42/coco1000.json.gz",
+        "s-own": "experiments/2026-11-10-sma65-tillicum-readout/results/n-selfdistill-own-s42-twopass/coco1000.json.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/coco1000.json.gz"
+      }
+    },
+    "COCO-1000 content-token shuffled gap": {
+      "source": "coco",
+      "field": "content_gap",
+      "sign": 1,
+      "margin": 0.012,
+      "in_decision_set": false,
+      "n_items": 1000,
+      "points": {
+        "k1": 1.1881262770475167,
+        "k2": 1.205204448131835,
+        "k3": 1.2067801403050256,
+        "k4": 1.2071421688625297,
+        "k5": 1.2073691918432485,
+        "arm-l": 1.2067801403050256,
+        "n-dist": 0.8174571502492989,
+        "x-dist": 1.2258362066129636,
+        "s-own": 1.1391272026742336,
+        "p": 1.194182887152107
+      },
+      "ci95": {
+        "k1": [
+          1.1431632087141836,
+          1.2340069572193892
+        ],
+        "k2": [
+          1.1596809745011856,
+          1.2510842418180101
+        ],
+        "k3": [
+          1.1612977170086887,
+          1.2530634128643674
+        ],
+        "k4": [
+          1.1619402605853655,
+          1.2533111140450444
+        ],
+        "k5": [
+          1.1621220354304103,
+          1.2534037088129102
+        ],
+        "arm-l": [
+          1.1612977170086887,
+          1.2530634128643674
+        ],
+        "n-dist": [
+          0.7791739012700291,
+          0.8569139626149966
+        ],
+        "x-dist": [
+          1.1798448020855852,
+          1.2734856878068004
+        ],
+        "s-own": [
+          1.094798581038226,
+          1.1837469732616759
+        ],
+        "p": [
+          1.1484467115964896,
+          1.2408146167682002
+        ]
+      },
+      "contrasts": {
+        "arm-l - p": {
+          "difference": 0.012597253152918597,
+          "ci95": [
+            0.0025627198564663668,
+            0.022517923740385342
+          ],
+          "excludes_zero": true
+        },
+        "n-dist - p": {
+          "difference": -0.3767257369028081,
+          "ci95": [
+            -0.4082219904073878,
+            -0.34485396318707046
+          ],
+          "excludes_zero": true
+        },
+        "x-dist - p": {
+          "difference": 0.03165331946085659,
+          "ci95": [
+            0.016628370934425485,
+            0.046961065571631246
+          ],
+          "excludes_zero": true
+        },
+        "s-own - p": {
+          "difference": -0.055055684477873346,
+          "ci95": [
+            -0.07355606886929776,
+            -0.036527763270883265
+          ],
+          "excludes_zero": true
+        },
+        "k1 - p": {
+          "difference": -0.006056610104590243,
+          "ci95": [
+            -0.01581587703516596,
+            0.0034342834779084665
+          ],
+          "excludes_zero": false
+        },
+        "k2 - p": {
+          "difference": 0.011021560979727951,
+          "ci95": [
+            0.001114157954607631,
+            0.020761453854578643
+          ],
+          "excludes_zero": true
+        },
+        "k3 - p": {
+          "difference": 0.012597253152918597,
+          "ci95": [
+            0.0025627198564663668,
+            0.022517923740385342
+          ],
+          "excludes_zero": true
+        },
+        "k4 - p": {
+          "difference": 0.01295928171042271,
+          "ci95": [
+            0.0027822569793353904,
+            0.022853814028295047
+          ],
+          "excludes_zero": true
+        },
+        "k5 - p": {
+          "difference": 0.01318630469114157,
+          "ci95": [
+            0.0031383695067774054,
+            0.0231622823300211
+          ],
+          "excludes_zero": true
+        },
+        "k1 - k3": {
+          "difference": -0.01865386325750884,
+          "ci95": [
+            -0.02472646735427896,
+            -0.012529784110836068
+          ],
+          "excludes_zero": true
+        },
+        "k2 - k3": {
+          "difference": -0.001575692173190646,
+          "ci95": [
+            -0.004068263337123718,
+            0.0009402695212489485
+          ],
+          "excludes_zero": false
+        },
+        "k4 - k3": {
+          "difference": 0.00036202855750411267,
+          "ci95": [
+            -0.0016204815730799349,
+            0.002294814733807681
+          ],
+          "excludes_zero": false
+        },
+        "k5 - k3": {
+          "difference": 0.0005890515382229733,
+          "ci95": [
+            -0.0015837070353721392,
+            0.0027672072284627507
+          ],
+          "excludes_zero": false
+        },
+        "k2 - k1": {
+          "difference": 0.017078171084318194,
+          "ci95": [
+            0.011431258921200348,
+            0.02262999357474169
+          ],
+          "excludes_zero": true
+        },
+        "k3 - k1": {
+          "difference": 0.01865386325750884,
+          "ci95": [
+            0.012529784110836068,
+            0.02472646735427896
+          ],
+          "excludes_zero": true
+        },
+        "k4 - k1": {
+          "difference": 0.019015891815012953,
+          "ci95": [
+            0.012692962560810761,
+            0.025282260711390645
+          ],
+          "excludes_zero": true
+        },
+        "k5 - k1": {
+          "difference": 0.019242914795731814,
+          "ci95": [
+            0.012799938397213679,
+            0.025614191544278804
+          ],
+          "excludes_zero": true
+        }
+      },
+      "verdicts": {
+        "arm-l - p": "better",
+        "n-dist - p": "worse",
+        "x-dist - p": "better",
+        "s-own - p": "worse",
+        "k1 - p": "unresolved",
+        "k2 - p": "matches",
+        "k3 - p": "better",
+        "k4 - p": "better",
+        "k5 - p": "better",
+        "k1 - k3": "worse",
+        "k2 - k3": "matches",
+        "k4 - k3": "matches",
+        "k5 - k3": "matches",
+        "k2 - k1": "better",
+        "k3 - k1": "better",
+        "k4 - k1": "better",
+        "k5 - k1": "better"
+      },
+      "files": {
+        "k1": "experiments/2026-11-11-recursive-encoder/results/k1/coco1000.json.gz",
+        "k2": "experiments/2026-11-11-recursive-encoder/results/k2/coco1000.json.gz",
+        "k3": "experiments/2026-11-11-recursive-encoder/results/k3/coco1000.json.gz",
+        "k4": "experiments/2026-11-11-recursive-encoder/results/k4/coco1000.json.gz",
+        "k5": "experiments/2026-11-11-recursive-encoder/results/k5/coco1000.json.gz",
+        "arm-l": "experiments/2026-11-11-recursive-encoder/results/tier-a/coco1000.json.gz",
+        "n-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/n-dist-s42/coco1000.json.gz",
+        "x-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/x-dist-s42/coco1000.json.gz",
+        "s-own": "experiments/2026-11-10-sma65-tillicum-readout/results/n-selfdistill-own-s42-twopass/coco1000.json.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/coco1000.json.gz"
+      }
+    },
+    "ReCap-256 NLL": {
+      "source": "recap",
+      "field": "nll",
+      "sign": -1,
+      "margin": 0.003,
+      "in_decision_set": false,
+      "n_items": 256,
+      "points": {
+        "k1": 1.3656969485479777,
+        "k2": 1.3636146721458804,
+        "k3": 1.3635165682293178,
+        "k4": 1.3635105633948805,
+        "k5": 1.3635157921082344,
+        "arm-l": 1.3635165682293178,
+        "n-dist": 1.3944225331585074,
+        "x-dist": 1.3642434069450475,
+        "s-own": 1.3768115309021975,
+        "p": 1.3637910929525339
+      },
+      "ci95": {
+        "k1": [
+          1.3321378199892187,
+          1.399864691759038
+        ],
+        "k2": [
+          1.329944860510574,
+          1.3976717125974696
+        ],
+        "k3": [
+          1.3298859515889405,
+          1.3975322567344988
+        ],
+        "k4": [
+          1.3298434501798695,
+          1.3975761024973157
+        ],
+        "k5": [
+          1.329843618423556,
+          1.3975683806015193
+        ],
+        "arm-l": [
+          1.3298859515889405,
+          1.3975322567344988
+        ],
+        "n-dist": [
+          1.3607477433906214,
+          1.4281595416314377
+        ],
+        "x-dist": [
+          1.3306635006784986,
+          1.3982730612253125
+        ],
+        "s-own": [
+          1.3433145955572303,
+          1.4108945154738868
+        ],
+        "p": [
+          1.3302564065668276,
+          1.3979607744483522
+        ]
+      },
+      "contrasts": {
+        "arm-l - p": {
+          "difference": -0.00027452472321609633,
+          "ci95": [
+            -0.0012561436201074638,
+            0.0006874109940916138
+          ],
+          "excludes_zero": false
+        },
+        "n-dist - p": {
+          "difference": 0.030631440205973526,
+          "ci95": [
+            0.028080176113405207,
+            0.033254306280200464
+          ],
+          "excludes_zero": true
+        },
+        "x-dist - p": {
+          "difference": 0.00045231399251366433,
+          "ci95": [
+            -0.0005725235078397062,
+            0.0014585666463505119
+          ],
+          "excludes_zero": false
+        },
+        "s-own - p": {
+          "difference": 0.013020437949663677,
+          "ci95": [
+            0.011384500584043045,
+            0.014703759289660409
+          ],
+          "excludes_zero": true
+        },
+        "k1 - p": {
+          "difference": 0.0019058555954438727,
+          "ci95": [
+            0.0010020045348773875,
+            0.0027862647522271518
+          ],
+          "excludes_zero": true
+        },
+        "k2 - p": {
+          "difference": -0.0001764208066534767,
+          "ci95": [
+            -0.0011515338347759918,
+            0.0007651147068698736
+          ],
+          "excludes_zero": false
+        },
+        "k3 - p": {
+          "difference": -0.00027452472321609633,
+          "ci95": [
+            -0.0012561436201074638,
+            0.0006874109940916138
+          ],
+          "excludes_zero": false
+        },
+        "k4 - p": {
+          "difference": -0.00028052955765334175,
+          "ci95": [
+            -0.001269522666418632,
+            0.0006808503338720504
+          ],
+          "excludes_zero": false
+        },
+        "k5 - p": {
+          "difference": -0.0002753008442994975,
+          "ci95": [
+            -0.0012551159812948687,
+            0.0006860632952250586
+          ],
+          "excludes_zero": false
+        },
+        "k1 - k3": {
+          "difference": 0.002180380318659969,
+          "ci95": [
+            0.0015183290489396652,
+            0.0028546258171562528
+          ],
+          "excludes_zero": true
+        },
+        "k2 - k3": {
+          "difference": 9.810391656261963e-05,
+          "ci95": [
+            -7.327861945367051e-05,
+            0.0002712604682439667
+          ],
+          "excludes_zero": false
+        },
+        "k4 - k3": {
+          "difference": -6.004834437245421e-06,
+          "ci95": [
+            -9.416306935411956e-05,
+            8.738999192910987e-05
+          ],
+          "excludes_zero": false
+        },
+        "k5 - k3": {
+          "difference": -7.761210834011933e-07,
+          "ci95": [
+            -0.00012101101495977651,
+            0.00011933117284255159
+          ],
+          "excludes_zero": false
+        },
+        "k2 - k1": {
+          "difference": -0.0020822764020973494,
+          "ci95": [
+            -0.0027034935923202497,
+            -0.0014744864442618522
+          ],
+          "excludes_zero": true
+        },
+        "k3 - k1": {
+          "difference": -0.002180380318659969,
+          "ci95": [
+            -0.002854625817156253,
+            -0.0015183290489396654
+          ],
+          "excludes_zero": true
+        },
+        "k4 - k1": {
+          "difference": -0.0021863851530972145,
+          "ci95": [
+            -0.0028770962810733213,
+            -0.0015104271385272818
+          ],
+          "excludes_zero": true
+        },
+        "k5 - k1": {
+          "difference": -0.0021811564397433703,
+          "ci95": [
+            -0.0028771261987061538,
+            -0.001502687218447346
+          ],
+          "excludes_zero": true
+        }
+      },
+      "verdicts": {
+        "arm-l - p": "matches",
+        "n-dist - p": "worse",
+        "x-dist - p": "matches",
+        "s-own - p": "worse",
+        "k1 - p": "matches",
+        "k2 - p": "matches",
+        "k3 - p": "matches",
+        "k4 - p": "matches",
+        "k5 - p": "matches",
+        "k1 - k3": "matches",
+        "k2 - k3": "matches",
+        "k4 - k3": "matches",
+        "k5 - k3": "matches",
+        "k2 - k1": "matches",
+        "k3 - k1": "matches",
+        "k4 - k1": "matches",
+        "k5 - k1": "matches"
+      },
+      "files": {
+        "k1": "experiments/2026-11-11-recursive-encoder/results/k1/recap256.jsonl",
+        "k2": "experiments/2026-11-11-recursive-encoder/results/k2/recap256.jsonl",
+        "k3": "experiments/2026-11-11-recursive-encoder/results/k3/recap256.jsonl",
+        "k4": "experiments/2026-11-11-recursive-encoder/results/k4/recap256.jsonl",
+        "k5": "experiments/2026-11-11-recursive-encoder/results/k5/recap256.jsonl",
+        "arm-l": "experiments/2026-11-11-recursive-encoder/results/tier-a/recap256.jsonl",
+        "n-dist": "experiments/2026-11-06-twopass-benchmarks/results/n-dist-s42/recap256.jsonl",
+        "x-dist": "experiments/2026-11-06-twopass-benchmarks/results/x-dist-s42/recap256.jsonl",
+        "s-own": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-own-s42-twopass/recap256.jsonl",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/recap256.jsonl"
+      }
+    },
+    "ReCap-256 shuffled gap": {
+      "source": "recap",
+      "field": "gap_shuffled",
+      "sign": 1,
+      "margin": 0.003,
+      "in_decision_set": false,
+      "n_items": 256,
+      "points": {
+        "k1": 0.2988587446452401,
+        "k2": 0.3021662190397696,
+        "k3": 0.3024115994426042,
+        "k4": 0.30248224965381965,
+        "k5": 0.30246381230103114,
+        "arm-l": 0.3024115994426042,
+        "n-dist": 0.25118328960682873,
+        "x-dist": 0.30292746905217033,
+        "s-own": 0.261848110331427,
+        "p": 0.3027458053425834
+      },
+      "ci95": {
+        "k1": [
+          0.2858491812884803,
+          0.3122849606048443
+        ],
+        "k2": [
+          0.2891521711446099,
+          0.3157242533018181
+        ],
+        "k3": [
+          0.2893633524701284,
+          0.31594283454308053
+        ],
+        "k4": [
+          0.28944690197737877,
+          0.31606458243739116
+        ],
+        "k5": [
+          0.2894489822198937,
+          0.3160223856313887
+        ],
+        "arm-l": [
+          0.2893633524701284,
+          0.31594283454308053
+        ],
+        "n-dist": [
+          0.23979359702376152,
+          0.2630036865160049
+        ],
+        "x-dist": [
+          0.28989855045736984,
+          0.31659475147494753
+        ],
+        "s-own": [
+          0.25014937033031737,
+          0.27384777672259847
+        ],
+        "p": [
+          0.2896471300275231,
+          0.31624097487450453
+        ]
+      },
+      "contrasts": {
+        "arm-l - p": {
+          "difference": -0.0003342058999791786,
+          "ci95": [
+            -0.0015014915535029635,
+            0.0008432116553329133
+          ],
+          "excludes_zero": false
+        },
+        "n-dist - p": {
+          "difference": -0.051562515735754655,
+          "ci95": [
+            -0.056490452175136055,
+            -0.04666086670579867
+          ],
+          "excludes_zero": true
+        },
+        "x-dist - p": {
+          "difference": 0.00018166370958694333,
+          "ci95": [
+            -0.0013349587009381645,
+            0.001763254792307957
+          ],
+          "excludes_zero": false
+        },
+        "s-own - p": {
+          "difference": -0.040897695011156365,
+          "ci95": [
+            -0.04413195626167228,
+            -0.03778340429156603
+          ],
+          "excludes_zero": true
+        },
+        "k1 - p": {
+          "difference": -0.003887060697343292,
+          "ci95": [
+            -0.005035745242599818,
+            -0.00278658677137238
+          ],
+          "excludes_zero": true
+        },
+        "k2 - p": {
+          "difference": -0.0005795863028137949,
+          "ci95": [
+            -0.0017293766642154263,
+            0.0005856167800618983
+          ],
+          "excludes_zero": false
+        },
+        "k3 - p": {
+          "difference": -0.0003342058999791786,
+          "ci95": [
+            -0.0015014915535029635,
+            0.0008432116553329133
+          ],
+          "excludes_zero": false
+        },
+        "k4 - p": {
+          "difference": -0.00026355568876373914,
+          "ci95": [
+            -0.001432304824755945,
+            0.0009134057725783335
+          ],
+          "excludes_zero": false
+        },
+        "k5 - p": {
+          "difference": -0.00028199304155224203,
+          "ci95": [
+            -0.0014504015661376836,
+            0.0008844256653978249
+          ],
+          "excludes_zero": false
+        },
+        "k1 - k3": {
+          "difference": -0.0035528547973641134,
+          "ci95": [
+            -0.004372166137705405,
+            -0.0027392990436849564
+          ],
+          "excludes_zero": true
+        },
+        "k2 - k3": {
+          "difference": -0.00024538040283461626,
+          "ci95": [
+            -0.0004697637124509685,
+            -2.237672386818934e-05
+          ],
+          "excludes_zero": true
+        },
+        "k4 - k3": {
+          "difference": 7.065021121543946e-05,
+          "ci95": [
+            -6.35309303381612e-05,
+            0.00019918318606121222
+          ],
+          "excludes_zero": false
+        },
+        "k5 - k3": {
+          "difference": 5.221285842693657e-05,
+          "ci95": [
+            -0.00012008748800388519,
+            0.00022414441671804453
+          ],
+          "excludes_zero": false
+        },
+        "k2 - k1": {
+          "difference": 0.003307474394529497,
+          "ci95": [
+            0.00258491878517902,
+            0.004046145492835933
+          ],
+          "excludes_zero": true
+        },
+        "k3 - k1": {
+          "difference": 0.0035528547973641134,
+          "ci95": [
+            0.0027392990436849564,
+            0.004372166137705405
+          ],
+          "excludes_zero": true
+        },
+        "k4 - k1": {
+          "difference": 0.003623505008579553,
+          "ci95": [
+            0.0027863469178732404,
+            0.004462249201274254
+          ],
+          "excludes_zero": true
+        },
+        "k5 - k1": {
+          "difference": 0.00360506765579105,
+          "ci95": [
+            0.0027732294948444535,
+            0.004451629330409161
+          ],
+          "excludes_zero": true
+        }
+      },
+      "verdicts": {
+        "arm-l - p": "matches",
+        "n-dist - p": "worse",
+        "x-dist - p": "matches",
+        "s-own - p": "worse",
+        "k1 - p": "worse",
+        "k2 - p": "matches",
+        "k3 - p": "matches",
+        "k4 - p": "matches",
+        "k5 - p": "matches",
+        "k1 - k3": "worse",
+        "k2 - k3": "matches",
+        "k4 - k3": "matches",
+        "k5 - k3": "matches",
+        "k2 - k1": "better",
+        "k3 - k1": "better",
+        "k4 - k1": "better",
+        "k5 - k1": "better"
+      },
+      "files": {
+        "k1": "experiments/2026-11-11-recursive-encoder/results/k1/recap256.jsonl",
+        "k2": "experiments/2026-11-11-recursive-encoder/results/k2/recap256.jsonl",
+        "k3": "experiments/2026-11-11-recursive-encoder/results/k3/recap256.jsonl",
+        "k4": "experiments/2026-11-11-recursive-encoder/results/k4/recap256.jsonl",
+        "k5": "experiments/2026-11-11-recursive-encoder/results/k5/recap256.jsonl",
+        "arm-l": "experiments/2026-11-11-recursive-encoder/results/tier-a/recap256.jsonl",
+        "n-dist": "experiments/2026-11-06-twopass-benchmarks/results/n-dist-s42/recap256.jsonl",
+        "x-dist": "experiments/2026-11-06-twopass-benchmarks/results/x-dist-s42/recap256.jsonl",
+        "s-own": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-own-s42-twopass/recap256.jsonl",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/recap256.jsonl"
+      }
+    },
+    "POPE AUROC, image only": {
+      "source": "pope",
+      "field": "logp_image",
+      "sign": 1,
+      "margin": 0.01,
+      "in_decision_set": true,
+      "n_items": 500,
+      "points": {
+        "arm-l": 0.6629360740740741,
+        "n-dist": 0.6644414074074074,
+        "x-dist": 0.6649591851851852,
+        "s-own": 0.6702777037037037,
+        "p": 0.6626737037037037
+      },
+      "ci95": {
+        "arm-l": [
+          0.65074325,
+          0.675351525925926
+        ],
+        "n-dist": [
+          0.6517362074074075,
+          0.678077562962963
+        ],
+        "x-dist": [
+          0.6530448481481482,
+          0.6776881592592593
+        ],
+        "s-own": [
+          0.6579463037037038,
+          0.6827599166666667
+        ],
+        "p": [
+          0.6506622222222223,
+          0.6753311166666667
+        ]
+      },
+      "contrasts": {
+        "arm-l - p": {
+          "difference": 0.00026237037037035726,
+          "ci95": [
+            -0.002622833333333352,
+            0.002878805555555472
+          ],
+          "excludes_zero": false
+        },
+        "n-dist - p": {
+          "difference": 0.0017677037037037158,
+          "ci95": [
+            -0.005338974074074012,
+            0.00903712037037044
+          ],
+          "excludes_zero": false
+        },
+        "x-dist - p": {
+          "difference": 0.002285481481481444,
+          "ci95": [
+            -0.0014215148148147949,
+            0.006092642592592602
+          ],
+          "excludes_zero": false
+        },
+        "s-own - p": {
+          "difference": 0.007603999999999944,
+          "ci95": [
+            0.0033736685185184663,
+            0.011911757407407353
+          ],
+          "excludes_zero": true
+        }
+      },
+      "verdicts": {
+        "arm-l - p": "matches",
+        "n-dist - p": "matches",
+        "x-dist - p": "matches",
+        "s-own - p": "matches"
+      },
+      "files": {
+        "arm-l": "experiments/2026-11-11-recursive-encoder/results/tier-a/likelihood/pope.jsonl.gz",
+        "n-dist": "experiments/2026-11-09-paper-smallchecks/results/n-dist-s42/likelihood/pope.jsonl.gz",
+        "x-dist": "experiments/2026-11-09-paper-smallchecks/results/x-dist-s42/likelihood/pope.jsonl.gz",
+        "s-own": "experiments/2026-11-09-paper-smallchecks/results/n-selfdistill-own-s42-twopass/likelihood/pope.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/pope.jsonl.gz"
+      }
+    },
+    "SugarCrepe accuracy (pooled)": {
+      "source": "sugarcrepe",
+      "field": "correct",
+      "sign": 1,
+      "margin": 0.01,
+      "in_decision_set": true,
+      "n_items": 7511,
+      "points": {
+        "arm-l": 0.796964452136866,
+        "n-dist": 0.7567567567567568,
+        "x-dist": 0.7924377579549994,
+        "s-own": 0.7897749966715484,
+        "p": 0.797230728265211
+      },
+      "ci95": {
+        "arm-l": [
+          0.7876447876447876,
+          0.8061509785647717
+        ],
+        "n-dist": [
+          0.7470376780721608,
+          0.7664758354413527
+        ],
+        "x-dist": [
+          0.7832512315270936,
+          0.8016242843829051
+        ],
+        "s-own": [
+          0.7805884702436426,
+          0.7989615230994541
+        ],
+        "p": [
+          0.7881740114498735,
+          0.8062841166289442
+        ]
+      },
+      "contrasts": {
+        "arm-l - p": {
+          "difference": -0.00026627612834506653,
+          "ci95": [
+            -0.003994141925176442,
+            0.0035947277326587868
+          ],
+          "excludes_zero": false
+        },
+        "n-dist - p": {
+          "difference": -0.04047397150845422,
+          "ci95": [
+            -0.04806284116628945,
+            -0.032751963786446625
+          ],
+          "excludes_zero": true
+        },
+        "x-dist - p": {
+          "difference": -0.004792970310211642,
+          "ci95": [
+            -0.009719078684595983,
+            0.0
+          ],
+          "excludes_zero": false
+        },
+        "s-own - p": {
+          "difference": -0.00745573159366264,
+          "ci95": [
+            -0.012781254160564526,
+            -0.0021302090267607543
+          ],
+          "excludes_zero": true
+        }
+      },
+      "verdicts": {
+        "arm-l - p": "matches",
+        "n-dist - p": "worse",
+        "x-dist - p": "matches",
+        "s-own - p": "unresolved"
+      },
+      "files": {
+        "arm-l": "experiments/2026-11-11-recursive-encoder/results/tier-a/likelihood/sugarcrepe.jsonl.gz",
+        "n-dist": "experiments/2026-11-09-paper-smallchecks/results/n-dist-s42/likelihood/sugarcrepe.jsonl.gz",
+        "x-dist": "experiments/2026-11-09-paper-smallchecks/results/x-dist-s42/likelihood/sugarcrepe.jsonl.gz",
+        "s-own": "experiments/2026-11-09-paper-smallchecks/results/n-selfdistill-own-s42-twopass/likelihood/sugarcrepe.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/sugarcrepe.jsonl.gz"
+      }
+    },
+    "ImageNet-100 top-1, period-free": {
+      "source": "imagenet",
+      "field": "correct_no_period",
+      "sign": 1,
+      "margin": 0.02,
+      "in_decision_set": true,
+      "n_items": 1000,
+      "points": {
+        "arm-l": 0.276,
+        "n-dist": 0.18,
+        "x-dist": 0.293,
+        "s-own": 0.211,
+        "p": 0.268
+      },
+      "ci95": {
+        "arm-l": [
+          0.249,
+          0.303
+        ],
+        "n-dist": [
+          0.157,
+          0.204
+        ],
+        "x-dist": [
+          0.265,
+          0.32
+        ],
+        "s-own": [
+          0.186,
+          0.236
+        ],
+        "p": [
+          0.241,
+          0.295
+        ]
+      },
+      "contrasts": {
+        "arm-l - p": {
+          "difference": 0.008000000000000007,
+          "ci95": [
+            -0.0030000000000000027,
+            0.019000000000000017
+          ],
+          "excludes_zero": false
+        },
+        "n-dist - p": {
+          "difference": -0.08800000000000002,
+          "ci95": [
+            -0.10999999999999999,
+            -0.06600000000000003
+          ],
+          "excludes_zero": true
+        },
+        "x-dist - p": {
+          "difference": 0.024999999999999967,
+          "ci95": [
+            0.01100000000000001,
+            0.03899999999999998
+          ],
+          "excludes_zero": true
+        },
+        "s-own - p": {
+          "difference": -0.05700000000000002,
+          "ci95": [
+            -0.07400000000000004,
+            -0.04100000000000001
+          ],
+          "excludes_zero": true
+        }
+      },
+      "verdicts": {
+        "arm-l - p": "matches",
+        "n-dist - p": "worse",
+        "x-dist - p": "better",
+        "s-own - p": "worse"
+      },
+      "files": {
+        "arm-l": "experiments/2026-11-11-recursive-encoder/results/tier-a/likelihood/imagenet100_zeroshot.jsonl.gz",
+        "n-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/n-dist-s42/likelihood/imagenet100_zeroshot.jsonl.gz",
+        "x-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/x-dist-s42/likelihood/imagenet100_zeroshot.jsonl.gz",
+        "s-own": "experiments/2026-11-10-sma65-tillicum-readout/results/n-selfdistill-own-s42-twopass/likelihood/imagenet100_zeroshot.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/imagenet100_zeroshot.jsonl.gz"
+      }
+    }
+  },
+  "depth_curve": {
+    "k1": {
+      "COCO-1000 content-token NLL": 4.359526697664808,
+      "ReCap-256 NLL": 1.3656969485479777
+    },
+    "k2": {
+      "COCO-1000 content-token NLL": 4.35305292358356,
+      "ReCap-256 NLL": 1.3636146721458804
+    },
+    "k3": {
+      "COCO-1000 content-token NLL": 4.353965548490277,
+      "ReCap-256 NLL": 1.3635165682293178
+    },
+    "k4": {
+      "COCO-1000 content-token NLL": 4.353874898636022,
+      "ReCap-256 NLL": 1.3635105633948805
+    },
+    "k5": {
+      "COCO-1000 content-token NLL": 4.353047312860134,
+      "ReCap-256 NLL": 1.3635157921082344
+    }
+  },
+  "gap_share": {
+    "k1": {
+      "share": 0.9247288797791793,
+      "ci95": [
+        0.8919101721661234,
+        0.9579692962889177
+      ]
+    },
+    "k2": {
+      "share": 0.9437463810905475,
+      "ci95": [
+        0.9107707763074803,
+        0.976941058094537
+      ]
+    },
+    "k3": {
+      "share": 0.9410654340660676,
+      "ci95": [
+        0.9081527609721107,
+        0.9738374563794661
+      ]
+    },
+    "k4": {
+      "share": 0.9413317290742859,
+      "ci95": [
+        0.9082671869659376,
+        0.9742201661502774
+      ]
+    },
+    "k5": {
+      "share": 0.9437628632752456,
+      "ci95": [
+        0.9112056608882055,
+        0.9761713068785323
+      ]
+    },
+    "arm-l": {
+      "share": 0.9410654340660676,
+      "ci95": [
+        0.9081527609721107,
+        0.9738374563794661
+      ]
+    },
+    "s-own": {
+      "share": 0.7403521096832604,
+      "ci95": [
+        0.7010377689702806,
+        0.7786990733104343
+      ]
+    },
+    "p": {
+      "share": 0.9448280404486193,
+      "ci95": [
+        0.9129074298379538,
+        0.9774690010485343
+      ]
+    }
+  },
+  "anchor": {
+    "state": "scored",
+    "n_images": 1000,
+    "caption": {
+      "max_abs_nll_sum_difference": 0.0,
+      "tokens_equal": true
+    },
+    "content": {
+      "max_abs_nll_sum_difference": 0.0,
+      "tokens_equal": true
+    },
+    "bit_identical": true
+  },
+  "dose_response_24_share": 1.142,
+  "drop_criteria": [
+    {
+      "criterion": 1,
+      "test": "Arm L better than P on COCO content NLL",
+      "state": "fired",
+      "detail": "difference +0.0013 nats, CI [-0.005654128149950033, 0.008212831317796418]"
+    },
+    {
+      "criterion": 2,
+      "test": "K = 4 within 0.05 nats of K = 3",
+      "state": "passed",
+      "detail": "K = 4 is -0.0001 nats from K = 3"
+    },
+    {
+      "criterion": 3,
+      "test": "K = 1 within 0.012 nats of P",
+      "state": "passed",
+      "detail": "K = 1 - P is +0.0068 nats"
+    },
+    {
+      "criterion": 4,
+      "test": "image dependence at least P's",
+      "state": "passed",
+      "detail": "shuffled gap 1.2068 against P's 1.1942"
+    },
+    {
+      "criterion": 5,
+      "test": "no counted deficit on the benchmark set",
+      "state": "passed",
+      "detail": "no counted deficit"
+    }
+  ],
+  "check_against_compare": {
+    "COCO-1000 content-token NLL": 0.0,
+    "ReCap-256 NLL": 0.0
+  }
+}

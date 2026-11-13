@@ -1,0 +1,1 @@
+cost /gpfs/scrubbed/jiawei/svlm-true-recursive-arm-l/2026-11-11-recursive-encoder/n-loop/0.6b/s42/cosine/checkpoint-22667 /gpfs/scrubbed/jiawei/svlm-sma65-tillicum-score/ckpt/n-twopass-s42/checkpoint-22667 commit 45f40d4cd6ccb44e916ed0cfd28956b84b38fd55

@@ -31,6 +31,7 @@ from vlm.inference.eval import (
     load_model,
     prepare_media_inputs,
     resolve_conv_mode,
+    set_recursive_encode_iterations,
     set_self_distill_eval_path,
 )
 from vlm.utils import conversation as conversation_lib
@@ -54,6 +55,7 @@ def setup_scorer(
     self_distill_path: str,
     split: tuple[str, int, Path | None] | None = None,
     extra: tuple[str, Path | None] | None = None,
+    recursive_iterations: int = 0,
 ) -> dict[str, Any]:
     model, processor, info = load_model(str(checkpoint), bf16=True)
     mode = resolve_conv_mode(model.config, pretrained=str(checkpoint))
@@ -62,6 +64,9 @@ def setup_scorer(
     conversation_lib.default_conversation = conversation_lib.conv_templates[mode]
     model.eval()
     set_self_distill_eval_path(model, self_distill_path)
+    if recursive_iterations:
+        set_recursive_encode_iterations(model, recursive_iterations)
+        info = {**info, "recursive_iterations": recursive_iterations}
     probe = None if split is None else install_split(model, *split)
     if probe is not None:
         info = {**info, "two_pass_split": probe.describe()}
@@ -166,6 +171,13 @@ def main() -> None:
     add_split_arguments(parser)
     add_extra_pass_arguments(parser)
     parser.add_argument(
+        "--recursive-iterations",
+        type=int,
+        default=0,
+        help="score a looped-encoder (Arm L) checkpoint at this encoding depth "
+        "(vlm.inference.eval.set_recursive_encode_iterations); 0 keeps its trained depth",
+    )
+    parser.add_argument(
         "--workers",
         type=int,
         default=default_workers(),
@@ -200,6 +212,11 @@ def main() -> None:
     if args.extra_passes is not None:
         setup = (args.checkpoint, args.self_distill_path, split)
         setup = (*setup, (args.extra_passes, args.extra_passes_maps))
+    if args.recursive_iterations:
+        extra = (
+            (args.extra_passes, args.extra_passes_maps) if args.extra_passes is not None else None
+        )
+        setup = (args.checkpoint, args.self_distill_path, split, extra, args.recursive_iterations)
     with ItemPool(setup_scorer, setup, args.workers) as pool:
         ((_, (info, eos_token_id)),) = pool.map(scorer_info, [None])
         results = pool.map(score_sample, work, load_sample)

@@ -13,6 +13,9 @@
 : "${VLM_EVAL_VENV:=$VLM_SCRATCH/venvs/small-vlm-t214-eval}"
 : "${VLM_MODULES:=gcc/13.4.0 cuda/13.0.0}"
 : "${VLM_MODULE_INIT:=/opt/ohpc/admin/lmod/lmod/init/bash}"
+# That init script defines `module` but not the tree it searches, so a job submitted
+# from a shell that never ran /etc/profile.d (an agent's) needs MODULEPATH built too.
+: "${VLM_MODULE_PATH_INIT:=/etc/profile.d/modules.sh}"
 # Compute nodes reach api.wandb.ai (the W&B probe of devtools/check_egress.slurm on
 # gpu-h200 and gpu-h200-mig, 2026-10-11), so runs log online.
 : "${VLM_WANDB_MODE:=online}"

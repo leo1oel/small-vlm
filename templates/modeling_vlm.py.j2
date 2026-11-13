@@ -6139,6 +6139,279 @@ def init_self_distill_teacher(model: Any) -> None:
         teacher.reset_parameters(model)
 
 
+class RecursiveEncoder(nn.Module):
+    """The state Arm L's looped encoding pass carries between its iterations.
+
+    One residual GELU MLP connector per fuse layer below the stack's last, and one
+    zero-initialized embedding per inter-iteration step. The LAST layer's connector
+    is not here: it is ``SelfDistillTeacher.connector``, the one the committed
+    two-pass splice already applies, so listing the final layer in ``fuse_layers``
+    adds no parameters and no state-dict key moves. Every connector's output layer
+    starts at zero and every embedding at zero, so a fresh loop writes nothing and
+    iteration 1 is exactly Arm P's encoding pass.
+
+    ``embedding(step)`` is the vector added when building iteration ``step + 2``'s
+    input; past the trained depth it repeats the last one, LoopViT's identity
+    extrapolation, which is what scoring a trained checkpoint at K > K_train needs.
+    """
+
+    def __init__(
+        self,
+        hidden_size: int,
+        *,
+        fuse_layers: list[int],
+        depth: int,
+        iterations: int,
+        iteration_embedding: bool,
+    ) -> None:
+        super().__init__()
+        self.depth = int(depth)
+        self.fuse_layers = sorted({int(layer) for layer in fuse_layers})
+        if not self.fuse_layers:
+            raise ValueError("recursive_encode.fuse_layers must name at least one layer")
+        if self.fuse_layers[0] < 1 or self.fuse_layers[-1] > self.depth:
+            raise ValueError(
+                f"recursive_encode.fuse_layers {self.fuse_layers} must lie in [1, {self.depth}]"
+            )
+        # The layers whose output a forward hook must keep; the last layer's output
+        # is the backbone's own final hidden state, which needs no tap.
+        self.tapped_layers = [layer for layer in self.fuse_layers if layer != self.depth]
+        self.connectors = nn.ModuleList(
+            nn.Sequential(
+                nn.Linear(hidden_size, hidden_size),
+                nn.GELU(),
+                nn.Linear(hidden_size, hidden_size),
+            )
+            for _ in self.tapped_layers
+        )
+        self.iteration_embeddings = (
+            nn.ParameterList(
+                nn.Parameter(torch.zeros(int(hidden_size)))
+                for _ in range(max(int(iterations) - 1, 0))
+            )
+            if iteration_embedding
+            else None
+        )
+
+    def reset_parameters(self) -> None:
+        """Fresh connectors with a zero output layer and zero iteration embeddings."""
+        for connector in self.connectors:
+            connector[0].reset_parameters()
+            nn.init.zeros_(connector[2].weight)
+            nn.init.zeros_(connector[2].bias)
+        if self.iteration_embeddings is not None:
+            for embedding in self.iteration_embeddings:
+                nn.init.zeros_(embedding)
+
+    def embedding(self, step: int) -> Tensor | None:
+        """The embedding of inter-iteration ``step`` (0-based), repeating the last."""
+        embeddings = self.iteration_embeddings
+        if not embeddings:
+            return None
+        return embeddings[min(int(step), len(embeddings) - 1)]
+
+
+def install_recursive_encoder(model: Any, config: Any) -> None:
+    """Build Arm L's inter-iteration state, when configured (structural).
+
+    Only the structural fields are readable here: ``self_distill`` itself is set on the
+    config AFTER construction (vlm.load_model), so the loop's requirement that the two-pass
+    path be on is checked there instead, beside the structure check of a reload.
+    """
+    if not bool(getattr(config, "recursive_encode", False)):
+        return
+    depth = len(model.layers)
+    fuse_layers = [int(layer) for layer in getattr(config, "recursive_encode_fuse_layers", [depth])]
+    if depth in fuse_layers and not bool(getattr(config, "self_distill_teacher_connector", False)):
+        raise ValueError(
+            f"recursive_encode.fuse_layers names the last layer ({depth}), whose connector is "
+            "self_distill.teacher_connector; enable it or drop the layer"
+        )
+    model.recursive_encoder = RecursiveEncoder(
+        int(config.hidden_size),
+        fuse_layers=fuse_layers,
+        depth=depth,
+        iterations=int(getattr(config, "recursive_encode_iterations", 1)),
+        iteration_embedding=bool(getattr(config, "recursive_encode_iteration_embedding", True)),
+    )
+
+
+def init_recursive_encoder(model: Any) -> None:
+    """Fresh builds: zero the loop's connector outputs and iteration embeddings."""
+    encoder = getattr(model, "recursive_encoder", None)
+    if encoder is not None:
+        encoder.reset_parameters()
+
+
+def recursive_encode_weights(iterations: int, decay: float) -> list[float]:
+    """Geometric per-iteration loss weights ``w_k ∝ decay^(K-k)``, summing to one.
+
+    K=3, decay=0.6 gives (0.184, 0.306, 0.510) and an expected sampled depth of 2.33.
+    """
+    raw = [float(decay) ** (int(iterations) - k) for k in range(1, int(iterations) + 1)]
+    total = sum(raw)
+    if total <= 0.0:
+        raise ValueError(f"recursive_encode.loss_decay {decay} gives no positive weight")
+    return [value / total for value in raw]
+
+
+def recursive_encode_depth(model: Any, step: int) -> int:
+    """The number of encoding iterations this optimizer step runs.
+
+    ``sample_depth`` draws k ~ Categorical(w) from a generator seeded by the step, so
+    every data-parallel rank draws the SAME depth and runs the same graph; without it
+    every step runs the full depth.
+    """
+    iterations = int(getattr(model.config, "recursive_encode_iterations", 1))
+    if iterations <= 1 or not bool(getattr(model.config, "recursive_encode_sample_depth", True)):
+        return max(iterations, 1)
+    weights = recursive_encode_weights(
+        iterations, float(getattr(model.config, "recursive_encode_loss_decay", 0.6))
+    )
+    generator = torch.Generator().manual_seed(
+        (int(getattr(model.config, "seed", 0) or 0) * 1_000_003 + int(step)) % (2**63 - 1)
+    )
+    drawn = torch.multinomial(torch.tensor(weights), 1, generator=generator)
+    return int(drawn.item()) + 1
+
+
+def recursive_encode_eval_depth(model: Any) -> int:
+    """The depth a scorer runs: ``eval_iterations`` when set, else the trained one."""
+    trained = max(int(getattr(model.config, "recursive_encode_iterations", 1)), 1)
+    override = int(getattr(model.config, "recursive_encode_eval_iterations", 0) or 0)
+    return max(override, 1) if override else trained
+
+
+def recursive_encode_taps(model: Any, kept: dict[int, Tensor]) -> list[Any]:
+    """Forward hooks keeping each tapped fuse layer's output of the pass they scope.
+
+    The caller removes them before backward ever runs, as the distillation captures
+    do, so gradient-checkpointing recomputation can never re-fire them. Each call
+    overwrites ``kept``, so it always holds the latest iteration's rows.
+    """
+    encoder = getattr(model.model, "recursive_encoder", None)
+    if encoder is None:
+        return []
+
+    def keep(layer: int) -> Any:
+        def hook(_module: Any, _args: Any, output: Any) -> None:
+            kept[layer] = output[0] if isinstance(output, tuple) else output
+
+        return hook
+
+    return [
+        model.model.layers[layer - 1].register_forward_hook(keep(layer))
+        for layer in encoder.tapped_layers
+    ]
+
+
+def recursive_encode_next_embeds(
+    model: Any,
+    *,
+    inputs_embeds: Tensor,
+    rows: Tensor,
+    final_hidden: Tensor,
+    kept: dict[int, Tensor],
+    step: int,
+) -> tuple[Tensor, Tensor]:
+    """The next iteration's inputs, and the relative size of the change it makes.
+
+    ``V^(k+1) = V^(1) + scale * (sum_l MLP_l(H_l^(k)/rms) + e_k)`` on the image rows,
+    ``scale`` the RMS of each row's OWN stem embedding, as the two-pass splice scales
+    its connector. Writing the residual onto the stem rather than replacing them is
+    what keeps a late iteration from drifting off the embedding manifold. The
+    embedding rides at the same scale, so no row is swamped by an absolute vector.
+    """
+    encoder = model.model.recursive_encoder
+    stem_rows = inputs_embeds[rows].float()
+    scale = stem_rows.square().mean(-1, keepdim=True).clamp_min(1e-12).sqrt()
+    update = torch.zeros_like(stem_rows)
+    sources = [(layer, kept[layer]) for layer in encoder.tapped_layers]
+    connectors = list(encoder.connectors)
+    if encoder.depth in encoder.fuse_layers:
+        sources.append((encoder.depth, final_hidden))
+        connectors.append(model.model.self_distill_teacher.connector)
+    for (_layer, hidden), connector in zip(sources, connectors, strict=True):
+        mature = hidden[rows].float()
+        rms = mature.square().mean(-1, keepdim=True).clamp_min(1e-12).sqrt()
+        weight = connector[0].weight
+        update = update + connector((mature / rms).to(weight.dtype)).float()
+    embedding = encoder.embedding(step)
+    if embedding is not None:
+        update = update + embedding.float()
+    delta = scale * update
+    next_rows = stem_rows + delta
+    change = (
+        delta.norm() / stem_rows.norm().clamp_min(1e-12)
+        if stem_rows.numel()
+        else stem_rows.new_zeros(())
+    )
+    embeds = inputs_embeds.masked_scatter(rows.unsqueeze(-1), next_rows.to(inputs_embeds.dtype))
+    return embeds, change.detach()
+
+
+def recursive_encode_image_rows(
+    model: Any,
+    *,
+    mrope_positions: Tensor | None,
+    inputs_embeds: Tensor,
+    attention_mask: Tensor | None,
+    position_ids: Tensor | None,
+    image_block_ids: Tensor,
+    first_hidden: Tensor,
+    kept: dict[int, Tensor],
+    iterations: int,
+) -> tuple[list[Tensor], Tensor]:
+    """Arm L's looped encoding pass: every iteration's final hidden, and its drift.
+
+    Iteration 1 is the pass the caller already ran (``first_hidden``, with ``kept``
+    holding its tapped fuse layers). Each further iteration reruns the SAME backbone
+    with pass 1's own arguments and live state -- the cross-modal masks, the
+    visual-expert routing that puts image rows on the image weights, and the 2D image
+    MRoPE -- over ``recursive_encode_next_embeds``'s inputs, so it is pass 1 with new
+    image rows and nothing else. Only the image rows carry state: an inner iteration's
+    TEXT rows are discarded and pass 1's kept, as devtools/extra_passes.py does, so the
+    single pass stays a well-defined read-out and the splice (which reads image rows
+    alone) is the only place the loop's output can enter. ``iterations <= 1`` runs
+    nothing and returns pass 1.
+
+    The second return is the mean of ``‖V^(k+1) − V^(k)‖ / ‖V^(k)‖`` over the steps
+    taken (zero when none): a recursive system's state contracts, a two-stage
+    pipeline's second stage has no reason to.
+    """
+    iterates = [first_hidden]
+    changes: list[Tensor] = []
+    if iterations <= 1:
+        return iterates, first_hidden.new_zeros(())
+    rows = image_block_ids.ge(0).to(first_hidden.device)
+    embeds = inputs_embeds
+    for step in range(iterations - 1):
+        embeds, change = recursive_encode_next_embeds(
+            model,
+            inputs_embeds=inputs_embeds,
+            rows=rows,
+            final_hidden=iterates[-1],
+            kept=kept,
+            step=step,
+        )
+        changes.append(change)
+        kept.clear()
+        handles = recursive_encode_taps(model, kept)
+        try:
+            hidden = model.model_forward_with_mrope(
+                mrope_positions,
+                inputs_embeds=embeds,
+                attention_mask=attention_mask,
+                position_ids=position_ids,
+                use_cache=False,
+            ).last_hidden_state
+        finally:
+            for handle in handles:
+                handle.remove()
+        iterates.append(torch.where(rows.unsqueeze(-1), hidden, first_hidden))
+    return iterates, torch.stack(changes).mean()
+
+
 def self_distill_reader_attentions(model: Any) -> list[nn.Module]:
     """The attention modules carrying the second-pass image reader (empty without it)."""
     layers = getattr(getattr(model, "model", model), "layers", None) or []
@@ -6637,6 +6910,67 @@ def _self_distill_kl_chunk(head: nn.Module, student: Tensor, teacher: Tensor) ->
     return (teacher_logp.exp() * (teacher_logp - student_logp)).sum()
 
 
+def _recursive_encode_loss(
+    model: Any,
+    encoder: Any,
+    *,
+    loss: Tensor,
+    components: dict[str, Tensor],
+    read: Any,
+    ce_sum_of: Any,
+    last_ce: Tensor,
+    iterates: list[Tensor] | None,
+    state_change: Tensor | None,
+    n_valid: int,
+    device: Any,
+) -> tuple[Tensor, dict[str, Tensor]]:
+    """Arm L's per-iteration weighting of the two-pass loss, and its logs.
+
+    Under depth sampling the caller's loss is already the drawn iteration's CE, the
+    unbiased estimate of ``sum_k w_k CE_k``, and there is nothing to add. With
+    sampling off every earlier iteration gets a reading pass of its own and the CEs
+    combine at the geometric weights, the deepest one reusing the reading pass the
+    caller ran. Both branches call the counted all-reduce the same number of times on
+    every rank, because the depth is drawn identically everywhere.
+
+    ``caption_two_pass_ce`` stays the DEEPEST iteration's CE either way, so the log
+    compares with P's on the same quantity. ``recursive_depth`` is the iterations run
+    and ``recursive_state_change`` their mean relative write onto the stem rows.
+    """
+    depth = 1 if iterates is None else len(iterates)
+    if (
+        iterates is not None
+        and depth > 1
+        and not bool(getattr(model.config, "recursive_encode_sample_depth", True))
+    ):
+        weights = recursive_encode_weights(
+            depth, float(getattr(model.config, "recursive_encode_loss_decay", 0.6))
+        )
+        total = weights[-1] * last_ce
+        for weight, encoded in zip(weights[:-1], iterates[:-1], strict=True):
+            hidden = read(encoded)
+            earlier, _ = distributed_counted_mean(
+                ce_sum_of(hidden.reshape(-1, hidden.shape[-1])), n_valid
+            )
+            total = total + weight * earlier
+        loss = float(getattr(model.config, "self_distill_two_pass_ce_weight", 1.0)) * total
+    components["recursive_depth"] = torch.tensor(float(depth), device=device)
+    if state_change is not None:
+        components["recursive_state_change"] = state_change.detach().to(
+            device=device, dtype=torch.float32
+        )
+    parameters = list(encoder.parameters())
+    if model.training and parameters:
+        # A drawn depth of 1 reaches no connector and no iteration embedding. Add
+        # them at exactly zero so every rank's graph still reaches every parameter
+        # and the gradient all-reduce never finds one unused.
+        touch = parameters[0].float().sum() * 0.0
+        for parameter in parameters[1:]:
+            touch = touch + parameter.float().sum() * 0.0
+        loss = loss + touch
+    return loss, components
+
+
 def compute_self_distill_loss(
     model: Any,
     *,
@@ -6649,6 +6983,8 @@ def compute_self_distill_loss(
     targets: Tensor,
     single_ce_sum: Tensor,
     chunk_size: int,
+    iterates: list[Tensor] | None = None,
+    state_change: Tensor | None = None,
 ) -> tuple[Tensor, dict[str, Tensor]]:
     """Arm S: the two-pass path's caption CE plus KL(two-pass || single) on caption tokens.
 
@@ -6663,41 +6999,81 @@ def compute_self_distill_loss(
     requires a zero KL weight) the loss is the two-pass CE alone: the KL is not
     computed, and the single pass trains only through the image rows it hands to
     the second pass.
+
+    Arm L passes ``iterates``, the looped encoding pass's per-iteration final hidden
+    states. Under depth sampling that list ends at the one iteration this step drew,
+    whose CE is an unbiased estimate of ``sum_k w_k CE_k``, so the reading pass runs
+    once exactly as it does for P; with sampling off every iteration gets its own
+    reading pass and the CEs combine at the geometric weights.
     """
     if inputs_embeds is None:
         raise ValueError("self-distillation needs the spliced input embeddings")
-    embeds = (
-        inputs_embeds
-        if image_block_ids is None
-        else self_distill_two_pass_embeds(
-            inputs_embeds,
-            single_hidden,
-            image_block_ids,
-            getattr(model.model, "self_distill_teacher", None),
+    single_pass_ce = bool(getattr(model.config, "self_distill_single_pass_ce", True))
+    recursive = getattr(model.model, "recursive_encoder", None)
+    if recursive is not None and single_pass_ce:
+        raise ValueError(
+            "recursive_encode supervises the two-pass caption CE alone (the per-iteration "
+            "weights are deep supervision along one trajectory, which a single-pass CE on a "
+            "different read-out would turn back into Arm S-own's two tasks); set "
+            "model.self_distill.single_pass_ce false"
         )
-    )
-    with plain_reader_pass(model, image_block_ids):
-        two_pass = model.model(
-            inputs_embeds=embeds,
-            attention_mask=attention_mask,
-            position_ids=position_ids,
-            use_cache=False,
-        ).last_hidden_state
+
+    def read(encoded: Tensor) -> Tensor:
+        """The reading pass's hidden states over ``encoded``'s final image rows."""
+        embeds = (
+            inputs_embeds
+            if image_block_ids is None
+            else self_distill_two_pass_embeds(
+                inputs_embeds,
+                encoded,
+                image_block_ids,
+                getattr(model.model, "self_distill_teacher", None),
+            )
+        )
+        with plain_reader_pass(model, image_block_ids):
+            return model.model(
+                inputs_embeds=embeds,
+                attention_mask=attention_mask,
+                position_ids=position_ids,
+                use_cache=False,
+            ).last_hidden_state
+
+    two_pass = read(single_hidden)
     flat_single = single_hidden.reshape(-1, single_hidden.shape[-1])
     flat_two = two_pass.reshape(-1, two_pass.shape[-1])
     n_valid = int(valid.sum())
-    if not bool(getattr(model.config, "self_distill_single_pass_ce", True)):
-        # The two-pass objective: the KL trains only the single pass, so it is off.
-        two_ce_sum = (
-            caption_ce_sum(model, flat_two[valid], targets, chunk_size)
+
+    def ce_sum_of(flat: Tensor) -> Tensor:
+        return (
+            caption_ce_sum(model, flat[valid], targets, chunk_size)
             if n_valid
-            else model.lm_head(flat_two[:1]).float().sum() * 0.0
+            else model.lm_head(flat[:1]).float().sum() * 0.0
         )
-        two_ce, _ = distributed_counted_mean(two_ce_sum, n_valid)
-        return float(getattr(model.config, "self_distill_two_pass_ce_weight", 1.0)) * two_ce, {
+
+    if not single_pass_ce:
+        # The two-pass objective: the KL trains only the single pass, so it is off.
+        two_ce_sum = ce_sum_of(flat_two)
+        components = {
             "caption_valid_tokens": torch.tensor(float(n_valid), device=flat_two.device),
             "caption_two_pass_ce_sum": two_ce_sum.detach(),
         }
+        two_ce, _ = distributed_counted_mean(two_ce_sum, n_valid)
+        loss = float(getattr(model.config, "self_distill_two_pass_ce_weight", 1.0)) * two_ce
+        if recursive is not None:
+            loss, components = _recursive_encode_loss(
+                model,
+                recursive,
+                loss=loss,
+                components=components,
+                read=read,
+                ce_sum_of=ce_sum_of,
+                last_ce=two_ce,
+                iterates=iterates,
+                state_change=state_change,
+                n_valid=n_valid,
+                device=flat_two.device,
+            )
+        return loss, components
     if n_valid:
         two_valid = flat_two[valid]
         single_valid = flat_single[valid]
@@ -8404,6 +8780,8 @@ class VLM({{ parent_class }}):
         install_image_depth_router(self, config)
         # Arm S's two-pass teacher: its own norm gains and image-row connector.
         install_self_distill_teacher(self, config)
+        # Arm L's looped encoding pass: the state it carries between iterations.
+        install_recursive_encoder(self, config)
         if not config.lazy_load:
             self.vision_model = self._build_vision_model(config)
             self.connector = self._build_connector(config)
@@ -12870,14 +13248,34 @@ class VLMForCausalLM({{ causal_parent_class }}):
         ):
             # Arm S readout: score the shared-weight two-pass path instead of the
             # single pass the model runs at inference. At a generation prefill the
-            # second pass fills the KV cache the decode steps read.
-            single = self.model_forward_with_mrope(
-                mrope_positions,
-                inputs_embeds=inputs_embeds,
-                attention_mask=attention_mask,
-                position_ids=position_ids,
-                use_cache=False,
-            ).last_hidden_state
+            # second pass fills the KV cache the decode steps read. Arm L loops the
+            # encoding pass first (``recursive_encode_eval_depth`` iterations, which
+            # the elasticity sweep turns); without it the loop runs once, as P does.
+            kept: dict[int, Tensor] = {}
+            handles = recursive_encode_taps(self, kept)
+            try:
+                single = self.model_forward_with_mrope(
+                    mrope_positions,
+                    inputs_embeds=inputs_embeds,
+                    attention_mask=attention_mask,
+                    position_ids=position_ids,
+                    use_cache=False,
+                ).last_hidden_state
+            finally:
+                for handle in handles:
+                    handle.remove()
+            if getattr(self.model, "recursive_encoder", None) is not None:
+                single = recursive_encode_image_rows(
+                    self,
+                    mrope_positions=mrope_positions,
+                    inputs_embeds=inputs_embeds,
+                    attention_mask=attention_mask,
+                    position_ids=position_ids,
+                    image_block_ids=image_block_ids,
+                    first_hidden=single,
+                    kept=kept,
+                    iterations=recursive_encode_eval_depth(self),
+                )[0][-1]
             with plain_reader_pass(self, image_block_ids):
                 return super().forward(
                     inputs_embeds=self_distill_two_pass_embeds(
@@ -13194,6 +13592,10 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 handles.append(
                     attention.v_proj.register_forward_hook(_make_interface_capture(captured_v, k))
                 )
+        # Arm L: keep pass 1's fuse-layer rows, the input of the next encoding
+        # iteration. Empty, and no hook registered, unless the loop is installed.
+        recursive_kept: dict[int, Tensor] = {}
+        handles.extend(recursive_encode_taps(self, recursive_kept))
         try:
             outputs = self.model_forward_with_mrope(
                 mrope_positions,
@@ -13213,6 +13615,32 @@ class VLMForCausalLM({{ causal_parent_class }}):
             if routing_capture is not None:
                 routing_capture.remove()
         hidden_states = outputs.last_hidden_state
+        # Arm L: the encoding pass is the loop, so the model's final image rows are
+        # the last iteration's. Iteration 1 is the pass just run; the rest rerun the
+        # same backbone on pass 1's live state. Training draws this step's depth
+        # (identically on every rank); evaluation uses the trained or swept depth.
+        recursive_iterates: list[Tensor] | None = None
+        recursive_change: Tensor | None = None
+        if (
+            getattr(self.model, "recursive_encoder", None) is not None
+            and image_block_ids is not None
+        ):
+            recursive_iterates, recursive_change = recursive_encode_image_rows(
+                self,
+                mrope_positions=mrope_positions,
+                inputs_embeds=inputs_embeds,
+                attention_mask=attention_mask,
+                position_ids=position_ids,
+                image_block_ids=image_block_ids,
+                first_hidden=hidden_states,
+                kept=recursive_kept,
+                iterations=(
+                    recursive_encode_depth(self, int(self._caption_dropout_step))
+                    if self.training
+                    else recursive_encode_eval_depth(self)
+                ),
+            )
+            hidden_states = recursive_iterates[-1]
         null_hidden_states = None
         if counterfactual_gradient_active:
             if self.model.vision_model is not None:
@@ -13916,6 +14344,8 @@ class VLMForCausalLM({{ causal_parent_class }}):
                 targets=flat_targets[valid],
                 single_ce_sum=total,
                 chunk_size=chunk_size,
+                iterates=recursive_iterates,
+                state_change=recursive_change,
             )
             loss = loss + self_distill_loss
             components.update(self_distill_components)

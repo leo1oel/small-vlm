@@ -1,0 +1,2 @@
+k1 /gpfs/scrubbed/jiawei/svlm-true-recursive-arm-l/2026-11-11-recursive-encoder/n-loop/0.6b/s42/cosine/checkpoint-22667 depth=1 sha256 a2f92ebe306bb4151e911a7263ee9bcfe91b98a5852a0fc557f0ce9a577efa03 commit 45f40d4cd6ccb44e916ed0cfd28956b84b38fd55
+NVIDIA H200, 143771 MiB

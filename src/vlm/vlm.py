@@ -1227,6 +1227,20 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             "invalid self_distill config: second_pass_image_reader, second_pass_separate_sources, "
             "single_pass_ce=false and the second-pass cut and insertion require enabled=true"
         )
+    if model_cfg.recursive_encode.enabled:
+        # Arm L: the loop IS the two-pass path's encoding pass, and its last fuse layer's
+        # connector is the teacher's own, so it is meaningless without self-distillation.
+        # Checked on the config here, not in install_recursive_encoder: that runs during
+        # construction, where only the structural fields of the config are set yet.
+        recursive_errors = []
+        if not self_distill.enabled:
+            recursive_errors.append("requires self_distill.enabled")
+        if int(model_cfg.recursive_encode.iterations) < 1:
+            recursive_errors.append("iterations must be at least 1")
+        if not 0.0 < float(model_cfg.recursive_encode.loss_decay) <= 1.0:
+            recursive_errors.append("loss_decay must lie in (0, 1]")
+        if recursive_errors:
+            raise ValueError("invalid recursive_encode config: " + "; ".join(recursive_errors))
     if reverse_native.enabled:
         reverse_errors = []
         # The approved single-Visual-FFN layerwise Stage-1 checkpoint, by content.
@@ -2407,6 +2421,18 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         config.self_distill_second_pass_separate_sources = bool(
             model_cfg.self_distill.second_pass_separate_sources
         )
+        # Arm L's looped encoding pass: structural, serialized with checkpoints.
+        # The loop's parameter set depends on iterations and fuse_layers, so both
+        # must precede construction; loss_decay, sample_depth and eval_iterations
+        # are set after it with the rest of the self-distillation dials.
+        config.recursive_encode = bool(model_cfg.recursive_encode.enabled)
+        config.recursive_encode_iterations = int(model_cfg.recursive_encode.iterations)
+        config.recursive_encode_fuse_layers = [
+            int(layer) for layer in model_cfg.recursive_encode.fuse_layers
+        ]
+        config.recursive_encode_iteration_embedding = bool(
+            model_cfg.recursive_encode.iteration_embedding
+        )
         # Ordinary globally-active LoRA. Structural fields must precede model
         # construction so checkpoints can reload their temporary training form.
         config.global_lora = bool(model_cfg.global_lora.enabled)
@@ -2853,6 +2879,13 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
             from .models.modeling_vlm import init_self_distill_teacher
 
             init_self_distill_teacher(model.model)
+        # Fresh-build only: Arm L's loop starts writing nothing (zero connector
+        # outputs, zero iteration embeddings), so iteration 1 is exactly Arm P's
+        # encoding pass; reloads carry the trained values.
+        if getattr(config, "recursive_encode", False):
+            from .models.modeling_vlm import init_recursive_encoder
+
+            init_recursive_encoder(model.model)
         # nepacap F3: fresh-build only — set the CapPa [MASK] token to the mean input
         # embedding (missing key otherwise). Reloads carry the trained token. No-op off.
         if float(getattr(config, "cappa_parallel_fraction", 0.0) or 0.0) > 0.0:
@@ -3204,6 +3237,36 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
                 f"model.self_distill.second_pass_text_image_cut_layers={cut} must lie inside "
                 f"the {len(model.model.layers)}-layer stack"
             )
+    recursive_encode = model_cfg.recursive_encode
+    # A checkpoint older than Arm L carries none of these keys, so every comparison
+    # falls back to the dataclass default and an off loop stays off.
+    if bool(getattr(model.config, "recursive_encode", False)) != bool(recursive_encode.enabled):
+        raise ValueError(
+            "model.recursive_encode.enabled differs from the checkpoint's loop structure"
+        )
+    if bool(recursive_encode.enabled):
+        structure = {
+            "iterations": int(getattr(model.config, "recursive_encode_iterations", 1)),
+            "iteration_embedding": bool(
+                getattr(model.config, "recursive_encode_iteration_embedding", True)
+            ),
+            "fuse_layers": [
+                int(layer) for layer in getattr(model.config, "recursive_encode_fuse_layers", [])
+            ],
+        }
+        wanted = {
+            "iterations": int(recursive_encode.iterations),
+            "iteration_embedding": bool(recursive_encode.iteration_embedding),
+            "fuse_layers": [int(layer) for layer in recursive_encode.fuse_layers],
+        }
+        for option, value in wanted.items():
+            if structure[option] != value:
+                raise ValueError(
+                    f"model.recursive_encode.{option} differs from the checkpoint's loop structure"
+                )
+    model.config.recursive_encode_loss_decay = float(recursive_encode.loss_decay)
+    model.config.recursive_encode_sample_depth = bool(recursive_encode.sample_depth)
+    model.config.recursive_encode_eval_iterations = int(recursive_encode.eval_iterations)
     log.info(model.config)
 
     total_params = sum(p.numel() for p in model.parameters())

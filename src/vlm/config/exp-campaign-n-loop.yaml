@@ -1,0 +1,22 @@
+defaults:
+  - exp-campaign-n-twopass
+  - _self_
+
+# Arm L, the looped native encoder: P's encoding pass run three times on the
+# same weights over the image rows alone, the reading pass unchanged and still run
+# once. Between iterations the state is a zero-init residual written back onto the
+# ORIGINAL stem rows from layers 14 (C1's split boundary), 24 (the dose-response
+# maximum) and 28 (the layer the splice reads, whose connector is P's own
+# teacher_connector, so it adds no parameters), plus a zero-init per-iteration
+# embedding. The loss is P's two-pass caption CE alone with geometric per-iteration
+# weights, estimated by AdaLoop's unbiased depth sampling: one depth k ~ Categorical(w)
+# per step, the same on every rank, so the expected cost is 2.33 encoding iterations
+# and one reading pass instead of three and three. Everything else is P's E1.1 recipe.
+model:
+  recursive_encode:
+    enabled: true
+    iterations: 3
+    fuse_layers: [14, 24, 28]
+
+trainer:
+  run_name: campaign-n-loop

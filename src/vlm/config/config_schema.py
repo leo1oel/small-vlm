@@ -1407,6 +1407,53 @@ class SelfDistillConfig:
 
 
 @dataclass
+class RecursiveEncodeConfig:
+    """Arm L: the two-pass path's encoding pass looped with shared weights.
+
+    The encoding pass (the native single pass, whose image_encoder mask keeps image
+    rows on their own image) runs ``iterations`` times instead of once, on the same
+    weights, over the image rows alone; the reading pass is unchanged and still runs
+    once. Between iterations the state is a residual written back onto the ORIGINAL
+    stem rows, never a replacement: ``V^(k+1) = V^(1) + sum_l A_l(H_l^(k)) + e_k``,
+    where ``A_l`` is a zero-initialized residual GELU MLP of the RMS-normalized row
+    at layer ``l`` (``fuse_layers``, 1-based, scaled by the row's own stem RMS, as
+    the two-pass splice scales its connector) and ``e_k`` is a zero-initialized
+    per-iteration embedding at that same scale. The final decoder layer's connector
+    IS ``self_distill.teacher_connector``, so listing it adds no parameters; the
+    other fuse layers get their own connector under ``model.recursive_encoder``.
+
+    The loss is the two-pass caption CE alone, as Arm P's is, with geometric
+    per-iteration weights ``w_k ∝ loss_decay^(K-k)`` summing to one. With
+    ``sample_depth`` (AdaLoop's unbiased depth sampling) each optimizer step draws
+    one ``k ~ Categorical(w)``, unrolls to iteration k and takes that CE, an
+    unbiased estimate of ``sum_k w_k CE_k`` at the cost of ``E[k]`` iterations; the
+    draw is identical on every rank, so every rank runs the same graph. Off, every
+    iteration is unrolled and supervised, which costs K encoding and K reading
+    passes. Because iteration k's compute is a strict prefix of iteration k+1's and
+    the reader is the same function throughout, this is deep supervision along one
+    trajectory rather than the single-pass/two-pass conflict of ``single_pass_ce``.
+
+    ``eval_iterations`` scores a trained checkpoint at another depth (0: the trained
+    ``iterations``); beyond the trained depth the last iteration embedding repeats,
+    LoopViT's identity extrapolation. ``iterations: 1`` runs no inter-iteration step
+    at all -- no connector of this module and no embedding is reached -- so the path
+    is bit-identical to Arm P's.
+    """
+
+    enabled: bool = False
+    # K, the encoding iterations; 1 is Arm P's single encoding pass.
+    iterations: int = 1
+    # 1-based decoder layers whose output feeds the next iteration's input.
+    fuse_layers: list[int] = field(default_factory=lambda: [28])
+    iteration_embedding: bool = True
+    # r of the geometric per-iteration loss weights w_k ∝ r^(K-k).
+    loss_decay: float = 0.6
+    sample_depth: bool = True
+    # Evaluation-only depth override; 0 uses the trained ``iterations``.
+    eval_iterations: int = 0
+
+
+@dataclass
 class GlobalLoraConfig:
     """Ordinary modality-agnostic LoRA on the shared decoder projections.
 
@@ -1520,6 +1567,7 @@ class ModelConfig:
     image_self_retention: ImageSelfRetentionConfig = field(default_factory=ImageSelfRetentionConfig)
     image_depth_router: ImageDepthRouterConfig = field(default_factory=ImageDepthRouterConfig)
     self_distill: SelfDistillConfig = field(default_factory=SelfDistillConfig)
+    recursive_encode: RecursiveEncodeConfig = field(default_factory=RecursiveEncodeConfig)
     global_lora: GlobalLoraConfig = field(default_factory=GlobalLoraConfig)
     # Audio port of the vision LoRA (nepacap F1): routed to the audio soft tokens.
     audio_lora: AudioLoraConfig = field(default_factory=AudioLoraConfig)

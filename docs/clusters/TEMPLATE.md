@@ -29,7 +29,10 @@ Use `: "${VAR:=value}"` for each, as `tillicum.sh` does, so a job can still over
 # the tier-B benchmark env (lmms-eval), built by devtools/build_eval_venv.slurm
 : "${VLM_EVAL_VENV:=$VLM_SCRATCH/venvs/small-vlm-eval}"
 : "${VLM_MODULES:=}"     # e.g. "gcc/13 cuda/12.8"; empty when nvcc is already on PATH
-: "${VLM_MODULE_INIT:=}" # the script that defines `module` (and MODULEPATH) in a batch shell
+: "${VLM_MODULE_INIT:=}" # the script that defines `module` in a batch shell
+# the script that sets MODULEPATH when the batch shell's own tree is wrong or missing,
+# which happens when the scheduler's BASH_ENV points lmod at another tree
+: "${VLM_MODULE_PATH_INIT:=}"
 # online once devtools/check_egress.slurm says wandb-egress: reachable
 : "${VLM_WANDB_MODE:=offline}"
 # worker-local disk for compiled-helper caches and temporary files, one directory per job;

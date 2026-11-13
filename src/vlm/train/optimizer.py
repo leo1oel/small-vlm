@@ -97,6 +97,12 @@ def configure_optimizers(model: PreTrainedModel | nn.Module, trainer_config: Tra
         # Arm S's two-pass teacher (own norm gains, image-row connector) starts at
         # the shared-weight path and adapts at the LM LR, like the weights it shadows.
         "self_distill_teacher": "model",
+        # Arm L's looped encoder: zero-init inter-iteration connectors and iteration
+        # embeddings that start the loop at Arm P's single encoding pass and adapt at
+        # the LM LR, like the teacher connector one of the fuse layers shares. MUST be
+        # mapped here or configure_optimizers silently drops them (trainable but never
+        # stepped), which would train Arm P under Arm L's compute.
+        "recursive_encoder": "model",
         "cross_modal_logit": "cross_modal_logit",
         "edge_read_adapter": "model",
         "separate_image_reader": "model",

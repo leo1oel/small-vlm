@@ -776,6 +776,19 @@ def _arms() -> list[Arm]:
             ("0.6b",),
             stage1="transplant",
         ),
+        # Arm L (experiments/2026-11-11-recursive-encoder): n-twopass whose encoding
+        # pass is a weight-shared loop. A firstmate direct-PR arm, so no Linear issue.
+        Arm(
+            "n-loop",
+            "exp-campaign-n-loop",
+            "2026-11-11-recursive-encoder",
+            "1b",
+            "n-twopass whose encoding pass loops three times on the same weights, "
+            "carrying a zero-init multi-layer connector residual between iterations",
+            NATIVE_DIST,
+            ("0.6b",),
+            stage1="transplant",
+        ),
         # P early-read split: P whose second-pass text cannot read the image in layers
         # 1-14 (A), and A whose second-pass image rows also skip those layers (M).
         Arm(
