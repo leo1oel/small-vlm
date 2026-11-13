@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-13T04:05:04.549611+00:00",
-  "status": "delivery-in-progress",
+  "at": "2026-11-13T04:35:40.733565+00:00",
+  "status": "formal-training-submitted-delivery-pending",
   "all_requested_artifacts_verified": false,
   "acceptance": "All requested experiment artifacts verified on Azure and GitHub PR submitted; no merge, W&B sync or additional scientific acceptance required.",
   "historical_models": {
@@ -43,30 +43,38 @@
   "sma67": {
     "pr": 115,
     "smoke": "57ade2be3b0d0f7d",
-    "formal_runs_submitted": 0,
+    "formal_runs_submitted": 2,
     "formal_runs_required": 2,
-    "attempt": "a02",
+    "attempt": "a11",
     "original_smoke": "f8015c0e1a23860d",
     "original_smoke_status": "stopped during input preparation before training; native terminal failed",
     "repair_records_commit": "2e9c38a411fc1f28f8ed85ce39a22ba5978c6ab4",
-    "current_phase": "CPU HDFS mirror; full smoke/formal and downstream delivery continuation connected",
+    "current_phase": "owner-authorized direct formal training; HDFS dataset reads",
     "native_terminal": "killed; exact native receipt bound and stale8reader reservation released",
     "prepared_attempt": "a07",
-    "hdfs_route_observed_at": "2026-11-12T15:07:56.306052+00:00"
+    "hdfs_route_observed_at": "2026-11-12T15:07:56.306052+00:00",
+    "status": "formal-jobs-submitted",
+    "formal_runs_complete": 0,
+    "host_or_gpu_uuid_blacklist": false,
+    "records_commit": "49092bd2fb89ea23df332f13cfab6ca341cb1bf6"
   },
   "sma68": {
     "pr": 114,
     "smoke": "b828112a1e115a05",
-    "formal_runs_submitted": 0,
+    "formal_runs_submitted": 1,
     "formal_runs_required": 1,
-    "attempt": "a02",
+    "attempt": "a11",
     "original_smoke": "ddfdf3c16094ea18",
     "original_smoke_status": "stopped during input preparation before training; native terminal failed",
     "repair_records_commit": "d1f96f503b20e221662dfa0535857d7f5ce54cdb",
-    "current_phase": "CPU HDFS mirror; full smoke/formal and downstream delivery continuation connected",
+    "current_phase": "owner-authorized direct formal training; HDFS dataset reads",
     "native_terminal": "worker interruption; failed completion before training",
     "prepared_attempt": "a07",
-    "hdfs_route_observed_at": "2026-11-12T15:07:56.306052+00:00"
+    "hdfs_route_observed_at": "2026-11-12T15:07:56.306052+00:00",
+    "status": "formal-jobs-submitted",
+    "formal_runs_complete": 0,
+    "host_or_gpu_uuid_blacklist": false,
+    "records_commit": "c49e8387e0806a8925670b437a4c7c655c16dec3"
   },
   "recovery": {
     "artifact_files": 1129,
@@ -775,6 +783,16 @@
       "path": "closeout-continuation-a01/validation.json.gz",
       "bytes": 354,
       "sha256": "e7c9a8a662750e93931d8d86f6d8d3ddf5a9dc9c782315ba88ca53fbefddf96c"
+    },
+    {
+      "path": "direct-formal-20261113/sma67-publication.json",
+      "bytes": 296,
+      "sha256": "2388bda26650da68184c3cbce740a34c3626428052b12093a04a5bb2ca270a88"
+    },
+    {
+      "path": "direct-formal-20261113/sma68-publication.json",
+      "bytes": 296,
+      "sha256": "7aa48d193971af02c9dcf7e4fcf9eda0e716098cb49600fa4addeb357b5c26bf"
     }
   ],
   "coordinator": {

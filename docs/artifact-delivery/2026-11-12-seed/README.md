@@ -27,3 +27,7 @@ Latest execution update (2026-11-13): [native HDFS preparation with 64 bounded i
 Latest update: [HDFS startup without repeated full readback](hdfs-fast-start-20261113/README.md), original SMA-67 four-GPU smoke submitted; uploads and Azure closeout remain in progress.
 
 Latest: [Complete HDFS inputs and resumed original smoke/evaluation queue](hdfs-ready-resume-20261113/README.md). SMA-66 cost recovery is delivered; the complete project closeout remains pending.
+
+## 2026-11-13 direct formal launch
+
+The owner requested immediate formal training for SMA67/68 and removal of historical host/GPU UUID blacklists. All three prescribed formal arms are submitted; training data is read directly from HDFS. The complete smoke gate is not claimed as passed. Final evaluation, retained outputs and full Azure readback remain in the delivery queue. [Bound launch publications](direct-formal-20261113/).
