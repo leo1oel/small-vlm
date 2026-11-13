@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-13T11:35:43.056806+00:00",
+  "status": "passed",
+  "exit_code": 0,
+  "phase": "completed",
+  "child_exit_code": 0,
+  "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "arm": "n-twopass-cut14",
+  "kind": "checkpoint-return",
+  "elapsed_seconds": 2953.0336099020205
+}

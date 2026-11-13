@@ -1,0 +1,11 @@
+{
+  "filesystem": {
+    "target": "/",
+    "source": "overlay",
+    "fstype": "overlay"
+  },
+  "local": "/tmp/small-vlm-all-artifacts-67-20261112-a01",
+  "free_bytes": 2852091838464,
+  "required_bytes": 417802362095,
+  "source_bytes": 133506385059
+}

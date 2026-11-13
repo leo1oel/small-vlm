@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-13T13:09:56.617172+00:00",
+  "job_id": "6aee4ebb808a6f4a",
+  "cli_exit_code": 0,
+  "config_sha256": "194e2ee2708725088186ec9798046bbc5b0cd5eff56decd5fc2e3dd86ac74165",
+  "manifest_sha256": "b3c563d4de3bcde754019cd565d42a3dd1360cfadefc3ea14a076ab002e0f7c7",
+  "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "arm": "all-approved-arms",
+  "kind": "all-artifact-return",
+  "gpus": 0,
+  "cpus": 8
+}

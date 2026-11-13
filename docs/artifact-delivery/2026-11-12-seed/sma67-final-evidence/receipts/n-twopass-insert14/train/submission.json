@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-13T04:35:12.961210+00:00",
+  "job_id": "4666837941191c93",
+  "cli_exit_code": 0,
+  "config_sha256": "ff2e3de4f3e0688a7e9b945305d6e2b966762236de65d48dea676e9fcdb5437a",
+  "manifest_sha256": "8c18688352f9982d93e24bbcc4201055ee80600ba8f9e219d35fa50d751cbb0d",
+  "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "kind": "train",
+  "arm": "n-twopass-insert14",
+  "gpus": 4,
+  "cpus": 32,
+  "seed": 42
+}

@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-13T10:44:00.741501+00:00",
+  "child_exit_code": 0,
+  "elapsed_seconds": 21869.746640522964,
+  "error_class": null,
+  "exit_code": 0,
+  "failed_arms": [],
+  "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "passed_arms": [
+    "n-twopass-insert14"
+  ],
+  "phase": "completed",
+  "status": "passed"
+}

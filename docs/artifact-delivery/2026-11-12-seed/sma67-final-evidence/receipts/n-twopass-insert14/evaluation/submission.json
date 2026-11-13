@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-13T10:45:30.179175+00:00",
+  "job_id": "01891ff5260bb46c",
+  "cli_exit_code": 0,
+  "config_sha256": "bf8803157da021b17c4b3b6ae89e461bf89a777e9ee3beb662bf01c3d27d12b6",
+  "manifest_sha256": "6aefbfdee1107eed202c580ec1a28678f40111a86da5fba1a02069ca09233418",
+  "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "arm": "n-twopass-insert14",
+  "kind": "posttrain-eval",
+  "gpus": 1,
+  "cpus": 8
+}

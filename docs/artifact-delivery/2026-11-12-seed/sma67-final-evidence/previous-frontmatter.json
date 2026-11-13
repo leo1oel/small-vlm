@@ -1,0 +1,4 @@
+{
+  "jobs": "[{\"id\": \"96dc31716e3c3943\", \"arm\": \"n-twopass-cut14\", \"kind\": \"train\"}, {\"id\": \"4666837941191c93\", \"arm\": \"n-twopass-insert14\", \"kind\": \"train\"}, {\"id\": \"f513972aff8fdd57\", \"arm\": \"n-twopass-cut14\", \"kind\": \"eval\"}, {\"id\": \"01891ff5260bb46c\", \"arm\": \"n-twopass-insert14\", \"kind\": \"eval\"}, {\"id\": \"e4aa8b1f0881959f\", \"arm\": \"n-twopass-cut14\", \"kind\": \"judge\"}, {\"id\": \"3310861f2163c8df\", \"arm\": \"n-twopass-insert14\", \"kind\": \"judge\"}]",
+  "result": "\"A and M are both worse than P on COCO-1000 content-token NLL, +0.141 [+0.115, +0.167] and +0.258 [+0.229, +0.287] nats, so the owner's table reads 'early reading is needed'; A keeps 0.53 [0.48, 0.59] of G and M 0.19 [0.12, 0.25], against P's 0.945.\""
+}

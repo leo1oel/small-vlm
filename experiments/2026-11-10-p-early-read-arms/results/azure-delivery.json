@@ -1,0 +1,682 @@
+{
+  "status": "seed-delivery-complete",
+  "at": "2026-11-13T17:36:05.416989+00:00",
+  "scientific_commit": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "pr": 116,
+  "source_experiment_pr": 115,
+  "source_pr_merged_at": "2026-11-13T16:38:49Z",
+  "training_steps": 22667,
+  "seed": 42,
+  "train_gpus_per_arm": 4,
+  "arms": [
+    {
+      "arm": "n-twopass-cut14",
+      "content_token_nll": 4.493701510408587,
+      "caption_token_nll": 4.697886395922053,
+      "C": 45.9338,
+      "P": 45.4903,
+      "judge_images": 300,
+      "judge_passes": 1
+    },
+    {
+      "arm": "n-twopass-insert14",
+      "content_token_nll": 4.610229258392609,
+      "caption_token_nll": 4.80844071466712,
+      "C": 45.2322,
+      "P": 44.5708,
+      "judge_images": 300,
+      "judge_passes": 1
+    }
+  ],
+  "model_checkpoints": 10,
+  "model_files": 100,
+  "eligible_artifact_files": 2552,
+  "archive_files": 2452,
+  "archive_bytes": 119885741373,
+  "azure_prefix": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/artifact-returns/closeout-20261112/99e2f9b55cc4994571265789970363169764e79c8eb5f9bf6b0d590519b7ede6",
+  "manifest_sha256": "99e2f9b55cc4994571265789970363169764e79c8eb5f9bf6b0d590519b7ede6",
+  "plan_sha256": "d9e6af99727cde5e6e9a88aee1842a380d3f5cbe91432ebe168270b6d0c47203",
+  "full_remote_SHA_verified": true,
+  "all_requested_seed_artifacts_verified": true,
+  "scientific_acceptance": false,
+  "merge_required_for_seed_closeout": false,
+  "files": [
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/delivery/MANIFEST.json.gz",
+      "bytes": 354560,
+      "sha256": "851551e93c50be7be4be7f5a5a80933c319df8fa5fc4f1bb4f8c16830d7cbaf9",
+      "original_bytes": 2588647,
+      "original_sha256": "99e2f9b55cc4994571265789970363169764e79c8eb5f9bf6b0d590519b7ede6"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/delivery/PLAN.json.gz",
+      "bytes": 126896,
+      "sha256": "44494e12008338ed479d870ff016eadeee5ba18954fe2f98d10f044b34435e07",
+      "original_bytes": 1535311,
+      "original_sha256": "d9e6af99727cde5e6e9a88aee1842a380d3f5cbe91432ebe168270b6d0c47203"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/delivery/completion.json",
+      "bytes": 252,
+      "sha256": "152253ab8e34ce2abb0ba24f0b83ac3f713786bc5932b48b5b43d8fe9e4a1399",
+      "original_bytes": 252,
+      "original_sha256": "152253ab8e34ce2abb0ba24f0b83ac3f713786bc5932b48b5b43d8fe9e4a1399"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/delivery/return-validation.json.gz",
+      "bytes": 174109,
+      "sha256": "890eb04cc3470cfa91ac067f878a17d234e5da65e2c9fa786d5feb4bd6466369",
+      "original_bytes": 1356450,
+      "original_sha256": "42d0a7d7178acf6637953e8cf9932bf82212f69205834c710cd0a67439487d00"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/delivery/staged-archives.json",
+      "bytes": 269,
+      "sha256": "948a50925928a55e866a9af49f1091fadd48264d8a03689f57da83cefee48b68",
+      "original_bytes": 269,
+      "original_sha256": "948a50925928a55e866a9af49f1091fadd48264d8a03689f57da83cefee48b68"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/delivery/worker-disk.json",
+      "bytes": 250,
+      "sha256": "04648d5047284d5d00b3686c8a1530cb18b790c591f54085ef70e067e7e6bc0b",
+      "original_bytes": 250,
+      "original_sha256": "04648d5047284d5d00b3686c8a1530cb18b790c591f54085ef70e067e7e6bc0b"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/delivery/submission.json",
+      "bytes": 420,
+      "sha256": "807948488460741c5f928e0bf8ad1c94ecc7943476ccf25dd1bb27c921707a8f",
+      "original_bytes": 420,
+      "original_sha256": "807948488460741c5f928e0bf8ad1c94ecc7943476ccf25dd1bb27c921707a8f"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-cut14/train/completion.json",
+      "bytes": 320,
+      "sha256": "e28450e26d4ddb544f1089c6a4213a70892899632c9cf79f467a9e88c0ddce92",
+      "original_bytes": 320,
+      "original_sha256": "e28450e26d4ddb544f1089c6a4213a70892899632c9cf79f467a9e88c0ddce92"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-cut14/train/training-complete.json",
+      "bytes": 906,
+      "sha256": "c9a4db28e5014aa376926f4d19a86473ed4d0ac6630cd6b3ad207e1dbe81a8b6",
+      "original_bytes": 906,
+      "original_sha256": "c9a4db28e5014aa376926f4d19a86473ed4d0ac6630cd6b3ad207e1dbe81a8b6"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-cut14/train/submission.json",
+      "bytes": 419,
+      "sha256": "8a836de84b5a0393ee56711667f03ba4ca4270c74611b57b8ba8227dedc48d0e",
+      "original_bytes": 419,
+      "original_sha256": "8a836de84b5a0393ee56711667f03ba4ca4270c74611b57b8ba8227dedc48d0e"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/training/n-twopass-cut14/training-verification.json",
+      "bytes": 4591,
+      "sha256": "9801a1e2e71ea7485694536d3474cec8bd3fbcbf55218852cae2060e255d6b10",
+      "original_bytes": 4591,
+      "original_sha256": "9801a1e2e71ea7485694536d3474cec8bd3fbcbf55218852cae2060e255d6b10"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/training/n-twopass-cut14/checkpoint-inventory.json",
+      "bytes": 1486,
+      "sha256": "4b8a7f7ddf66ad286952a21982588e66170566c1167cb523d577c9501508f516",
+      "original_bytes": 1486,
+      "original_sha256": "4b8a7f7ddf66ad286952a21982588e66170566c1167cb523d577c9501508f516"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/training/n-twopass-cut14/metrics.jsonl.gz",
+      "bytes": 2878052,
+      "sha256": "bdfd85d495f5c4bd73dcdd9c2a3bb8886809933b3916b49b1d4081903940b0ef",
+      "original_bytes": 13263787,
+      "original_sha256": "3a5febb91705a9457741549449a6bacbbc91db79df1a04b928687cdbedb43c06"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/training/n-twopass-cut14/startup.jsonl",
+      "bytes": 455,
+      "sha256": "8539ef61092796701fc146bc392d3991859d0ab1a621bdd3dda739ba0502e58f",
+      "original_bytes": 455,
+      "original_sha256": "8539ef61092796701fc146bc392d3991859d0ab1a621bdd3dda739ba0502e58f"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/training/n-twopass-cut14/step1.json",
+      "bytes": 516,
+      "sha256": "0a09f8528e19b9d4641c5a4396e0c949d233daded7d1c5b9f3c17a3fe7fcb808",
+      "original_bytes": 516,
+      "original_sha256": "0a09f8528e19b9d4641c5a4396e0c949d233daded7d1c5b9f3c17a3fe7fcb808"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-cut14/evaluation/completion.json",
+      "bytes": 319,
+      "sha256": "697e5a915f8c5df3abafa14e190876c3c8ca338ed875f72667ec523a25ba9da1",
+      "original_bytes": 319,
+      "original_sha256": "697e5a915f8c5df3abafa14e190876c3c8ca338ed875f72667ec523a25ba9da1"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-cut14/evaluation/evaluation-validation.json",
+      "bytes": 4349,
+      "sha256": "83d58448b82f5022024780d0604f8b6a748d99086eea409326851e06c20ed435",
+      "original_bytes": 4349,
+      "original_sha256": "83d58448b82f5022024780d0604f8b6a748d99086eea409326851e06c20ed435"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-cut14/evaluation/submission.json",
+      "bytes": 413,
+      "sha256": "7f3342a3cf8f304cd0e94dda3f5b5a76bf0a7623b2e8c6e9cb7c956b443a6dc4",
+      "original_bytes": 413,
+      "original_sha256": "7f3342a3cf8f304cd0e94dda3f5b5a76bf0a7623b2e8c6e9cb7c956b443a6dc4"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-cut14/judge/completion.json",
+      "bytes": 229,
+      "sha256": "0bd68e3e95c104c3e5273ea9f68ff92ff44948b973b886562e876b964a4931b2",
+      "original_bytes": 229,
+      "original_sha256": "0bd68e3e95c104c3e5273ea9f68ff92ff44948b973b886562e876b964a4931b2"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-cut14/judge/judge-validation.json",
+      "bytes": 1900,
+      "sha256": "1af149b742ca2c01c23fc4b51b0a9ffc0a90a1633981148584b28fce29ee0840",
+      "original_bytes": 1900,
+      "original_sha256": "1af149b742ca2c01c23fc4b51b0a9ffc0a90a1633981148584b28fce29ee0840"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-cut14/judge/submission.json",
+      "bytes": 423,
+      "sha256": "3d9ceb5a950924d140c79a5ec0b1f8ea73ccb682a6d36602ce0820b3ff53156f",
+      "original_bytes": 423,
+      "original_sha256": "3d9ceb5a950924d140c79a5ec0b1f8ea73ccb682a6d36602ce0820b3ff53156f"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-cut14/return/completion.json",
+      "bytes": 289,
+      "sha256": "fa99436f68c9f5c242614bcabc82ddc8d2fab7074bfc194264ce21a18c925ef4",
+      "original_bytes": 289,
+      "original_sha256": "fa99436f68c9f5c242614bcabc82ddc8d2fab7074bfc194264ce21a18c925ef4"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-cut14/return/return-validation.json",
+      "bytes": 1648,
+      "sha256": "9cd72c8fe2eaff42f60415e913a6185ca4855fb2f7f996681b117659837e7e9d",
+      "original_bytes": 1648,
+      "original_sha256": "9cd72c8fe2eaff42f60415e913a6185ca4855fb2f7f996681b117659837e7e9d"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-cut14/return/submission.json",
+      "bytes": 416,
+      "sha256": "c538d41bb9e2a8a676c4142539d8e441cf2c96cd454a9eba21cd43c2577356e6",
+      "original_bytes": 416,
+      "original_sha256": "c538d41bb9e2a8a676c4142539d8e441cf2c96cd454a9eba21cd43c2577356e6"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/results/n-twopass-cut14/checkpoints.json",
+      "bytes": 15023,
+      "sha256": "64ceb5217baa8c07251f5321315de07b518f36ccfdf6ee380c9fa016de0e93ab",
+      "original_bytes": 15023,
+      "original_sha256": "64ceb5217baa8c07251f5321315de07b518f36ccfdf6ee380c9fa016de0e93ab"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-insert14/train/completion.json",
+      "bytes": 323,
+      "sha256": "0ca2e5933318ecfbf2079a80ff17fc81cb5f22ebe145041f8f945f8cbf58a438",
+      "original_bytes": 323,
+      "original_sha256": "0ca2e5933318ecfbf2079a80ff17fc81cb5f22ebe145041f8f945f8cbf58a438"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-insert14/train/training-complete.json",
+      "bytes": 911,
+      "sha256": "8bb7eed787310fd24f5b6f7b90b8ec5dcb280a09dce5f7e68d8fc4e579569ee9",
+      "original_bytes": 911,
+      "original_sha256": "8bb7eed787310fd24f5b6f7b90b8ec5dcb280a09dce5f7e68d8fc4e579569ee9"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-insert14/train/submission.json",
+      "bytes": 422,
+      "sha256": "c8ae30440b0fe0160515afc213fc633919536a812e8953b63777bd5845398131",
+      "original_bytes": 422,
+      "original_sha256": "c8ae30440b0fe0160515afc213fc633919536a812e8953b63777bd5845398131"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/training/n-twopass-insert14/training-verification.json",
+      "bytes": 4618,
+      "sha256": "34cf1c4d08da2231e516939140c7430a0d82e9a67359906519874b49e0484501",
+      "original_bytes": 4618,
+      "original_sha256": "34cf1c4d08da2231e516939140c7430a0d82e9a67359906519874b49e0484501"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/training/n-twopass-insert14/checkpoint-inventory.json",
+      "bytes": 1501,
+      "sha256": "80234b6ecb1409816662e7901b9329f8c260260451a23354850a973c1517c1a4",
+      "original_bytes": 1501,
+      "original_sha256": "80234b6ecb1409816662e7901b9329f8c260260451a23354850a973c1517c1a4"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/training/n-twopass-insert14/metrics.jsonl.gz",
+      "bytes": 2880016,
+      "sha256": "021eae6f8e725f759ab32c3ef14820134aa2c71bb0a575ecdefe108e53da5bc2",
+      "original_bytes": 13264658,
+      "original_sha256": "e58cb917ad319ba896fa8a8ac6ccf0129a8a5c0bcf1f3848d37e4186873500c4"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/training/n-twopass-insert14/startup.jsonl",
+      "bytes": 455,
+      "sha256": "8539ef61092796701fc146bc392d3991859d0ab1a621bdd3dda739ba0502e58f",
+      "original_bytes": 455,
+      "original_sha256": "8539ef61092796701fc146bc392d3991859d0ab1a621bdd3dda739ba0502e58f"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/training/n-twopass-insert14/step1.json",
+      "bytes": 515,
+      "sha256": "ed7f53447e4e35571436a6207444667aff20d0abffd2bd7904ce9967383b5f16",
+      "original_bytes": 515,
+      "original_sha256": "ed7f53447e4e35571436a6207444667aff20d0abffd2bd7904ce9967383b5f16"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-insert14/evaluation/completion.json",
+      "bytes": 322,
+      "sha256": "aee9b445115d82a7c7246f082a9cc0dca30908ebc5ca0c7cfb842aa193d81361",
+      "original_bytes": 322,
+      "original_sha256": "aee9b445115d82a7c7246f082a9cc0dca30908ebc5ca0c7cfb842aa193d81361"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-insert14/evaluation/evaluation-validation.json",
+      "bytes": 4390,
+      "sha256": "dc449f1b94aa3448ab974dfadf7858a3d9f2ebe1aa65734021ae155c06fb969a",
+      "original_bytes": 4390,
+      "original_sha256": "dc449f1b94aa3448ab974dfadf7858a3d9f2ebe1aa65734021ae155c06fb969a"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-insert14/evaluation/submission.json",
+      "bytes": 416,
+      "sha256": "e196ee25c676e1fae1734dd2ceeb17ce38259b4195e61452cfe1b75025af5b62",
+      "original_bytes": 416,
+      "original_sha256": "e196ee25c676e1fae1734dd2ceeb17ce38259b4195e61452cfe1b75025af5b62"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-insert14/judge/completion.json",
+      "bytes": 229,
+      "sha256": "e9c43ea9fc10d9c37dc860d610e055f7cdd219989307ee0e8f8433635c795c35",
+      "original_bytes": 229,
+      "original_sha256": "e9c43ea9fc10d9c37dc860d610e055f7cdd219989307ee0e8f8433635c795c35"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-insert14/judge/judge-validation.json",
+      "bytes": 1918,
+      "sha256": "dc4757bc0cb59858f969f2ba3dd933a124ca50a32fe31c28ed822e9b52ca56ad",
+      "original_bytes": 1918,
+      "original_sha256": "dc4757bc0cb59858f969f2ba3dd933a124ca50a32fe31c28ed822e9b52ca56ad"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-insert14/judge/submission.json",
+      "bytes": 426,
+      "sha256": "7a4bc7029fe835fd2e6222ec69f211f0bc2c8694753bfbc41847e6bfabeab38b",
+      "original_bytes": 426,
+      "original_sha256": "7a4bc7029fe835fd2e6222ec69f211f0bc2c8694753bfbc41847e6bfabeab38b"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-insert14/return/completion.json",
+      "bytes": 291,
+      "sha256": "3de1af6a61f4db5d82b0e693e0e561e468605bf5d946b20d5a9b259f22baeedc",
+      "original_bytes": 291,
+      "original_sha256": "3de1af6a61f4db5d82b0e693e0e561e468605bf5d946b20d5a9b259f22baeedc"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-insert14/return/return-validation.json",
+      "bytes": 1675,
+      "sha256": "8cfd026f32abdfa4ebb320cf66c412f88095716f6f0c3add106979f6c66d24f1",
+      "original_bytes": 1675,
+      "original_sha256": "8cfd026f32abdfa4ebb320cf66c412f88095716f6f0c3add106979f6c66d24f1"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/receipts/n-twopass-insert14/return/submission.json",
+      "bytes": 419,
+      "sha256": "e60cf8269b151327a00b1ce155e21a7b30f61c7b9440b97665b52b07f4a54eef",
+      "original_bytes": 419,
+      "original_sha256": "e60cf8269b151327a00b1ce155e21a7b30f61c7b9440b97665b52b07f4a54eef"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/results/n-twopass-insert14/checkpoints.json",
+      "bytes": 15179,
+      "sha256": "ea13215f638d1abfbd9f6893ee81c8817937b6315f6706175ecc1dc39b0f109b",
+      "original_bytes": 15179,
+      "original_sha256": "ea13215f638d1abfbd9f6893ee81c8817937b6315f6706175ecc1dc39b0f109b"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/capeval-caption-stats.json",
+      "bytes": 244,
+      "sha256": "f2b8f30ff97d23b2839f996ad732a495bbfbce6e19baf33885e292594e9947e0",
+      "original_bytes": 244,
+      "original_sha256": "f2b8f30ff97d23b2839f996ad732a495bbfbce6e19baf33885e292594e9947e0"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/capeval-captions.json.gz",
+      "bytes": 284031,
+      "sha256": "3deeedf8eec2b2befd0e1cd9e306c025be44307e957268a4b74e3a8ce04b9eba",
+      "original_bytes": 1193625,
+      "original_sha256": "ead8cd78f6576b38ff31337f6d1c823f0ae0fd81ef434e5f6c8b2c97fd7d8219"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/capeval-captions.metadata.json",
+      "bytes": 1321,
+      "sha256": "d75224aeee0916ec05a67f5731fe4bab1945fb423b53a14c2cfe098e4c416f80",
+      "original_bytes": 1321,
+      "original_sha256": "d75224aeee0916ec05a67f5731fe4bab1945fb423b53a14c2cfe098e4c416f80"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/capeval-captions.provenance.json",
+      "bytes": 1000,
+      "sha256": "00ce8cd1dc17459dd9b40c646bbee030959b8130a464b1cf53d70115906b8b50",
+      "original_bytes": 1000,
+      "original_sha256": "00ce8cd1dc17459dd9b40c646bbee030959b8130a464b1cf53d70115906b8b50"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/coco1000.json.gz",
+      "bytes": 136390,
+      "sha256": "4b3709097141a02df6ab33b95176a4a38b347c6107a42bdab9078a7224fc1820",
+      "original_bytes": 674543,
+      "original_sha256": "81f9bc56d367db8592f5390f03a6511ab135bf9da918b364cde6821549187299"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/judge/pass-1/2026-11-10-p-early-read-arms-n-twopass-cut14-s42-twopass.json",
+      "bytes": 920,
+      "sha256": "acfc6d5c1f5d0cbd03036857314acbb996e454520f2a95fce44ee9be9f42b804",
+      "original_bytes": 920,
+      "original_sha256": "acfc6d5c1f5d0cbd03036857314acbb996e454520f2a95fce44ee9be9f42b804"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/judge/pass-1/evaluate.jsonl.gz",
+      "bytes": 1124350,
+      "sha256": "06b1ced6b76485a9c33931fd95fb4aa5a83988e18f0a8c81e6f8923f20c6c5a6",
+      "original_bytes": 7983935,
+      "original_sha256": "b9b3802868d16ab38059e94983a6fedf963e7576edd99e4825d439cc1fa5bd74"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/judge/pass-1/judge_errors.json",
+      "bytes": 189,
+      "sha256": "8df3dd23bf26b218d87379594d455a864baa1b1de05ab31a705e53599121976b",
+      "original_bytes": 189,
+      "original_sha256": "8df3dd23bf26b218d87379594d455a864baa1b1de05ab31a705e53599121976b"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/judge/pass-1/judge_metadata.json",
+      "bytes": 686,
+      "sha256": "168aa38168e6664664b19de5dedc689e33df92f6642f44b0c0bd207a034053a2",
+      "original_bytes": 686,
+      "original_sha256": "168aa38168e6664664b19de5dedc689e33df92f6642f44b0c0bd207a034053a2"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/judge/pass-1/metrics.json",
+      "bytes": 7664,
+      "sha256": "472646cef66ab797d13dde7313f0d4e0e9bd2d8165192cd4750e2ff2f0113e9c",
+      "original_bytes": 7664,
+      "original_sha256": "472646cef66ab797d13dde7313f0d4e0e9bd2d8165192cd4750e2ff2f0113e9c"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/judge/pass-1/prepared.jsonl.gz",
+      "bytes": 658691,
+      "sha256": "1e33cf188612c7d821b076be6692351b5c48123e91653a63b106b8d90e906d30",
+      "original_bytes": 4004840,
+      "original_sha256": "9f626bb6aa7b3a32754bc8a4dd0b6274411776bc3e4f03c92c2622b088c0a5fb"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/judge/pass-1/results_summary.json",
+      "bytes": 1062,
+      "sha256": "f89b3e5ab915749e4ccbb5c8f5122b80d3e48ca433357e1dbf3b13bdbb240d3d",
+      "original_bytes": 1062,
+      "original_sha256": "f89b3e5ab915749e4ccbb5c8f5122b80d3e48ca433357e1dbf3b13bdbb240d3d"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/judge/pass-1/verdicts.jsonl",
+      "bytes": 54651,
+      "sha256": "c2806edee9361c88739851785a83b3b75eca3da61c7b3ca750cd69b5b0a7756e",
+      "original_bytes": 54651,
+      "original_sha256": "c2806edee9361c88739851785a83b3b75eca3da61c7b3ca750cd69b5b0a7756e"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/likelihood/imagenet100_zeroshot.json",
+      "bytes": 1432,
+      "sha256": "b7ec947ec2cbc8b4fd434efdf47c576ce06c86523f48482c5a27f6affb1244a1",
+      "original_bytes": 1432,
+      "original_sha256": "b7ec947ec2cbc8b4fd434efdf47c576ce06c86523f48482c5a27f6affb1244a1"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/likelihood/imagenet100_zeroshot.jsonl.gz",
+      "bytes": 10133,
+      "sha256": "e1d1876f4e41876a2ed915573c5c8b33ca62ae11ca80dc771fa5943b1a3b3558",
+      "original_bytes": 261104,
+      "original_sha256": "8e787059c9a60d0a09627eb88d13055193ead6e02bea358db920d190be058f35"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/likelihood/pope.json",
+      "bytes": 3564,
+      "sha256": "95fb08b445ccdc0019346fb7c92dae7c61abc5ae3c28f0da6fb11199cb405c7b",
+      "original_bytes": 3564,
+      "original_sha256": "95fb08b445ccdc0019346fb7c92dae7c61abc5ae3c28f0da6fb11199cb405c7b"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/likelihood/pope.jsonl.gz",
+      "bytes": 376256,
+      "sha256": "c9a298f5aadd4c0eef66cc8a97b01230faf4d99bb1d1b184f375df4bff7aa0f5",
+      "original_bytes": 3155732,
+      "original_sha256": "167ae75db40fca6596013ed62056b85db9a2abc390dee4e65b1eb5e209cef598"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/likelihood/sugarcrepe.json",
+      "bytes": 5457,
+      "sha256": "51eb8f8c574773e7256c79cc5231ac9a82eabe31b8379dcee323360a59c90f3d",
+      "original_bytes": 5457,
+      "original_sha256": "51eb8f8c574773e7256c79cc5231ac9a82eabe31b8379dcee323360a59c90f3d"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/likelihood/sugarcrepe.jsonl.gz",
+      "bytes": 668073,
+      "sha256": "ca3c6361adda799c3bf3a99e4047378d07be63ddf47cbe2277e8004b694a064e",
+      "original_bytes": 3428492,
+      "original_sha256": "1696c0500c7c3831fe6f625a9d58242546f31da0ad1903dc27bbbf7ed159192b"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/recap256.header.json",
+      "bytes": 451,
+      "sha256": "d772109d079dedc2a4dea49388ca9cb80a0943a9184d82c0a9a1f358b0c74dcc",
+      "original_bytes": 451,
+      "original_sha256": "d772109d079dedc2a4dea49388ca9cb80a0943a9184d82c0a9a1f358b0c74dcc"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/recap256.jsonl",
+      "bytes": 81782,
+      "sha256": "08b35e9336f096672ee6d0e71f9608d5d61be20b0aa7f363a679c8c86be82812",
+      "original_bytes": 81782,
+      "original_sha256": "08b35e9336f096672ee6d0e71f9608d5d61be20b0aa7f363a679c8c86be82812"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-cut14-s42-twopass/tier_a.json",
+      "bytes": 11155,
+      "sha256": "a6d5b9df13b1bf96a6271a607e841b349f41d9cbaed27fb51340382f1236cd98",
+      "original_bytes": 11155,
+      "original_sha256": "a6d5b9df13b1bf96a6271a607e841b349f41d9cbaed27fb51340382f1236cd98"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/capeval-caption-stats.json",
+      "bytes": 268,
+      "sha256": "372c093701e9b23f8a15d4d5814938afb90faaa9ddecb0a9ef996faa6ca43f27",
+      "original_bytes": 268,
+      "original_sha256": "372c093701e9b23f8a15d4d5814938afb90faaa9ddecb0a9ef996faa6ca43f27"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/capeval-captions.json.gz",
+      "bytes": 297336,
+      "sha256": "15d85d9213882810d44d40d4ffbd4d04a369557fc196bab4305cc76956842b17",
+      "original_bytes": 1250925,
+      "original_sha256": "37eb7404368e78b3e40215c02fd825e3e8d6fc96b7c29d6644c4ce9290e074f9"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/capeval-captions.metadata.json",
+      "bytes": 1333,
+      "sha256": "e568fbb3fe841228029307ed205c56e20ae4cc8fbe387a4d9e4c4dc7f927052b",
+      "original_bytes": 1333,
+      "original_sha256": "e568fbb3fe841228029307ed205c56e20ae4cc8fbe387a4d9e4c4dc7f927052b"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/capeval-captions.provenance.json",
+      "bytes": 1000,
+      "sha256": "bf47d932d095c7c9bf74a167f6171bf747d51ae11c94db0ba5d71a3a7a4a8990",
+      "original_bytes": 1000,
+      "original_sha256": "bf47d932d095c7c9bf74a167f6171bf747d51ae11c94db0ba5d71a3a7a4a8990"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/coco1000.json.gz",
+      "bytes": 136475,
+      "sha256": "915f17bca12aabfe016e28dad64c718009a3acee97c441ef004d19403d576479",
+      "original_bytes": 673851,
+      "original_sha256": "9d0bec14a207ebd3ee9edebe253d699ac8c5e7927e41f515ce6cb92923bf0c7e"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/judge/pass-1/2026-11-10-p-early-read-arms-n-twopass-insert14-s42-twopass.json",
+      "bytes": 921,
+      "sha256": "cd6f9805eb361955ad35d48504cf2fc5cbd201c309437f0ef1d32985edb14b85",
+      "original_bytes": 921,
+      "original_sha256": "cd6f9805eb361955ad35d48504cf2fc5cbd201c309437f0ef1d32985edb14b85"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/judge/pass-1/evaluate.jsonl.gz",
+      "bytes": 1140892,
+      "sha256": "d9d1ba3d894df5ba1c2f06c891bea8ae28da2ebb66359abc83e7c3be052fa3b2",
+      "original_bytes": 8049722,
+      "original_sha256": "dbba01df748310656f654940151590a77360a8d76ecbe5cbf9841c9a35c53992"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/judge/pass-1/judge_errors.json",
+      "bytes": 192,
+      "sha256": "70eaff1e2d625c2d059b74533014be848cd98985eedbe65ab5a84389bdb398ca",
+      "original_bytes": 192,
+      "original_sha256": "70eaff1e2d625c2d059b74533014be848cd98985eedbe65ab5a84389bdb398ca"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/judge/pass-1/judge_metadata.json",
+      "bytes": 689,
+      "sha256": "d3848c76a3da51b6667fb4d39df0d020e5f59ae404a9be8f10c34c0db20c7b8d",
+      "original_bytes": 689,
+      "original_sha256": "d3848c76a3da51b6667fb4d39df0d020e5f59ae404a9be8f10c34c0db20c7b8d"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/judge/pass-1/metrics.json",
+      "bytes": 7667,
+      "sha256": "5533457c5aa861a8596a50bbe6630904cd973d0caa6a5ee95ae5bc88b4bd11ce",
+      "original_bytes": 7667,
+      "original_sha256": "5533457c5aa861a8596a50bbe6630904cd973d0caa6a5ee95ae5bc88b4bd11ce"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/judge/pass-1/prepared.jsonl.gz",
+      "bytes": 673240,
+      "sha256": "6a0e1f8d0a9d77a1109466ebbf96855c791e85fd02fed65b6232dc1b7e0ed29a",
+      "original_bytes": 4063040,
+      "original_sha256": "ce946d1a02f4c1bf8e7c4be6c96f66931fdac5c7052f2b2f7f010d3fa0a04ed5"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/judge/pass-1/results_summary.json",
+      "bytes": 1066,
+      "sha256": "941abfdf625a116d99c121dc40cdc75222317d7cfb8d1aa3f98c715c69cf20ff",
+      "original_bytes": 1066,
+      "original_sha256": "941abfdf625a116d99c121dc40cdc75222317d7cfb8d1aa3f98c715c69cf20ff"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/judge/pass-1/verdicts.jsonl",
+      "bytes": 54663,
+      "sha256": "f3fbec0696e614e5c713a589bb7f3da1b8f8f25e9defeea6d9065dd3c7f4af56",
+      "original_bytes": 54663,
+      "original_sha256": "f3fbec0696e614e5c713a589bb7f3da1b8f8f25e9defeea6d9065dd3c7f4af56"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/likelihood/imagenet100_zeroshot.json",
+      "bytes": 1444,
+      "sha256": "1a9e5d513a60eb18237bfe897c5786e4b75eec2edd950f9a530d16c6fe58e981",
+      "original_bytes": 1444,
+      "original_sha256": "1a9e5d513a60eb18237bfe897c5786e4b75eec2edd950f9a530d16c6fe58e981"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/likelihood/imagenet100_zeroshot.jsonl.gz",
+      "bytes": 10715,
+      "sha256": "8d33b03f2708c54a94a6ba463d6663dd9bcd28ef4dd660554c12bee849417835",
+      "original_bytes": 260901,
+      "original_sha256": "4929e57a01b88bda693dc708db560becc37a469d0d8ecd3e9fc2d1d6ba7bb691"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/likelihood/pope.json",
+      "bytes": 3593,
+      "sha256": "9eb269b830f47c9cb4e7330599dc42f37083aebf9b7e6bfbafe02983e0934679",
+      "original_bytes": 3593,
+      "original_sha256": "9eb269b830f47c9cb4e7330599dc42f37083aebf9b7e6bfbafe02983e0934679"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/likelihood/pope.jsonl.gz",
+      "bytes": 373709,
+      "sha256": "e7bed673deef37581915d55aa808b03960cd796c80eb1f463da234aa89094f3d",
+      "original_bytes": 3149843,
+      "original_sha256": "9f1541134c96f530693d859dc6273873e1c1f8e0e4fbd881f55234d989768737"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/likelihood/sugarcrepe.json",
+      "bytes": 5455,
+      "sha256": "e0f1805f42882c731e9dce091e18344efac571c4c0371f395deb109f403c71f7",
+      "original_bytes": 5455,
+      "original_sha256": "e0f1805f42882c731e9dce091e18344efac571c4c0371f395deb109f403c71f7"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/likelihood/sugarcrepe.jsonl.gz",
+      "bytes": 668420,
+      "sha256": "8956756f984d074c3bb2f5d728a8c87469970b18eb20edeb53994288bc1ad548",
+      "original_bytes": 3428109,
+      "original_sha256": "b6ba9f24454e4ad4b35169532487d9edc666550544460ce54170db0b4eba773b"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/recap256.header.json",
+      "bytes": 451,
+      "sha256": "15481591c7a04f7aa270764c0013b3064742a6551aa5c5db59f426c4a6e0d161",
+      "original_bytes": 451,
+      "original_sha256": "15481591c7a04f7aa270764c0013b3064742a6551aa5c5db59f426c4a6e0d161"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/recap256.jsonl",
+      "bytes": 81555,
+      "sha256": "a4bfea5cd96e48c9e59f835b79f1cd2e641f5c0f6acc69c52b953a73f6ff845b",
+      "original_bytes": 81555,
+      "original_sha256": "a4bfea5cd96e48c9e59f835b79f1cd2e641f5c0f6acc69c52b953a73f6ff845b"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/evaluation/n-twopass-insert14-s42-twopass/tier_a.json",
+      "bytes": 11233,
+      "sha256": "c2a05f9cf41640ea80a981262aa1ce2b3fd6bfdcff99a4f84009beba3ca5fad4",
+      "original_bytes": 11233,
+      "original_sha256": "c2a05f9cf41640ea80a981262aa1ce2b3fd6bfdcff99a4f84009beba3ca5fad4"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/audit.json",
+      "bytes": 21219,
+      "sha256": "64924d8abbaf100116db3296eff9c5b61ec209d566d2bd1f913f52b557bfa478",
+      "original_bytes": 21219,
+      "original_sha256": "64924d8abbaf100116db3296eff9c5b61ec209d566d2bd1f913f52b557bfa478"
+    },
+    {
+      "path": "results/n-twopass-cut14/checkpoints.json",
+      "bytes": 15023,
+      "sha256": "64ceb5217baa8c07251f5321315de07b518f36ccfdf6ee380c9fa016de0e93ab",
+      "original_bytes": 15023,
+      "original_sha256": "64ceb5217baa8c07251f5321315de07b518f36ccfdf6ee380c9fa016de0e93ab"
+    },
+    {
+      "path": "results/n-twopass-insert14/checkpoints.json",
+      "bytes": 15179,
+      "sha256": "ea13215f638d1abfbd9f6893ee81c8817937b6315f6706175ecc1dc39b0f109b",
+      "original_bytes": 15179,
+      "original_sha256": "ea13215f638d1abfbd9f6893ee81c8817937b6315f6706175ecc1dc39b0f109b"
+    },
+    {
+      "path": "../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/previous-frontmatter.json",
+      "bytes": 790,
+      "sha256": "304550e9728cdb7f8d25204f2f986180a96626f3862e471d171378363da8f958",
+      "original_bytes": 790,
+      "original_sha256": "304550e9728cdb7f8d25204f2f986180a96626f3862e471d171378363da8f958"
+    }
+  ]
+}
