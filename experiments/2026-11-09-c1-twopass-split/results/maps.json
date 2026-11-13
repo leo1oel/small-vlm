@@ -1,0 +1,55 @@
+{
+  "boundary": 14,
+  "rows": {
+    "fit": 598774,
+    "select": 149659,
+    "val": 250307
+  },
+  "ridge_alpha": 1e-06,
+  "ridge_selection_r2_by_alpha": {
+    "0.0": 0.835019924809026,
+    "1e-06": 0.8350199521920616,
+    "1e-05": 0.8350191212494923,
+    "0.0001": 0.8349786451145542,
+    "0.001": 0.8348018373977493,
+    "0.01": 0.8342989265632743,
+    "0.1": 0.8240292154902055
+  },
+  "r2": {
+    "fit": {
+      "b0": -3.326102166191534,
+      "b0.5": -0.04343615737359219,
+      "b1": 0.8369896294611636
+    },
+    "select": {
+      "b0": -3.3249400090586976,
+      "b0.5": -0.0387261664277847,
+      "b1": 0.8350199521920616
+    },
+    "val": {
+      "b0": -3.3452014395516647,
+      "b0.5": -0.04732165471447014,
+      "b1": 0.8347738783246199
+    }
+  },
+  "checkpoint": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/returned/seed/2026-10-31-selfdistill-own-teacher/n-selfdistill-own-s42/checkpoint-22667",
+  "model_info": {
+    "image_token_index": -200,
+    "image_start_token": "<im_start>",
+    "image_end_token": "<im_end>",
+    "image_token": "<image>",
+    "use_start_end_tokens": false,
+    "audio_token": "<audio>",
+    "audio_token_index": -201,
+    "conversation_version": "plain",
+    "encoder_free": true,
+    "has_audio": false
+  },
+  "images": {
+    "fit": 2400,
+    "select": 600,
+    "val": 1000
+  },
+  "reference": "A photo",
+  "sink_excluded": true
+}

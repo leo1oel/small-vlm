@@ -1,0 +1,1041 @@
+{
+  "margin": 0.01,
+  "comparator": "x-dist-s42",
+  "arms": {
+    "n-dist-s42": {
+      "label": "N-dist",
+      "scores": {
+        "SugarCrepe accuracy (pooled)": 0.7567567567567568,
+        "SugarCrepe accuracy (pooled), no period": 0.7210757555585142,
+        "POPE AUROC, gray-referenced": 0.6804182222222223,
+        "POPE AUROC, gray-referenced, no period": 0.7032148888888888,
+        "POPE AUROC, image only": 0.6644414074074074,
+        "POPE AUROC, image only, no period": 0.70299,
+        "POPE AUROC, text-referenced": 0.7389211851851852,
+        "POPE AUROC, text-referenced, no period": 0.741832074074074
+      },
+      "mean_of_subsets": 0.7514491287392853,
+      "mean_of_subsets_no_period": 0.7200249774182188,
+      "period_split": {
+        "both end in a period": {
+          "n": 6105,
+          "accuracy": {
+            "value": 0.7677313677313677,
+            "ci95": [
+              0.7572481572481572,
+              0.7783783783783784
+            ],
+            "n": 6105
+          },
+          "accuracy_no_period": {
+            "value": 0.7793611793611793,
+            "ci95": [
+              0.769041769041769,
+              0.7898443898443899
+            ],
+            "n": 6105
+          }
+        },
+        "neither ends in a period": {
+          "n": 22,
+          "accuracy": {
+            "value": 0.9090909090909091,
+            "ci95": [
+              0.7727272727272727,
+              1.0
+            ],
+            "n": 22
+          },
+          "accuracy_no_period": {
+            "value": 0.9090909090909091,
+            "ci95": [
+              0.7727272727272727,
+              1.0
+            ],
+            "n": 22
+          }
+        },
+        "only the negative ends in a period": {
+          "n": 1384,
+          "accuracy": {
+            "value": 0.7059248554913294,
+            "ci95": [
+              0.6820809248554913,
+              0.7297687861271677
+            ],
+            "n": 1384
+          },
+          "accuracy_no_period": {
+            "value": 0.46098265895953755,
+            "ci95": [
+              0.434971098265896,
+              0.48701228323699397
+            ],
+            "n": 1384
+          }
+        }
+      },
+      "anchor": {
+        "committed": "experiments/2026-11-06-twopass-benchmarks/results/n-dist-s42/likelihood",
+        "sugarcrepe": {
+          "n_new": 7511,
+          "n_committed": 7511,
+          "n_shared": 7511,
+          "logp_positive": {
+            "max_abs_difference": 0.0,
+            "identical": 7511
+          },
+          "logp_negative": {
+            "max_abs_difference": 1.52587890625e-05,
+            "identical": 7502
+          },
+          "correct": {
+            "max_abs_difference": 0.0,
+            "identical": 7511
+          }
+        },
+        "pope": {
+          "n_new": 9000,
+          "n_committed": 9000,
+          "n_shared": 9000,
+          "logp_image": {
+            "max_abs_difference": 3.814697265625e-06,
+            "identical": 8904
+          },
+          "llr": {
+            "max_abs_difference": 7.62939453125e-06,
+            "identical": 8777
+          },
+          "llr_text": {
+            "max_abs_difference": 0.13775634765625,
+            "identical": 8740
+          }
+        }
+      },
+      "minus_x_dist": {
+        "SugarCrepe accuracy (pooled)": {
+          "difference": -0.03568100119824258,
+          "ci95": [
+            -0.04353614698442285,
+            -0.027825855412062308
+          ],
+          "excludes_zero": true,
+          "n": 7511,
+          "draws": 10000,
+          "verdict": "worse"
+        },
+        "SugarCrepe accuracy (pooled), no period": {
+          "difference": -0.03128744508054853,
+          "ci95": [
+            -0.038743176674211156,
+            -0.0238317134868859
+          ],
+          "excludes_zero": true,
+          "n": 7511,
+          "draws": 10000,
+          "verdict": "worse"
+        },
+        "POPE AUROC, gray-referenced": {
+          "difference": 0.00672814814814815,
+          "ci95": [
+            -0.0038718333333333577,
+            0.01748508518518516
+          ],
+          "excludes_zero": false,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "matches"
+        },
+        "POPE AUROC, gray-referenced, no period": {
+          "difference": -0.028977037037037134,
+          "ci95": [
+            -0.03849433333333333,
+            -0.01932314814814812
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "worse"
+        },
+        "POPE AUROC, image only": {
+          "difference": -0.0005177777777777282,
+          "ci95": [
+            -0.007981853703703681,
+            0.006598953703703744
+          ],
+          "excludes_zero": false,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "matches"
+        },
+        "POPE AUROC, image only, no period": {
+          "difference": -0.018674074074074065,
+          "ci95": [
+            -0.026008420370370378,
+            -0.011422150000000046
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "worse"
+        },
+        "POPE AUROC, text-referenced": {
+          "difference": 0.004818370370370473,
+          "ci95": [
+            -0.004170855555555566,
+            0.01411671851851856
+          ],
+          "excludes_zero": false,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "matches"
+        },
+        "POPE AUROC, text-referenced, no period": {
+          "difference": -0.01949792592592592,
+          "ci95": [
+            -0.027994433333333277,
+            -0.010926707407407362
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "worse"
+        }
+      },
+      "symmetric_minus_x_dist": {
+        "with period": {
+          "difference": -0.04095004095004095,
+          "ci95": [
+            -0.04963144963144963,
+            -0.032432432432432434
+          ],
+          "excludes_zero": true,
+          "n": 6105,
+          "draws": 10000,
+          "verdict": "worse"
+        },
+        "no period": {
+          "difference": -0.03407043407043407,
+          "ci95": [
+            -0.04226044226044226,
+            -0.026044226044226043
+          ],
+          "excludes_zero": true,
+          "n": 6105,
+          "draws": 10000,
+          "verdict": "worse"
+        }
+      }
+    },
+    "n-selfdistill-s42-twopass": {
+      "label": "S, two-pass",
+      "scores": {
+        "SugarCrepe accuracy (pooled)": 0.7909732392491013,
+        "SugarCrepe accuracy (pooled), no period": 0.7471708161363334,
+        "POPE AUROC, gray-referenced": 0.7147674074074074,
+        "POPE AUROC, gray-referenced, no period": 0.7496878518518518,
+        "POPE AUROC, image only": 0.6673619259259259,
+        "POPE AUROC, image only, no period": 0.7195575555555556,
+        "POPE AUROC, text-referenced": 0.7601145185185185,
+        "POPE AUROC, text-referenced, no period": 0.7669998518518518
+      },
+      "mean_of_subsets": 0.7894857037063573,
+      "mean_of_subsets_no_period": 0.749149451762405,
+      "period_split": {
+        "both end in a period": {
+          "n": 6105,
+          "accuracy": {
+            "value": 0.8006552006552007,
+            "ci95": [
+              0.7906633906633906,
+              0.8106470106470106
+            ],
+            "n": 6105
+          },
+          "accuracy_no_period": {
+            "value": 0.8093366093366093,
+            "ci95": [
+              0.7993447993447993,
+              0.8193284193284194
+            ],
+            "n": 6105
+          }
+        },
+        "neither ends in a period": {
+          "n": 22,
+          "accuracy": {
+            "value": 0.9545454545454546,
+            "ci95": [
+              0.8636363636363636,
+              1.0
+            ],
+            "n": 22
+          },
+          "accuracy_no_period": {
+            "value": 0.9545454545454546,
+            "ci95": [
+              0.8636363636363636,
+              1.0
+            ],
+            "n": 22
+          }
+        },
+        "only the negative ends in a period": {
+          "n": 1384,
+          "accuracy": {
+            "value": 0.7456647398843931,
+            "ci95": [
+              0.7225433526011561,
+              0.7687861271676301
+            ],
+            "n": 1384
+          },
+          "accuracy_no_period": {
+            "value": 0.46965317919075145,
+            "ci95": [
+              0.4436416184971098,
+              0.4956647398843931
+            ],
+            "n": 1384
+          }
+        }
+      },
+      "anchor": {
+        "committed": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-s42-twopass/likelihood",
+        "sugarcrepe": {
+          "n_new": 7511,
+          "n_committed": 7511,
+          "n_shared": 7511,
+          "logp_positive": {
+            "max_abs_difference": 1.52587890625e-05,
+            "identical": 7508
+          },
+          "logp_negative": {
+            "max_abs_difference": 1.52587890625e-05,
+            "identical": 7498
+          },
+          "correct": {
+            "max_abs_difference": 0.0,
+            "identical": 7511
+          }
+        },
+        "pope": {
+          "n_new": 9000,
+          "n_committed": 9000,
+          "n_shared": 9000,
+          "logp_image": {
+            "max_abs_difference": 7.62939453125e-06,
+            "identical": 8860
+          },
+          "llr": {
+            "max_abs_difference": 7.62939453125e-06,
+            "identical": 8826
+          },
+          "llr_text": {
+            "max_abs_difference": 0.16846847534179688,
+            "identical": 8708
+          }
+        }
+      },
+      "minus_x_dist": {
+        "SugarCrepe accuracy (pooled)": {
+          "difference": -0.0014645187058980162,
+          "ci95": [
+            -0.00692317933697244,
+            0.003994141925176408
+          ],
+          "excludes_zero": false,
+          "n": 7511,
+          "draws": 10000,
+          "verdict": "matches"
+        },
+        "SugarCrepe accuracy (pooled), no period": {
+          "difference": -0.00519238450272933,
+          "ci95": [
+            -0.010517907069631207,
+            0.00026627612834509385
+          ],
+          "excludes_zero": false,
+          "n": 7511,
+          "draws": 10000,
+          "verdict": "unresolved"
+        },
+        "POPE AUROC, gray-referenced": {
+          "difference": 0.0410773333333333,
+          "ci95": [
+            0.03112960925925923,
+            0.05087929999999996
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "better"
+        },
+        "POPE AUROC, gray-referenced, no period": {
+          "difference": 0.01749592592592586,
+          "ci95": [
+            0.008986605555555588,
+            0.025101698148148135
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "better"
+        },
+        "POPE AUROC, image only": {
+          "difference": 0.002402740740740761,
+          "ci95": [
+            -0.0024897722222222557,
+            0.006866707407407447
+          ],
+          "excludes_zero": false,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "matches"
+        },
+        "POPE AUROC, image only, no period": {
+          "difference": -0.0021065185185185076,
+          "ci95": [
+            -0.0063450314814815,
+            0.0020782259259259084
+          ],
+          "excludes_zero": false,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "matches"
+        },
+        "POPE AUROC, text-referenced": {
+          "difference": 0.02601170370370376,
+          "ci95": [
+            0.019219151851851784,
+            0.032802988888888815
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "better"
+        },
+        "POPE AUROC, text-referenced, no period": {
+          "difference": 0.00566985185185187,
+          "ci95": [
+            0.0002644870370370451,
+            0.01124528333333339
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "matches"
+        }
+      },
+      "symmetric_minus_x_dist": {
+        "with period": {
+          "difference": -0.008026208026208027,
+          "ci95": [
+            -0.013923013923013924,
+            -0.0021294021294021295
+          ],
+          "excludes_zero": true,
+          "n": 6105,
+          "draws": 10000,
+          "verdict": "unresolved"
+        },
+        "no period": {
+          "difference": -0.004095004095004095,
+          "ci95": [
+            -0.009991809991809993,
+            0.001638001638001638
+          ],
+          "excludes_zero": false,
+          "n": 6105,
+          "draws": 10000,
+          "verdict": "matches"
+        }
+      }
+    },
+    "n-selfdistill-own-s42-twopass": {
+      "label": "S-own, two-pass",
+      "scores": {
+        "SugarCrepe accuracy (pooled)": 0.7897749966715484,
+        "SugarCrepe accuracy (pooled), no period": 0.7473039542005059,
+        "POPE AUROC, gray-referenced": 0.6846186666666667,
+        "POPE AUROC, gray-referenced, no period": 0.7307105925925926,
+        "POPE AUROC, image only": 0.6702777037037037,
+        "POPE AUROC, image only, no period": 0.721983037037037,
+        "POPE AUROC, text-referenced": 0.7603660740740741,
+        "POPE AUROC, text-referenced, no period": 0.7680575555555555
+      },
+      "mean_of_subsets": 0.7889696691068258,
+      "mean_of_subsets_no_period": 0.748266482083824,
+      "period_split": {
+        "both end in a period": {
+          "n": 6105,
+          "accuracy": {
+            "value": 0.802948402948403,
+            "ci95": [
+              0.7931203931203932,
+              0.8129402129402129
+            ],
+            "n": 6105
+          },
+          "accuracy_no_period": {
+            "value": 0.810974610974611,
+            "ci95": [
+              0.8011466011466012,
+              0.8206388206388207
+            ],
+            "n": 6105
+          }
+        },
+        "neither ends in a period": {
+          "n": 22,
+          "accuracy": {
+            "value": 0.9545454545454546,
+            "ci95": [
+              0.8636363636363636,
+              1.0
+            ],
+            "n": 22
+          },
+          "accuracy_no_period": {
+            "value": 0.9545454545454546,
+            "ci95": [
+              0.8636363636363636,
+              1.0
+            ],
+            "n": 22
+          }
+        },
+        "only the negative ends in a period": {
+          "n": 1384,
+          "accuracy": {
+            "value": 0.7290462427745664,
+            "ci95": [
+              0.7052023121387283,
+              0.7521676300578035
+            ],
+            "n": 1384
+          },
+          "accuracy_no_period": {
+            "value": 0.46315028901734107,
+            "ci95": [
+              0.43713872832369943,
+              0.48988439306358383
+            ],
+            "n": 1384
+          }
+        }
+      },
+      "anchor": {
+        "committed": "experiments/2026-11-06-twopass-benchmarks/results/n-selfdistill-own-s42-twopass/likelihood",
+        "sugarcrepe": {
+          "n_new": 7511,
+          "n_committed": 7511,
+          "n_shared": 7511,
+          "logp_positive": {
+            "max_abs_difference": 0.0,
+            "identical": 7511
+          },
+          "logp_negative": {
+            "max_abs_difference": 4.57763671875e-05,
+            "identical": 7491
+          },
+          "correct": {
+            "max_abs_difference": 0.0,
+            "identical": 7511
+          }
+        },
+        "pope": {
+          "n_new": 9000,
+          "n_committed": 9000,
+          "n_shared": 9000,
+          "logp_image": {
+            "max_abs_difference": 3.814697265625e-06,
+            "identical": 8903
+          },
+          "llr": {
+            "max_abs_difference": 3.814697265625e-06,
+            "identical": 8849
+          },
+          "llr_text": {
+            "max_abs_difference": 0.1544952392578125,
+            "identical": 8806
+          }
+        }
+      },
+      "minus_x_dist": {
+        "SugarCrepe accuracy (pooled)": {
+          "difference": -0.0026627612834509385,
+          "ci95": [
+            -0.008254559978697909,
+            0.0027958993476234857
+          ],
+          "excludes_zero": false,
+          "n": 7511,
+          "draws": 10000,
+          "verdict": "matches"
+        },
+        "SugarCrepe accuracy (pooled), no period": {
+          "difference": -0.005059246438556784,
+          "ci95": [
+            -0.010251630941286114,
+            0.0003994141925176408
+          ],
+          "excludes_zero": false,
+          "n": 7511,
+          "draws": 10000,
+          "verdict": "unresolved"
+        },
+        "POPE AUROC, gray-referenced": {
+          "difference": 0.0109285925925926,
+          "ci95": [
+            0.0031486777777778225,
+            0.01838996666666662
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "better"
+        },
+        "POPE AUROC, gray-referenced, no period": {
+          "difference": -0.0014813333333333345,
+          "ci95": [
+            -0.009679916666666729,
+            0.0059364759259258664
+          ],
+          "excludes_zero": false,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "matches"
+        },
+        "POPE AUROC, image only": {
+          "difference": 0.0053185185185185,
+          "ci95": [
+            0.00047824074074074576,
+            0.009863449999999933
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "matches"
+        },
+        "POPE AUROC, image only, no period": {
+          "difference": 0.00031896296296296534,
+          "ci95": [
+            -0.003788112962962953,
+            0.004541340740740804
+          ],
+          "excludes_zero": false,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "matches"
+        },
+        "POPE AUROC, text-referenced": {
+          "difference": 0.02626325925925932,
+          "ci95": [
+            0.01983284444444435,
+            0.033138644444444434
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "better"
+        },
+        "POPE AUROC, text-referenced, no period": {
+          "difference": 0.006727555555555598,
+          "ci95": [
+            0.0013354074074073657,
+            0.012148457407407491
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "matches"
+        }
+      },
+      "symmetric_minus_x_dist": {
+        "with period": {
+          "difference": -0.005733005733005733,
+          "ci95": [
+            -0.01162981162981163,
+            0.0003276003276003276
+          ],
+          "excludes_zero": false,
+          "n": 6105,
+          "draws": 10000,
+          "verdict": "unresolved"
+        },
+        "no period": {
+          "difference": -0.002457002457002457,
+          "ci95": [
+            -0.008353808353808353,
+            0.003276003276003276
+          ],
+          "excludes_zero": false,
+          "n": 6105,
+          "draws": 10000,
+          "verdict": "matches"
+        }
+      }
+    },
+    "n-reader-sep-s42": {
+      "label": "R-SEP",
+      "scores": {
+        "SugarCrepe accuracy (pooled)": 0.7785913992810545,
+        "SugarCrepe accuracy (pooled), no period": 0.7362534948741846,
+        "POPE AUROC, gray-referenced": 0.6952,
+        "POPE AUROC, gray-referenced, no period": 0.7236581481481481,
+        "POPE AUROC, image only": 0.6773357037037037,
+        "POPE AUROC, image only, no period": 0.7140257037037037,
+        "POPE AUROC, text-referenced": 0.7532681481481481,
+        "POPE AUROC, text-referenced, no period": 0.7608861481481481
+      },
+      "mean_of_subsets": 0.76806422249242,
+      "mean_of_subsets_no_period": 0.7290911396222249,
+      "period_split": {
+        "both end in a period": {
+          "n": 6105,
+          "accuracy": {
+            "value": 0.7798525798525798,
+            "ci95": [
+              0.7695331695331695,
+              0.7903357903357904
+            ],
+            "n": 6105
+          },
+          "accuracy_no_period": {
+            "value": 0.7877149877149877,
+            "ci95": [
+              0.7775593775593775,
+              0.798034398034398
+            ],
+            "n": 6105
+          }
+        },
+        "neither ends in a period": {
+          "n": 22,
+          "accuracy": {
+            "value": 0.8636363636363636,
+            "ci95": [
+              0.7272727272727273,
+              1.0
+            ],
+            "n": 22
+          },
+          "accuracy_no_period": {
+            "value": 0.8636363636363636,
+            "ci95": [
+              0.7272727272727273,
+              1.0
+            ],
+            "n": 22
+          }
+        },
+        "only the negative ends in a period": {
+          "n": 1384,
+          "accuracy": {
+            "value": 0.7716763005780347,
+            "ci95": [
+              0.7492774566473989,
+              0.7940751445086706
+            ],
+            "n": 1384
+          },
+          "accuracy_no_period": {
+            "value": 0.5072254335260116,
+            "ci95": [
+              0.4804913294797688,
+              0.5339595375722543
+            ],
+            "n": 1384
+          }
+        }
+      },
+      "anchor": {
+        "committed": "experiments/2026-11-03-reader-variants/results/n-reader-sep-s42/likelihood",
+        "sugarcrepe": {
+          "n_new": 7511,
+          "n_committed": 7511,
+          "n_shared": 7511,
+          "logp_positive": {
+            "max_abs_difference": 1.3949699401855469,
+            "identical": 3423
+          },
+          "logp_negative": {
+            "max_abs_difference": 1.2765312194824219,
+            "identical": 6555
+          },
+          "correct": {
+            "max_abs_difference": 1.0,
+            "identical": 7488
+          }
+        },
+        "pope": {
+          "n_new": 9000,
+          "n_committed": 9000,
+          "n_shared": 9000,
+          "logp_image": {
+            "max_abs_difference": 0.5368194580078125,
+            "identical": 1999
+          },
+          "llr": {
+            "max_abs_difference": 0.6030445098876953,
+            "identical": 1979
+          },
+          "llr_text": {
+            "max_abs_difference": 0.5063070058822632,
+            "identical": 1577
+          }
+        }
+      },
+      "minus_x_dist": {
+        "SugarCrepe accuracy (pooled)": {
+          "difference": -0.01384635867394488,
+          "ci95": [
+            -0.021568366395952603,
+            -0.006257489016109705
+          ],
+          "excludes_zero": true,
+          "n": 7511,
+          "draws": 10000,
+          "verdict": "worse"
+        },
+        "SugarCrepe accuracy (pooled), no period": {
+          "difference": -0.01610970576487818,
+          "ci95": [
+            -0.02343562774597257,
+            -0.00865397417121555
+          ],
+          "excludes_zero": true,
+          "n": 7511,
+          "draws": 10000,
+          "verdict": "worse"
+        },
+        "POPE AUROC, gray-referenced": {
+          "difference": 0.021509925925925932,
+          "ci95": [
+            0.010070125925925854,
+            0.033155277777777784
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "better"
+        },
+        "POPE AUROC, gray-referenced, no period": {
+          "difference": -0.008533777777777862,
+          "ci95": [
+            -0.018450859259259295,
+            0.0007937518518518115
+          ],
+          "excludes_zero": false,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "unresolved"
+        },
+        "POPE AUROC, image only": {
+          "difference": 0.012376518518518509,
+          "ci95": [
+            0.005022574074074038,
+            0.019099688888888872
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "better"
+        },
+        "POPE AUROC, image only, no period": {
+          "difference": -0.0076383703703704064,
+          "ci95": [
+            -0.01400967962962961,
+            -0.0016343185185185558
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "unresolved"
+        },
+        "POPE AUROC, text-referenced": {
+          "difference": 0.019165333333333368,
+          "ci95": [
+            0.01008993333333329,
+            0.0286366333333333
+          ],
+          "excludes_zero": true,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "better"
+        },
+        "POPE AUROC, text-referenced, no period": {
+          "difference": -0.0004438518518518064,
+          "ci95": [
+            -0.008642435185185171,
+            0.00785488888888881
+          ],
+          "excludes_zero": false,
+          "n_items": 9000,
+          "n_images": 500,
+          "draws": 2000,
+          "verdict": "matches"
+        }
+      },
+      "symmetric_minus_x_dist": {
+        "with period": {
+          "difference": -0.02882882882882883,
+          "ci95": [
+            -0.03751023751023751,
+            -0.02031122031122031
+          ],
+          "excludes_zero": true,
+          "n": 6105,
+          "draws": 10000,
+          "verdict": "worse"
+        },
+        "no period": {
+          "difference": -0.025716625716625717,
+          "ci95": [
+            -0.033906633906633905,
+            -0.017526617526617525
+          ],
+          "excludes_zero": true,
+          "n": 6105,
+          "draws": 10000,
+          "verdict": "worse"
+        }
+      }
+    },
+    "x-dist-s42": {
+      "label": "X-dist",
+      "scores": {
+        "SugarCrepe accuracy (pooled)": 0.7924377579549994,
+        "SugarCrepe accuracy (pooled), no period": 0.7523632006390627,
+        "POPE AUROC, gray-referenced": 0.6736900740740741,
+        "POPE AUROC, gray-referenced, no period": 0.732191925925926,
+        "POPE AUROC, image only": 0.6649591851851852,
+        "POPE AUROC, image only, no period": 0.7216640740740741,
+        "POPE AUROC, text-referenced": 0.7341028148148148,
+        "POPE AUROC, text-referenced, no period": 0.76133
+      },
+      "mean_of_subsets": 0.7883451358011219,
+      "mean_of_subsets_no_period": 0.7525676649811991,
+      "period_split": {
+        "both end in a period": {
+          "n": 6105,
+          "accuracy": {
+            "value": 0.8086814086814087,
+            "ci95": [
+              0.7986895986895987,
+              0.8185094185094185
+            ],
+            "n": 6105
+          },
+          "accuracy_no_period": {
+            "value": 0.8134316134316134,
+            "ci95": [
+              0.8034398034398035,
+              0.8232596232596232
+            ],
+            "n": 6105
+          }
+        },
+        "neither ends in a period": {
+          "n": 22,
+          "accuracy": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 22
+          },
+          "accuracy_no_period": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 22
+          }
+        },
+        "only the negative ends in a period": {
+          "n": 1384,
+          "accuracy": {
+            "value": 0.7174855491329479,
+            "ci95": [
+              0.6936416184971098,
+              0.7413294797687862
+            ],
+            "n": 1384
+          },
+          "accuracy_no_period": {
+            "value": 0.4790462427745665,
+            "ci95": [
+              0.45375722543352603,
+              0.5057803468208093
+            ],
+            "n": 1384
+          }
+        }
+      },
+      "anchor": {
+        "committed": "experiments/2026-11-06-twopass-benchmarks/results/x-dist-s42/likelihood",
+        "sugarcrepe": {
+          "n_new": 7511,
+          "n_committed": 7511,
+          "n_shared": 7511,
+          "logp_positive": {
+            "max_abs_difference": 0.8076324462890625,
+            "identical": 5664
+          },
+          "logp_negative": {
+            "max_abs_difference": 1.0038909912109375,
+            "identical": 5474
+          },
+          "correct": {
+            "max_abs_difference": 1.0,
+            "identical": 7499
+          }
+        },
+        "pope": {
+          "n_new": 9000,
+          "n_committed": 9000,
+          "n_shared": 9000,
+          "logp_image": {
+            "max_abs_difference": 0.4682426452636719,
+            "identical": 5710
+          },
+          "llr": {
+            "max_abs_difference": 0.6323432922363281,
+            "identical": 5605
+          },
+          "llr_text": {
+            "max_abs_difference": 0.4405090808868408,
+            "identical": 5541
+          }
+        }
+      }
+    }
+  }
+}

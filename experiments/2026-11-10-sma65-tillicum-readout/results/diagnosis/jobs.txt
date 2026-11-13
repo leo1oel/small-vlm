@@ -1,0 +1,4 @@
+444307 sma65-diag-n-twopass-s42-444307.out commit 33d7eece511bc60794b35b01daa0a3cd16f4b331
+444308 sma65-diag-n-twopass-sep-s42-444308.out commit 33d7eece511bc60794b35b01daa0a3cd16f4b331
+444330 sma65-diagpos-444330.out head 33d7eece511bc60794b35b01daa0a3cd16f4b331 script sha256 cc6dbdba130dd8a5762043abb911a49fc1a5b4d225ea0a3ca77aca345e419c6e experiments/2026-11-10-sma65-tillicum-readout/diagnose_positions.py
+444345 sma65-diagpos-recap-444345.out script sha256 cc6dbdba130dd8a5762043abb911a49fc1a5b4d225ea0a3ca77aca345e419c6e experiments/2026-11-10-sma65-tillicum-readout/diagnose_positions.py

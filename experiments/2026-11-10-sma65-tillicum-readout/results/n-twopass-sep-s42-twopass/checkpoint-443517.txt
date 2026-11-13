@@ -1,0 +1,2 @@
+n-twopass-sep-s42-twopass /gpfs/scrubbed/jiawei/svlm-sma65-tillicum-score/ckpt/n-twopass-sep-s42/checkpoint-22667 two_pass sha256 bd54789a871e12c4b2ccd3a29fdd1caa7e545784d97bdff92418e85d87f9b185 commit 3cf5c8b465b9df26cca874082a962cd364150a86
+NVIDIA H200, 143771 MiB

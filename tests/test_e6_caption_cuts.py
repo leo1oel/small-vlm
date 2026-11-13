@@ -110,3 +110,57 @@ def test_external_full_cut_is_consumed_and_removes_image_value_dependence():
     )
     changed_no_cut, _ = score_prepared(model, changed_batch, "prefix", 0)
     assert abs(no_cut - changed_no_cut) > 1e-6
+
+
+def _image_encoder_stub():
+    """A native image_encoder layout: every layer's installed mask lets image rows read
+    their whole image (bidirectionally) and text read the image causally."""
+    from types import SimpleNamespace
+
+    from vlm.models.xmodal_mask import build_image_encoder_mask
+
+    ids = torch.tensor([[0, 0, 0, -1, -1, -1]])  # three image rows, then three text rows
+    attention = torch.ones_like(ids, dtype=torch.bool)
+    fused = build_image_encoder_mask(attention, ids, text_reads_image=True)
+    layers = [SimpleNamespace(self_attn=SimpleNamespace()) for _ in range(3)]
+
+    def install_xmodal_masks(attn2d, image_block_ids, labels, _query):
+        for layer in layers:
+            layer.self_attn._xmodal_mask = fused
+        return fused
+
+    model = SimpleNamespace(
+        model=SimpleNamespace(layers=layers),
+        config=SimpleNamespace(cross_modal_mask_mode="image_encoder"),
+        install_xmodal_masks=install_xmodal_masks,
+    )
+    batch = SimpleNamespace(
+        attention_mask=attention, image_block_ids=ids, labels=None, image_mask=ids.ge(0)
+    )
+    return model, batch, fused
+
+
+def test_edges_only_cut_keeps_image_encoder_rows_and_the_legacy_cut_does_not():
+    from devtools.e6_caption_cuts import install_text_image_cut_layers
+
+    model, batch, fused = _image_encoder_stub()
+    image = batch.image_mask[0]
+    text_image = (~batch.image_mask)[:, None, :, None] & batch.image_mask[:, None, None, :]
+    assert fused[:, :, image][..., image].all()  # image rows read their whole image
+
+    install_text_image_cut_layers(model, batch, {0, 1}, edges_only=True)
+    for index, layer in enumerate(model.model.layers):
+        mask = layer.self_attn._xmodal_mask
+        if index in (0, 1):
+            assert not mask[text_image].any()
+            assert torch.equal(mask[:, :, image], fused[:, :, image])
+            assert torch.equal(mask | text_image, fused)
+        else:
+            assert torch.equal(mask, fused)
+
+    # The legacy cut removes the same text reads but also the image rows' forward edges.
+    install_text_image_cut_layers(model, batch, {0, 1})
+    legacy = model.model.layers[0].self_attn._xmodal_mask
+    assert not legacy[text_image].any()
+    assert not torch.equal(legacy[:, :, image], fused[:, :, image])
+    assert not legacy[0, 0, 0, 1]  # the first image row no longer reads the second
