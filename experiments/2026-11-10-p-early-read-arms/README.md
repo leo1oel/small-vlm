@@ -2,7 +2,7 @@
 id: 2026-11-10-p-early-read-arms
 title: "P's early-read split, trained: Arm A (no second-pass text->image reads in layers 1-14) and Arm M (second-pass image rows inserted at layer 15)"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-p-early-read-arms); runner seed launches it
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -36,7 +36,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "HDFS inputs complete; original four-H100 a08 smoke submitted after the prior runtime readiness timeout. Original smoke-to-formal and Azure delivery continuations resumed. Training results and complete delivery remain pending."
+  progress: "Owner-authorized direct formal runs submitted with HDFS dataset reads and no host/UUID blacklist; training, evaluation and Azure delivery pending."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -300,3 +300,5 @@ The [a07 direct-read handoff](setup/merlin-hdfs-direct-a07/README.md) is deploye
 - 2026-11-13: [Metadata-only HDFS startup and original GPU smoke submission](setup/hdfs-fast-start-20261113/README.md); original science unchanged.
 
 - 2026-11-13: [Complete HDFS input readiness and a08 continuation](setup/hdfs-ready-resume-20261113/README.md), with original scope and per-job GPU allocation preserved.
+
+- 2026-11-13: the owner explicitly requested direct formal training and removal of the historical host/GPU UUID blacklist. 2 original formal arm(s) are submitted at the approved science commit, seed 42, four H100s each and 22,667 steps. The complete smoke gate is not claimed as passed; the new SMA67 arms have no prior measured step-1 anchor. Runtime hardware capability and finite-metric checks remain. [Exact launch policy, configs and native receipts](setup/merlin-direct-formal-a11/launch-status.json). Evaluation and full Azure delivery remain required.

@@ -1,0 +1,17 @@
+{
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-10-p-early-read-arms/a11-direct-formal/jobs/train-n-twopass-insert14-a11",
+  "receipt": {
+    "arm": "n-twopass-insert14",
+    "at": "2026-11-13T04:35:12.961210+00:00",
+    "cli_exit_code": 0,
+    "config_sha256": "ff2e3de4f3e0688a7e9b945305d6e2b966762236de65d48dea676e9fcdb5437a",
+    "cpus": 32,
+    "gpus": 4,
+    "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+    "job_id": "4666837941191c93",
+    "kind": "train",
+    "manifest_sha256": "8c18688352f9982d93e24bbcc4201055ee80600ba8f9e219d35fa50d751cbb0d",
+    "seed": 42
+  },
+  "status": "submitted"
+}
