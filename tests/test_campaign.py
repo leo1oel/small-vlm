@@ -391,6 +391,42 @@ def test_a_full_run_chains_tier_a_evaluation_after_training(capsys):
     assert "eval_tier_a.sh" not in capsys.readouterr().out
 
 
+@pytest.mark.parametrize(
+    "arm,path",
+    [
+        ("n-twopass", "two_pass"),
+        ("n-twopass-sep", "two_pass"),
+        ("n-loop", "two_pass"),
+        ("n-twopass-rsep", "two_pass"),
+        ("n-none-twopass", "two_pass"),
+        ("n-twopass-cut14", "two_pass"),
+        ("n-twopass-insert14", "two_pass"),
+        ("n-midswitch", "single"),
+        ("n-selfdistill", "single"),
+        ("n-selfdistill-own", "single"),
+        ("n-dist", "single"),
+        ("x-sig", "single"),
+    ],
+)
+def test_tier_a_scores_two_pass_arms_on_their_two_pass_path(arm, path, capsys):
+    # An arm trained on the two-pass CE alone (single_pass_ce false) never trains its
+    # single-pass read-out, so the chained tier A reads its two-pass path; Arm S and
+    # every single-pass arm keep the unchanged single-pass command.
+    assert campaign.main(["submit", arm, "--size", "0.6b", "--eval-milestones", "--dry-run"]) == 0
+    evals = [line for line in capsys.readouterr().out.splitlines() if "eval_tier_a.sh" in line]
+    assert len(evals) == 5
+    if path == "two_pass":
+        assert all(line.startswith("SELF_DISTILL_PATH=two_pass ") for line in evals)
+    else:
+        assert not any("SELF_DISTILL_PATH" in line for line in evals)
+
+
+def test_tier_a_path_follows_a_cli_objective_override():
+    args = _args("n-selfdistill-own", overrides=["model.self_distill.single_pass_ce=false"])
+    assert campaign.eval_path(campaign.make_plan(args, 4, 4)) == "two_pass"
+    assert campaign.eval_path(campaign.make_plan(_args("n-selfdistill-own"), 4, 4)) == "single"
+
+
 def test_recap_558k_arms_stream_the_staged_copy_by_default(monkeypatch):
     plan = campaign.make_plan(_args("pt3-x-sig", max_steps=954), 4, 4)
     assert "dataset.wds_path=yiming/llava-recap-558k" in plan.overrides and plan.max_steps == 954

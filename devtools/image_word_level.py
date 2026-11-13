@@ -320,6 +320,25 @@ class CallCapture:
             handle.remove()
 
 
+def stream_calls(calls: list[Any], streams: tuple[str, ...], encoding_iterations: int) -> list[Any]:
+    """The captured backbone calls that are ``streams``, in order, after checking the count.
+
+    A single-pass forward makes one call and a two-pass forward two (pass 1, then the
+    reading pass). A looped encoder (Arm L) runs its encoding pass ``encoding_iterations``
+    times before the reading pass, so its two-pass forward makes exactly that many calls
+    plus one, and pass 1 is the LAST encoding iteration's call, the one the splice reads.
+    Any other count still fails, so a stray or missing call never shifts the streams.
+    """
+    if encoding_iterations < 1:
+        raise ValueError(f"encoding iterations must be >= 1, got {encoding_iterations}")
+    if encoding_iterations > 1 and len(streams) != 2:
+        raise ValueError("only a two-pass forward loops its encoding pass")
+    expected = len(streams) + encoding_iterations - 1
+    if len(calls) != expected:
+        raise RuntimeError(f"expected {expected} backbone calls, saw {len(calls)}")
+    return calls[len(calls) - len(streams) :]
+
+
 def name_positions(tokenizer: Any, name: str) -> tuple[list[int], list[int]]:
     """Token ids of "A photo of a <name>" and the positions of the name's tokens."""
     from likelihood_suite import article
@@ -403,6 +422,7 @@ def collect(args: argparse.Namespace) -> None:
         set_recursive_encode_iterations,
         set_self_distill_eval_path,
     )
+    from vlm.models.modeling_vlm import recursive_encode_eval_depth
     from vlm.utils import conversation as conversation_lib
 
     root = Path(os.environ.get("VLM_IMAGENET", "/gpfs/datasets/imagenet"))
@@ -423,6 +443,10 @@ def collect(args: argparse.Namespace) -> None:
         set_recursive_encode_iterations(model, args.recursive_iterations)
         info = {**info, "recursive_iterations": args.recursive_iterations}
     streams = ("pass1", "pass2") if two_pass else ("single",)
+    # Only the two-pass path loops (the native single pass runs once), at the depth the
+    # model itself will run: the swept K, else the trained one.
+    looped = two_pass and getattr(model.model, "recursive_encoder", None) is not None
+    encoding_iterations = recursive_encode_eval_depth(model) if looped else 1
     classes = imagenet100_classes(root)
     train = imagenet100_train(root, classes, args.train_per_class)
     keep = args.train_per_class - args.select_per_class
@@ -467,9 +491,7 @@ def collect(args: argparse.Namespace) -> None:
                     run_prepared_backbone(model, batch)
                 finally:
                     capture.rows = None
-                calls = capture.take()
-            if len(calls) != len(streams):
-                raise RuntimeError(f"expected {len(streams)} backbone calls, saw {len(calls)}")
+                calls = stream_calls(capture.take(), streams, encoding_iterations)
             for stream, call in zip(streams, calls, strict=True):
                 feats[stream].append(call.cpu().numpy())
             if (index + 1) % 200 == 0 or index + 1 == len(work):

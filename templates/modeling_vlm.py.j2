@@ -6375,9 +6375,10 @@ def recursive_encode_image_rows(
     alone) is the only place the loop's output can enter. ``iterations <= 1`` runs
     nothing and returns pass 1.
 
-    The second return is the mean of ``‖V^(k+1) − V^(k)‖ / ‖V^(k)‖`` over the steps
-    taken (zero when none): a recursive system's state contracts, a two-stage
-    pipeline's second stage has no reason to.
+    The second return is the mean over the steps taken of ``‖δ_k‖ / ‖V^(1)‖`` (zero
+    when none), ``δ_k = V^(k+1) − V^(1)`` being step k's write onto the stem image
+    rows (``recursive_encode_next_embeds``): the size of each iteration's residual
+    relative to the stem rows, not the contraction ``‖V^(k+1) − V^(k)‖ / ‖V^(k)‖``.
     """
     iterates = [first_hidden]
     changes: list[Tensor] = []

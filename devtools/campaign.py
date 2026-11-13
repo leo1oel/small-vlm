@@ -1359,6 +1359,33 @@ def check_slice(root: Path, plan: Plan, cluster: str) -> None:
         )
 
 
+def eval_path(plan: Plan) -> str:
+    """The path tier A scores a run's checkpoints on: the one the arm trains for inference.
+
+    A self-distilled arm without the single pass's own caption CE (P, P+R, P+SEP, P-none,
+    Arm L: ``model.self_distill.single_pass_ce=false``) trains only its two-pass read-out,
+    so its single pass is just the encoder and scoring it measures nothing the arm asks.
+    Every other arm, Arm S included, is read on the native single pass. The answer comes
+    from the run's composed Hydra config, so CLI overrides count. Only the schema module
+    is loaded (by path, not through the torch-importing ``vlm`` package).
+    """
+    import importlib.util
+
+    from hydra import compose, initialize_config_dir
+
+    schema_file = REPO / "src/vlm/config/config_schema.py"
+    spec = importlib.util.spec_from_file_location("_campaign_config_schema", schema_file)
+    assert spec is not None and spec.loader is not None
+    schema = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(schema)
+    schema.register_configs()
+    overrides = [o for o in plan.overrides if not o.startswith("hydra.")]
+    with initialize_config_dir(version_base=None, config_dir=str(schema_file.parent)):
+        cfg = compose(config_name=plan.config, overrides=overrides)
+    distill = cfg.model.self_distill
+    return "two_pass" if distill.enabled and not distill.single_pass_ce else "single"
+
+
 def campaign_root(plan: Plan) -> Path:
     # <root>/<arm>/<size>/s<seed>/<schedule>
     return Path(plan.out).parents[3]
@@ -1483,6 +1510,7 @@ def cmd_submit(args: argparse.Namespace) -> int:
     ]
     evaluate = args.mode == "full" and arm.kind == "caption" and not args.no_eval
     eval_commands = []
+    path = eval_path(plan) if evaluate else "single"
     if evaluate:
         # Tier A of the final checkpoint (devtools/eval_tier_a.sh), and with
         # --eval-milestones the cheap milestone subset of each milestone, after training.
@@ -1506,10 +1534,13 @@ def cmd_submit(args: argparse.Namespace) -> int:
                             "--milestone",
                         ]
                     )
+    # eval_tier_a.sh reads SELF_DISTILL_PATH (and its jobs inherit it): a two-pass arm is
+    # scored on the two-pass path, every other arm explicitly on the single pass.
+    prefix = [f"SELF_DISTILL_PATH={path}"] if path != "single" else []
     if args.dry_run:
         print(shlex.join(command))
         for eval_command in eval_commands:
-            print(shlex.join([*eval_command, "--after", "<train job>"]))
+            print(shlex.join([*prefix, *eval_command, "--after", "<train job>"]))
         return 0
     if not evaluate:
         return subprocess.call(command)
@@ -1522,7 +1553,9 @@ def cmd_submit(args: argparse.Namespace) -> int:
     print(f"  - {{id: {job}, arm: {plan.run}, kind: train}}", flush=True)
     status = 0
     for eval_command in eval_commands:
-        status |= subprocess.call([*eval_command, "--after", job])
+        status |= subprocess.call(
+            [*eval_command, "--after", job], env={**os.environ, "SELF_DISTILL_PATH": path}
+        )
     return status
 
 
