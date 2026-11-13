@@ -29,7 +29,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "SMA68 formal recovery a12 submitted after correcting the operational own-smoke anchor policy; original science head, seed, batch, precision and HDFS input identities unchanged. Final evaluation and Azure delivery remain pending."
+  progress: "Seed training completed 22,667 steps; all five retained model checkpoints / 50 files verified on Azure. Final evaluation continues from ten verified score files after adding the missing 5000-image centroid input; captions, one CAPEval pass and complete output archive remain."
   eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
@@ -316,3 +316,11 @@ The [a07 direct-read handoff](setup/merlin-hdfs-direct-a07/README.md) is deploye
 The a11 run stopped at step 1: loss 11.260964393615723 versus the smoke reference 11.258867263793945 (relative difference 0.018626%). Source hashes, model/data identities, seed, precision, optimizer setup and first-batch counts match; the numerical cause is not proven. The 0.01% own-smoke cutoff was an operational direct-launch addition, not an approved SMA68 scientific criterion. Under the owner's request to repair and continue, a12 records this comparison diagnostically without marking the previous gate passed. Nonfinite values, changed first-batch counts and source/config identity mismatches still stop the run.
 
 No resumable formal checkpoint exists: the preserved checkpoint-0 lacks optimizer, RNG and trainer state. Recovery starts from the original initialization into a separate output root; the failed output is retained. The approved model/trainer code and 4-H100, seed-42, 22,667-step scope are unchanged. Five anchor-policy CPU tests and seventeen downstream checks passed. [Policy, exact config, tests and native receipt](setup/merlin-recovery-a12/status.json). Training and full Azure delivery are pending.
+
+## Seed delivery progress — 2026-11-13
+
+The recovered formal run completed all 22,667 steps. All five retained model checkpoints / 50 files have passed Azure byte/SHA verification. [Model paths](results/seed-delivery-progress-20261113/checkpoints.json).
+
+The first final-evaluation job stopped at the centroid probe because the operational input preparation enabled the 5,000-image ImageNet training subset only for `n-reader-joint`, although `n-midswitch` also uses the single-pass Tier-A route. The original COCO-1000, ReCap-256, likelihood and geometry records passed CPU completeness checks and are bound by exact bytes/SHA. The successor stages the existing HDFS centroid subset, verifies full local SHA, and runs only centroid plus caption generation before the original single CAPEval judge pass. It preserves the approved science head, checkpoint, samples and resource shape. Ten CPU recovery checks passed.
+
+[Exact recovery evidence and native receipt](results/seed-delivery-progress-20261113/status.json). Overall Seed delivery remains in progress until the remaining evaluation and complete output/recovery archive have verified Azure receipts and final PR records.

@@ -1,0 +1,96 @@
+{
+  "at": "2026-11-13T13:36:48.630442+00:00",
+  "status": "training-and-model-delivery-complete-evaluation-resumed",
+  "scientific_commit": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+  "formal_training_steps": 22667,
+  "model_checkpoints": 5,
+  "model_files": 50,
+  "model_delivery_verified": true,
+  "completed_evaluation_parts": [
+    "COCO-1000",
+    "ReCap-256",
+    "POPE",
+    "SugarCrepe",
+    "ImageNet-100 zero-shot",
+    "geometry"
+  ],
+  "remaining_evaluation_parts": [
+    "centroid",
+    "captions",
+    "single CAPEval judge pass"
+  ],
+  "recovery_job": "8115ca21c2dfe052",
+  "all_requested_seed_artifacts_verified": false,
+  "files": [
+    {
+      "path": "return-evidence.json",
+      "bytes": 2115,
+      "sha256": "414a4255cc20f983f0a73a222f45f4fa05b63a2db9614f626553967240b97830"
+    },
+    {
+      "path": "checkpoints.json",
+      "bytes": 14607,
+      "sha256": "edb094965bd7bab292d1e8b2518cbc5fe427616a7ab7d969398f3690931a4e2d"
+    },
+    {
+      "path": "evaluation-resume-submission.json",
+      "bytes": 409,
+      "sha256": "10e0df2af32d760e256266fbbfb04e4d8451bd51b589a3e7d86a3fe83d4a7390"
+    },
+    {
+      "path": "evaluation-failure.json",
+      "bytes": 9333,
+      "sha256": "90935124ed30f8ea8d3589675e3042131ed4ad13b047269716e055b0b263b5ab"
+    },
+    {
+      "path": "evaluation-resume-evidence.json",
+      "bytes": 2725,
+      "sha256": "18ac2331ba5a9d49d16d1300e7fe8bbb88f50483c0052ae2e6244d12a5295b01"
+    },
+    {
+      "path": "recovery-validation.json",
+      "bytes": 339,
+      "sha256": "cf431af58f1cfed2ad10e7afb141d112f9ef9993999be5088e6f657689f16877"
+    },
+    {
+      "path": "controller-handoff.json",
+      "bytes": 741,
+      "sha256": "e268d3bf3d094a19139a4efa387b29af5995fd2279128f7e073a7c9749ef6432"
+    },
+    {
+      "path": "test_resume_records.py",
+      "bytes": 2520,
+      "sha256": "114048e953abc9816a4bc59f9679b2c9d717767284928f57a2e482aaabea99ef"
+    },
+    {
+      "path": "recovery-package/worker.py",
+      "bytes": 8663,
+      "sha256": "c211c76111ac984acf616848eef054c1aaa445edbd644d92511a1efe37af1b18"
+    },
+    {
+      "path": "recovery-package/resume_contract.py",
+      "bytes": 1963,
+      "sha256": "6c1f8872432f7f23bef5cba59881e842032c4ce15412c878cae9555311b76db8"
+    },
+    {
+      "path": "recovery-package/resume_scores.slurm",
+      "bytes": 8216,
+      "sha256": "741567d2c309e53ba99e7b9b43e4f03ed9791323e15d0b57247a2ce5e4df6c50"
+    },
+    {
+      "path": "recovery-package/validate_eval.py",
+      "bytes": 4343,
+      "sha256": "2f8264a9c51a62ce259547080f318fbae38a52dc7c917bebf0fe90f52f9bf1c3"
+    },
+    {
+      "path": "recovery-package/contract_eval.py",
+      "bytes": 7525,
+      "sha256": "1c4007a352ca98cdf7573267ae23df48f1d6e061c7b7faa5f325e414e0051245"
+    },
+    {
+      "path": "recovery-package/submit.py",
+      "bytes": 2263,
+      "sha256": "e687b9bd48582bf3ea33291261b902938f4f3a110241c32cbcb9f2edfd4e20ea"
+    }
+  ]
+}

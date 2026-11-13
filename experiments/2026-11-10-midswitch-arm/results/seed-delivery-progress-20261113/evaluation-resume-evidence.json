@@ -1,0 +1,82 @@
+{
+  "centroid_HDFS_metadata_identity_verified": true,
+  "centroid_input_bytes": 595993668,
+  "centroid_input_files": 5000,
+  "checkpoint": "/tmp/small-vlm-checkpoints/4b5373d2b1260496ba128016279cf8982a64132ed48cb154e0237a82028d94a7",
+  "eval_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm/eval/n-midswitch",
+  "files": [
+    {
+      "bytes": 673749,
+      "relative": "coco1000.json",
+      "sha256": "1b947131fa19689b2d345a7fbac60a5d4ec081248a307f568c3c917f9658ea89"
+    },
+    {
+      "bytes": 61317,
+      "relative": "geometry.json",
+      "sha256": "adc635fc92de511ff16a8f34c04f61b05f4cb882388977f4a1043229b3af87e7"
+    },
+    {
+      "bytes": 437,
+      "relative": "recap256.header.json",
+      "sha256": "ad78a6df54466100c68f31a5dc9050d2805e54574f91ab0fb38eac5299aceeb7"
+    },
+    {
+      "bytes": 101019,
+      "relative": "recap256.jsonl",
+      "sha256": "e01ffa1af12128634c9d6dda1a0c9943d32483d495a8419d251939899fe0a445"
+    },
+    {
+      "bytes": 1444,
+      "relative": "likelihood/imagenet100_zeroshot.json",
+      "sha256": "fcba2c3fb64de3cce6da652b7fe1f25c8d7bd7f88c21aa19b7d79177b395c623"
+    },
+    {
+      "bytes": 261081,
+      "relative": "likelihood/imagenet100_zeroshot.jsonl",
+      "sha256": "5310f3f6a242408a4390484255ff92511f0e651e1a5c89fa7908401e20019ced"
+    },
+    {
+      "bytes": 3582,
+      "relative": "likelihood/pope.json",
+      "sha256": "f41568e59a724cb31057e0666d5f8003ac641cf658d08e996f3310ac1352d681"
+    },
+    {
+      "bytes": 3143940,
+      "relative": "likelihood/pope.jsonl",
+      "sha256": "588219369f51f5cdfa1431199a4a345d06bff9ef516702ac60aaeff04af1e181"
+    },
+    {
+      "bytes": 5463,
+      "relative": "likelihood/sugarcrepe.json",
+      "sha256": "73eca6f4172443604ea6ffde4be9a0ef541ea35e97e66208fdf14f76276c1887"
+    },
+    {
+      "bytes": 3427076,
+      "relative": "likelihood/sugarcrepe.jsonl",
+      "sha256": "3ac61079d87fcb2a705e88af5e4357021cc3d9c81d66ce12252d039a354def4c"
+    }
+  ],
+  "full_HDFS_readback": false,
+  "remaining_measurements": [
+    "centroid",
+    "captions"
+  ],
+  "reused_measurements": {
+    "coco": 1000,
+    "geometry": true,
+    "likelihood": {
+      "imagenet100_zeroshot": 1000,
+      "pope": 9000,
+      "sugarcrepe": 7511
+    },
+    "recap": 256
+  },
+  "source_completion_sha256": "a589627b03d404280e759429d6f16a0772e363af8a298b1a3d212f8a4e8f4166",
+  "source_control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-10-midswitch-arm/a11-posteval-n-midswitch/jobs/eval-n-midswitch-final-a01",
+  "source_job_id": "a20bdd11adfd7322",
+  "status": "passed",
+  "values": {
+    "caption_token_nll": 4.913892345375022,
+    "content_token_nll": 4.740562941951279
+  }
+}
