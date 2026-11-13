@@ -36,7 +36,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "SMA-67 original 4-H100 smoke submitted as de1ab5996432553c; repeated HDFS readback waived by user. CPU upload continues; no training step observed. SMA-68 remains queued in the continuation. Azure/PR closeout pending."
+  progress: "HDFS inputs complete; original four-H100 a08 smoke submitted after the prior runtime readiness timeout. Original smoke-to-formal and Azure delivery continuations resumed. Training results and complete delivery remain pending."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -298,3 +298,5 @@ The [a07 direct-read handoff](setup/merlin-hdfs-direct-a07/README.md) is deploye
 - 2026-11-13: [Native HDFS and 64-reader continuation](setup/hdfs-native-64-20261113/README.md) preserves verified data and records terminal mount failures, CPU checks and gated continuation. No scientific scope or GPU allocation increase.
 
 - 2026-11-13: [Metadata-only HDFS startup and original GPU smoke submission](setup/hdfs-fast-start-20261113/README.md); original science unchanged.
+
+- 2026-11-13: [Complete HDFS input readiness and a08 continuation](setup/hdfs-ready-resume-20261113/README.md), with original scope and per-job GPU allocation preserved.
