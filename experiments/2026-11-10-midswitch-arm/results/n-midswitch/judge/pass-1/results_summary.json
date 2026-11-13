@@ -1,0 +1,51 @@
+{
+  "model_id": "2026-11-10-midswitch-arm-n-midswitch",
+  "eval_model": "Azure OpenAI gpt-5.4-2026-03-05 (CAPEval-style)",
+  "scale": "percent",
+  "C": 42.145,
+  "P": 35.1831,
+  "per_category": {
+    "Scene & Object": {
+      "C": 42.7902,
+      "P": 38.3798,
+      "yes1": 1156,
+      "no1": 1856,
+      "not_mentioned1": 4027,
+      "total1": 7039,
+      "n_images": 148
+    },
+    "People & Activity": {
+      "C": 42.4147,
+      "P": 32.2653,
+      "yes1": 433,
+      "no1": 909,
+      "not_mentioned1": 1822,
+      "total1": 3164,
+      "n_images": 60
+    },
+    "Text & Interface": {
+      "C": 38.63,
+      "P": 35.3438,
+      "yes1": 293,
+      "no1": 536,
+      "not_mentioned1": 1317,
+      "total1": 2146,
+      "n_images": 40
+    },
+    "Design & Knowledge": {
+      "C": 42.9664,
+      "P": 29.9822,
+      "yes1": 337,
+      "no1": 787,
+      "not_mentioned1": 1492,
+      "total1": 2616,
+      "n_images": 52
+    }
+  },
+  "yes": 2219,
+  "no": 4088,
+  "not_mentioned": 8658,
+  "total": 14965,
+  "n_images": 300,
+  "n_error": 0
+}
