@@ -29,7 +29,7 @@ tldr:
   answer: "No. Switching the image rows to the language weights halfway up a single pass makes the model slightly worse than the plain single pass: it closes -20% [-25%, -14%] of the gap, where the two-pass model closes 95% [91%, 98%]. It also uses the image less, and is level with or below the plain single pass on every other measurement."
   meaning: "The two-pass gain needs both things at once: text reading a fully encoded image, and image rows processed by the language weights. Each alone closes at most 5% of the gap; together they close 95%. Caption quality (CAPEval) is still pending."
   needs_decision:
-  progress: "Seed trained all 22,667 steps and verified the five checkpoints on Azure; the primary readout is done on Tillicum from the returned final checkpoint. Still pending from seed: captions, the one CAPEval judge pass and the centroid probe."
+  progress: "Seed: the 22,667-step formal run, final Tier-A GPU evaluation and single 300-image CAPEval pass complete; all five model checkpoints verified on Azure. Complete output/recovery archive delivery remains in progress."
   eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
@@ -378,3 +378,13 @@ The recovered formal run completed all 22,667 steps. All five retained model che
 The first final-evaluation job stopped at the centroid probe because the operational input preparation enabled the 5,000-image ImageNet training subset only for `n-reader-joint`, although `n-midswitch` also uses the single-pass Tier-A route. The original COCO-1000, ReCap-256, likelihood and geometry records passed CPU completeness checks and are bound by exact bytes/SHA. The successor stages the existing HDFS centroid subset, verifies full local SHA, and runs only centroid plus caption generation before the original single CAPEval judge pass. It preserves the approved science head, checkpoint, samples and resource shape. Ten CPU recovery checks passed.
 
 [Exact recovery evidence and native receipt](results/seed-delivery-progress-20261113/status.json). Overall Seed delivery remains in progress until the remaining evaluation and complete output/recovery archive have verified Azure receipts and final PR records.
+
+## Seed delivery progress — 2026-11-13
+
+The prescribed midswitch arm completed training, the final GPU evaluation (including geometry and centroid) and one 300-image CAPEval judge pass. All five retained model checkpoints / 50 files have full Azure byte/SHA verification. The complete output/recovery archive is still in progress; this snapshot does not mark overall Seed delivery complete.
+
+| Arm | COCO content-token NLL | COCO caption-token NLL | CAPEval C | CAPEval P |
+| --- | ---: | ---: | ---: | ---: |
+| n-midswitch | 4.740563 | 4.913892 | 42.1450 | 35.1831 |
+
+[Bound result and model-delivery receipts](results/seed-delivery-progress-20261113-a02/status.json). [Model paths](results/seed-delivery-progress-20261113-a02/n-midswitch/checkpoints.json). Separate Tillicum readout and scientific decision rules retain their existing ownership.
