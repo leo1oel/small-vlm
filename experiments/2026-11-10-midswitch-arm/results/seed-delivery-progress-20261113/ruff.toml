@@ -1,0 +1,3 @@
+# Seed's verbatim recovery package and record test: status.json pins each file's sha256,
+# so neither ruff nor ruff format may rewrite them (prek's hooks run with --force-exclude).
+exclude = ["*.py"]
