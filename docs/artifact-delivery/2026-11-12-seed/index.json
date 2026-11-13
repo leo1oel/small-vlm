@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-13T08:19:11.496542+00:00",
-  "status": "training-and-final-evaluation-in-progress",
+  "at": "2026-11-13T09:02:05.098644+00:00",
+  "status": "SMA66-results-delivered-training-and-recovery-in-progress",
   "all_requested_artifacts_verified": false,
   "acceptance": "All requested experiment artifacts verified on Azure and GitHub PR submitted; no merge, W&B sync or additional scientific acceptance required.",
   "historical_models": {
@@ -18,23 +18,22 @@
     "wandb_sync": "latest attempt failed; not a delivery gate"
   },
   "sma66": {
-    "accepted_model_checkpoints": 10,
-    "accepted_model_files": 100,
+    "accepted_model_checkpoints": 15,
+    "accepted_model_files": 150,
     "required_model_checkpoints": 15,
     "paired_readout": "delivered",
-    "remaining": 1,
+    "remaining": [
+      "recovery-state delivery"
+    ],
     "accepted_model_bytes": 33476929624,
-    "records_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+    "records_commit": "8e25fa3ca86f177012005f3522b56bb3a412f881",
     "inference_cost_current": {
-      "job_id": "b0f4e3ca964cb6fb",
-      "state": "running serial NAS checkpoint preparation; GPU evaluation not started",
-      "checkpoints_prepared": 2,
-      "total_checkpoints": 6,
-      "low_utilization_warning": true,
-      "observation": "closeout-continuation-a01/sma66-cost-live-1506.json.gz"
+      "state": "delivered",
+      "job_id": "ea9fadd82b99759b"
     },
-    "status": "15-of-16-closeout-parts-Azure-verified",
-    "current_phase": "last milestone evaluation submitted after read-only HDFS metadata timeout"
+    "status": "models-and-all-prescribed-results-delivered; recovery-state pending",
+    "current_phase": "All model/result deliverables verified and published; shared recovery bundle pending",
+    "prescribed_output_parts_delivered": 16
   },
   "sma67": {
     "pr": 115,
@@ -45,14 +44,39 @@
     "original_smoke": "f8015c0e1a23860d",
     "original_smoke_status": "stopped during input preparation before training; native terminal failed",
     "repair_records_commit": "2e9c38a411fc1f28f8ed85ce39a22ba5978c6ab4",
-    "current_phase": "owner-authorized direct formal training; HDFS dataset reads",
-    "native_terminal": "killed; exact native receipt bound and stale8reader reservation released",
-    "prepared_attempt": "a07",
+    "current_phase": "Direct HDFS training in progress",
     "hdfs_route_observed_at": "2026-11-12T15:07:56.306052+00:00",
-    "status": "formal-jobs-submitted",
+    "status": "formal-training-running",
     "formal_runs_complete": 0,
     "host_or_gpu_uuid_blacklist": false,
-    "records_commit": "49092bd2fb89ea23df332f13cfab6ca341cb1bf6"
+    "records_commit": "49092bd2fb89ea23df332f13cfab6ca341cb1bf6",
+    "latest_observed_at": "2026-11-13T09:00:09.193840+00:00",
+    "formal_jobs": [
+      {
+        "arm": "n-twopass-cut14",
+        "job_id": "96dc31716e3c3943",
+        "step": 16298,
+        "loss": 1.3763768672943115,
+        "native": {
+          "status": 8,
+          "arnold_trial_status": "running",
+          "arnold_trial_id": "304509268"
+        }
+      },
+      {
+        "arm": "n-twopass-insert14",
+        "job_id": "4666837941191c93",
+        "step": 16000,
+        "loss": 1.314345359802246,
+        "native": {
+          "status": 8,
+          "arnold_trial_status": "running",
+          "arnold_trial_id": "304509286"
+        }
+      }
+    ],
+    "historical_native_terminal": "killed; exact native receipt bound and stale8reader reservation released",
+    "historical_prepared_attempt": "a07"
   },
   "sma68": {
     "pr": 114,
@@ -63,26 +87,48 @@
     "original_smoke": "ddfdf3c16094ea18",
     "original_smoke_status": "stopped during input preparation before training; native terminal failed",
     "repair_records_commit": "d1f96f503b20e221662dfa0535857d7f5ce54cdb",
-    "current_phase": "own-smoke cutoff corrected; awaiting recovery training progress",
-    "native_terminal": "worker interruption; failed completion before training",
-    "prepared_attempt": "a07",
+    "current_phase": "Direct HDFS training in progress",
     "hdfs_route_observed_at": "2026-11-12T15:07:56.306052+00:00",
-    "status": "formal-recovery-submitted",
+    "status": "formal-training-running",
     "formal_runs_complete": 0,
     "host_or_gpu_uuid_blacklist": false,
-    "records_commit": "eae66b911e6684b5e7a525072f002f902cb3cb35"
+    "records_commit": "eae66b911e6684b5e7a525072f002f902cb3cb35",
+    "latest_observed_at": "2026-11-13T09:00:09.193840+00:00",
+    "formal_jobs": [
+      {
+        "arm": "n-midswitch",
+        "job_id": "77ec73d30bd8e670",
+        "step": 2800,
+        "loss": 1.6663768291473389,
+        "native": {
+          "status": 8,
+          "arnold_trial_status": "running",
+          "arnold_trial_id": "304515017"
+        }
+      }
+    ],
+    "historical_native_terminal": "worker interruption; failed completion before training",
+    "historical_prepared_attempt": "a07"
   },
   "recovery": {
     "artifact_files": 1129,
     "recovery_archives": 1115,
     "historical_public_objects": 14,
-    "status": "submitted-running-CPU-preparation",
+    "status": "uploading-and-verifying-Azure-objects",
     "historical_archive_bytes": 383664229950,
     "new_state_source_bytes": 259334213536,
     "historical_public_bytes": 98776740,
     "job_id": "64bba955f90a2282",
     "gpus": 0,
-    "cpus": 8
+    "cpus": 8,
+    "archive_bytes": 622266311898,
+    "completed_files": 683,
+    "completed_bytes": 349368952871,
+    "progress_at": "2026-11-13T08:59:59.762848+00:00",
+    "manifest_sha256": "93f54a97288e412059960aa919de853651e52ddc9977fa3bb734fab482d62168",
+    "source_reads_finished": true,
+    "full_archive_staging_SHA_verified": true,
+    "all_remote_objects_verified": false
   },
   "files": [
     {
@@ -814,10 +860,73 @@
       "path": "recovery-20261113-a12/sma66-preflight-reconciliation.json",
       "bytes": 1191,
       "sha256": "2f892a4d6ec7cc2510a36e3f4b392ab91c3556175d8a1e292bedf439dad8f734"
+    },
+    {
+      "path": "closeout-progress-20261113/sma66-complete.json.gz",
+      "bytes": 1424,
+      "sha256": "e0703e4a6af7f4303e47656426de34b9ceb2971f1ff139beeb3d6a4a1ad6ee67",
+      "original_bytes": 6980,
+      "original_sha256": "d7a81331571128af6572a24c71d6c72211a26507bb166a6b475dbebf21797770"
+    },
+    {
+      "path": "closeout-progress-20261113/sma66-publication.json.gz",
+      "bytes": 183,
+      "sha256": "abcf82046e44301885403c224b8d604f28db9dc1daf834ae504c665a2c1b3e5a",
+      "original_bytes": 245,
+      "original_sha256": "08dbb1cf0d41b0aa242cb19e6718a42ae5c5dad3b02ed3834f8ea9b01a2f5c53"
+    },
+    {
+      "path": "closeout-progress-20261113/training-observation.json.gz",
+      "bytes": 2943,
+      "sha256": "7b8e49f1ac9f4c349b4c2666f06bfaf654eb0db8a854bf46a1750be37a788a52",
+      "original_bytes": 17987,
+      "original_sha256": "7cba4547e09df72ce934f88f46c325b3178f16a36c70a1c71dd14185aca1f899"
+    },
+    {
+      "path": "closeout-progress-20261113/recovery-observation.json.gz",
+      "bytes": 853,
+      "sha256": "35a72be36384d23849e656b2e4f64bafd4394ecc9dc7ce0fabd2d994bbd59db3",
+      "original_bytes": 2104,
+      "original_sha256": "e02274efffb97248ae8dc949d83724e512e98cbe22e3b3506d5b9884929c4b65"
+    },
+    {
+      "path": "closeout-progress-20261113/preflight-tests.json.gz",
+      "bytes": 139,
+      "sha256": "92aea3dc9e2c1f0df0810d1de0dcf6a2ca15d0dd6d58122ebc1d2aa0f379ffed",
+      "original_bytes": 153,
+      "original_sha256": "ff0d216437273564b5fbbf7fb092bdebe6beaf57ea54b7b3bdad20e1567a8d8d"
+    },
+    {
+      "path": "closeout-progress-20261113/publish_recovery_delivery_once.py.gz",
+      "bytes": 2014,
+      "sha256": "b0f15cf4c61998fe789cfea24de5935cc75000ca6de8afd241dd0b977467776f",
+      "original_bytes": 5167,
+      "original_sha256": "e6bcecaca7a57094846baa29b193cfc9606e1d017e06ed74b7d7ec5187a46a07"
+    },
+    {
+      "path": "closeout-progress-20261113/prepare_artifacts_once.py.gz",
+      "bytes": 3128,
+      "sha256": "f4a5049edef1e864ef27c4a97365f6cfa372980c7f53f07ff2e45397b60d416f",
+      "original_bytes": 8051,
+      "original_sha256": "ffbd96c9b42c6b7ca2e7adc56d60ddf0c72a9088838b371c8a1503fecda8daf2"
+    },
+    {
+      "path": "closeout-progress-20261113/artifact_core.py.gz",
+      "bytes": 2002,
+      "sha256": "54ac06563c119a6133e194ae08796614eb673059b54220d8344be573cf150e50",
+      "original_bytes": 5822,
+      "original_sha256": "9d5cfdfff33132655e837a6143ec085ad0abcd73a7d5c541d9ccb2abdfeb1e04"
+    },
+    {
+      "path": "closeout-progress-20261113/test_closeout_roots.py.gz",
+      "bytes": 484,
+      "sha256": "3e01ef2c66455c13add48c9769670c6b7313bd395015aa3e5ca68ca27546cf6e",
+      "original_bytes": 1112,
+      "original_sha256": "693ef51b61c79af2f6ea6a9c9debe5739ffbf706736436ca800bbbdc0de7ae17"
     }
   ],
   "coordinator": {
-    "status": "launch a06 / downstream a04 / formal publication a06 running",
+    "status": "active: observe training, final evaluation, model return, archive delivery, audit and PR publication",
     "formal_smoke_gate_required": true,
     "max_source_pools": 2,
     "max_source_readers": 16,
@@ -872,9 +981,9 @@
     "gpu_attempt": "a07",
     "training_corpus_precopy": false,
     "separate_gpu_benchmark": false,
-    "full_dataset_mirror_complete": false,
-    "hdfs_gpu_training_started": false,
-    "formal_runs_submitted": 0,
+    "full_dataset_mirror_complete": true,
+    "hdfs_gpu_training_started": true,
+    "formal_runs_submitted": 3,
     "azure_delivery_complete": false,
     "coordinator": "/private/tmp/small-vlm-launch-20261112/finish-114-115-116-a01/launch-coordinator-a02",
     "scientific_scope_unchanged": true,
@@ -1055,7 +1164,8 @@
         "original_sha256": "abdb7fccaeb9535c6697094574de8b9882bc01fc77d4ba36d0c8ca97a8cb1743"
       }
     ],
-    "active_inputs": "hdfs-active-inputs-a01/status.json"
+    "active_inputs": "hdfs-active-inputs-a01/status.json",
+    "GPU_mount_and_training_verified": true
   },
   "hdfs_source_blocked": {
     "status": "native-failed-before-worker-receipt",
