@@ -1,0 +1,3689 @@
+{
+  "draws": {
+    "items": 10000,
+    "pope_images": 2000,
+    "seed": 20261014
+  },
+  "arms": {
+    "n-dist": "N-dist",
+    "x-dist": "X-dist",
+    "p": "P, two-pass",
+    "a": "A (cut 1-14)",
+    "m": "M (insert at 15)"
+  },
+  "measures": {
+    "COCO-1000 content-token NLL": {
+      "higher_is_better": false,
+      "margin": 0.012,
+      "in_b": true,
+      "n_units": 1000,
+      "sources": {
+        "n-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/n-dist-s42/coco1000.json.gz",
+        "x-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/x-dist-s42/coco1000.json.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/coco1000.json.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/coco1000.json.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/coco1000.json.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 4.674314942244442,
+          "ci95": [
+            4.595572154886243,
+            4.753944793935217
+          ]
+        },
+        "x-dist": {
+          "value": 4.333903550902578,
+          "ci95": [
+            4.261710595700702,
+            4.405266259991278
+          ]
+        },
+        "p": {
+          "value": 4.352684714416521,
+          "ci95": [
+            4.280668094823837,
+            4.4241342024926125
+          ]
+        },
+        "a": {
+          "value": 4.493701510408587,
+          "ci95": [
+            4.416050341511153,
+            4.571179362298027
+          ]
+        },
+        "m": {
+          "value": 4.610229258392609,
+          "ci95": [
+            4.527985221699322,
+            4.693936037224131
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": 0.1410167959920665,
+          "ci95": [
+            0.11540144236989702,
+            0.16656289259049206
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - p": {
+          "difference": 0.2575445439760884,
+          "ci95": [
+            0.228663471023988,
+            0.28684220261702215
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - a": {
+          "difference": 0.11652774798402188,
+          "ci95": [
+            0.0988813656804998,
+            0.134469802446391
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "a - n-dist": {
+          "difference": -0.1806134318358552,
+          "ci95": [
+            -0.20208799696819485,
+            -0.15863498404225762
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": -0.06408568385183333,
+          "ci95": [
+            -0.08696932187323067,
+            -0.040675241239974916
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": 0.15979795950600906,
+          "ci95": [
+            0.13349634975837826,
+            0.18657338564103962
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - x-dist": {
+          "difference": 0.27632570749003094,
+          "ci95": [
+            0.24688641795964253,
+            0.30564101039670355
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "p - n-dist": {
+          "difference": -0.3216302278279217,
+          "ci95": [
+            -0.3510934368980297,
+            -0.29139201945719945
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - x-dist": {
+          "difference": 0.018781163513942545,
+          "ci95": [
+            0.00753395745347445,
+            0.029887572582843552
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "x-dist - n-dist": {
+          "difference": -0.34041139134186427,
+          "ci95": [
+            -0.3699720343628126,
+            -0.31040428491502786
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 0.9448280404486193,
+          "ci95": [
+            0.9129074298379538,
+            0.9774690010485343
+          ]
+        },
+        "a": {
+          "value": 0.5305739949650243,
+          "ci95": [
+            0.4746235620430642,
+            0.5877103183466141
+          ]
+        },
+        "m": {
+          "value": 0.18825951622598355,
+          "ci95": [
+            0.1236322206282916,
+            0.25022911253873836
+          ]
+        }
+      },
+      "share_of_p_gain_kept": {
+        "a": {
+          "value": 0.5615561480511304,
+          "ci95": [
+            0.50427375596352,
+            0.6210283262495275
+          ]
+        },
+        "m": {
+          "value": 0.19925267685386955,
+          "ci95": [
+            0.13089348226327255,
+            0.26403707667643017
+          ]
+        }
+      }
+    },
+    "COCO-1000 caption-token NLL": {
+      "higher_is_better": false,
+      "margin": 0.012,
+      "in_b": false,
+      "n_units": 1000,
+      "sources": {
+        "n-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/n-dist-s42/coco1000.json.gz",
+        "x-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/x-dist-s42/coco1000.json.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/coco1000.json.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/coco1000.json.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/coco1000.json.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 4.86273657871728,
+          "ci95": [
+            4.79216867989137,
+            4.933827675088632
+          ]
+        },
+        "x-dist": {
+          "value": 4.565601192994889,
+          "ci95": [
+            4.500912821791395,
+            4.630357616570722
+          ]
+        },
+        "p": {
+          "value": 4.573053384400127,
+          "ci95": [
+            4.508490147044448,
+            4.637819446236786
+          ]
+        },
+        "a": {
+          "value": 4.697886395922053,
+          "ci95": [
+            4.628159563029295,
+            4.767065298996181
+          ]
+        },
+        "m": {
+          "value": 4.80844071466712,
+          "ci95": [
+            4.734876736282132,
+            4.8829361610152375
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": 0.12483301152192627,
+          "ci95": [
+            0.09776768069339141,
+            0.15134706643723478
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - p": {
+          "difference": 0.23538733026699354,
+          "ci95": [
+            0.2055943373453099,
+            0.2651115654330229
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - a": {
+          "difference": 0.11055431874506727,
+          "ci95": [
+            0.09398432091092497,
+            0.12735369644735148
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "a - n-dist": {
+          "difference": -0.16485018279522734,
+          "ci95": [
+            -0.1851612130689619,
+            -0.14440045011516894
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": -0.05429586405016007,
+          "ci95": [
+            -0.0759790397160316,
+            -0.03269364492577411
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": 0.1322852029271635,
+          "ci95": [
+            0.10506664839491983,
+            0.15947266690414647
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - x-dist": {
+          "difference": 0.24283952167223077,
+          "ci95": [
+            0.2124412491951309,
+            0.2727840171229549
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "p - n-dist": {
+          "difference": -0.2896831943171536,
+          "ci95": [
+            -0.319947298903314,
+            -0.25861346191651763
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - x-dist": {
+          "difference": 0.0074521914052372296,
+          "ci95": [
+            -0.0032810500410567645,
+            0.018064093247305815
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "x-dist - n-dist": {
+          "difference": -0.29713538572239084,
+          "ci95": [
+            -0.3273056226963871,
+            -0.26645513136982174
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 0.974919879074249,
+          "ci95": [
+            0.9396538580590803,
+            1.0114324259690668
+          ]
+        },
+        "a": {
+          "value": 0.554798218981715,
+          "ci95": [
+            0.4927790568506062,
+            0.6207637217629514
+          ]
+        },
+        "m": {
+          "value": 0.18273106018038487,
+          "ci95": [
+            0.11356108910514448,
+            0.2508012883978241
+          ]
+        }
+      },
+      "share_of_p_gain_kept": {
+        "a": {
+          "value": 0.5690705778904956,
+          "ci95": [
+            0.5071458749494562,
+            0.6361912113189131
+          ]
+        },
+        "m": {
+          "value": 0.18743187425196428,
+          "ci95": [
+            0.11693510373228813,
+            0.25617417645263457
+          ]
+        }
+      }
+    },
+    "COCO-1000 content-token shuffled gap": {
+      "higher_is_better": true,
+      "margin": 0.012,
+      "in_b": false,
+      "n_units": 1000,
+      "sources": {
+        "n-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/n-dist-s42/coco1000.json.gz",
+        "x-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/x-dist-s42/coco1000.json.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/coco1000.json.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/coco1000.json.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/coco1000.json.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.8174571502492989,
+          "ci95": [
+            0.7791739012700291,
+            0.8569139626149966
+          ]
+        },
+        "x-dist": {
+          "value": 1.2258362066129636,
+          "ci95": [
+            1.1798448020855852,
+            1.2734856878068004
+          ]
+        },
+        "p": {
+          "value": 1.194182887152107,
+          "ci95": [
+            1.1484467115964896,
+            1.2408146167682002
+          ]
+        },
+        "a": {
+          "value": 1.1249685426407448,
+          "ci95": [
+            1.0816387855697305,
+            1.16921228439985
+          ]
+        },
+        "m": {
+          "value": 1.0678003825647575,
+          "ci95": [
+            1.0245547927841043,
+            1.1123318130534228
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": -0.06921434451136221,
+          "ci95": [
+            -0.09419254815596052,
+            -0.04428124156756499
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - p": {
+          "difference": -0.12638250458734945,
+          "ci95": [
+            -0.1540704082679611,
+            -0.0987445252733949
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - a": {
+          "difference": -0.05716816007598724,
+          "ci95": [
+            -0.07678559258618464,
+            -0.036881104637569044
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "a - n-dist": {
+          "difference": 0.30751139239144587,
+          "ci95": [
+            0.27860668892628376,
+            0.3367277967202926
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": 0.25034323231545863,
+          "ci95": [
+            0.22139418585926507,
+            0.27955670571570207
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": -0.1008676639722188,
+          "ci95": [
+            -0.12837783081810206,
+            -0.07318774559404649
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - x-dist": {
+          "difference": -0.15803582404820604,
+          "ci95": [
+            -0.1881733176859884,
+            -0.12859970724847974
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "p - n-dist": {
+          "difference": 0.3767257369028081,
+          "ci95": [
+            0.34485396318707046,
+            0.4082219904073878
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - x-dist": {
+          "difference": -0.03165331946085659,
+          "ci95": [
+            -0.04696106557163125,
+            -0.016628370934425506
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "x-dist - n-dist": {
+          "difference": 0.40837905636366467,
+          "ci95": [
+            0.37528965407155257,
+            0.4418153188195746
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 0.9224903457520381,
+          "ci95": [
+            0.8874413046735358,
+            0.9586819599733011
+          ]
+        },
+        "a": {
+          "value": 0.7530048066852983,
+          "ci95": [
+            0.6969470939809483,
+            0.8134611710270727
+          ]
+        },
+        "m": {
+          "value": 0.6130168244782026,
+          "ci95": [
+            0.5521095448496548,
+            0.6738161728200474
+          ]
+        }
+      },
+      "share_of_p_gain_kept": {
+        "a": {
+          "value": 0.8162739156597126,
+          "ci95": [
+            0.7585981431600927,
+            0.8786510498619438
+          ]
+        },
+        "m": {
+          "value": 0.6645238373507912,
+          "ci95": [
+            0.6015785729935943,
+            0.728573981956004
+          ]
+        }
+      }
+    },
+    "COCO-1000 caption-token shuffled gap": {
+      "higher_is_better": true,
+      "margin": 0.012,
+      "in_b": false,
+      "n_units": 1000,
+      "sources": {
+        "n-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/n-dist-s42/coco1000.json.gz",
+        "x-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/x-dist-s42/coco1000.json.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/coco1000.json.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/coco1000.json.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/coco1000.json.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.7626154515681915,
+          "ci95": [
+            0.7273961767998343,
+            0.7989918676233222
+          ]
+        },
+        "x-dist": {
+          "value": 1.1016741755701664,
+          "ci95": [
+            1.059771058586379,
+            1.144995891011169
+          ]
+        },
+        "p": {
+          "value": 1.0714316356968594,
+          "ci95": [
+            1.0292126125770955,
+            1.1143674531524368
+          ]
+        },
+        "a": {
+          "value": 1.0211233600772904,
+          "ci95": [
+            0.9806520624804855,
+            1.0619086854824589
+          ]
+        },
+        "m": {
+          "value": 0.9731284523593293,
+          "ci95": [
+            0.9327023869359319,
+            1.0141514472427298
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": -0.050308275619568965,
+          "ci95": [
+            -0.07390581867174502,
+            -0.026464422877068846
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - p": {
+          "difference": -0.09830318333753008,
+          "ci95": [
+            -0.12436276525608053,
+            -0.07210980624158539
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - a": {
+          "difference": -0.04799490771796111,
+          "ci95": [
+            -0.06635747118396375,
+            -0.029130987129236723
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "a - n-dist": {
+          "difference": 0.2585079085090989,
+          "ci95": [
+            0.23099153465031014,
+            0.28595737728643134
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": 0.21051300079113777,
+          "ci95": [
+            0.1828995051801466,
+            0.23853759842380312
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": -0.08055081549287602,
+          "ci95": [
+            -0.10643854305200016,
+            -0.054630414591148854
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - x-dist": {
+          "difference": -0.12854572321083713,
+          "ci95": [
+            -0.15698732793567874,
+            -0.10075635685292889
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "p - n-dist": {
+          "difference": 0.30881618412866785,
+          "ci95": [
+            0.2791083342219919,
+            0.3389798865883662
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - x-dist": {
+          "difference": -0.03024253987330705,
+          "ci95": [
+            -0.04471375365615497,
+            -0.015919167399456882
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "x-dist - n-dist": {
+          "difference": 0.3390587240019749,
+          "ci95": [
+            0.3078902848777579,
+            0.37004036784740246
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 0.9108044190211402,
+          "ci95": [
+            0.8698722517059375,
+            0.9520926450725361
+          ]
+        },
+        "a": {
+          "value": 0.7624281288441148,
+          "ci95": [
+            0.6979028939754676,
+            0.8325089453644027
+          ]
+        },
+        "m": {
+          "value": 0.6208747508585315,
+          "ci95": [
+            0.5515546797621683,
+            0.6912748530914038
+          ]
+        }
+      },
+      "share_of_p_gain_kept": {
+        "a": {
+          "value": 0.8370931375843693,
+          "ci95": [
+            0.7695213465168121,
+            0.9106875362157292
+          ]
+        },
+        "m": {
+          "value": 0.6816773589282737,
+          "ci95": [
+            0.6087718211321739,
+            0.7560873308173026
+          ]
+        }
+      }
+    },
+    "ReCap-256 NLL": {
+      "higher_is_better": false,
+      "margin": 0.003,
+      "in_b": false,
+      "n_units": 256,
+      "sources": {
+        "n-dist": "experiments/2026-11-06-twopass-benchmarks/results/n-dist-s42/recap256.jsonl",
+        "x-dist": "experiments/2026-11-06-twopass-benchmarks/results/x-dist-s42/recap256.jsonl",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/recap256.jsonl",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/recap256.jsonl",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/recap256.jsonl"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 1.3944225331585074,
+          "ci95": [
+            1.3607477433906214,
+            1.4281595416314377
+          ]
+        },
+        "x-dist": {
+          "value": 1.3642434069450475,
+          "ci95": [
+            1.3306635006784986,
+            1.3982730612253125
+          ]
+        },
+        "p": {
+          "value": 1.3637910929525339,
+          "ci95": [
+            1.3302564065668276,
+            1.3979607744483522
+          ]
+        },
+        "a": {
+          "value": 1.3697917504667365,
+          "ci95": [
+            1.3359855897383053,
+            1.403895250860493
+          ]
+        },
+        "m": {
+          "value": 1.3743484128336958,
+          "ci95": [
+            1.3406866883147972,
+            1.40816984543998
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": 0.006000657514202645,
+          "ci95": [
+            0.004648543798503569,
+            0.007356014920535958
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - p": {
+          "difference": 0.01055731988116193,
+          "ci95": [
+            0.008901895954455846,
+            0.01219325022410096
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - a": {
+          "difference": 0.004556662366959285,
+          "ci95": [
+            0.003313459800339308,
+            0.0058116955341570966
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "a - n-dist": {
+          "difference": -0.02463078269177088,
+          "ci95": [
+            -0.02695410658583433,
+            -0.02234179598423628
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": -0.020074120324811595,
+          "ci95": [
+            -0.02211495361412666,
+            -0.018040362606502887
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": 0.005548343521688981,
+          "ci95": [
+            0.004049189627031824,
+            0.007047702505741959
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - x-dist": {
+          "difference": 0.010105005888648266,
+          "ci95": [
+            0.008437555214640124,
+            0.011789984933714382
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "p - n-dist": {
+          "difference": -0.030631440205973526,
+          "ci95": [
+            -0.03325430628020047,
+            -0.02808017611340521
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - x-dist": {
+          "difference": -0.00045231399251366433,
+          "ci95": [
+            -0.001458566646350512,
+            0.0005725235078397057
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "x-dist - n-dist": {
+          "difference": -0.03017912621345986,
+          "ci95": [
+            -0.03287842349674339,
+            -0.02755473872159584
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 1.0149876437546403,
+          "ci95": [
+            0.9811303652205109,
+            1.0500397908054158
+          ]
+        },
+        "a": {
+          "value": 0.8161529435131748,
+          "ci95": [
+            0.772855688555076,
+            0.8607285485236172
+          ]
+        },
+        "m": {
+          "value": 0.6651657235807761,
+          "ci95": [
+            0.6228636200978426,
+            0.70925089279814
+          ]
+        }
+      },
+      "share_of_p_gain_kept": {
+        "a": {
+          "value": 0.8041013588047865,
+          "ci95": [
+            0.7642000279922382,
+            0.8441684573757953
+          ]
+        },
+        "m": {
+          "value": 0.6553436661752811,
+          "ci95": [
+            0.613150817644956,
+            0.6988842649611569
+          ]
+        }
+      }
+    },
+    "ReCap-256 shuffled gap": {
+      "higher_is_better": true,
+      "margin": 0.003,
+      "in_b": false,
+      "n_units": 256,
+      "sources": {
+        "n-dist": "experiments/2026-11-06-twopass-benchmarks/results/n-dist-s42/recap256.jsonl",
+        "x-dist": "experiments/2026-11-06-twopass-benchmarks/results/x-dist-s42/recap256.jsonl",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/recap256.jsonl",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/recap256.jsonl",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/recap256.jsonl"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.25118328960682873,
+          "ci95": [
+            0.23979359702376152,
+            0.2630036865160049
+          ]
+        },
+        "x-dist": {
+          "value": 0.30292746905217033,
+          "ci95": [
+            0.28989855045736984,
+            0.31659475147494753
+          ]
+        },
+        "p": {
+          "value": 0.3027458053425834,
+          "ci95": [
+            0.2896471300275231,
+            0.31624097487450453
+          ]
+        },
+        "a": {
+          "value": 0.29225183968430063,
+          "ci95": [
+            0.27926376228150707,
+            0.30545794424626665
+          ]
+        },
+        "m": {
+          "value": 0.2910989893682603,
+          "ci95": [
+            0.27810015432452495,
+            0.3044226733458046
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": -0.010493965658282756,
+          "ci95": [
+            -0.01323929670166742,
+            -0.0077479205898671666
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - p": {
+          "difference": -0.0116468159743231,
+          "ci95": [
+            -0.014497585265564774,
+            -0.00870006773737821
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - a": {
+          "difference": -0.0011528503160403436,
+          "ci95": [
+            -0.0029102199579693886,
+            0.0006845285369141064
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "a - n-dist": {
+          "difference": 0.0410685500774719,
+          "ci95": [
+            0.03665448094362895,
+            0.045489242771223785
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": 0.039915699761431556,
+          "ci95": [
+            0.0359447066432552,
+            0.04397272407171247
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": -0.010675629367869699,
+          "ci95": [
+            -0.013762471489673337,
+            -0.007534980705681164
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - x-dist": {
+          "difference": -0.011828479683910043,
+          "ci95": [
+            -0.01494185693699272,
+            -0.00865241531467097
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "p - n-dist": {
+          "difference": 0.051562515735754655,
+          "ci95": [
+            0.04666086670579867,
+            0.05649045217513605
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - x-dist": {
+          "difference": -0.00018166370958694333,
+          "ci95": [
+            -0.001763254792307957,
+            0.001334958700938164
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "x-dist - n-dist": {
+          "difference": 0.0517441794453416,
+          "ci95": [
+            0.04676443266079755,
+            0.056857727223643365
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 0.9964891952769521,
+          "ci95": [
+            0.9666969339333894,
+            1.0263836370528434
+          ]
+        },
+        "a": {
+          "value": 0.7936844398287043,
+          "ci95": [
+            0.7416438268369764,
+            0.8477401484344925
+          ]
+        },
+        "m": {
+          "value": 0.7714046331258436,
+          "ci95": [
+            0.7235763351442601,
+            0.8244196154887575
+          ]
+        }
+      },
+      "share_of_p_gain_kept": {
+        "a": {
+          "value": 0.7964807281308427,
+          "ci95": [
+            0.7488009567312959,
+            0.845398454090401
+          ]
+        },
+        "m": {
+          "value": 0.7741224257945404,
+          "ci95": [
+            0.7286295878296494,
+            0.8233867584703851
+          ]
+        }
+      }
+    },
+    "POPE AUROC, image only": {
+      "higher_is_better": true,
+      "margin": 0.01,
+      "in_b": true,
+      "n_units": 500,
+      "sources": {
+        "n-dist": "experiments/2026-11-09-paper-smallchecks/results/n-dist-s42/likelihood/pope.jsonl.gz",
+        "x-dist": "experiments/2026-11-09-paper-smallchecks/results/x-dist-s42/likelihood/pope.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/pope.jsonl.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/likelihood/pope.jsonl.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/likelihood/pope.jsonl.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.6644414074074074,
+          "ci95": [
+            0.6517362074074075,
+            0.678077562962963
+          ]
+        },
+        "x-dist": {
+          "value": 0.6649591851851852,
+          "ci95": [
+            0.6530448481481482,
+            0.6776881592592593
+          ]
+        },
+        "p": {
+          "value": 0.6626737037037037,
+          "ci95": [
+            0.6506622222222223,
+            0.6753311166666667
+          ]
+        },
+        "a": {
+          "value": 0.6829614074074074,
+          "ci95": [
+            0.6705188148148148,
+            0.6965127685185185
+          ]
+        },
+        "m": {
+          "value": 0.6863017777777778,
+          "ci95": [
+            0.6736630259259259,
+            0.6995412518518519
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": 0.020287703703703697,
+          "ci95": [
+            0.015869533333333248,
+            0.02498532222222215
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - p": {
+          "difference": 0.02362807407407408,
+          "ci95": [
+            0.01886643148148149,
+            0.02838797777777783
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - a": {
+          "difference": 0.0033403703703703824,
+          "ci95": [
+            -0.001027701851851845,
+            0.007433720370370394
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "a - n-dist": {
+          "difference": 0.01851999999999998,
+          "ci95": [
+            0.011528887037037005,
+            0.025703672222222303
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": 0.021860370370370363,
+          "ci95": [
+            0.015357085185185188,
+            0.02837809999999992
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": 0.018002222222222253,
+          "ci95": [
+            0.01313704444444451,
+            0.023161972222222205
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - x-dist": {
+          "difference": 0.021342592592592635,
+          "ci95": [
+            0.01627285925925929,
+            0.026283172222222206
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - n-dist": {
+          "difference": -0.0017677037037037158,
+          "ci95": [
+            -0.009037120370370442,
+            0.005338974074074011
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "p - x-dist": {
+          "difference": -0.002285481481481444,
+          "ci95": [
+            -0.006092642592592604,
+            0.0014215148148147886
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "x-dist - n-dist": {
+          "difference": 0.0005177777777777282,
+          "ci95": [
+            -0.006598953703703744,
+            0.007981853703703681
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        }
+      }
+    },
+    "POPE AUROC, image only, no period": {
+      "higher_is_better": true,
+      "margin": 0.01,
+      "in_b": false,
+      "n_units": 500,
+      "sources": {
+        "n-dist": "experiments/2026-11-09-paper-smallchecks/results/n-dist-s42/likelihood/pope.jsonl.gz",
+        "x-dist": "experiments/2026-11-09-paper-smallchecks/results/x-dist-s42/likelihood/pope.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/pope.jsonl.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/likelihood/pope.jsonl.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/likelihood/pope.jsonl.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.70299,
+          "ci95": [
+            0.6887868703703705,
+            0.7179803907407407
+          ]
+        },
+        "x-dist": {
+          "value": 0.7216640740740741,
+          "ci95": [
+            0.7083163092592593,
+            0.7356920462962964
+          ]
+        },
+        "p": {
+          "value": 0.7213682962962963,
+          "ci95": [
+            0.7078202888888889,
+            0.7354171851851852
+          ]
+        },
+        "a": {
+          "value": 0.7241413333333333,
+          "ci95": [
+            0.7102841666666666,
+            0.7382127037037037
+          ]
+        },
+        "m": {
+          "value": 0.7276931111111111,
+          "ci95": [
+            0.7139421611111111,
+            0.7420915425925926
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": 0.0027730370370370183,
+          "ci95": [
+            -0.00038584629629629107,
+            0.0063440944444444515
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "m - p": {
+          "difference": 0.006324814814814839,
+          "ci95": [
+            0.002121248148148103,
+            0.010575390740740742
+          ],
+          "excludes_zero": true,
+          "verdict": "matches"
+        },
+        "m - a": {
+          "difference": 0.0035517777777778203,
+          "ci95": [
+            -0.00012684999999998668,
+            0.00700673333333337
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "a - n-dist": {
+          "difference": 0.0211513333333333,
+          "ci95": [
+            0.014758374074074066,
+            0.02814329444444444
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": 0.02470311111111112,
+          "ci95": [
+            0.018904744444444437,
+            0.030725859259259327
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": 0.0024772592592592346,
+          "ci95": [
+            -0.0010604833333334146,
+            0.006141788888888818
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "m - x-dist": {
+          "difference": 0.006029037037037055,
+          "ci95": [
+            0.0018624648148148765,
+            0.010184172222222237
+          ],
+          "excludes_zero": true,
+          "verdict": "matches"
+        },
+        "p - n-dist": {
+          "difference": 0.01837829629629628,
+          "ci95": [
+            0.011686062962962943,
+            0.025158366666666657
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - x-dist": {
+          "difference": -0.0002957777777777837,
+          "ci95": [
+            -0.0036038037037036674,
+            0.0029773407407407944
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "x-dist - n-dist": {
+          "difference": 0.018674074074074065,
+          "ci95": [
+            0.011422150000000044,
+            0.026008420370370374
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 0.9841610472034904,
+          "ci95": [
+            0.8129382493773752,
+            1.1946348688833652
+          ]
+        },
+        "a": {
+          "value": 1.132657675525584,
+          "ci95": [
+            0.9485523467912162,
+            1.4301044241764773
+          ]
+        },
+        "m": {
+          "value": 1.3228560095200328,
+          "ci95": [
+            1.0793279940313178,
+            1.7847004531814603
+          ]
+        }
+      },
+      "share_of_p_gain_kept": {
+        "a": {
+          "value": 1.1508865126739665,
+          "ci95": [
+            0.9797433132002269,
+            1.444389670894027
+          ]
+        },
+        "m": {
+          "value": 1.3441458725469269,
+          "ci95": [
+            1.0969284971406366,
+            1.771281104867866
+          ]
+        }
+      }
+    },
+    "POPE AUROC, gray-referenced": {
+      "higher_is_better": true,
+      "margin": 0.01,
+      "in_b": false,
+      "n_units": 500,
+      "sources": {
+        "n-dist": "experiments/2026-11-09-paper-smallchecks/results/n-dist-s42/likelihood/pope.jsonl.gz",
+        "x-dist": "experiments/2026-11-09-paper-smallchecks/results/x-dist-s42/likelihood/pope.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/pope.jsonl.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/likelihood/pope.jsonl.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/likelihood/pope.jsonl.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.6804182222222223,
+          "ci95": [
+            0.6680522851851851,
+            0.6927535296296295
+          ]
+        },
+        "x-dist": {
+          "value": 0.6736900740740741,
+          "ci95": [
+            0.6614100444444444,
+            0.6863582148148147
+          ]
+        },
+        "p": {
+          "value": 0.6617591851851852,
+          "ci95": [
+            0.6494651666666668,
+            0.6737955925925926
+          ]
+        },
+        "a": {
+          "value": 0.599736074074074,
+          "ci95": [
+            0.5860258425925926,
+            0.6134028925925926
+          ]
+        },
+        "m": {
+          "value": 0.6672783703703704,
+          "ci95": [
+            0.6539027666666666,
+            0.6797354925925926
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": -0.06202311111111114,
+          "ci95": [
+            -0.07413710370370376,
+            -0.04963855740740736
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - p": {
+          "difference": 0.005519185185185238,
+          "ci95": [
+            -0.005042892592592582,
+            0.01570032592592596
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "m - a": {
+          "difference": 0.06754229629629638,
+          "ci95": [
+            0.05582966296296299,
+            0.07906484074074066
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - n-dist": {
+          "difference": -0.08068214814814822,
+          "ci95": [
+            -0.09263442777777778,
+            -0.06884332592592597
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - n-dist": {
+          "difference": -0.013139851851851847,
+          "ci95": [
+            -0.02219706666666671,
+            -0.0038400592592592684
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "a - x-dist": {
+          "difference": -0.07395400000000008,
+          "ci95": [
+            -0.0868164907407407,
+            -0.06114954814814818
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - x-dist": {
+          "difference": -0.006411703703703697,
+          "ci95": [
+            -0.017292092592592557,
+            0.004007800000000048
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "p - n-dist": {
+          "difference": -0.018659037037037085,
+          "ci95": [
+            -0.030351277777777772,
+            -0.006928262962962971
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "p - x-dist": {
+          "difference": -0.011930888888888935,
+          "ci95": [
+            -0.020239825925926,
+            -0.004088907407407463
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "x-dist - n-dist": {
+          "difference": -0.00672814814814815,
+          "ci95": [
+            -0.01748508518518517,
+            0.003871833333333355
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        }
+      },
+      "share_of_p_gain_kept": {
+        "a": {
+          "value": 4.324025296053539,
+          "ci95": [
+            2.700272763436893,
+            11.191854092590988
+          ]
+        },
+        "m": {
+          "value": 0.7042084661587851,
+          "ci95": [
+            0.26210179523651495,
+            1.5040431879646219
+          ]
+        }
+      }
+    },
+    "POPE AUROC, gray-referenced, no period": {
+      "higher_is_better": true,
+      "margin": 0.01,
+      "in_b": false,
+      "n_units": 500,
+      "sources": {
+        "n-dist": "experiments/2026-11-09-paper-smallchecks/results/n-dist-s42/likelihood/pope.jsonl.gz",
+        "x-dist": "experiments/2026-11-09-paper-smallchecks/results/x-dist-s42/likelihood/pope.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/pope.jsonl.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/likelihood/pope.jsonl.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/likelihood/pope.jsonl.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.7032148888888888,
+          "ci95": [
+            0.6894821833333333,
+            0.717125487037037
+          ]
+        },
+        "x-dist": {
+          "value": 0.732191925925926,
+          "ci95": [
+            0.7183778666666667,
+            0.7460335759259259
+          ]
+        },
+        "p": {
+          "value": 0.7093605185185186,
+          "ci95": [
+            0.6971027370370371,
+            0.7219972499999999
+          ]
+        },
+        "a": {
+          "value": 0.6496621481481482,
+          "ci95": [
+            0.63648315,
+            0.6630906037037038
+          ]
+        },
+        "m": {
+          "value": 0.7281902962962963,
+          "ci95": [
+            0.7153896185185186,
+            0.7409755074074075
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": -0.0596983703703704,
+          "ci95": [
+            -0.07066011851851849,
+            -0.048177674074074125
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - p": {
+          "difference": 0.018829777777777723,
+          "ci95": [
+            0.009837522222222214,
+            0.027973733333333296
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - a": {
+          "difference": 0.07852814814814812,
+          "ci95": [
+            0.06732317037037029,
+            0.08962326296296293
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - n-dist": {
+          "difference": -0.05355274074074068,
+          "ci95": [
+            -0.06558904629629628,
+            -0.04184466851851854
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - n-dist": {
+          "difference": 0.024975407407407446,
+          "ci95": [
+            0.016486109259259266,
+            0.033710387037036944
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": -0.08252977777777781,
+          "ci95": [
+            -0.09476755185185186,
+            -0.07038027222222219
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - x-dist": {
+          "difference": -0.004001629629629688,
+          "ci95": [
+            -0.012769581481481556,
+            0.004955192592592636
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "p - n-dist": {
+          "difference": 0.006145629629629723,
+          "ci95": [
+            -0.004424505555555602,
+            0.016438118518518553
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "p - x-dist": {
+          "difference": -0.02283140740740741,
+          "ci95": [
+            -0.031407470370370366,
+            -0.0149227277777777
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "x-dist - n-dist": {
+          "difference": 0.028977037037037134,
+          "ci95": [
+            0.019323148148148114,
+            0.038494333333333325
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 0.21208619852245963,
+          "ci95": [
+            -0.19873388967650393,
+            0.4935274858646483
+          ]
+        },
+        "a": {
+          "value": -1.8481096142539348,
+          "ci95": [
+            -3.0849086340854144,
+            -1.2031392510984245
+          ]
+        },
+        "m": {
+          "value": 0.8619034228891316,
+          "ci95": [
+            0.6058985291359736,
+            1.2201469135981418
+          ]
+        }
+      }
+    },
+    "POPE AUROC, text-referenced": {
+      "higher_is_better": true,
+      "margin": 0.01,
+      "in_b": false,
+      "n_units": 500,
+      "sources": {
+        "n-dist": "experiments/2026-11-09-paper-smallchecks/results/n-dist-s42/likelihood/pope.jsonl.gz",
+        "x-dist": "experiments/2026-11-09-paper-smallchecks/results/x-dist-s42/likelihood/pope.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/pope.jsonl.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/likelihood/pope.jsonl.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/likelihood/pope.jsonl.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.7389211851851852,
+          "ci95": [
+            0.7258994111111111,
+            0.7527390037037037
+          ]
+        },
+        "x-dist": {
+          "value": 0.7341028148148148,
+          "ci95": [
+            0.7205677148148149,
+            0.7470003333333333
+          ]
+        },
+        "p": {
+          "value": 0.7322288888888889,
+          "ci95": [
+            0.718641962962963,
+            0.7454516592592593
+          ]
+        },
+        "a": {
+          "value": 0.7465974814814815,
+          "ci95": [
+            0.7329763148148148,
+            0.7594608407407407
+          ]
+        },
+        "m": {
+          "value": 0.756492,
+          "ci95": [
+            0.7434197407407408,
+            0.7694230185185186
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": 0.0143685925925926,
+          "ci95": [
+            0.0079538703703703,
+            0.020665037037037055
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - p": {
+          "difference": 0.024263111111111124,
+          "ci95": [
+            0.016184377777777714,
+            0.03206273703703701
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - a": {
+          "difference": 0.009894518518518525,
+          "ci95": [
+            0.0033393703703704066,
+            0.0162898777777778
+          ],
+          "excludes_zero": true,
+          "verdict": "matches"
+        },
+        "a - n-dist": {
+          "difference": 0.007676296296296292,
+          "ci95": [
+            -0.0013406111111111034,
+            0.016550348148148205
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "m - n-dist": {
+          "difference": 0.017570814814814817,
+          "ci95": [
+            0.00906466666666668,
+            0.02596418888888882
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": 0.012494666666666765,
+          "ci95": [
+            0.0062002592592592665,
+            0.018755896296296388
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - x-dist": {
+          "difference": 0.02238918518518529,
+          "ci95": [
+            0.014607785185185207,
+            0.029668148148148114
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - n-dist": {
+          "difference": -0.006692296296296307,
+          "ci95": [
+            -0.016164018518518494,
+            0.002712900000000041
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "p - x-dist": {
+          "difference": -0.0018739259259258345,
+          "ci95": [
+            -0.006165644444444446,
+            0.0024841444444444823
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "x-dist - n-dist": {
+          "difference": -0.004818370370370473,
+          "ci95": [
+            -0.014116718518518562,
+            0.004170855555555564
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        }
+      }
+    },
+    "POPE AUROC, text-referenced, no period": {
+      "higher_is_better": true,
+      "margin": 0.01,
+      "in_b": false,
+      "n_units": 500,
+      "sources": {
+        "n-dist": "experiments/2026-11-09-paper-smallchecks/results/n-dist-s42/likelihood/pope.jsonl.gz",
+        "x-dist": "experiments/2026-11-09-paper-smallchecks/results/x-dist-s42/likelihood/pope.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/pope.jsonl.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/likelihood/pope.jsonl.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/likelihood/pope.jsonl.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.741832074074074,
+          "ci95": [
+            0.7281235203703703,
+            0.7557755277777778
+          ]
+        },
+        "x-dist": {
+          "value": 0.76133,
+          "ci95": [
+            0.7483103407407408,
+            0.7741891648148148
+          ]
+        },
+        "p": {
+          "value": 0.761650962962963,
+          "ci95": [
+            0.7485978037037037,
+            0.7743055277777777
+          ]
+        },
+        "a": {
+          "value": 0.7538286666666667,
+          "ci95": [
+            0.7409773296296296,
+            0.7662804185185185
+          ]
+        },
+        "m": {
+          "value": 0.7626293333333334,
+          "ci95": [
+            0.7496857277777779,
+            0.7757001166666666
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": -0.007822296296296272,
+          "ci95": [
+            -0.014275927777777744,
+            -0.0011496277777777214
+          ],
+          "excludes_zero": true,
+          "verdict": "unresolved"
+        },
+        "m - p": {
+          "difference": 0.0009783703703704072,
+          "ci95": [
+            -0.0058146907407407465,
+            0.008275549999999984
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "m - a": {
+          "difference": 0.008800666666666679,
+          "ci95": [
+            0.0038948314814814893,
+            0.013733890740740799
+          ],
+          "excludes_zero": true,
+          "verdict": "matches"
+        },
+        "a - n-dist": {
+          "difference": 0.01199659259259267,
+          "ci95": [
+            0.003603651851851858,
+            0.020274151851851774
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": 0.02079725925925935,
+          "ci95": [
+            0.01305936481481482,
+            0.02873267777777769
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": -0.007501333333333249,
+          "ci95": [
+            -0.01357425185185188,
+            -0.0014237000000000479
+          ],
+          "excludes_zero": true,
+          "verdict": "unresolved"
+        },
+        "m - x-dist": {
+          "difference": 0.00129933333333343,
+          "ci95": [
+            -0.004943498148148115,
+            0.007713077777777761
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "p - n-dist": {
+          "difference": 0.01981888888888894,
+          "ci95": [
+            0.011319768518518467,
+            0.028592851851851873
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - x-dist": {
+          "difference": 0.00032096296296302285,
+          "ci95": [
+            -0.0037738574074074353,
+            0.00438900555555551
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "x-dist - n-dist": {
+          "difference": 0.01949792592592592,
+          "ci95": [
+            0.010926707407407352,
+            0.027994433333333277
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 1.0164613900053978,
+          "ci95": [
+            0.806133424577409,
+            1.2830554082683157
+          ]
+        },
+        "a": {
+          "value": 0.6152753189323122,
+          "ci95": [
+            0.2720523631142011,
+            0.9152176423598124
+          ]
+        },
+        "m": {
+          "value": 1.0666395666015809,
+          "ci95": [
+            0.780297282907512,
+            1.5568616447689483
+          ]
+        }
+      },
+      "share_of_p_gain_kept": {
+        "a": {
+          "value": 0.6053110575395736,
+          "ci95": [
+            0.26190902788335135,
+            0.9381536279264505
+          ]
+        },
+        "m": {
+          "value": 1.0493655510082056,
+          "ci95": [
+            0.7516943633400965,
+            1.5883109337301535
+          ]
+        }
+      }
+    },
+    "SugarCrepe accuracy (pooled)": {
+      "higher_is_better": true,
+      "margin": 0.01,
+      "in_b": true,
+      "n_units": 7511,
+      "sources": {
+        "n-dist": "experiments/2026-11-09-paper-smallchecks/results/n-dist-s42/likelihood/sugarcrepe.jsonl.gz",
+        "x-dist": "experiments/2026-11-09-paper-smallchecks/results/x-dist-s42/likelihood/sugarcrepe.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/sugarcrepe.jsonl.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/likelihood/sugarcrepe.jsonl.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/likelihood/sugarcrepe.jsonl.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.7567567567567568,
+          "ci95": [
+            0.7470376780721608,
+            0.7664758354413527
+          ]
+        },
+        "x-dist": {
+          "value": 0.7924377579549994,
+          "ci95": [
+            0.7832512315270936,
+            0.8016242843829051
+          ]
+        },
+        "p": {
+          "value": 0.797230728265211,
+          "ci95": [
+            0.7881740114498735,
+            0.8062841166289442
+          ]
+        },
+        "a": {
+          "value": 0.7893755824790307,
+          "ci95": [
+            0.7800559179869525,
+            0.7985621089069365
+          ]
+        },
+        "m": {
+          "value": 0.7651444547996272,
+          "ci95": [
+            0.7555551857275995,
+            0.774597257355878
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": -0.007855145786180295,
+          "ci95": [
+            -0.014645187058980214,
+            -0.0009319664492078994
+          ],
+          "excludes_zero": true,
+          "verdict": "unresolved"
+        },
+        "m - p": {
+          "difference": -0.03208627346558379,
+          "ci95": [
+            -0.03914259086672878,
+            -0.02489681800026633
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - a": {
+          "difference": -0.024231127679403497,
+          "ci95": [
+            -0.029956064438823038,
+            -0.018506190919984067
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "a - n-dist": {
+          "difference": 0.032618825722273925,
+          "ci95": [
+            0.025828784449474118,
+            0.039408866995073955
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": 0.008387698042870428,
+          "ci95": [
+            0.001730794834243099,
+            0.015044601251497761
+          ],
+          "excludes_zero": true,
+          "verdict": "matches"
+        },
+        "a - x-dist": {
+          "difference": -0.0030621754759686537,
+          "ci95": [
+            -0.009985354812940939,
+            0.0035947277326587868
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "m - x-dist": {
+          "difference": -0.02729330315537215,
+          "ci95": [
+            -0.03435294900812144,
+            -0.020103847690054577
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "p - n-dist": {
+          "difference": 0.04047397150845422,
+          "ci95": [
+            0.032751963786446625,
+            0.04806284116628945
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - x-dist": {
+          "difference": 0.004792970310211642,
+          "ci95": [
+            0.0,
+            0.009719078684595983
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "x-dist - n-dist": {
+          "difference": 0.03568100119824258,
+          "ci95": [
+            0.027825855412062284,
+            0.043536146984422874
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 1.1343283582089538,
+          "ci95": [
+            1.0,
+            1.3043594512903962
+          ]
+        },
+        "a": {
+          "value": 0.9141791044776099,
+          "ci95": [
+            0.7491405941305354,
+            1.1181434599156101
+          ]
+        },
+        "m": {
+          "value": 0.23507462686567085,
+          "ci95": [
+            0.054846558876715024,
+            0.395654862498081
+          ]
+        }
+      },
+      "share_of_p_gain_kept": {
+        "a": {
+          "value": 0.8059210526315781,
+          "ci95": [
+            0.6635220125786179,
+            0.9720306783000281
+          ]
+        },
+        "m": {
+          "value": 0.2072368421052627,
+          "ci95": [
+            0.046978654326070846,
+            0.3498233215547687
+          ]
+        }
+      }
+    },
+    "SugarCrepe accuracy (pooled), no period": {
+      "higher_is_better": true,
+      "margin": 0.01,
+      "in_b": false,
+      "n_units": 7511,
+      "sources": {
+        "n-dist": "experiments/2026-11-09-paper-smallchecks/results/n-dist-s42/likelihood/sugarcrepe.jsonl.gz",
+        "x-dist": "experiments/2026-11-09-paper-smallchecks/results/x-dist-s42/likelihood/sugarcrepe.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/sugarcrepe.jsonl.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/likelihood/sugarcrepe.jsonl.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/likelihood/sugarcrepe.jsonl.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.7210757555585142,
+          "ci95": [
+            0.7108241246172281,
+            0.7310611103714552
+          ]
+        },
+        "x-dist": {
+          "value": 0.7523632006390627,
+          "ci95": [
+            0.7425109838902942,
+            0.7620822793236587
+          ]
+        },
+        "p": {
+          "value": 0.7566236186925842,
+          "ci95": [
+            0.7469045400079883,
+            0.7663426973771801
+          ]
+        },
+        "a": {
+          "value": 0.7503661296764745,
+          "ci95": [
+            0.7403807748635335,
+            0.760218346425243
+          ]
+        },
+        "m": {
+          "value": 0.7331913193982159,
+          "ci95": [
+            0.7230728265211024,
+            0.743176674211157
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": -0.006257489016109674,
+          "ci95": [
+            -0.012648116096391937,
+            0.00013313806417258878
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "m - p": {
+          "difference": -0.023432299294368297,
+          "ci95": [
+            -0.030222340567168215,
+            -0.01650911995739579
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - a": {
+          "difference": -0.017174810278258623,
+          "ci95": [
+            -0.022633470909332987,
+            -0.01158301158301156
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "a - n-dist": {
+          "difference": 0.029290374117960316,
+          "ci95": [
+            0.022899747037678053,
+            0.03581413926241517
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": 0.012115563839701693,
+          "ci95": [
+            0.005591798695247061,
+            0.018775795499933398
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": -0.0019970709625881655,
+          "ci95": [
+            -0.008387698042870428,
+            0.004526694181866575
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "m - x-dist": {
+          "difference": -0.01917188124084679,
+          "ci95": [
+            -0.025961922513646596,
+            -0.012248701903874282
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "p - n-dist": {
+          "difference": 0.03554786313406999,
+          "ci95": [
+            0.02809213154040735,
+            0.04300359472773263
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - x-dist": {
+          "difference": 0.004260418053521509,
+          "ci95": [
+            -0.0003994141925176553,
+            0.00905338836373315
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "x-dist - n-dist": {
+          "difference": 0.03128744508054848,
+          "ci95": [
+            0.02383171348688584,
+            0.03874317667421112
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 1.1361702127659579,
+          "ci95": [
+            0.9861094961240296,
+            1.3246780996781005
+          ]
+        },
+        "a": {
+          "value": 0.9361702127659586,
+          "ci95": [
+            0.7572001763668453,
+            1.1678887175937587
+          ]
+        },
+        "m": {
+          "value": 0.3872340425531896,
+          "ci95": [
+            0.20196925918908498,
+            0.5732245467224567
+          ]
+        }
+      },
+      "share_of_p_gain_kept": {
+        "a": {
+          "value": 0.8239700374531842,
+          "ci95": [
+            0.6739890109890103,
+            1.004310811315123
+          ]
+        },
+        "m": {
+          "value": 0.3408239700374514,
+          "ci95": [
+            0.17622905683541298,
+            0.5019640659611131
+          ]
+        }
+      }
+    },
+    "SugarCrepe, both captions end in a period": {
+      "higher_is_better": true,
+      "margin": 0.01,
+      "in_b": false,
+      "n_units": 6105,
+      "sources": {
+        "n-dist": "experiments/2026-11-09-paper-smallchecks/results/n-dist-s42/likelihood/sugarcrepe.jsonl.gz",
+        "x-dist": "experiments/2026-11-09-paper-smallchecks/results/x-dist-s42/likelihood/sugarcrepe.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/sugarcrepe.jsonl.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/likelihood/sugarcrepe.jsonl.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/likelihood/sugarcrepe.jsonl.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.7677313677313677,
+          "ci95": [
+            0.7570843570843571,
+            0.7783783783783784
+          ]
+        },
+        "x-dist": {
+          "value": 0.8086814086814087,
+          "ci95": [
+            0.7986895986895987,
+            0.8188370188370189
+          ]
+        },
+        "p": {
+          "value": 0.810974610974611,
+          "ci95": [
+            0.8013104013104013,
+            0.8206388206388207
+          ]
+        },
+        "a": {
+          "value": 0.7941031941031941,
+          "ci95": [
+            0.7841113841113841,
+            0.8042588042588042
+          ]
+        },
+        "m": {
+          "value": 0.7872235872235872,
+          "ci95": [
+            0.7769041769041769,
+            0.7975429975429975
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": -0.01687141687141691,
+          "ci95": [
+            -0.024078624078624045,
+            -0.009500409500409535
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - p": {
+          "difference": -0.02375102375102378,
+          "ci95": [
+            -0.03144963144963142,
+            -0.015888615888615898
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - a": {
+          "difference": -0.00687960687960687,
+          "ci95": [
+            -0.012612612612612595,
+            -0.0013104013104012768
+          ],
+          "excludes_zero": true,
+          "verdict": "unresolved"
+        },
+        "a - n-dist": {
+          "difference": 0.026371826371826335,
+          "ci95": [
+            0.01900081900081907,
+            0.03374283374283371
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": 0.019492219492219465,
+          "ci95": [
+            0.012285012285012331,
+            0.02669942669942671
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": -0.014578214578214621,
+          "ci95": [
+            -0.021949221949221998,
+            -0.007207207207207245
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - x-dist": {
+          "difference": -0.02145782145782149,
+          "ci95": [
+            -0.028992628992629,
+            -0.01375921375921385
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "p - n-dist": {
+          "difference": 0.043243243243243246,
+          "ci95": [
+            0.034889434889434856,
+            0.0519246519246519
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - x-dist": {
+          "difference": 0.00229320229320229,
+          "ci95": [
+            -0.0029484029484029284,
+            0.0073710073710073765
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "x-dist - n-dist": {
+          "difference": 0.040950040950040956,
+          "ci95": [
+            0.032432432432432434,
+            0.04963144963144972
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 1.0559999999999998,
+          "ci95": [
+            0.9335664335664347,
+            1.2011297080555081
+          ]
+        },
+        "a": {
+          "value": 0.643999999999999,
+          "ci95": [
+            0.5020738419849262,
+            0.8019827764026392
+          ]
+        },
+        "m": {
+          "value": 0.47599999999999926,
+          "ci95": [
+            0.32735385682485324,
+            0.6284408202487581
+          ]
+        }
+      },
+      "share_of_p_gain_kept": {
+        "a": {
+          "value": 0.609848484848484,
+          "ci95": [
+            0.4743577075098807,
+            0.7545822102425885
+          ]
+        },
+        "m": {
+          "value": 0.4507575757575751,
+          "ci95": [
+            0.30708579736661445,
+            0.5936475798610285
+          ]
+        }
+      }
+    },
+    "SugarCrepe, both captions end in a period, no period": {
+      "higher_is_better": true,
+      "margin": 0.01,
+      "in_b": false,
+      "n_units": 6105,
+      "sources": {
+        "n-dist": "experiments/2026-11-09-paper-smallchecks/results/n-dist-s42/likelihood/sugarcrepe.jsonl.gz",
+        "x-dist": "experiments/2026-11-09-paper-smallchecks/results/x-dist-s42/likelihood/sugarcrepe.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/sugarcrepe.jsonl.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/likelihood/sugarcrepe.jsonl.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/likelihood/sugarcrepe.jsonl.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.7793611793611793,
+          "ci95": [
+            0.769041769041769,
+            0.7896805896805896
+          ]
+        },
+        "x-dist": {
+          "value": 0.8134316134316134,
+          "ci95": [
+            0.8036036036036036,
+            0.8232596232596232
+          ]
+        },
+        "p": {
+          "value": 0.818018018018018,
+          "ci95": [
+            0.8083538083538083,
+            0.8276822276822277
+          ]
+        },
+        "a": {
+          "value": 0.8026208026208026,
+          "ci95": [
+            0.7926289926289927,
+            0.8127764127764128
+          ]
+        },
+        "m": {
+          "value": 0.7973791973791974,
+          "ci95": [
+            0.7872235872235872,
+            0.8075348075348076
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": -0.015397215397215391,
+          "ci95": [
+            -0.021949221949221998,
+            -0.008681408681408653
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - p": {
+          "difference": -0.02063882063882061,
+          "ci95": [
+            -0.027846027846027854,
+            -0.013591318591318556
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - a": {
+          "difference": -0.005241605241605218,
+          "ci95": [
+            -0.01064701064701068,
+            0.00016380016380024287
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "a - n-dist": {
+          "difference": 0.023259623259623274,
+          "ci95": [
+            0.016380016380016404,
+            0.030303030303030276
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": 0.018018018018018056,
+          "ci95": [
+            0.011138411138411186,
+            0.024733824733824794
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": -0.010810810810810811,
+          "ci95": [
+            -0.01752661752661755,
+            -0.0039312039312039415
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "m - x-dist": {
+          "difference": -0.01605241605241603,
+          "ci95": [
+            -0.023259623259623163,
+            -0.009009009009009028
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "p - n-dist": {
+          "difference": 0.038656838656838666,
+          "ci95": [
+            0.03063063063063065,
+            0.04668304668304668
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - x-dist": {
+          "difference": 0.00458640458640458,
+          "ci95": [
+            -0.0004914004914005066,
+            0.009664209664209666
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "x-dist - n-dist": {
+          "difference": 0.034070434070434086,
+          "ci95": [
+            0.02604422604422607,
+            0.04226044226044223
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 1.1346153846153844,
+          "ci95": [
+            0.986422240128928,
+            1.3160629206122336
+          ]
+        },
+        "a": {
+          "value": 0.6826923076923078,
+          "ci95": [
+            0.5206563240056078,
+            0.8719254782907534
+          ]
+        },
+        "m": {
+          "value": 0.5288461538461547,
+          "ci95": [
+            0.35884777407946894,
+            0.704763339070568
+          ]
+        }
+      },
+      "share_of_p_gain_kept": {
+        "a": {
+          "value": 0.6016949152542376,
+          "ci95": [
+            0.45811104706005795,
+            0.7520073394495407
+          ]
+        },
+        "m": {
+          "value": 0.4661016949152551,
+          "ci95": [
+            0.3117408906882587,
+            0.6153925619834716
+          ]
+        }
+      }
+    },
+    "ImageNet-100 top-1, period-free": {
+      "higher_is_better": true,
+      "margin": 0.02,
+      "in_b": true,
+      "n_units": 1000,
+      "sources": {
+        "n-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/n-dist-s42/likelihood/imagenet100_zeroshot.jsonl.gz",
+        "x-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/x-dist-s42/likelihood/imagenet100_zeroshot.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/imagenet100_zeroshot.jsonl.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/likelihood/imagenet100_zeroshot.jsonl.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/likelihood/imagenet100_zeroshot.jsonl.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.18,
+          "ci95": [
+            0.157,
+            0.204
+          ]
+        },
+        "x-dist": {
+          "value": 0.293,
+          "ci95": [
+            0.265,
+            0.32
+          ]
+        },
+        "p": {
+          "value": 0.268,
+          "ci95": [
+            0.241,
+            0.295
+          ]
+        },
+        "a": {
+          "value": 0.284,
+          "ci95": [
+            0.256,
+            0.311
+          ]
+        },
+        "m": {
+          "value": 0.278,
+          "ci95": [
+            0.251,
+            0.305
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": 0.01599999999999996,
+          "ci95": [
+            0.0010000000000000009,
+            0.030999999999999972
+          ],
+          "excludes_zero": true,
+          "verdict": "matches"
+        },
+        "m - p": {
+          "difference": 0.010000000000000009,
+          "ci95": [
+            -0.006000000000000005,
+            0.025999999999999968
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "m - a": {
+          "difference": -0.00599999999999995,
+          "ci95": [
+            -0.020999999999999963,
+            0.008000000000000007
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "a - n-dist": {
+          "difference": 0.10399999999999998,
+          "ci95": [
+            0.08200000000000002,
+            0.12599999999999997
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": 0.09800000000000003,
+          "ci95": [
+            0.07799999999999999,
+            0.11899999999999997
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": -0.009000000000000008,
+          "ci95": [
+            -0.02400000000000002,
+            0.006000000000000005
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "m - x-dist": {
+          "difference": -0.014999999999999958,
+          "ci95": [
+            -0.03199999999999997,
+            0.0010000000000000009
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "p - n-dist": {
+          "difference": 0.08800000000000002,
+          "ci95": [
+            0.06600000000000003,
+            0.10999999999999999
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "p - x-dist": {
+          "difference": -0.024999999999999967,
+          "ci95": [
+            -0.03899999999999998,
+            -0.01100000000000001
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "x-dist - n-dist": {
+          "difference": 0.11299999999999999,
+          "ci95": [
+            0.09099999999999997,
+            0.135
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 0.778761061946903,
+          "ci95": [
+            0.6585315040650408,
+            0.898148148148148
+          ]
+        },
+        "a": {
+          "value": 0.9203539823008848,
+          "ci95": [
+            0.7948717948717952,
+            1.056087991535884
+          ]
+        },
+        "m": {
+          "value": 0.8672566371681419,
+          "ci95": [
+            0.7368421052631581,
+            1.0104166666666667
+          ]
+        }
+      },
+      "share_of_p_gain_kept": {
+        "a": {
+          "value": 1.1818181818181812,
+          "ci95": [
+            1.0123419150858175,
+            1.3999999999999997
+          ]
+        },
+        "m": {
+          "value": 1.1136363636363638,
+          "ci95": [
+            0.9397499087258123,
+            1.338028169014084
+          ]
+        }
+      }
+    },
+    "ImageNet-100 top-1 (committed form)": {
+      "higher_is_better": true,
+      "margin": 0.02,
+      "in_b": false,
+      "n_units": 1000,
+      "sources": {
+        "n-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/n-dist-s42/likelihood/imagenet100_zeroshot.jsonl.gz",
+        "x-dist": "experiments/2026-11-10-sma65-tillicum-readout/results/x-dist-s42/likelihood/imagenet100_zeroshot.jsonl.gz",
+        "p": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/likelihood/imagenet100_zeroshot.jsonl.gz",
+        "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/likelihood/imagenet100_zeroshot.jsonl.gz",
+        "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/likelihood/imagenet100_zeroshot.jsonl.gz"
+      },
+      "scores": {
+        "n-dist": {
+          "value": 0.17,
+          "ci95": [
+            0.147,
+            0.193
+          ]
+        },
+        "x-dist": {
+          "value": 0.21,
+          "ci95": [
+            0.185,
+            0.235
+          ]
+        },
+        "p": {
+          "value": 0.185,
+          "ci95": [
+            0.161,
+            0.209
+          ]
+        },
+        "a": {
+          "value": 0.235,
+          "ci95": [
+            0.209,
+            0.261
+          ]
+        },
+        "m": {
+          "value": 0.229,
+          "ci95": [
+            0.203,
+            0.255
+          ]
+        }
+      },
+      "contrasts": {
+        "a - p": {
+          "difference": 0.04999999999999999,
+          "ci95": [
+            0.032,
+            0.068
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - p": {
+          "difference": 0.04400000000000001,
+          "ci95": [
+            0.025999999999999995,
+            0.06200000000000003
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - a": {
+          "difference": -0.005999999999999978,
+          "ci95": [
+            -0.02100000000000002,
+            0.009000000000000008
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "a - n-dist": {
+          "difference": 0.06499999999999997,
+          "ci95": [
+            0.04400000000000001,
+            0.08600000000000002
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - n-dist": {
+          "difference": 0.059,
+          "ci95": [
+            0.038000000000000006,
+            0.07999999999999999
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "a - x-dist": {
+          "difference": 0.024999999999999994,
+          "ci95": [
+            0.008000000000000007,
+            0.04200000000000001
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "m - x-dist": {
+          "difference": 0.019000000000000017,
+          "ci95": [
+            0.0010000000000000009,
+            0.037000000000000005
+          ],
+          "excludes_zero": true,
+          "verdict": "matches"
+        },
+        "p - n-dist": {
+          "difference": 0.014999999999999986,
+          "ci95": [
+            -0.006000000000000005,
+            0.036000000000000004
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "p - x-dist": {
+          "difference": -0.024999999999999994,
+          "ci95": [
+            -0.04199999999999998,
+            -0.00899999999999998
+          ],
+          "excludes_zero": true,
+          "verdict": "worse"
+        },
+        "x-dist - n-dist": {
+          "difference": 0.03999999999999998,
+          "ci95": [
+            0.019000000000000017,
+            0.061
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        }
+      },
+      "share_of_g_closed": {
+        "p": {
+          "value": 0.37499999999999983,
+          "ci95": [
+            -0.24999999999999886,
+            0.7575757575757573
+          ]
+        },
+        "a": {
+          "value": 1.6250000000000002,
+          "ci95": [
+            1.1587301587301588,
+            2.785808270676692
+          ]
+        },
+        "m": {
+          "value": 1.4750000000000008,
+          "ci95": [
+            1.024984756097561,
+            2.529411764705881
+          ]
+        }
+      }
+    }
+  },
+  "capeval": {
+    "margin_pp": 2.0,
+    "sources": {
+      "n-dist": "experiments/2026-11-06-twopass-benchmarks/results/n-dist-s42/judge",
+      "x-dist": "experiments/2026-11-06-twopass-benchmarks/results/x-dist-s42/judge",
+      "a": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/judge",
+      "m": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/judge",
+      "p": "/gpfs/scrubbed/jiawei/svlm-p-early-read-arms/p-capeval/experiments/2026-11-07-twopass-reader/results/n-twopass-s42-twopass/judge"
+    },
+    "p_source": "origin/exp/sma-65-2026-11-07-twopass-reader:experiments/2026-11-07-twopass-reader/results/n-twopass-s42-twopass/judge",
+    "scores": {
+      "n-dist": {
+        "n_images": 300,
+        "n_passes": 3,
+        "draws": 10000,
+        "C": {
+          "mean_over_passes": 41.48346140995657,
+          "per_pass": [
+            40.9222,
+            42.1383,
+            41.3899
+          ],
+          "pass_spread": 1.216171065820241,
+          "ci95_two_level": [
+            39.12588913964285,
+            43.84070132849017
+          ]
+        },
+        "P": {
+          "mean_over_passes": 41.0136864728936,
+          "per_pass": [
+            41.7211,
+            40.2157,
+            41.1043
+          ],
+          "pass_spread": 1.5054297038703055,
+          "ci95_two_level": [
+            38.1126525222321,
+            43.95243083712633
+          ]
+        },
+        "yes_rate": {
+          "mean_over_passes": 17.010802984742174,
+          "per_pass": [
+            17.0732,
+            16.9462,
+            17.013
+          ],
+          "pass_spread": 0.12696291346475164,
+          "ci95_two_level": [
+            15.762871631631198,
+            18.23760166234529
+          ]
+        }
+      },
+      "x-dist": {
+        "n_images": 300,
+        "n_passes": 3,
+        "draws": 10000,
+        "C": {
+          "mean_over_passes": 46.78694732152801,
+          "per_pass": [
+            46.6221,
+            46.3882,
+            47.3505
+          ],
+          "pass_spread": 0.9622452388907448,
+          "ci95_two_level": [
+            44.46594636588523,
+            49.13760773836153
+          ]
+        },
+        "P": {
+          "mean_over_passes": 45.56225476393741,
+          "per_pass": [
+            45.7503,
+            45.6641,
+            45.2724
+          ],
+          "pass_spread": 0.47795443850002073,
+          "ci95_two_level": [
+            42.92519447268181,
+            48.21245242601152
+          ]
+        },
+        "yes_rate": {
+          "mean_over_passes": 21.316404944871366,
+          "per_pass": [
+            21.3298,
+            21.1828,
+            21.4367
+          ],
+          "pass_spread": 0.2539258269294997,
+          "ci95_two_level": [
+            19.950961704298244,
+            22.665835000451246
+          ]
+        }
+      },
+      "p": {
+        "n_images": 300,
+        "n_passes": 3,
+        "draws": 10000,
+        "C": {
+          "mean_over_passes": 45.28121171622675,
+          "per_pass": [
+            44.4103,
+            45.2656,
+            46.1677
+          ],
+          "pass_spread": 1.7574340126962937,
+          "ci95_two_level": [
+            42.995126951103536,
+            47.59299185612801
+          ]
+        },
+        "P": {
+          "mean_over_passes": 47.91287707732325,
+          "per_pass": [
+            48.9317,
+            47.5642,
+            47.2427
+          ],
+          "pass_spread": 1.6889613555386873,
+          "ci95_two_level": [
+            45.22637800060279,
+            50.64574194343194
+          ]
+        },
+        "yes_rate": {
+          "mean_over_passes": 21.690611426662212,
+          "per_pass": [
+            21.7307,
+            21.5302,
+            21.8109
+          ],
+          "pass_spread": 0.2806548613431339,
+          "ci95_two_level": [
+            20.33548903520548,
+            23.10361242291709
+          ]
+        }
+      }
+    },
+    "contrasts": {
+      "p - n-dist": {
+        "C": {
+          "difference": 3.7977503062701814,
+          "ci95": [
+            1.367977146699666,
+            6.3046011988702055
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "P": {
+          "difference": 6.8991906044296485,
+          "ci95": [
+            3.9342669929480047,
+            9.80153809019172
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "yes_rate": {
+          "difference": 4.679808441920038,
+          "ci95": [
+            3.6933499225448996,
+            5.651172226971596
+          ],
+          "excludes_zero": true
+        },
+        "n_images": 300,
+        "passes": [
+          3,
+          3
+        ],
+        "draws": 10000
+      },
+      "p - x-dist": {
+        "C": {
+          "difference": -1.5057356053012612,
+          "ci95": [
+            -3.747233830782761,
+            0.6868663070323622
+          ],
+          "excludes_zero": false,
+          "verdict": "unresolved"
+        },
+        "P": {
+          "difference": 2.3506223133858413,
+          "ci95": [
+            -0.17889135332991948,
+            4.89251916072718
+          ],
+          "excludes_zero": false,
+          "verdict": "matches"
+        },
+        "yes_rate": {
+          "difference": 0.37420648179084637,
+          "ci95": [
+            -0.5575514215111049,
+            1.3282562779584008
+          ],
+          "excludes_zero": false
+        },
+        "n_images": 300,
+        "passes": [
+          3,
+          3
+        ],
+        "draws": 10000
+      },
+      "x-dist - n-dist": {
+        "C": {
+          "difference": 5.303485911571443,
+          "ci95": [
+            2.871920302681905,
+            7.763865819993734
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "P": {
+          "difference": 4.548568291043807,
+          "ci95": [
+            1.708430607745533,
+            7.437438620177054
+          ],
+          "excludes_zero": true,
+          "verdict": "better"
+        },
+        "yes_rate": {
+          "difference": 4.3056019601291915,
+          "ci95": [
+            3.356614366134962,
+            5.236168680444935
+          ],
+          "excludes_zero": true
+        },
+        "n_images": 300,
+        "passes": [
+          3,
+          3
+        ],
+        "draws": 10000
+      }
+    },
+    "seed_summaries_unpaired": {
+      "a": {
+        "n_images": 300,
+        "n_passes": 1,
+        "C": {
+          "mean_over_passes": 45.93384563982626,
+          "ci95_two_level": [
+            43.242871721478004,
+            48.6137938593276
+          ]
+        },
+        "P": {
+          "mean_over_passes": 45.49025312772767,
+          "ci95_two_level": [
+            42.617181567326256,
+            48.355215441414934
+          ]
+        },
+        "captions": {
+          "n_captions": 300,
+          "max_new_tokens": 2048,
+          "looping": 54,
+          "looping_rule": "a word 12-gram occurs >= 5 times",
+          "mean_words": 648.2,
+          "at_cap": 35,
+          "at_cap_rule": "re-tokenized caption has >= 2037 tokens",
+          "mean_tokens": 895.9
+        },
+        "source": "experiments/2026-11-10-p-early-read-arms/results/seed-delivery-progress-20261113/n-twopass-cut14/tier_a.json"
+      },
+      "m": {
+        "n_images": 300,
+        "n_passes": 1,
+        "C": {
+          "mean_over_passes": 45.23220848646842,
+          "ci95_two_level": [
+            42.84672022628719,
+            47.63325352987801
+          ]
+        },
+        "P": {
+          "mean_over_passes": 44.570837642192345,
+          "ci95_two_level": [
+            41.855157183940356,
+            47.430602815775735
+          ]
+        },
+        "captions": {
+          "n_captions": 300,
+          "max_new_tokens": 2048,
+          "looping": 44,
+          "looping_rule": "a word 12-gram occurs >= 5 times",
+          "mean_words": 687.5633333333334,
+          "at_cap": 34,
+          "at_cap_rule": "re-tokenized caption has >= 2037 tokens",
+          "mean_tokens": 917.6466666666666
+        },
+        "source": "experiments/2026-11-10-p-early-read-arms/results/seed-delivery-progress-20261113/n-twopass-insert14/tier_a.json"
+      }
+    }
+  },
+  "reading_table": {
+    "rule": "good = matches or beats P on COCO-1000 content-token NLL at the 0.012-nat margin, bad = worse, otherwise unresolved",
+    "a": "bad",
+    "m": "bad",
+    "row": "early reading is needed",
+    "benchmark_verdicts_against_p": {
+      "POPE AUROC, image only": {
+        "a": "better",
+        "m": "better"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "a": "unresolved",
+        "m": "worse"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "a": "matches",
+        "m": "matches"
+      }
+    },
+    "within_0_03_nats_of_p": {
+      "a": false,
+      "m": false
+    }
+  },
+  "sink_check": {
+    "p": {
+      "sources": {
+        "own": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/coco1000.json.gz",
+        "swap": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-s42-twopass/sink/coco1000-sink-swap.json.gz"
+      },
+      "content_nll": {
+        "own": 4.352684714416521,
+        "swap": 4.352908273126836,
+        "n_images": 1000,
+        "difference": 0.00022355871031543018,
+        "ci95": [
+          -0.0010042454856374673,
+          0.0014376260659000322
+        ],
+        "excludes_zero": false
+      },
+      "caption_nll": {
+        "own": 4.573053384400127,
+        "swap": 4.57282084769665,
+        "n_images": 1000,
+        "difference": -0.00023253670347678224,
+        "ci95": [
+          -0.001442012324611408,
+          0.0009681163455803831
+        ],
+        "excludes_zero": false
+      }
+    },
+    "a": {
+      "sources": {
+        "own": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/coco1000.json.gz",
+        "swap": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-cut14-s42-twopass/sink/coco1000-sink-swap.json.gz"
+      },
+      "content_nll": {
+        "own": 4.493701510408587,
+        "swap": 4.502361155843827,
+        "n_images": 1000,
+        "difference": 0.008659645435240115,
+        "ci95": [
+          -0.0016782204882436647,
+          0.019197976803461733
+        ],
+        "excludes_zero": false
+      },
+      "caption_nll": {
+        "own": 4.697886395922053,
+        "swap": 4.695369990479109,
+        "n_images": 1000,
+        "difference": -0.0025164054429440696,
+        "ci95": [
+          -0.012384309561323859,
+          0.007652935323409867
+        ],
+        "excludes_zero": false
+      }
+    },
+    "m": {
+      "sources": {
+        "own": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/coco1000.json.gz",
+        "swap": "experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14-s42-twopass/sink/coco1000-sink-swap.json.gz"
+      },
+      "content_nll": {
+        "own": 4.610229258392609,
+        "swap": 4.619244434887285,
+        "n_images": 1000,
+        "difference": 0.009015176494676425,
+        "ci95": [
+          -0.005585452767468557,
+          0.023479650148843713
+        ],
+        "excludes_zero": false
+      },
+      "caption_nll": {
+        "own": 4.80844071466712,
+        "swap": 4.806492920955151,
+        "n_images": 1000,
+        "difference": -0.0019477937119694033,
+        "ci95": [
+          -0.015443512920946322,
+          0.011642780810562525
+        ],
+        "excludes_zero": false
+      }
+    }
+  },
+  "seed_anchor": {
+    "tolerance": 0.001,
+    "rows": {
+      "a": {
+        "COCO-1000 content-token NLL": {
+          "seed": 4.493701510408587,
+          "tillicum": 4.493701510408587,
+          "difference": 0.0,
+          "within": true
+        },
+        "COCO-1000 caption-token NLL": {
+          "seed": 4.697886395922053,
+          "tillicum": 4.697886395922053,
+          "difference": 0.0,
+          "within": true
+        },
+        "COCO-1000 content-token shuffled gap": {
+          "seed": 1.1249685426407448,
+          "tillicum": 1.1249685426407448,
+          "difference": 0.0,
+          "within": true
+        },
+        "COCO-1000 caption-token shuffled gap": {
+          "seed": 1.0211233600772904,
+          "tillicum": 1.0211233600772904,
+          "difference": 0.0,
+          "within": true
+        },
+        "ReCap-256 NLL": {
+          "seed": 1.3697917566318643,
+          "tillicum": 1.3697917504667365,
+          "difference": -6.165127741653009e-09,
+          "within": true
+        },
+        "ReCap-256 shuffled gap": {
+          "seed": 0.292251796919843,
+          "tillicum": 0.29225183968430063,
+          "difference": 4.276445764173076e-08,
+          "within": true
+        },
+        "POPE AUROC, image only": {
+          "seed": 0.6829614074074074,
+          "tillicum": 0.6829614074074074,
+          "difference": 0.0,
+          "within": true
+        },
+        "SugarCrepe accuracy (pooled)": {
+          "seed": 0.7893755824790307,
+          "tillicum": 0.7893755824790307,
+          "difference": 0.0,
+          "within": true
+        },
+        "ImageNet-100 top-1, period-free": {
+          "seed": 0.284,
+          "tillicum": 0.284,
+          "difference": 0.0,
+          "within": true
+        },
+        "ImageNet-100 top-1 (committed form)": {
+          "seed": 0.235,
+          "tillicum": 0.235,
+          "difference": 0.0,
+          "within": true
+        }
+      },
+      "m": {
+        "COCO-1000 content-token NLL": {
+          "seed": 4.610229258392609,
+          "tillicum": 4.610229258392609,
+          "difference": 0.0,
+          "within": true
+        },
+        "COCO-1000 caption-token NLL": {
+          "seed": 4.80844071466712,
+          "tillicum": 4.80844071466712,
+          "difference": 0.0,
+          "within": true
+        },
+        "COCO-1000 content-token shuffled gap": {
+          "seed": 1.0678003825647575,
+          "tillicum": 1.0678003825647575,
+          "difference": 0.0,
+          "within": true
+        },
+        "COCO-1000 caption-token shuffled gap": {
+          "seed": 0.9731284523593293,
+          "tillicum": 0.9731284523593293,
+          "difference": 0.0,
+          "within": true
+        },
+        "ReCap-256 NLL": {
+          "seed": 1.3743484129315549,
+          "tillicum": 1.3743484128336958,
+          "difference": -9.785905419334995e-11,
+          "within": true
+        },
+        "ReCap-256 shuffled gap": {
+          "seed": 0.2910989849645976,
+          "tillicum": 0.2910989893682603,
+          "difference": 4.403662712260115e-09,
+          "within": true
+        },
+        "POPE AUROC, image only": {
+          "seed": 0.6863017777777778,
+          "tillicum": 0.6863017777777778,
+          "difference": 0.0,
+          "within": true
+        },
+        "SugarCrepe accuracy (pooled)": {
+          "seed": 0.7651444547996272,
+          "tillicum": 0.7651444547996272,
+          "difference": 0.0,
+          "within": true
+        },
+        "ImageNet-100 top-1, period-free": {
+          "seed": 0.278,
+          "tillicum": 0.278,
+          "difference": 0.0,
+          "within": true
+        },
+        "ImageNet-100 top-1 (committed form)": {
+          "seed": 0.229,
+          "tillicum": 0.229,
+          "difference": 0.0,
+          "within": true
+        }
+      }
+    }
+  }
+}

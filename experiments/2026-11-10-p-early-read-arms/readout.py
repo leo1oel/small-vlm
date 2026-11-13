@@ -16,7 +16,13 @@ Writes results/readout.json and results/readout.md:
   - CAPEval C and P (one judge pass per new arm; P's, N-dist's and X-dist's committed
     passes), by eval_stats' two-level paired bootstrap, at SMA-64's 2.0 pp margin;
   - the owner's reading table: A and M each "good" (matches or beats P on COCO-1000
-    content-token NLL), "bad" (worse) or "unresolved", and the row that holds.
+    content-token NLL), "bad" (worse) or "unresolved", and the row that holds;
+  - the sink check: each arm's COCO-1000 NLL with the second-pass sink row swapped for the
+    shuffled donor's, minus its own, paired over images (README, The sink check);
+  - the cluster anchor: Tillicum's scores of A and M against seed's tier_a.json for the
+    same checkpoints, at SMA-64's anchor tolerances (0.001; 2.0 pp for CAPEval);
+  - for an arm whose per-image judge pass is not committed, seed's CAPEval summary
+    (one pass, its own two-level interval), reported unpaired.
 
   PYTHONPATH=$PWD/src:$PWD/devtools python experiments/2026-11-10-p-early-read-arms/readout.py \
       --p-capeval <dir with P's judge/pass-*> [--sugarcrepe-manifest <manifest.json>]
@@ -30,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import json
 from pathlib import Path
 from typing import Any
 
@@ -51,6 +58,10 @@ P_CAPEVAL_SOURCE = (
     "experiments/2026-11-07-twopass-reader/results/n-twopass-s42-twopass/judge"
 )
 CAPEVAL_MARGIN = 2.0
+ANCHOR_TOLERANCE = 0.001
+SEED_ROWS = HERE / "results/seed-delivery-progress-20261113"
+SEED_ARMS = {"a": "n-twopass-cut14", "m": "n-twopass-insert14"}
+SINK_FILE = "sink/coco1000-sink-swap.json.gz"
 
 
 def _sma65_readout() -> Any:
@@ -160,6 +171,90 @@ def likelihood_measures(both: dict[str, bool]) -> dict[str, Any]:
     return measures
 
 
+def sink_check() -> dict[str, Any]:
+    """Swapped-sink minus own COCO-1000 NLL per arm, paired over images, with the A - P deficit."""
+    own = {"p": REPO / ARMS["p"]["coco"], **{a: REPO / ARMS[a]["coco"] for a in NEW}}
+    swap = {
+        "p": REPO / RES / "n-twopass-s42-twopass" / SINK_FILE,
+        "a": REPO / RES / "n-twopass-cut14-s42-twopass" / SINK_FILE,
+        "m": REPO / RES / "n-twopass-insert14-s42-twopass" / SINK_FILE,
+    }
+    out: dict[str, Any] = {}
+    for arm in own:
+        entry: dict[str, Any] = {
+            "sources": {"own": BASE.rel(BASE.existing(own[arm])), "swap": BASE.rel(swap[arm])}
+        }
+        for field in ("content_nll", "caption_nll"):
+            tables = {
+                "own": BASE.load("coco", field, own[arm], {}),
+                "swap": BASE.load("coco", field, swap[arm], {}),
+            }
+            points, sampled, n = BASE.draws_for(tables)
+            entry[field] = {
+                "own": points["own"],
+                "swap": points["swap"],
+                "n_images": n,
+                **BASE.combine(points, sampled, {"swap": 1.0, "own": -1.0}),
+            }
+        out[arm] = entry
+    return out
+
+
+def seed_anchor(measures: dict[str, Any]) -> dict[str, Any]:
+    """Tillicum's score of each new arm against seed's tier_a.json for the same checkpoint."""
+    picks = {
+        "COCO-1000 content-token NLL": ("coco1000", "content_token", "nll_correct"),
+        "COCO-1000 caption-token NLL": ("coco1000", "caption_token", "nll_correct"),
+        "COCO-1000 content-token shuffled gap": ("coco1000", "content_token", "gap_shuffled"),
+        "COCO-1000 caption-token shuffled gap": ("coco1000", "caption_token", "gap_shuffled"),
+        "ReCap-256 NLL": ("recap256", "nll_image", "value"),
+        "ReCap-256 shuffled gap": ("recap256", "gap_shuffled", "value"),
+        "POPE AUROC, image only": ("pope", "all", "auroc_logp_image", "value"),
+        "SugarCrepe accuracy (pooled)": ("sugarcrepe", "all", "accuracy", "value"),
+        "ImageNet-100 top-1, period-free": ("imagenet100_zeroshot", "top1_no_period", "value"),
+        "ImageNet-100 top-1 (committed form)": ("imagenet100_zeroshot", "top1", "value"),
+    }
+    out: dict[str, Any] = {"tolerance": ANCHOR_TOLERANCE, "rows": {}}
+    for arm, seed_arm in SEED_ARMS.items():
+        path = REPO / SEED_ROWS / seed_arm / "tier_a.json"
+        seed = json.loads(path.read_text())
+        rows = {}
+        for name, keys in picks.items():
+            value: Any = seed
+            for key in keys:
+                value = value[key]
+            tillicum = measures[name]["scores"][arm]["value"]
+            rows[name] = {
+                "seed": value,
+                "tillicum": tillicum,
+                "difference": tillicum - value,
+                "within": abs(tillicum - value) <= ANCHOR_TOLERANCE,
+            }
+        out["rows"][arm] = rows
+    return out
+
+
+def seed_capeval(arm: str) -> dict[str, Any] | None:
+    """Seed's one-pass CAPEval summary for a new arm, from its tier_a.json."""
+    if arm not in SEED_ARMS:
+        return None
+    cap = json.loads((REPO / SEED_ROWS / SEED_ARMS[arm] / "tier_a.json").read_text())["capeval"]
+    return {
+        "n_images": cap["n_images"],
+        "n_passes": cap["n_passes"],
+        "C": {
+            "mean_over_passes": cap["C"]["mean_over_passes"],
+            "ci95_two_level": cap["C"]["ci95_two_level"],
+        },
+        "P": {
+            "mean_over_passes": cap["P"]["mean_over_passes"],
+            "ci95_two_level": cap["P"]["ci95_two_level"],
+        },
+        "captions": cap.get("captions"),
+        "source": BASE.rel(REPO / SEED_ROWS / SEED_ARMS[arm] / "tier_a.json"),
+    }
+
+
 def capeval(p_dir: Path | None) -> dict[str, Any]:
     dirs = dict(CAPEVAL_DIRS)
     if p_dir is not None:
@@ -175,6 +270,10 @@ def capeval(p_dir: Path | None) -> dict[str, Any]:
         "p_source": P_CAPEVAL_SOURCE if p_dir is not None else None,
         "scores": {a: capeval_summary(v) for a, v in passes.items()},
         "contrasts": {},
+        # Arms scored only through seed's summary: no per-image rows, so no paired contrast.
+        "seed_summaries_unpaired": {
+            a: s for a in NEW if a not in passes and (s := seed_capeval(a)) is not None
+        },
     }
     for b, a in CONTRASTS:
         if a in passes and b in passes:
@@ -262,6 +361,38 @@ def markdown(result: dict[str, Any]) -> str:
         cells = [span(m["share_of_g_closed"][a]) for a in ("p", *NEW)]
         cells += [span(kept[a]) if a in kept else "" for a in NEW]
         out.append(f"| {name} | {fmt(g)} {g['verdict']} | " + " | ".join(cells) + " |")
+    sink = result["sink_check"]
+    out += [
+        "",
+        "## Sink check: swapped-sink minus own COCO-1000 NLL (paired 95% CI over images)",
+        "",
+        "| Arm | Content-token own | Content-token swapped - own | Caption-token swapped - own |",
+        "| --- | ---: | --- | --- |",
+    ]
+    for arm, s in sink.items():
+        out.append(
+            f"| {label[arm]} | {s['content_nll']['own']:.4f} | {fmt(s['content_nll'])} | "
+            f"{fmt(s['caption_nll'])} |"
+        )
+    anchor = result["seed_anchor"]
+    out += [
+        "",
+        f"## Cluster anchor: Tillicum minus seed on the same checkpoints (tolerance {anchor['tolerance']})",
+        "",
+        "| Measurement | "
+        + " | ".join(f"{label[a]} seed | {label[a]} Tillicum - seed" for a in NEW)
+        + " |",
+        "| --- |" + " ---: | ---: |" * len(NEW),
+    ]
+    for name in anchor["rows"][NEW[0]]:
+        cells = []
+        for a in NEW:
+            r = anchor["rows"][a][name]
+            cells += [
+                f"{r['seed']:.6f}",
+                f"{r['difference']:+.1e}{'' if r['within'] else ' (outside)'}",
+            ]
+        out.append(f"| {name} | " + " | ".join(cells) + " |")
     cap = result["capeval"]
     if cap["scores"]:
         out += ["", "## CAPEval (two-level bootstrap over images and judge passes)", ""]
@@ -280,6 +411,23 @@ def markdown(result: dict[str, Any]) -> str:
             out.append(
                 f"| {label[b]} - {label[a]} | {fmt(d['C'], 2)} {d['C']['verdict']} | "
                 f"{fmt(d['P'], 2)} {d['P']['verdict']} |"
+            )
+    unpaired = cap.get("seed_summaries_unpaired") or {}
+    if unpaired:
+        out += [
+            "",
+            "## CAPEval, seed's one-pass summaries (no per-image rows committed: unpaired)",
+            "",
+            "| Arm | Images | Passes | C | P |",
+            "| --- | ---: | ---: | ---: | ---: |",
+        ]
+        for arm, s in unpaired.items():
+            c, p = s["C"], s["P"]
+            out.append(
+                f"| {label[arm]} | {s['n_images']} | {s['n_passes']} | {c['mean_over_passes']:.2f} "
+                f"[{c['ci95_two_level'][0]:.2f}, {c['ci95_two_level'][1]:.2f}] | "
+                f"{p['mean_over_passes']:.2f} [{p['ci95_two_level'][0]:.2f}, "
+                f"{p['ci95_two_level'][1]:.2f}] |"
             )
     return "\n".join(out) + "\n"
 
@@ -303,6 +451,8 @@ def main() -> None:
         "capeval": capeval(args.p_capeval),
     }
     result["reading_table"] = reading_table(measures)
+    result["sink_check"] = sink_check()
+    result["seed_anchor"] = seed_anchor(measures)
     write_json(REPO / RES / "readout.json", result)
     text = markdown(result)
     (REPO / RES / "readout.md").write_text(text)
