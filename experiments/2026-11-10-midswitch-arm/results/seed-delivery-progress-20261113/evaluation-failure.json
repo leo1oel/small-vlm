@@ -1,0 +1,360 @@
+{
+  "at": "2026-11-13T13:24:39.359624+00:00",
+  "observed": {
+    "completion.json": {
+      "arm": "n-midswitch",
+      "at": "2026-11-13T13:20:38.127417+00:00",
+      "child_exit_code": 1,
+      "elapsed_seconds": 1607.542111909017,
+      "exit_code": 2,
+      "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+      "kind": "posttrain-eval",
+      "phase": "tier-a-scores",
+      "scientific_acceptance": false,
+      "status": "failed"
+    },
+    "error-public.json": {
+      "at": "2026-11-13T13:20:37.976852+00:00",
+      "error_class": "AssertionError",
+      "frames": [
+        {
+          "file": "worker.py",
+          "function": "<module>",
+          "line": 97
+        },
+        {
+          "file": "worker.py",
+          "function": "run",
+          "line": 44
+        }
+      ],
+      "phase": "tier-a-scores"
+    },
+    "hardware.json": {
+      "cuda": "13.0",
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA H100 80GB HBM3",
+          "total_memory": 84942979072,
+          "uuid": "ea3fc0ab-37e8-b617-9ee1-8664a6250d06"
+        }
+      ],
+      "host": "n124-253-168",
+      "status": "passed",
+      "torch": "2.14.1+cu130"
+    },
+    "native": {
+      "arnold_trial_id": "304521302",
+      "arnold_trial_status": "failed",
+      "status": 5
+    },
+    "public_output_inventory": [
+      {
+        "bytes": 673749,
+        "name": "coco1000.json",
+        "sha256": "1b947131fa19689b2d345a7fbac60a5d4ec081248a307f568c3c917f9658ea89"
+      },
+      {
+        "bytes": 61317,
+        "name": "geometry.json",
+        "sha256": "adc635fc92de511ff16a8f34c04f61b05f4cb882388977f4a1043229b3af87e7"
+      },
+      {
+        "bytes": 437,
+        "name": "recap256.header.json",
+        "sha256": "ad78a6df54466100c68f31a5dc9050d2805e54574f91ab0fb38eac5299aceeb7"
+      },
+      {
+        "bytes": 101019,
+        "name": "recap256.jsonl",
+        "sha256": "e01ffa1af12128634c9d6dda1a0c9943d32483d495a8419d251939899fe0a445"
+      },
+      {
+        "bytes": 1444,
+        "name": "likelihood/imagenet100_zeroshot.json",
+        "sha256": "fcba2c3fb64de3cce6da652b7fe1f25c8d7bd7f88c21aa19b7d79177b395c623"
+      },
+      {
+        "bytes": 261081,
+        "name": "likelihood/imagenet100_zeroshot.jsonl",
+        "sha256": "5310f3f6a242408a4390484255ff92511f0e651e1a5c89fa7908401e20019ced"
+      },
+      {
+        "bytes": 3582,
+        "name": "likelihood/pope.json",
+        "sha256": "f41568e59a724cb31057e0666d5f8003ac641cf658d08e996f3310ac1352d681"
+      },
+      {
+        "bytes": 3143940,
+        "name": "likelihood/pope.jsonl",
+        "sha256": "588219369f51f5cdfa1431199a4a345d06bff9ef516702ac60aaeff04af1e181"
+      },
+      {
+        "bytes": 5463,
+        "name": "likelihood/sugarcrepe.json",
+        "sha256": "73eca6f4172443604ea6ffde4be9a0ef541ea35e97e66208fdf14f76276c1887"
+      },
+      {
+        "bytes": 3427076,
+        "name": "likelihood/sugarcrepe.jsonl",
+        "sha256": "3ac61079d87fcb2a705e88af5e4357021cc3d9c81d66ce12252d039a354def4c"
+      }
+    ],
+    "scoring-exceptions.jsonl": [
+      {
+        "at": "2026-11-13T13:20:36.796813+00:00",
+        "error_class": "ValueError",
+        "frames": [
+          {
+            "file": "public_python_observer.py",
+            "function": "main",
+            "line": 31
+          },
+          {
+            "file": "<frozen runpy>",
+            "function": "run_path",
+            "line": 294
+          },
+          {
+            "file": "<frozen runpy>",
+            "function": "_run_module_code",
+            "line": 98
+          },
+          {
+            "file": "<frozen runpy>",
+            "function": "_run_code",
+            "line": 88
+          },
+          {
+            "file": "geometry_eval.py",
+            "function": "<module>",
+            "line": 1032
+          },
+          {
+            "file": "geometry_eval.py",
+            "function": "main",
+            "line": 990
+          },
+          {
+            "file": "geometry_eval.py",
+            "function": "run_tasks",
+            "line": 1007
+          },
+          {
+            "file": "geometry_eval.py",
+            "function": "run_centroid",
+            "line": 822
+          },
+          {
+            "file": "likelihood_suite.py",
+            "function": "imagenet100_train",
+            "line": 869
+          }
+        ],
+        "nested_error_classes": []
+      }
+    ],
+    "worker-preflight.json": {
+      "CUDA_CACHE_PATH": {
+        "checks": {
+          "compiled": {
+            "detail": "compiled helpers load",
+            "ok": true
+          },
+          "flock": {
+            "detail": "flock works",
+            "ok": true
+          },
+          "mkdir": {
+            "detail": "atomic mkdir lock works",
+            "ok": true
+          }
+        },
+        "noexec": false,
+        "ok": true,
+        "path": "/tmp/small-vlm-jobs/job-a20bdd11adfd7322/cuda",
+        "required": [
+          "compiled"
+        ]
+      },
+      "MSC_CACHE_DIR": {
+        "checks": {
+          "compiled": {
+            "detail": "compiled helpers load",
+            "ok": true
+          },
+          "flock": {
+            "detail": "flock works",
+            "ok": true
+          },
+          "mkdir": {
+            "detail": "atomic mkdir lock works",
+            "ok": true
+          }
+        },
+        "noexec": false,
+        "ok": true,
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/msc-cache/job-a20bdd11adfd7322",
+        "required": [
+          "flock",
+          "mkdir"
+        ]
+      },
+      "TMPDIR": {
+        "checks": {
+          "compiled": {
+            "detail": "compiled helpers load",
+            "ok": true
+          },
+          "flock": {
+            "detail": "flock works",
+            "ok": true
+          },
+          "mkdir": {
+            "detail": "atomic mkdir lock works",
+            "ok": true
+          }
+        },
+        "noexec": false,
+        "ok": true,
+        "path": "/tmp/small-vlm-jobs/job-a20bdd11adfd7322/tmp",
+        "required": [
+          "compiled"
+        ]
+      },
+      "TORCHINDUCTOR_CACHE_DIR": {
+        "checks": {
+          "compiled": {
+            "detail": "compiled helpers load",
+            "ok": true
+          },
+          "flock": {
+            "detail": "flock works",
+            "ok": true
+          },
+          "mkdir": {
+            "detail": "atomic mkdir lock works",
+            "ok": true
+          }
+        },
+        "noexec": false,
+        "ok": true,
+        "path": "/tmp/small-vlm-jobs/job-a20bdd11adfd7322/inductor",
+        "required": [
+          "compiled"
+        ]
+      },
+      "TORCH_EXTENSIONS_DIR": {
+        "checks": {
+          "compiled": {
+            "detail": "compiled helpers load",
+            "ok": true
+          },
+          "flock": {
+            "detail": "flock works",
+            "ok": true
+          },
+          "mkdir": {
+            "detail": "atomic mkdir lock works",
+            "ok": true
+          }
+        },
+        "noexec": false,
+        "ok": true,
+        "path": "/tmp/small-vlm-jobs/job-a20bdd11adfd7322/torch-extensions",
+        "required": [
+          "compiled"
+        ]
+      },
+      "TRITON_CACHE_DIR": {
+        "checks": {
+          "compiled": {
+            "detail": "compiled helpers load",
+            "ok": true
+          },
+          "flock": {
+            "detail": "flock works",
+            "ok": true
+          },
+          "mkdir": {
+            "detail": "atomic mkdir lock works",
+            "ok": true
+          }
+        },
+        "noexec": false,
+        "ok": true,
+        "path": "/tmp/small-vlm-jobs/job-a20bdd11adfd7322/triton",
+        "required": [
+          "compiled"
+        ]
+      },
+      "VLM_RUNS_ROOT": {
+        "checks": {
+          "compiled": {
+            "detail": "compiled helpers load",
+            "ok": true
+          },
+          "flock": {
+            "detail": "flock works",
+            "ok": true
+          },
+          "mkdir": {
+            "detail": "atomic mkdir lock works",
+            "ok": true
+          }
+        },
+        "noexec": false,
+        "ok": true,
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs",
+        "required": [
+          "mkdir"
+        ]
+      },
+      "VLM_SCRATCH": {
+        "checks": {
+          "compiled": {
+            "detail": "compiled helpers load",
+            "ok": true
+          },
+          "flock": {
+            "detail": "flock works",
+            "ok": true
+          },
+          "mkdir": {
+            "detail": "atomic mkdir lock works",
+            "ok": true
+          }
+        },
+        "noexec": false,
+        "ok": true,
+        "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed",
+        "required": [
+          "mkdir"
+        ]
+      },
+      "XDG_CACHE_HOME": {
+        "checks": {
+          "compiled": {
+            "detail": "compiled helpers load",
+            "ok": true
+          },
+          "flock": {
+            "detail": "flock works",
+            "ok": true
+          },
+          "mkdir": {
+            "detail": "atomic mkdir lock works",
+            "ok": true
+          }
+        },
+        "noexec": false,
+        "ok": true,
+        "path": "/tmp/small-vlm-jobs/job-a20bdd11adfd7322/cache",
+        "required": [
+          "compiled"
+        ]
+      }
+    }
+  }
+}

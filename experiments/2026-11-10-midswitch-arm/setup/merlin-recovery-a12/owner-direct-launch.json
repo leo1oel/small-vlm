@@ -1,0 +1,39 @@
+{
+  "anchors": {
+    "n-midswitch": {
+      "first_batch": {
+        "num_input_tokens_seen": 35202,
+        "samples_seen": 60
+      },
+      "keys": [
+        "loss"
+      ],
+      "mode": "diagnostic",
+      "row": {
+        "loss": 11.258867263793945
+      },
+      "tolerance": 0.0001
+    }
+  },
+  "arms": [
+    "n-midswitch"
+  ],
+  "at": "2026-11-13T04:28:17.658147+00:00",
+  "authority": "explicit-owner-conversation-instruction",
+  "existing_smoke_training_steps": 4,
+  "formal_steps": 22667,
+  "full_evaluation_and_Azure_delivery_required": true,
+  "hardware_policy": "runtime-capability-checks-no-host-or-uuid-denylist",
+  "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+  "owner_instructions": [
+    "\u5220\u6389\u8fd9\u4e2a\u6e05\u5355\u5427 \u4e0d\u8981\u8bbe\u7f6e\u9ed1\u540d\u5355",
+    "\u8fd9\u4e24\u4e2a\u90fd\u5f00\u59cb\u6b63\u5f0f\u8bad\u7ec3\u5427"
+  ],
+  "recovery_instruction": "\u8fd9\u4e2a\u4fee\u590d\u4e00\u4e0b\u7ee7\u7eed 68\u548c66\u90fd\u4fee\u590d",
+  "recovery_policy_sha256": "27b5dfa42f1d9db5ce522bfa453351237fa9867b95a9bd6f1aa0becc175ca23b",
+  "science_unchanged": true,
+  "seed": 42,
+  "smoke_gate_status": "not-claimed-complete",
+  "status": "owner-authorized-direct-formal-start",
+  "train_gpus": 4
+}

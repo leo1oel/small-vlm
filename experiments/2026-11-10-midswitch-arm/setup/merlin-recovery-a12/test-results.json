@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "anchor_recovery_tests": 5,
+  "downstream_tests": 17,
+  "scope": "CPU protocol, scope, corruption and artifact checks; GPU recovery still to observe"
+}

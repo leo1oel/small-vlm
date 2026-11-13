@@ -1,0 +1,18 @@
+[
+  {
+    "job_id": "f8015c0e1a23860d",
+    "native": {
+      "status": 5,
+      "arnold_trial_status": "failed",
+      "arnold_trial_id": "304480726"
+    }
+  },
+  {
+    "job_id": "ddfdf3c16094ea18",
+    "native": {
+      "status": 5,
+      "arnold_trial_status": "failed",
+      "arnold_trial_id": "304481427"
+    }
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-20-readdepth-selfret-2x2-0p6b/n-dist/0.6b/s42/cosine/checkpoint-22667",
+  "files": {
+    "checkpoint_complete.json": [
+      39,
+      1792628541979207616
+    ],
+    "config.json": [
+      16447,
+      1792628537361444000
+    ],
+    "generation_config.json": [
+      214,
+      1792628537362014584
+    ],
+    "model.safetensors": [
+      3092042848,
+      1792628538727750381
+    ],
+    "preprocessor_config.json": [
+      341,
+      1792628538823277817
+    ],
+    "processor_config.json": [
+      437,
+      1792628538811298898
+    ],
+    "tokenizer.json": [
+      11422650,
+      1792628538808441721
+    ],
+    "tokenizer_config.json": [
+      754,
+      1792628538751236775
+    ],
+    "trainer_state.json": [
+      12748368,
+      1792628541943118987
+    ]
+  },
+  "settings": {
+    "disabled_reader_layers": [],
+    "max_new_tokens": 2048
+  }
+}
