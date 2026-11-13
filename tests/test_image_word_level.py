@@ -1,6 +1,7 @@
 """The word-level readouts of devtools/image_word_level.py on synthetic features."""
 
 import numpy as np
+import pytest
 from image_word_level import (
     ALPHAS,
     FOLDS,
@@ -14,6 +15,7 @@ from image_word_level import (
     ridge_maps,
     seen_readout,
     shuffled_tables,
+    stream_calls,
     unseen_readout,
 )
 
@@ -144,3 +146,22 @@ def test_first_layer_at_per_draw():
 def test_layer_interval_is_whole_layers_and_marks_unreached_draws():
     assert layer_interval(np.array([3] * 50 + [4] * 50)) == [3, 4]
     assert layer_interval(np.array([2] * 90 + [-1] * 10)) == [2, None]
+
+
+def test_stream_calls_take_the_last_encoding_iteration_and_the_reading_pass():
+    # Arm L at depth K: K encoding calls, then the reading pass; pass 1 is the K-th.
+    for k in (1, 2, 3, 5):
+        calls = [f"encode-{i}" for i in range(1, k + 1)] + ["read"]
+        assert stream_calls(calls, ("pass1", "pass2"), k) == [f"encode-{k}", "read"]
+
+
+def test_stream_calls_still_refuse_any_other_count():
+    with pytest.raises(RuntimeError, match="expected 2 backbone calls, saw 3"):
+        stream_calls(["a", "b", "c"], ("pass1", "pass2"), 1)
+    with pytest.raises(RuntimeError, match="expected 4 backbone calls, saw 3"):
+        stream_calls(["a", "b", "c"], ("pass1", "pass2"), 3)
+    with pytest.raises(RuntimeError, match="expected 1 backbone calls, saw 2"):
+        stream_calls(["a", "b"], ("single",), 1)
+    with pytest.raises(ValueError, match="only a two-pass forward"):
+        stream_calls(["a", "b"], ("single",), 2)
+    assert stream_calls(["s"], ("single",), 1) == ["s"]
