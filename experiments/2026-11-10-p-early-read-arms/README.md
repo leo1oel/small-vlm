@@ -36,7 +36,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "Owner-authorized direct formal runs submitted with HDFS dataset reads and no host/UUID blacklist; training, evaluation and Azure delivery pending."
+  progress: "Seed: both 22,667-step formal runs, final Tier-A GPU evaluations and single 300-image CAPEval passes complete; all ten model checkpoints verified on Azure. Complete output/recovery archive delivery remains in progress."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -302,3 +302,14 @@ The [a07 direct-read handoff](setup/merlin-hdfs-direct-a07/README.md) is deploye
 - 2026-11-13: [Complete HDFS input readiness and a08 continuation](setup/hdfs-ready-resume-20261113/README.md), with original scope and per-job GPU allocation preserved.
 
 - 2026-11-13: the owner explicitly requested direct formal training and removal of the historical host/GPU UUID blacklist. 2 original formal arm(s) are submitted at the approved science commit, seed 42, four H100s each and 22,667 steps. The complete smoke gate is not claimed as passed; the new SMA67 arms have no prior measured step-1 anchor. Runtime hardware capability and finite-metric checks remain. [Exact launch policy, configs and native receipts](setup/merlin-direct-formal-a11/launch-status.json). Evaluation and full Azure delivery remain required.
+
+## Seed delivery progress — 2026-11-13
+
+Both prescribed arms completed training, the final GPU evaluation and one 300-image CAPEval judge pass. All ten retained model checkpoints / 100 files have full Azure byte/SHA verification. The complete output/recovery archive is still in progress; this snapshot does not mark overall Seed delivery complete.
+
+| Arm | COCO content-token NLL | COCO caption-token NLL | CAPEval C | CAPEval P |
+| --- | ---: | ---: | ---: | ---: |
+| n-twopass-cut14 | 4.493702 | 4.697886 | 45.9338 | 45.4903 |
+| n-twopass-insert14 | 4.610229 | 4.808441 | 45.2322 | 44.5708 |
+
+[Bound result and model-delivery receipts](results/seed-delivery-progress-20261113/status.json). Model paths: [Arm A](results/seed-delivery-progress-20261113/n-twopass-cut14/checkpoints.json), [Arm M](results/seed-delivery-progress-20261113/n-twopass-insert14/checkpoints.json). Separate Tillicum readout and scientific decision rules retain their existing ownership.

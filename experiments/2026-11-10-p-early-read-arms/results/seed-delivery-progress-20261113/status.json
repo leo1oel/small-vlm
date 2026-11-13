@@ -1,0 +1,176 @@
+{
+  "at": "2026-11-13T13:13:44.798804+00:00",
+  "status": "training-evaluation-and-model-delivery-complete-output-archive-in-progress",
+  "scientific_commit": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "model_checkpoints": 10,
+  "model_files": 100,
+  "metrics": [
+    {
+      "arm": "n-twopass-cut14",
+      "content_token_nll": 4.493701510408587,
+      "caption_token_nll": 4.697886395922053,
+      "C": 45.9338,
+      "P": 45.4903,
+      "judge_samples": 300,
+      "judge_passes": 1,
+      "model_checkpoints": 5,
+      "model_files": 50
+    },
+    {
+      "arm": "n-twopass-insert14",
+      "content_token_nll": 4.610229258392609,
+      "caption_token_nll": 4.80844071466712,
+      "C": 45.2322,
+      "P": 44.5708,
+      "judge_samples": 300,
+      "judge_passes": 1,
+      "model_checkpoints": 5,
+      "model_files": 50
+    }
+  ],
+  "archive_job": {
+    "arm": "all-approved-arms",
+    "at": "2026-11-13T13:09:56.617172+00:00",
+    "cli_exit_code": 0,
+    "config_sha256": "194e2ee2708725088186ec9798046bbc5b0cd5eff56decd5fc2e3dd86ac74165",
+    "cpus": 8,
+    "gpus": 0,
+    "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+    "job_id": "6aee4ebb808a6f4a",
+    "kind": "all-artifact-return",
+    "manifest_sha256": "b3c563d4de3bcde754019cd565d42a3dd1360cfadefc3ea14a076ab002e0f7c7"
+  },
+  "all_requested_seed_artifacts_verified": false,
+  "files": [
+    {
+      "name": "receipts/n-twopass-cut14/evaluation/completion.json",
+      "bytes": 319,
+      "sha256": "697e5a915f8c5df3abafa14e190876c3c8ca338ed875f72667ec523a25ba9da1"
+    },
+    {
+      "name": "receipts/n-twopass-cut14/evaluation/evaluation-validation.json",
+      "bytes": 4349,
+      "sha256": "83d58448b82f5022024780d0604f8b6a748d99086eea409326851e06c20ed435"
+    },
+    {
+      "name": "receipts/n-twopass-cut14/evaluation/submission.json",
+      "bytes": 413,
+      "sha256": "7f3342a3cf8f304cd0e94dda3f5b5a76bf0a7623b2e8c6e9cb7c956b443a6dc4"
+    },
+    {
+      "name": "receipts/n-twopass-cut14/return/completion.json",
+      "bytes": 289,
+      "sha256": "fa99436f68c9f5c242614bcabc82ddc8d2fab7074bfc194264ce21a18c925ef4"
+    },
+    {
+      "name": "receipts/n-twopass-cut14/return/return-validation.json",
+      "bytes": 1648,
+      "sha256": "9cd72c8fe2eaff42f60415e913a6185ca4855fb2f7f996681b117659837e7e9d"
+    },
+    {
+      "name": "receipts/n-twopass-cut14/return/submission.json",
+      "bytes": 416,
+      "sha256": "c538d41bb9e2a8a676c4142539d8e441cf2c96cd454a9eba21cd43c2577356e6"
+    },
+    {
+      "name": "n-twopass-cut14/checkpoints.json",
+      "bytes": 15023,
+      "sha256": "64ceb5217baa8c07251f5321315de07b518f36ccfdf6ee380c9fa016de0e93ab"
+    },
+    {
+      "name": "receipts/n-twopass-cut14/judge/completion.json",
+      "bytes": 229,
+      "sha256": "0bd68e3e95c104c3e5273ea9f68ff92ff44948b973b886562e876b964a4931b2"
+    },
+    {
+      "name": "receipts/n-twopass-cut14/judge/judge-validation.json",
+      "bytes": 1900,
+      "sha256": "1af149b742ca2c01c23fc4b51b0a9ffc0a90a1633981148584b28fce29ee0840"
+    },
+    {
+      "name": "receipts/n-twopass-cut14/judge/submission.json",
+      "bytes": 423,
+      "sha256": "3d9ceb5a950924d140c79a5ec0b1f8ea73ccb682a6d36602ce0820b3ff53156f"
+    },
+    {
+      "name": "n-twopass-cut14/judge_errors.json",
+      "bytes": 189,
+      "sha256": "8df3dd23bf26b218d87379594d455a864baa1b1de05ab31a705e53599121976b"
+    },
+    {
+      "name": "n-twopass-cut14/metrics.json",
+      "bytes": 7664,
+      "sha256": "472646cef66ab797d13dde7313f0d4e0e9bd2d8165192cd4750e2ff2f0113e9c"
+    },
+    {
+      "name": "n-twopass-cut14/tier_a.json",
+      "bytes": 11155,
+      "sha256": "a6d5b9df13b1bf96a6271a607e841b349f41d9cbaed27fb51340382f1236cd98"
+    },
+    {
+      "name": "receipts/n-twopass-insert14/evaluation/completion.json",
+      "bytes": 322,
+      "sha256": "aee9b445115d82a7c7246f082a9cc0dca30908ebc5ca0c7cfb842aa193d81361"
+    },
+    {
+      "name": "receipts/n-twopass-insert14/evaluation/evaluation-validation.json",
+      "bytes": 4390,
+      "sha256": "dc449f1b94aa3448ab974dfadf7858a3d9f2ebe1aa65734021ae155c06fb969a"
+    },
+    {
+      "name": "receipts/n-twopass-insert14/evaluation/submission.json",
+      "bytes": 416,
+      "sha256": "e196ee25c676e1fae1734dd2ceeb17ce38259b4195e61452cfe1b75025af5b62"
+    },
+    {
+      "name": "receipts/n-twopass-insert14/return/completion.json",
+      "bytes": 291,
+      "sha256": "3de1af6a61f4db5d82b0e693e0e561e468605bf5d946b20d5a9b259f22baeedc"
+    },
+    {
+      "name": "receipts/n-twopass-insert14/return/return-validation.json",
+      "bytes": 1675,
+      "sha256": "8cfd026f32abdfa4ebb320cf66c412f88095716f6f0c3add106979f6c66d24f1"
+    },
+    {
+      "name": "receipts/n-twopass-insert14/return/submission.json",
+      "bytes": 419,
+      "sha256": "e60cf8269b151327a00b1ce155e21a7b30f61c7b9440b97665b52b07f4a54eef"
+    },
+    {
+      "name": "n-twopass-insert14/checkpoints.json",
+      "bytes": 15179,
+      "sha256": "ea13215f638d1abfbd9f6893ee81c8817937b6315f6706175ecc1dc39b0f109b"
+    },
+    {
+      "name": "receipts/n-twopass-insert14/judge/completion.json",
+      "bytes": 229,
+      "sha256": "e9c43ea9fc10d9c37dc860d610e055f7cdd219989307ee0e8f8433635c795c35"
+    },
+    {
+      "name": "receipts/n-twopass-insert14/judge/judge-validation.json",
+      "bytes": 1918,
+      "sha256": "dc4757bc0cb59858f969f2ba3dd933a124ca50a32fe31c28ed822e9b52ca56ad"
+    },
+    {
+      "name": "receipts/n-twopass-insert14/judge/submission.json",
+      "bytes": 426,
+      "sha256": "7a4bc7029fe835fd2e6222ec69f211f0bc2c8694753bfbc41847e6bfabeab38b"
+    },
+    {
+      "name": "n-twopass-insert14/judge_errors.json",
+      "bytes": 192,
+      "sha256": "70eaff1e2d625c2d059b74533014be848cd98985eedbe65ab5a84389bdb398ca"
+    },
+    {
+      "name": "n-twopass-insert14/metrics.json",
+      "bytes": 7667,
+      "sha256": "5533457c5aa861a8596a50bbe6630904cd973d0caa6a5ee95ae5bc88b4bd11ce"
+    },
+    {
+      "name": "n-twopass-insert14/tier_a.json",
+      "bytes": 11233,
+      "sha256": "c2a05f9cf41640ea80a981262aa1ce2b3fd6bfdcff99a4f84009beba3ca5fad4"
+    }
+  ]
+}
