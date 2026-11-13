@@ -1,0 +1,237 @@
+{
+  "74962fe4d3b7caed/completion.json": {
+    "bytes": 319,
+    "sha256": "774ff1d8e307a500342fc99d17d1b066627aeb1ccd92c269d1b97df5a4783c92",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/completion.json",
+    "stored_name": "completion.json",
+    "stored_bytes": 319,
+    "stored_sha256": "774ff1d8e307a500342fc99d17d1b066627aeb1ccd92c269d1b97df5a4783c92",
+    "compression": null
+  },
+  "74962fe4d3b7caed/training-complete.json": {
+    "bytes": 906,
+    "sha256": "c03e203f5f0d91837cf7e3e0b9027da62108834039ebefc862d9c79af422813f",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/training-complete.json",
+    "stored_name": "training-complete.json",
+    "stored_bytes": 906,
+    "stored_sha256": "c03e203f5f0d91837cf7e3e0b9027da62108834039ebefc862d9c79af422813f",
+    "compression": null
+  },
+  "74962fe4d3b7caed/checkpoint-inventory.json": {
+    "bytes": 1471,
+    "sha256": "d8f0352ee1b95d80e110e78bcbbcd7437a6b0952165051cd2659b80c87f71b52",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/checkpoint-inventory.json",
+    "stored_name": "checkpoint-inventory.json",
+    "stored_bytes": 1471,
+    "stored_sha256": "d8f0352ee1b95d80e110e78bcbbcd7437a6b0952165051cd2659b80c87f71b52",
+    "compression": null
+  },
+  "74962fe4d3b7caed/n-twopass-rsep-training-verification.json": {
+    "bytes": 4667,
+    "sha256": "0bab4327ba44637ce55a2da838f71236dfa5581caf7858849aad623b8bca759b",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/n-twopass-rsep-training-verification.json",
+    "stored_name": "n-twopass-rsep-training-verification.json",
+    "stored_bytes": 4667,
+    "stored_sha256": "0bab4327ba44637ce55a2da838f71236dfa5581caf7858849aad623b8bca759b",
+    "compression": null
+  },
+  "74962fe4d3b7caed/train-n-twopass-rsep-post-warmup-gate.json": {
+    "bytes": 288,
+    "sha256": "0dbb47efec4c5b8507217126d0e39fbe13422fdae6488cfe7f5f7fd2e76c34cc",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/train-n-twopass-rsep-post-warmup-gate.json",
+    "stored_name": "train-n-twopass-rsep-post-warmup-gate.json",
+    "stored_bytes": 288,
+    "stored_sha256": "0dbb47efec4c5b8507217126d0e39fbe13422fdae6488cfe7f5f7fd2e76c34cc",
+    "compression": null
+  },
+  "74962fe4d3b7caed/train-n-twopass-rsep-step1.json": {
+    "bytes": 671,
+    "sha256": "06a50d1157f74f11eb63cc97a29023f4f2ffb6e0b20e4920b1752cabda0bbd43",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/train-n-twopass-rsep-step1.json",
+    "stored_name": "train-n-twopass-rsep-step1.json",
+    "stored_bytes": 671,
+    "stored_sha256": "06a50d1157f74f11eb63cc97a29023f4f2ffb6e0b20e4920b1752cabda0bbd43",
+    "compression": null
+  },
+  "009a9f2f9c26a93f/completion.json": {
+    "bytes": 318,
+    "sha256": "23c53c0ca89513cacb1798e2e550176718b9c7cefa7574161c9b02b6a97396f4",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/completion.json",
+    "stored_name": "completion.json",
+    "stored_bytes": 318,
+    "stored_sha256": "23c53c0ca89513cacb1798e2e550176718b9c7cefa7574161c9b02b6a97396f4",
+    "compression": null
+  },
+  "009a9f2f9c26a93f/training-complete.json": {
+    "bytes": 822,
+    "sha256": "78ef3485eba7d28b4cec254a3677f358bb88dd3c7b06ffcde7557525367feae8",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/training-complete.json",
+    "stored_name": "training-complete.json",
+    "stored_bytes": 822,
+    "stored_sha256": "78ef3485eba7d28b4cec254a3677f358bb88dd3c7b06ffcde7557525367feae8",
+    "compression": null
+  },
+  "009a9f2f9c26a93f/checkpoint-inventory.json": {
+    "bytes": 1471,
+    "sha256": "aefcd7b6d00cd7c1c233ced109a37d859e8fa3f0afd37812789ba74d4bf9eb93",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/checkpoint-inventory.json",
+    "stored_name": "checkpoint-inventory.json",
+    "stored_bytes": 1471,
+    "stored_sha256": "aefcd7b6d00cd7c1c233ced109a37d859e8fa3f0afd37812789ba74d4bf9eb93",
+    "compression": null
+  },
+  "009a9f2f9c26a93f/n-reader-joint-training-verification.json": {
+    "bytes": 4350,
+    "sha256": "f9a78864cb522a1c94fbb40e58d619b88a3fc8e15428480b68c21b985fac22b2",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/n-reader-joint-training-verification.json",
+    "stored_name": "n-reader-joint-training-verification.json",
+    "stored_bytes": 4350,
+    "stored_sha256": "f9a78864cb522a1c94fbb40e58d619b88a3fc8e15428480b68c21b985fac22b2",
+    "compression": null
+  },
+  "009a9f2f9c26a93f/train-n-reader-joint-post-warmup-gate.json": {
+    "bytes": 287,
+    "sha256": "942f3b2b9a608da5ea88776720d61d4e782fe5b724212e3ac02edb0b52ea5ef3",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/train-n-reader-joint-post-warmup-gate.json",
+    "stored_name": "train-n-reader-joint-post-warmup-gate.json",
+    "stored_bytes": 287,
+    "stored_sha256": "942f3b2b9a608da5ea88776720d61d4e782fe5b724212e3ac02edb0b52ea5ef3",
+    "compression": null
+  },
+  "009a9f2f9c26a93f/train-n-reader-joint-step1.json": {
+    "bytes": 587,
+    "sha256": "c10cfe29d4306b19a7f6fb12dade2b0c975f2914961a232f763882aa2eb04b55",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/train-n-reader-joint-step1.json",
+    "stored_name": "train-n-reader-joint-step1.json",
+    "stored_bytes": 587,
+    "stored_sha256": "c10cfe29d4306b19a7f6fb12dade2b0c975f2914961a232f763882aa2eb04b55",
+    "compression": null
+  },
+  "0fc42bc741299b61/completion.json": {
+    "bytes": 319,
+    "sha256": "20279dbfeebb9710b861a0481105186ac8277f4a89d16dfbff147bcb770d2c58",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/0fc42bc741299b61/completion.json",
+    "stored_name": "completion.json",
+    "stored_bytes": 319,
+    "stored_sha256": "20279dbfeebb9710b861a0481105186ac8277f4a89d16dfbff147bcb770d2c58",
+    "compression": null
+  },
+  "0fc42bc741299b61/training-complete.json": {
+    "bytes": 905,
+    "sha256": "6415294330f8db1d497e1f3cb66ccc597c11d17553352855bc989c1059c97d0c",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/0fc42bc741299b61/training-complete.json",
+    "stored_name": "training-complete.json",
+    "stored_bytes": 905,
+    "stored_sha256": "6415294330f8db1d497e1f3cb66ccc597c11d17553352855bc989c1059c97d0c",
+    "compression": null
+  },
+  "0fc42bc741299b61/checkpoint-inventory.json": {
+    "bytes": 1471,
+    "sha256": "8118d765c751f1907abb4f2eeb4b3d04c71ed5a2aee06ebbf218fc028108de7d",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/0fc42bc741299b61/checkpoint-inventory.json",
+    "stored_name": "checkpoint-inventory.json",
+    "stored_bytes": 1471,
+    "stored_sha256": "8118d765c751f1907abb4f2eeb4b3d04c71ed5a2aee06ebbf218fc028108de7d",
+    "compression": null
+  },
+  "0fc42bc741299b61/n-none-twopass-training-verification.json": {
+    "bytes": 4426,
+    "sha256": "9694f878f0886f806443d0e5e1328c76029917c1b5beda5ff60641111620e5ec",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/0fc42bc741299b61/n-none-twopass-training-verification.json",
+    "stored_name": "n-none-twopass-training-verification.json",
+    "stored_bytes": 4426,
+    "stored_sha256": "9694f878f0886f806443d0e5e1328c76029917c1b5beda5ff60641111620e5ec",
+    "compression": null
+  },
+  "0fc42bc741299b61/train-n-none-twopass-post-warmup-gate.json": {
+    "bytes": 286,
+    "sha256": "4cfde9577f407235832b0af4f723d0684858c861bfbd6d6b87885b21b57a2e18",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/0fc42bc741299b61/train-n-none-twopass-post-warmup-gate.json",
+    "stored_name": "train-n-none-twopass-post-warmup-gate.json",
+    "stored_bytes": 286,
+    "stored_sha256": "4cfde9577f407235832b0af4f723d0684858c861bfbd6d6b87885b21b57a2e18",
+    "compression": null
+  },
+  "0fc42bc741299b61/train-n-none-twopass-step1.json": {
+    "bytes": 668,
+    "sha256": "747340744684cff114b4c1bfa24dabfb2f8df18524a50d1a7add2bdd027f33f5",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/0fc42bc741299b61/train-n-none-twopass-step1.json",
+    "stored_name": "train-n-none-twopass-step1.json",
+    "stored_bytes": 668,
+    "stored_sha256": "747340744684cff114b4c1bfa24dabfb2f8df18524a50d1a7add2bdd027f33f5",
+    "compression": null
+  },
+  "d7ba3e4c108e5523/completion.json": {
+    "bytes": 312,
+    "sha256": "362b3dfb09fa14167381df8e8eba18883b71629aa19f0258e5abf949792511d0",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/d7ba3e4c108e5523/completion.json",
+    "stored_name": "completion.json",
+    "stored_bytes": 312,
+    "stored_sha256": "362b3dfb09fa14167381df8e8eba18883b71629aa19f0258e5abf949792511d0",
+    "compression": null
+  },
+  "d7ba3e4c108e5523/error-public.json": {
+    "bytes": 292,
+    "sha256": "319a3a60716c20a855871a32c4c574ddde9e4f5271d7e5fe2607f6ff87675ef5",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/d7ba3e4c108e5523/error-public.json",
+    "stored_name": "error-public.json",
+    "stored_bytes": 292,
+    "stored_sha256": "319a3a60716c20a855871a32c4c574ddde9e4f5271d7e5fe2607f6ff87675ef5",
+    "compression": null
+  },
+  "d7ba3e4c108e5523/phases.jsonl": {
+    "bytes": 1884,
+    "sha256": "2c609c06bf3730625bef92781615fc60410d31b92a9db47dc35b7c6c1853123f",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/d7ba3e4c108e5523/phases.jsonl",
+    "stored_name": "phases.jsonl",
+    "stored_bytes": 1884,
+    "stored_sha256": "2c609c06bf3730625bef92781615fc60410d31b92a9db47dc35b7c6c1853123f",
+    "compression": null
+  },
+  "d7ba3e4c108e5523/processor-validation.json": {
+    "bytes": 276,
+    "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/d7ba3e4c108e5523/processor-validation.json",
+    "stored_name": "processor-validation.json",
+    "stored_bytes": 276,
+    "stored_sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "compression": null
+  },
+  "d7ba3e4c108e5523/validation-public.txt": {
+    "bytes": 613,
+    "sha256": "d439fb568bdfcc0eb66820d64f3d9c1e99f869d395a71152b49fc646590c6b78",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/rce-validation-diagnosis-20261111/validate.log",
+    "stored_name": "validation-public.txt",
+    "stored_bytes": 613,
+    "stored_sha256": "d439fb568bdfcc0eb66820d64f3d9c1e99f869d395a71152b49fc646590c6b78",
+    "compression": null
+  },
+  "training-summary.json": {
+    "bytes": 1108,
+    "sha256": "efdf07311b584a0d0ae747b070cf0310bda88ddbf026a9a4fd8aab42962b7402"
+  },
+  "74962fe4d3b7caed/train-n-twopass-rsep-metrics.azure.json": {
+    "bytes": 1619,
+    "sha256": "704e9b458b17188bd596e542ad23e041c08041c01aedd4917e22f7331f41ca22",
+    "stored_name": "train-n-twopass-rsep-metrics.azure.json",
+    "stored_bytes": 1619,
+    "stored_sha256": "704e9b458b17188bd596e542ad23e041c08041c01aedd4917e22f7331f41ca22",
+    "compression": null
+  },
+  "009a9f2f9c26a93f/train-n-reader-joint-metrics.azure.json": {
+    "bytes": 1619,
+    "sha256": "9df9c6bafb0f543bb721708974e407a9c3b27f3dea878ddbe5d38a82f64563a3",
+    "stored_name": "train-n-reader-joint-metrics.azure.json",
+    "stored_bytes": 1619,
+    "stored_sha256": "9df9c6bafb0f543bb721708974e407a9c3b27f3dea878ddbe5d38a82f64563a3",
+    "compression": null
+  },
+  "0fc42bc741299b61/train-n-none-twopass-metrics.azure.json": {
+    "bytes": 1619,
+    "sha256": "d0147b4084cfeff4175cd1d56bb7f1706faedb5d385d4f5f309e435412274e93",
+    "stored_name": "train-n-none-twopass-metrics.azure.json",
+    "stored_bytes": 1619,
+    "stored_sha256": "d0147b4084cfeff4175cd1d56bb7f1706faedb5d385d4f5f309e435412274e93",
+    "compression": null
+  }
+}

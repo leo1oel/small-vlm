@@ -568,6 +568,13 @@ def next_status(spec: Spec, states: dict[int, str]) -> str:
     return spec.status
 
 
+def yaml_scalar(value: str) -> str:
+    """`value` as a one-line YAML scalar, quoted only where plain YAML would misread it
+    (a colon followed by a space in a title, a leading quote or bracket)."""
+    dumped = yaml.safe_dump(value, default_flow_style=True, allow_unicode=True, width=10_000)
+    return dumped.strip().removesuffix("...").strip()
+
+
 def set_field(text: str, key: str, value: str, after: str | None = None) -> str:
     """Set a top-level front matter field, adding it after `after` (or at the end) if absent."""
     meta_end = text.index("\n---", 3)
@@ -1956,7 +1963,7 @@ def new(
         raise FileExistsError(target)
     text = (root / EXPERIMENTS / "TEMPLATE.md").read_text().replace("YYYY-MM-DD-slug", exp_id)
     if title:
-        text = set_field(text, "title", title)
+        text = set_field(text, "title", yaml_scalar(title))
     if runner:
         if not NAME_RE.match(runner):
             raise ValueError(f"runner {runner!r} must be a lowercase name like tillicum")

@@ -1,0 +1,75 @@
+{
+  "at": "2026-11-08T17:27:45.357833+00:00",
+  "status": "passed",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "clean": true,
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a04-smoke-judge",
+  "jobs_submitted": 0,
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 694,
+      "sha256": "053a6d716c0852d7031f51c273cb49c3ad1fce9bf6b8622cc751d159fc534c26"
+    },
+    {
+      "name": "cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6201,
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    },
+    {
+      "name": "judge-inputs.json",
+      "bytes": 128319,
+      "sha256": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7"
+    },
+    {
+      "name": "observe_python.sh",
+      "bytes": 180,
+      "sha256": "93d1d89ba344477de6672e2c8320884bc942d040bb4efd0f94695e8035062b9e"
+    },
+    {
+      "name": "public_python_observer.py",
+      "bytes": 1834,
+      "sha256": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11377,
+      "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 3214,
+      "sha256": "d15f9692852b1b328616373da286eb6074d1a2e2638bff77a7e3a63be59dcdea"
+    },
+    {
+      "name": "test_runtime_cap.py",
+      "bytes": 1721,
+      "sha256": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b"
+    },
+    {
+      "name": "test_submit.py",
+      "bytes": 3963,
+      "sha256": "a7bdafe9420121923c7275e29e6280581cc13c673eac6fe41006644158416482"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 1324,
+      "sha256": "6e35388e69cb8e4cdab110b9db7cc03bb19b6cf880f33c394a905e73f57d5c89"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 6590,
+      "sha256": "e9efcd4a138586e28adbd8118b5db1a8f50b3e1c3767c247c9afcf46871a7604"
+    }
+  ]
+}

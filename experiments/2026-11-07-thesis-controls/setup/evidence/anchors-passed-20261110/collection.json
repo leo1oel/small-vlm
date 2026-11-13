@@ -1,0 +1,136 @@
+{
+  "n-reader-sep-completion.json": {
+    "bytes": 317,
+    "sha256": "81524040bcb73900523c17cdfd53d9fc113a7d6d9f3b81c5f6c082ae2cabd01f",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261110T032301Z/n-reader-sep/completion.json",
+    "stored_name": "n-reader-sep-completion.json",
+    "stored_bytes": 317,
+    "stored_sha256": "81524040bcb73900523c17cdfd53d9fc113a7d6d9f3b81c5f6c082ae2cabd01f",
+    "compression": null
+  },
+  "n-reader-sep-anchor-gate.json": {
+    "bytes": 1024,
+    "sha256": "3a29f8538a8b96d988be8e64963e704f3d058d4bd3b3e6f09dad15ad1edfc008",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261110T032301Z/n-reader-sep/anchor-gate.json",
+    "stored_name": "n-reader-sep-anchor-gate.json",
+    "stored_bytes": 1024,
+    "stored_sha256": "3a29f8538a8b96d988be8e64963e704f3d058d4bd3b3e6f09dad15ad1edfc008",
+    "compression": null
+  },
+  "n-reader-sep-start.json": {
+    "bytes": 265,
+    "sha256": "02441b5c4fc07b920dd877486f5abe8c96da92e646453c442cb321c855593fb4",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261110T032301Z/n-reader-sep/start.json",
+    "stored_name": "n-reader-sep-start.json",
+    "stored_bytes": 265,
+    "stored_sha256": "02441b5c4fc07b920dd877486f5abe8c96da92e646453c442cb321c855593fb4",
+    "compression": null
+  },
+  "n-reader-sep-phases.jsonl": {
+    "bytes": 1363,
+    "sha256": "d63486b2df044d4ddda518fbeccf82310846dcf50b3288bfe4fe162250b02593",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261110T032301Z/n-reader-sep/phases.jsonl",
+    "stored_name": "n-reader-sep-phases.jsonl",
+    "stored_bytes": 1363,
+    "stored_sha256": "d63486b2df044d4ddda518fbeccf82310846dcf50b3288bfe4fe162250b02593",
+    "compression": null
+  },
+  "n-reader-sep-n-reader-sep-training-verification.json": {
+    "bytes": 5480,
+    "sha256": "3ef385856cada875d9b0506ee92fc997e4f38305ffc1ac1acc56c867141a9144",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261110T032301Z/n-reader-sep/n-reader-sep-training-verification.json",
+    "stored_name": "n-reader-sep-n-reader-sep-training-verification.json",
+    "stored_bytes": 5480,
+    "stored_sha256": "3ef385856cada875d9b0506ee92fc997e4f38305ffc1ac1acc56c867141a9144",
+    "compression": null
+  },
+  "n-reader-sep-train-n-reader-sep-metrics.jsonl": {
+    "bytes": 1866,
+    "sha256": "86d869957559141d00ab50feb830b82cf76ae5ad4903befd3fa0e62a0f36ed8c",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261110T032301Z/n-reader-sep/train-n-reader-sep-metrics.jsonl",
+    "stored_name": "n-reader-sep-train-n-reader-sep-metrics.jsonl",
+    "stored_bytes": 1866,
+    "stored_sha256": "86d869957559141d00ab50feb830b82cf76ae5ad4903befd3fa0e62a0f36ed8c",
+    "compression": null
+  },
+  "n-reader-sep-train-n-reader-sep-step1.json": {
+    "bytes": 587,
+    "sha256": "334534c67b4cdd04d3cad8a1da75a4b5cb34266ac9ce4049a6f7bfd1fe640ce9",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261110T032301Z/n-reader-sep/train-n-reader-sep-step1.json",
+    "stored_name": "n-reader-sep-train-n-reader-sep-step1.json",
+    "stored_bytes": 587,
+    "stored_sha256": "334534c67b4cdd04d3cad8a1da75a4b5cb34266ac9ce4049a6f7bfd1fe640ce9",
+    "compression": null
+  },
+  "n-twopass-completion.json": {
+    "bytes": 313,
+    "sha256": "dd379b45fb0aeea2fef8760bdf58ac5a312f24139f507978a6dcb7a340762fa1",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261110T032301Z/n-twopass/completion.json",
+    "stored_name": "n-twopass-completion.json",
+    "stored_bytes": 313,
+    "stored_sha256": "dd379b45fb0aeea2fef8760bdf58ac5a312f24139f507978a6dcb7a340762fa1",
+    "compression": null
+  },
+  "n-twopass-anchor-gate.json": {
+    "bytes": 1120,
+    "sha256": "d5f31c6cbedde030af225617cd5486d80a7e295c9bd626154ae1406bea827ae5",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261110T032301Z/n-twopass/anchor-gate.json",
+    "stored_name": "n-twopass-anchor-gate.json",
+    "stored_bytes": 1120,
+    "stored_sha256": "d5f31c6cbedde030af225617cd5486d80a7e295c9bd626154ae1406bea827ae5",
+    "compression": null
+  },
+  "n-twopass-start.json": {
+    "bytes": 265,
+    "sha256": "15c9b5e4de4a6d480160a048a2f11fd9768e3a2e262f2ba6b7a9e61593305c99",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261110T032301Z/n-twopass/start.json",
+    "stored_name": "n-twopass-start.json",
+    "stored_bytes": 265,
+    "stored_sha256": "15c9b5e4de4a6d480160a048a2f11fd9768e3a2e262f2ba6b7a9e61593305c99",
+    "compression": null
+  },
+  "n-twopass-phases.jsonl": {
+    "bytes": 1357,
+    "sha256": "7a422eb11a04f3bf0d6901e861b6da58ec9b3cff7f7498b4b7bfe2b2817ac926",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261110T032301Z/n-twopass/phases.jsonl",
+    "stored_name": "n-twopass-phases.jsonl",
+    "stored_bytes": 1357,
+    "stored_sha256": "7a422eb11a04f3bf0d6901e861b6da58ec9b3cff7f7498b4b7bfe2b2817ac926",
+    "compression": null
+  },
+  "n-twopass-n-twopass-training-verification.json": {
+    "bytes": 5965,
+    "sha256": "cbbe303c4b2c9d0b3a0fb0192b52b1a230e2a0b4a3786b06be4158325707af55",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261110T032301Z/n-twopass/n-twopass-training-verification.json",
+    "stored_name": "n-twopass-n-twopass-training-verification.json",
+    "stored_bytes": 5965,
+    "stored_sha256": "cbbe303c4b2c9d0b3a0fb0192b52b1a230e2a0b4a3786b06be4158325707af55",
+    "compression": null
+  },
+  "n-twopass-train-n-twopass-metrics.jsonl": {
+    "bytes": 2166,
+    "sha256": "51a47ffc5f9ff235507073d93c6ad6ec5f61b89380aebee42cc238033255fb6e",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261110T032301Z/n-twopass/train-n-twopass-metrics.jsonl",
+    "stored_name": "n-twopass-train-n-twopass-metrics.jsonl",
+    "stored_bytes": 2166,
+    "stored_sha256": "51a47ffc5f9ff235507073d93c6ad6ec5f61b89380aebee42cc238033255fb6e",
+    "compression": null
+  },
+  "n-twopass-train-n-twopass-step1.json": {
+    "bytes": 689,
+    "sha256": "920ee6dec4bca31f6e9b515386a17578718a09cd9e8d2de12669f9fd9f6cf2ee",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/anchor-observations/20261110T032301Z/n-twopass/train-n-twopass-step1.json",
+    "stored_name": "n-twopass-train-n-twopass-step1.json",
+    "stored_bytes": 689,
+    "stored_sha256": "920ee6dec4bca31f6e9b515386a17578718a09cd9e8d2de12669f9fd9f6cf2ee",
+    "compression": null
+  },
+  "anchor-audits.json": {
+    "bytes": 865,
+    "sha256": "3cc9d58916e161fff6ccca444cf85fe0f7645242105e514a3cf5ec9052b34ca5"
+  },
+  "new-arm-training-a02-identity.json": {
+    "bytes": 10652,
+    "sha256": "8001c0142308c8f73a40cfa1c901c08345c2089abd349f92e34fc4990fb37e83"
+  }
+}

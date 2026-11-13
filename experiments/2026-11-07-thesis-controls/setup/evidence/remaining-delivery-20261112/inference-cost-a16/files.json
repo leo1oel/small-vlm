@@ -1,0 +1,56 @@
+{
+  "collection.json": {
+    "bytes": 1123,
+    "sha256": "de8ba3d3de6b9bd779727f60be395b24ed52f6a4230f028c7e9cb256793cdb27",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-analysis/inference-cost-a17/collection.json",
+    "stored_name": "collection.json",
+    "stored_bytes": 1123,
+    "stored_sha256": "de8ba3d3de6b9bd779727f60be395b24ed52f6a4230f028c7e9cb256793cdb27",
+    "compression": null
+  },
+  "completion.json": {
+    "bytes": 319,
+    "sha256": "857279746efcd37ab04609aaef426d7756ebc4a39cd65725c899c0ebb89a4d0e",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-analysis/inference-cost-a17/completion.json",
+    "stored_name": "completion.json",
+    "stored_bytes": 319,
+    "stored_sha256": "857279746efcd37ab04609aaef426d7756ebc4a39cd65725c899c0ebb89a4d0e",
+    "compression": null
+  },
+  "cost-validation.json": {
+    "bytes": 539,
+    "sha256": "03347a2e13306a250267387197c9884bc1849c9d2714374a174a36b0dd44203f",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-analysis/inference-cost-a17/cost-validation.json",
+    "stored_name": "cost-validation.json",
+    "stored_bytes": 539,
+    "stored_sha256": "03347a2e13306a250267387197c9884bc1849c9d2714374a174a36b0dd44203f",
+    "compression": null
+  },
+  "azure-return-validation.json": {
+    "bytes": 3158,
+    "sha256": "e90718c8c742919e811a9f15270b383443559737c9b79340123ca8d9d2b9391e",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/remaining-inference-cost-a16/return-validation.json",
+    "stored_name": "azure-return-validation.json",
+    "stored_bytes": 3158,
+    "stored_sha256": "e90718c8c742919e811a9f15270b383443559737c9b79340123ca8d9d2b9391e",
+    "compression": null
+  },
+  "azure-MANIFEST.json": {
+    "bytes": 2233,
+    "sha256": "97f7fdcd3ba9bb346da81ed518ca27bcb40f7e05061286575a003fb6e1458a66",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/remaining-inference-cost-a16/MANIFEST.json",
+    "stored_name": "azure-MANIFEST.json",
+    "stored_bytes": 2233,
+    "stored_sha256": "97f7fdcd3ba9bb346da81ed518ca27bcb40f7e05061286575a003fb6e1458a66",
+    "compression": null
+  },
+  "result/inference-cost.json": {
+    "bytes": 7855,
+    "sha256": "6a4c52762d4cd6b98ec55309dda4a493b8d3ab233f88f1f14e099ebb98192530",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-analysis/inference-cost-a17/outputs/inference-cost.json",
+    "stored_name": "inference-cost.json",
+    "stored_bytes": 7855,
+    "stored_sha256": "6a4c52762d4cd6b98ec55309dda4a493b8d3ab233f88f1f14e099ebb98192530",
+    "compression": null
+  }
+}

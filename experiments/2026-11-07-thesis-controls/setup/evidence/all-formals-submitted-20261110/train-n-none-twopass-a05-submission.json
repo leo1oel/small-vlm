@@ -1,0 +1,23 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-10T07:24:03.023212+00:00",
+    "job_id": "0fc42bc741299b61",
+    "cli_exit_code": 0,
+    "config_sha256": "478d960b8c027de1976ea4cc67e1d7d6e9ac88a17eb75e12c45f7fce9cbca1c8",
+    "manifest_sha256": "a4698261bae94f9ce4f7012d2d4c7c9318b08271f690ba8f1f4643123eafaaf2",
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "kind": "train",
+    "arm": "n-none-twopass",
+    "seed": 42,
+    "gpus": 4,
+    "cpus": 32
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304408201"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a05-formal/jobs/train-n-none-twopass-a05",
+  "completion": null
+}

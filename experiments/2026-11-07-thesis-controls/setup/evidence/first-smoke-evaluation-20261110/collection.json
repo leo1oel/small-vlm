@@ -1,0 +1,231 @@
+{
+  "smoke-evaluation-a03-identity.json": {
+    "bytes": 10301,
+    "sha256": "809bb5a5d661216cd88bb73c091740924f361888a2cf7a0d74c04e3001fcf978"
+  },
+  "smoke-eval-n-twopass-rsep-a03-submission.json": {
+    "bytes": 762,
+    "sha256": "3f784d83c6e437ce4b086a531a7d5610297e6aa225eeed752fbb25f1f14d7bad",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/smoke-eval-a03/n-twopass-rsep/submission.json",
+    "stored_name": "smoke-eval-n-twopass-rsep-a03-submission.json",
+    "stored_bytes": 762,
+    "stored_sha256": "3f784d83c6e437ce4b086a531a7d5610297e6aa225eeed752fbb25f1f14d7bad",
+    "compression": null
+  },
+  "smoke-eval-n-twopass-rsep-a03-nas-budget-release.json": {
+    "bytes": 15795,
+    "sha256": "0f603a43d097fb1f98b29e42520ba47a03c2cd721d8a7eddbb9550e1fc7cd07e",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/smoke-eval-a03/n-twopass-rsep/nas-budget-release.json",
+    "stored_name": "smoke-eval-n-twopass-rsep-a03-nas-budget-release.json",
+    "stored_bytes": 15795,
+    "stored_sha256": "0f603a43d097fb1f98b29e42520ba47a03c2cd721d8a7eddbb9550e1fc7cd07e",
+    "compression": null
+  },
+  "smoke-eval-a03-deployment.json": {
+    "bytes": 3173,
+    "sha256": "347e607c84805a368d8eaade9e298fd72091152ae3464edb0f4488c298c75a9c",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-smoke-eval-a03.json",
+    "stored_name": "smoke-eval-a03-deployment.json",
+    "stored_bytes": 3173,
+    "stored_sha256": "347e607c84805a368d8eaade9e298fd72091152ae3464edb0f4488c298c75a9c",
+    "compression": null
+  },
+  "n-reader-joint-training/completion.json": {
+    "bytes": 318,
+    "sha256": "c55c2f2109de165da74ebeaad46e6d68c8cf0160eeea82b36ee7309bd8d6869b",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T043724Z/c0703ecf1734baa1/completion.json",
+    "stored_name": "completion.json",
+    "stored_bytes": 318,
+    "stored_sha256": "c55c2f2109de165da74ebeaad46e6d68c8cf0160eeea82b36ee7309bd8d6869b",
+    "compression": null
+  },
+  "n-reader-joint-training/training-gate.json": {
+    "bytes": 992,
+    "sha256": "e191f5b814e184d97844c86d7ad72fd64e362d54c38251322ccf1850a27a0375",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T043724Z/c0703ecf1734baa1/training-gate.json",
+    "stored_name": "training-gate.json",
+    "stored_bytes": 992,
+    "stored_sha256": "e191f5b814e184d97844c86d7ad72fd64e362d54c38251322ccf1850a27a0375",
+    "compression": null
+  },
+  "n-reader-joint-training/checkpoint-inventory.json": {
+    "bytes": 365,
+    "sha256": "627e64187b71c0d500e3b5bcf5271f2054f0883211c27292f74304d38f0eadba",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T043724Z/c0703ecf1734baa1/checkpoint-inventory.json",
+    "stored_name": "checkpoint-inventory.json",
+    "stored_bytes": 365,
+    "stored_sha256": "627e64187b71c0d500e3b5bcf5271f2054f0883211c27292f74304d38f0eadba",
+    "compression": null
+  },
+  "n-reader-joint-training/config-load-validation.json": {
+    "bytes": 155,
+    "sha256": "60ca540e68027c541811c92002ba9ded4000ef0143da6308ae47b10a77749cdc",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T043724Z/c0703ecf1734baa1/config-load-validation.json",
+    "stored_name": "config-load-validation.json",
+    "stored_bytes": 155,
+    "stored_sha256": "60ca540e68027c541811c92002ba9ded4000ef0143da6308ae47b10a77749cdc",
+    "compression": null
+  },
+  "n-reader-joint-training/hardware.json": {
+    "bytes": 744,
+    "sha256": "741224e3540b7a9f73653ac5b67875e222914fa49aa6307831e73fc6ac8c10f5",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T043724Z/c0703ecf1734baa1/hardware.json",
+    "stored_name": "hardware.json",
+    "stored_bytes": 744,
+    "stored_sha256": "741224e3540b7a9f73653ac5b67875e222914fa49aa6307831e73fc6ac8c10f5",
+    "compression": null
+  },
+  "n-reader-joint-training/shared-input-verification.json": {
+    "bytes": 724,
+    "sha256": "6f5234a97e83541617e0b687aef5c5bf4dde3d5f281e0aa3b058c97f76c69d95",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T043724Z/c0703ecf1734baa1/shared-input-verification.json",
+    "stored_name": "shared-input-verification.json",
+    "stored_bytes": 724,
+    "stored_sha256": "6f5234a97e83541617e0b687aef5c5bf4dde3d5f281e0aa3b058c97f76c69d95",
+    "compression": null
+  },
+  "n-reader-joint-training/worker-preflight.json": {
+    "bytes": 4083,
+    "sha256": "c05a21ef456ed6f77dab703d573431dd07dc29621cc2fa2fceb0168fba92cd44",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T043724Z/c0703ecf1734baa1/worker-preflight.json",
+    "stored_name": "worker-preflight.json",
+    "stored_bytes": 4083,
+    "stored_sha256": "c05a21ef456ed6f77dab703d573431dd07dc29621cc2fa2fceb0168fba92cd44",
+    "compression": null
+  },
+  "n-reader-joint-training/n-reader-joint-training-verification.json": {
+    "bytes": 5348,
+    "sha256": "eea602aec5850b687eabec8b75f0b89d05f4385436180659aee007429d2e7696",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T043724Z/c0703ecf1734baa1/n-reader-joint-training-verification.json",
+    "stored_name": "n-reader-joint-training-verification.json",
+    "stored_bytes": 5348,
+    "stored_sha256": "eea602aec5850b687eabec8b75f0b89d05f4385436180659aee007429d2e7696",
+    "compression": null
+  },
+  "n-reader-joint-training/train-n-reader-joint-metrics.jsonl": {
+    "bytes": 1865,
+    "sha256": "22b6e73b760337202be6b4c089830da04ab509eda61d54010f9c9b875b686d0d",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T043724Z/c0703ecf1734baa1/train-n-reader-joint-metrics.jsonl",
+    "stored_name": "train-n-reader-joint-metrics.jsonl",
+    "stored_bytes": 1865,
+    "stored_sha256": "22b6e73b760337202be6b4c089830da04ab509eda61d54010f9c9b875b686d0d",
+    "compression": null
+  },
+  "n-reader-joint-training/train-n-reader-joint-step1.json": {
+    "bytes": 437,
+    "sha256": "74a4f6e657e6bbbb2e46375e0987cb63dc8fc18f21d818f89479421ba5362727",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T043724Z/c0703ecf1734baa1/train-n-reader-joint-step1.json",
+    "stored_name": "train-n-reader-joint-step1.json",
+    "stored_bytes": 437,
+    "stored_sha256": "74a4f6e657e6bbbb2e46375e0987cb63dc8fc18f21d818f89479421ba5362727",
+    "compression": null
+  },
+  "n-reader-joint-training/submission.json": {
+    "bytes": 418,
+    "sha256": "a8a13dfda48b822456bc8a2cc084b7d3959d23b7e16f7c7bf7d47b2cc5eb8df6",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T043724Z/c0703ecf1734baa1/submission.json",
+    "stored_name": "submission.json",
+    "stored_bytes": 418,
+    "stored_sha256": "a8a13dfda48b822456bc8a2cc084b7d3959d23b7e16f7c7bf7d47b2cc5eb8df6",
+    "compression": null
+  },
+  "n-none-twopass-training/completion.json": {
+    "bytes": 318,
+    "sha256": "581b382f3d642a83301e4e1308416a91d6cbb23d6b8ef2e32f2005c969fea998",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T045224Z/47ba81e519d463b1/completion.json",
+    "stored_name": "completion.json",
+    "stored_bytes": 318,
+    "stored_sha256": "581b382f3d642a83301e4e1308416a91d6cbb23d6b8ef2e32f2005c969fea998",
+    "compression": null
+  },
+  "n-none-twopass-training/training-gate.json": {
+    "bytes": 1072,
+    "sha256": "f1eb81e01c3148aecc08059cb6993855b727dc3d30fa6d8eea2eab27b825467c",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T045224Z/47ba81e519d463b1/training-gate.json",
+    "stored_name": "training-gate.json",
+    "stored_bytes": 1072,
+    "stored_sha256": "f1eb81e01c3148aecc08059cb6993855b727dc3d30fa6d8eea2eab27b825467c",
+    "compression": null
+  },
+  "n-none-twopass-training/checkpoint-inventory.json": {
+    "bytes": 365,
+    "sha256": "960504c1ea7aac4322eb09882ec0d65253bb5c0f3ffa8defee79ba8c4ca221dd",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T045224Z/47ba81e519d463b1/checkpoint-inventory.json",
+    "stored_name": "checkpoint-inventory.json",
+    "stored_bytes": 365,
+    "stored_sha256": "960504c1ea7aac4322eb09882ec0d65253bb5c0f3ffa8defee79ba8c4ca221dd",
+    "compression": null
+  },
+  "n-none-twopass-training/config-load-validation.json": {
+    "bytes": 155,
+    "sha256": "1f47a36da1ce9be9553a6e2f73ff6e61d5136fb6630e60455a0bf269543eafb3",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T045224Z/47ba81e519d463b1/config-load-validation.json",
+    "stored_name": "config-load-validation.json",
+    "stored_bytes": 155,
+    "stored_sha256": "1f47a36da1ce9be9553a6e2f73ff6e61d5136fb6630e60455a0bf269543eafb3",
+    "compression": null
+  },
+  "n-none-twopass-training/hardware.json": {
+    "bytes": 744,
+    "sha256": "741224e3540b7a9f73653ac5b67875e222914fa49aa6307831e73fc6ac8c10f5",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T045224Z/47ba81e519d463b1/hardware.json",
+    "stored_name": "hardware.json",
+    "stored_bytes": 744,
+    "stored_sha256": "741224e3540b7a9f73653ac5b67875e222914fa49aa6307831e73fc6ac8c10f5",
+    "compression": null
+  },
+  "n-none-twopass-training/shared-input-verification.json": {
+    "bytes": 724,
+    "sha256": "c0bdfcec601607c265aa081f0e3aeb4df999f6c5af594a08420315c3d288c863",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T045224Z/47ba81e519d463b1/shared-input-verification.json",
+    "stored_name": "shared-input-verification.json",
+    "stored_bytes": 724,
+    "stored_sha256": "c0bdfcec601607c265aa081f0e3aeb4df999f6c5af594a08420315c3d288c863",
+    "compression": null
+  },
+  "n-none-twopass-training/worker-preflight.json": {
+    "bytes": 4083,
+    "sha256": "648a59b378cda94e1668db44cbc8ea217a1bf444e7bfa664ceca49d32d4b9a99",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T045224Z/47ba81e519d463b1/worker-preflight.json",
+    "stored_name": "worker-preflight.json",
+    "stored_bytes": 4083,
+    "stored_sha256": "648a59b378cda94e1668db44cbc8ea217a1bf444e7bfa664ceca49d32d4b9a99",
+    "compression": null
+  },
+  "n-none-twopass-training/n-none-twopass-training-verification.json": {
+    "bytes": 5593,
+    "sha256": "74d4602287c9556403e58d10daf300a9c4296cf51f05904971e04612aeab8e0c",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T045224Z/47ba81e519d463b1/n-none-twopass-training-verification.json",
+    "stored_name": "n-none-twopass-training-verification.json",
+    "stored_bytes": 5593,
+    "stored_sha256": "74d4602287c9556403e58d10daf300a9c4296cf51f05904971e04612aeab8e0c",
+    "compression": null
+  },
+  "n-none-twopass-training/train-n-none-twopass-metrics.jsonl": {
+    "bytes": 2158,
+    "sha256": "6cd53c5841d700c9dc51b015c3a6f95afdada7429ec563cc7c3dcd02c073f168",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T045224Z/47ba81e519d463b1/train-n-none-twopass-metrics.jsonl",
+    "stored_name": "train-n-none-twopass-metrics.jsonl",
+    "stored_bytes": 2158,
+    "stored_sha256": "6cd53c5841d700c9dc51b015c3a6f95afdada7429ec563cc7c3dcd02c073f168",
+    "compression": null
+  },
+  "n-none-twopass-training/train-n-none-twopass-step1.json": {
+    "bytes": 518,
+    "sha256": "348bc4b6726b038e9cee5089cd4234e3b0cfd8abd6318eb947e8c11c0902d658",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T045224Z/47ba81e519d463b1/train-n-none-twopass-step1.json",
+    "stored_name": "train-n-none-twopass-step1.json",
+    "stored_bytes": 518,
+    "stored_sha256": "348bc4b6726b038e9cee5089cd4234e3b0cfd8abd6318eb947e8c11c0902d658",
+    "compression": null
+  },
+  "n-none-twopass-training/submission.json": {
+    "bytes": 418,
+    "sha256": "3242536333f45d1932799bf353539e6ce0d1fc0589a5937d9cb7587846d32cc1",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T045224Z/47ba81e519d463b1/submission.json",
+    "stored_name": "submission.json",
+    "stored_bytes": 418,
+    "stored_sha256": "3242536333f45d1932799bf353539e6ce0d1fc0589a5937d9cb7587846d32cc1",
+    "compression": null
+  }
+}

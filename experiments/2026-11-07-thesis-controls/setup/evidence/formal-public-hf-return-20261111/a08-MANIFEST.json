@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "scope": {
+    "experiment": "SMA66",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "included": "P+SEP and R-JOINT completed formal public metrics and passed terminal gates.",
+    "prior_delivery": "3ce8d38c084d6c4c3de9c3f9c3be79518d536860",
+    "excluded": "No model weights, optimizer, private logs, credentials or FreeMorph repository. Prescribed remaining evaluations continue; scientific acceptance of the new controls is pending.",
+    "source_large_bytes_read": 0,
+    "new_gpu_jobs": 0,
+    "oversize_preparation_preserved": "a07 exceeded the local 8 MiB metadata bound before any secret read, Hub write, deployment or job. These two fresh subsets preserve every original archive member without re-running inference or judging."
+  },
+  "archive_full_reopen_verified": true,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 741,
+      "sha256": "a8b0f24ba0c5a2bda59b3fc370f52ea1c61dee0de847e92a95ae687a64976195",
+      "source": "scope"
+    },
+    {
+      "path": "formal/n-reader-joint/checkpoint-inventory.json",
+      "bytes": 1471,
+      "sha256": "aefcd7b6d00cd7c1c233ced109a37d859e8fa3f0afd37812789ba74d4bf9eb93",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/checkpoint-inventory.json"
+    },
+    {
+      "path": "formal/n-reader-joint/completion.json",
+      "bytes": 318,
+      "sha256": "23c53c0ca89513cacb1798e2e550176718b9c7cefa7574161c9b02b6a97396f4",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/completion.json"
+    },
+    {
+      "path": "formal/n-reader-joint/n-reader-joint-training-verification.json",
+      "bytes": 4350,
+      "sha256": "f9a78864cb522a1c94fbb40e58d619b88a3fc8e15428480b68c21b985fac22b2",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/n-reader-joint-training-verification.json"
+    },
+    {
+      "path": "formal/n-reader-joint/submission.json",
+      "bytes": 418,
+      "sha256": "93016640f13220b7360cd1aaf61ed7e71df54a98ec51debb60c7cd72d8ea5e44",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/submission.json"
+    },
+    {
+      "path": "formal/n-reader-joint/train-n-reader-joint-metrics.jsonl",
+      "bytes": 11545421,
+      "sha256": "34a954138fc798d0c1bb6fe65711549f81cc4f7dff95e3b5dee41638adbc1308",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/train-n-reader-joint-metrics.jsonl"
+    },
+    {
+      "path": "formal/n-reader-joint/train-n-reader-joint-post-warmup-gate.json",
+      "bytes": 287,
+      "sha256": "942f3b2b9a608da5ea88776720d61d4e782fe5b724212e3ac02edb0b52ea5ef3",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/train-n-reader-joint-post-warmup-gate.json"
+    },
+    {
+      "path": "formal/n-reader-joint/train-n-reader-joint-step1.json",
+      "bytes": 587,
+      "sha256": "c10cfe29d4306b19a7f6fb12dade2b0c975f2914961a232f763882aa2eb04b55",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/train-n-reader-joint-step1.json"
+    },
+    {
+      "path": "formal/n-reader-joint/training-complete.json",
+      "bytes": 822,
+      "sha256": "78ef3485eba7d28b4cec254a3677f358bb88dd3c7b06ffcde7557525367feae8",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/training-complete.json"
+    },
+    {
+      "path": "formal/n-twopass-rsep/checkpoint-inventory.json",
+      "bytes": 1471,
+      "sha256": "d8f0352ee1b95d80e110e78bcbbcd7437a6b0952165051cd2659b80c87f71b52",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/checkpoint-inventory.json"
+    },
+    {
+      "path": "formal/n-twopass-rsep/completion.json",
+      "bytes": 319,
+      "sha256": "774ff1d8e307a500342fc99d17d1b066627aeb1ccd92c269d1b97df5a4783c92",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/completion.json"
+    },
+    {
+      "path": "formal/n-twopass-rsep/n-twopass-rsep-training-verification.json",
+      "bytes": 4667,
+      "sha256": "0bab4327ba44637ce55a2da838f71236dfa5581caf7858849aad623b8bca759b",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/n-twopass-rsep-training-verification.json"
+    },
+    {
+      "path": "formal/n-twopass-rsep/submission.json",
+      "bytes": 418,
+      "sha256": "688d8c2b805ceb394d1c26c01fe1bc5b674890789959c3b9d23c167aecfb95f7",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/submission.json"
+    },
+    {
+      "path": "formal/n-twopass-rsep/train-n-twopass-rsep-metrics.jsonl",
+      "bytes": 13264833,
+      "sha256": "ab9ce136e3e99671d6e78635886d91e9c3c1726991ba7ef37e30ebaf2497e480",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/train-n-twopass-rsep-metrics.jsonl"
+    },
+    {
+      "path": "formal/n-twopass-rsep/train-n-twopass-rsep-post-warmup-gate.json",
+      "bytes": 288,
+      "sha256": "0dbb47efec4c5b8507217126d0e39fbe13422fdae6488cfe7f5f7fd2e76c34cc",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/train-n-twopass-rsep-post-warmup-gate.json"
+    },
+    {
+      "path": "formal/n-twopass-rsep/train-n-twopass-rsep-step1.json",
+      "bytes": 671,
+      "sha256": "06a50d1157f74f11eb63cc97a29023f4f2ffb6e0b20e4920b1752cabda0bbd43",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/train-n-twopass-rsep-step1.json"
+    },
+    {
+      "path": "formal/n-twopass-rsep/training-complete.json",
+      "bytes": 906,
+      "sha256": "c03e203f5f0d91837cf7e3e0b9027da62108834039ebefc862d9c79af422813f",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/training-complete.json"
+    }
+  ],
+  "archive": {
+    "bytes": 5517342,
+    "sha256": "309ce0173e5d455a998d9ba08f3e1132d3abc0ba8d6a3e47db31fd763ce33f29"
+  },
+  "file_count": 17
+}

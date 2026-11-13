@@ -1,0 +1,21 @@
+{
+  "storage": "azure-archive-member",
+  "experiment": "2026-11-07-thesis-controls",
+  "arm": "n-twopass-rsep",
+  "job_id": "74962fe4d3b7caed",
+  "original_bytes": 13264833,
+  "original_sha256": "ab9ce136e3e99671d6e78635886d91e9c3c1726991ba7ef37e30ebaf2497e480",
+  "member": "formal/n-twopass-rsep/train-n-twopass-rsep-metrics.jsonl",
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-twopass-rsep-a01/7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786",
+  "archive_url": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-twopass-rsep-a01/7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786/evidence.tar.gz",
+  "archive_sha256": "731053fdfa84f2581c55fce7f3258e17ca0f7b3be28f4e2148416b97484db350",
+  "manifest_sha256": "7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786",
+  "full_remote_byte_sha_readback": true,
+  "complete_archive_reopen_verified": true,
+  "original_capture_path": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/74962fe4d3b7caed/train-n-twopass-rsep-metrics.jsonl",
+  "originals_preserved": "NAS, local capture, HF archive and earlier Git commit",
+  "source_git_commit": "e72a8e872f7853bf94d3063b320bc5dd5e4ccafa",
+  "receipt": "experiments/2026-11-07-thesis-controls/setup/evidence/azure-formal-archives-and-pnone-final-20261111/formal-n-twopass-rsep-a01/return-validation.json"
+}

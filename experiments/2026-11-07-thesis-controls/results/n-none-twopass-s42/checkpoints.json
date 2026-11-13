@@ -1,0 +1,285 @@
+{
+  "checkpoints": {
+    "checkpoint-1000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-1000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-1000/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "ab52d7c09ab6a43cc2d93e5ca70492c32fb8ccdca077fe9c18aa279024589ba5"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-1000/config.json",
+          "bytes": 16497,
+          "sha256": "b696b5aab87f775b504ce625da9b5253b238656ac5cfe47dad2a946bf7b11ab9"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-1000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-1000/model.safetensors",
+          "bytes": 3100715080,
+          "sha256": "b017933cc1a98de017d781c8b7ad2e6b6213f8d08d31c0cb23587501c55871ca"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-1000/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-1000/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-1000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-1000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-1000/trainer_state.json",
+          "bytes": 644162,
+          "sha256": "62e64f2c6501f2eaf14e75900471770fc165be839c9d6aa11deb51675f32fee3"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-10000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-10000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-10000/checkpoint_complete.json",
+          "bytes": 39,
+          "sha256": "b50afcb2ce15c5ce7b50e3b15e8a836bab1f5c7b765f8b6f8205664dacb98517"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-10000/config.json",
+          "bytes": 16497,
+          "sha256": "b696b5aab87f775b504ce625da9b5253b238656ac5cfe47dad2a946bf7b11ab9"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-10000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-10000/model.safetensors",
+          "bytes": 3100715080,
+          "sha256": "c652d2b3d363f4fb26a24d1e1cfd877448ac463c3826d4d595a3054222991ce4"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-10000/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-10000/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-10000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-10000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-10000/trainer_state.json",
+          "bytes": 6485367,
+          "sha256": "53569ea8e75939c40a4480af44d892ab26e7afa322702195e71dd8a953a5b486"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-22667": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-22667/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-22667/checkpoint_complete.json",
+          "bytes": 39,
+          "sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-22667/config.json",
+          "bytes": 16497,
+          "sha256": "b696b5aab87f775b504ce625da9b5253b238656ac5cfe47dad2a946bf7b11ab9"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-22667/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-22667/model.safetensors",
+          "bytes": 3100715080,
+          "sha256": "5f8b6f4e25769df1335c3457b093658538e55ea81954e00ae1c5904cb2e1117b"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-22667/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-22667/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-22667/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-22667/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-22667/trainer_state.json",
+          "bytes": 14737271,
+          "sha256": "e12f0449a2a41d782e7029b8b64e21abc8b9d9b5a85f9aef8a7a19ad3d556361"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-2500": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-2500/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-2500/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "b13b8e0888c050046604a919e12babe88d315318a82249adc147bae994701da4"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-2500/config.json",
+          "bytes": 16497,
+          "sha256": "b696b5aab87f775b504ce625da9b5253b238656ac5cfe47dad2a946bf7b11ab9"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-2500/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-2500/model.safetensors",
+          "bytes": 3100715080,
+          "sha256": "35ba0610a8108016230bb5851d449cd77f60dad33293dfde4b43653629645bb8"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-2500/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-2500/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-2500/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-2500/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-2500/trainer_state.json",
+          "bytes": 1615817,
+          "sha256": "4d342fe87875f64fef524341fb5455e23e539bd347cfe3f354973ce1a5cc84e3"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-5000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-5000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-5000/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "90e518efea3dab6e44ebaab4add232640b75f8cb60b0eceb373f1ef2a02fcac0"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-5000/config.json",
+          "bytes": 16497,
+          "sha256": "b696b5aab87f775b504ce625da9b5253b238656ac5cfe47dad2a946bf7b11ab9"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-5000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-5000/model.safetensors",
+          "bytes": 3100715080,
+          "sha256": "58b1e3ea98fb04ec4abec2c936912a5ff8be5f643b843e7f4c8209e8f0fad041"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-5000/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-5000/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-5000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-5000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42/checkpoint-5000/trainer_state.json",
+          "bytes": 3238458,
+          "sha256": "d9b48dc4248233588c99c0f090d78d296be95dc24c140a50b2312749299412b7"
+        }
+      },
+      "optimizer": false
+    }
+  },
+  "container": "data",
+  "experiment": "2026-11-07-thesis-controls",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/n-none-twopass-s42",
+  "run": "n-none-twopass-s42",
+  "runner": "seed",
+  "source": "/tmp/small-vlm-jobs/return-8765f6b8c146e307"
+}

@@ -1,0 +1,80 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "remaining-eval-n-none-twopass-milestone-1000-a20",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+    "native_jobs": [
+      "f93458eab7a18846"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-13T06:02:29.091548+00:00"
+  },
+  "file_count": 9,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 718,
+      "sha256": "414858c03e6c37bed3711e6fd09ee7e966ec47dfb90b08d50edb7e292580d611",
+      "source": "scope"
+    },
+    {
+      "path": "receipts/eval-n-none-twopass-milestone-1000-a20/collection.json",
+      "bytes": 3086,
+      "sha256": "04ad38ba91b8c580e0e61335ca3836e67d310134202ee97b48764cc1a40eb911",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-1000-a20/collection.json"
+    },
+    {
+      "path": "receipts/eval-n-none-twopass-milestone-1000-a20/completion.json",
+      "bytes": 318,
+      "sha256": "626d374a5bd3dde53d1f2d541afd5fd78354213b2494a3ea51bf42450bc0a189",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-1000-a20/completion.json"
+    },
+    {
+      "path": "receipts/eval-n-none-twopass-milestone-1000-a20/evaluation-validation.json",
+      "bytes": 1709,
+      "sha256": "0f82e55c2e9bf8edb35807144bfe018ec6395640bbf9785b7aa23a4ed1161a2b",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-1000-a20/evaluation-validation.json"
+    },
+    {
+      "path": "receipts/eval-n-none-twopass-milestone-1000-a20/processor-validation.json",
+      "bytes": 276,
+      "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-1000-a20/processor-validation.json"
+    },
+    {
+      "path": "results/eval-n-none-twopass-milestone-1000-a20/coco1000.json",
+      "bytes": 674601,
+      "sha256": "cc4e375aab5bf0f31c6f644e9eeceaa4e2e9bfc65b7f575594352366f83e1800",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-1000-a20/outputs/coco1000.json"
+    },
+    {
+      "path": "results/eval-n-none-twopass-milestone-1000-a20/recap256.header.json",
+      "bytes": 452,
+      "sha256": "f0459d4ed9bebcc2b29fc62dd6f2c2ee9b7c46e5551d241b893f56a407eed19d",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-1000-a20/outputs/recap256.header.json"
+    },
+    {
+      "path": "results/eval-n-none-twopass-milestone-1000-a20/recap256.jsonl",
+      "bytes": 81541,
+      "sha256": "9dfb3e28b901cc57325e26cb7e18decc957b5192c423b4379db4daea38c3d8d9",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-1000-a20/outputs/recap256.jsonl"
+    },
+    {
+      "path": "results/eval-n-none-twopass-milestone-1000-a20/tier_a.json",
+      "bytes": 2427,
+      "sha256": "f684888cc3f4e492b8174227008362db79759ec1197c27748556544bad6133f4",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-1000-a20/outputs/tier_a.json"
+    }
+  ],
+  "archive": {
+    "bytes": 162443,
+    "sha256": "6261568a0caaa2d830fb4f5c2ac747c7d0465ce8315be1d596c73a628408bf4b"
+  }
+}

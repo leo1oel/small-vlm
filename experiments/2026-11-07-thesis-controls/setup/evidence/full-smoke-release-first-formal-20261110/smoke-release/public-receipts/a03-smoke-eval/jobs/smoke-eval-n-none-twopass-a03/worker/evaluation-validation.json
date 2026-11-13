@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "checkpoint": "/tmp/small-vlm-checkpoints/4be494d96d89531501ad0ffe346b93148c36f35684e201bd103a5cc491947a6e",
+  "source_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a02/n-none-twopass/0.6b/s42/cosine-smoke/checkpoint-4",
+  "output_dir": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a03/eval/n-none-twopass",
+  "samples": 20,
+  "self_distill_path": "two_pass",
+  "caption_count": 20,
+  "max_new_tokens": 2048,
+  "likelihood_items": {
+    "pope": 360,
+    "sugarcrepe": 14,
+    "imagenet100_zeroshot": 20
+  },
+  "coco_nll": 11.599120205846326,
+  "files": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a03/eval/n-none-twopass/coco1000.json",
+      "sha256": "6ae67ca756bed534dd1ef25c1e7030d81d88afe8799560f1a6f8cf16df292479"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a03/eval/n-none-twopass/recap256.jsonl",
+      "sha256": "a55ded5ae2c7cf634d191f081f3abfe9b4d2f9799736e91bd740b18cd60bebe2"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a03/eval/n-none-twopass/recap256.header.json",
+      "sha256": "3b4e5a672d53ab8126fc508d3b6251f9a90cb0f6a70f29bde9c4637ceeeb9b74"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a03/eval/n-none-twopass/likelihood/pope.json",
+      "sha256": "135e309fe005b5c10bbd79f24980a288775838a7e9291b09e6bdce3da94ebb35"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a03/eval/n-none-twopass/likelihood/pope.jsonl",
+      "sha256": "be80138b6013b002c468a30612c22aca13a5dc5fa3d57fadefc8c5f0b127c73e"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a03/eval/n-none-twopass/likelihood/sugarcrepe.json",
+      "sha256": "111f093d0b12ae104040682b26d84409feb96f92c86ae8dccc6148582c718954"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a03/eval/n-none-twopass/likelihood/sugarcrepe.jsonl",
+      "sha256": "4a5dfee11b4f6672c33ac3f11b7a60ab385597a93684ab962934fa42d8f5c69d"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a03/eval/n-none-twopass/likelihood/imagenet100_zeroshot.json",
+      "sha256": "cb004fbc2f4611bfad6b9f2ce033cf6a7f7b981567f63b7ed31cfae6ae6e2779"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a03/eval/n-none-twopass/likelihood/imagenet100_zeroshot.jsonl",
+      "sha256": "bcaf75fdcd039ba4810c33273f0b02fdef2a16476ad53d10d3bfa26d64f7ec9d"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a03/eval/n-none-twopass/capeval-captions.json",
+      "sha256": "d5a2b48491e10fc722458804318d183823b7c9d8922ec62e1244d3d95c131260"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a03/eval/n-none-twopass/capeval-captions.metadata.json",
+      "sha256": "ab90e881a20612fa3ffeee9ece88d014705804e78f01968b0f21e2af4ce06086"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a03/eval/n-none-twopass/capeval-caption-stats.json",
+      "sha256": "daec10939ac370fa11fecd2c889d6545c9edc81135c5301aef1cc0747d44514e"
+    }
+  ],
+  "judge_required": true,
+  "formal_allowed": false
+}

@@ -1,0 +1,17 @@
+defaults:
+  - exp-campaign-n-reader-sep
+  - _self_
+
+# SMA-66 R-JOINT: R-SEP's two paths under the native joint softmax, the joint-mass
+# control for R-SEP. One softmax over text and image keys, as N-dist's mixed read; its
+# text part goes through the native O and its image part through the zero-initialized
+# reader W_O, so text rows get alpha_T times R-SEP's text message and alpha_I times its
+# image message. It differs from R-SEP only in that normalization. Step 0 is N-dist
+# with the image keys' values dropped from text rows: the image keys keep their softmax
+# mass but write nothing until the W_O moves. Image rows are N-dist's.
+model:
+  source_routed_attention:
+    conditional_joint_mass: true
+
+trainer:
+  run_name: campaign-n-reader-joint

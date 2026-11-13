@@ -1,0 +1,56 @@
+{
+  "status": "prepared-not-deployed",
+  "directory": "/tmp/small-vlm-hf-delivery-20261108/public-results-increment-a09",
+  "remote": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/hf-delivery-20261108/public-results-increment-a09",
+  "tests": 5,
+  "files": [
+    {
+      "name": "config.json",
+      "bytes": 2530,
+      "sha256": "3f0cc67e83e545ad772e822d05c3c39e336a5e43bfa4695e5c367c8d92356d6e"
+    },
+    {
+      "name": "metadata_sdk_commit.py",
+      "bytes": 1875,
+      "sha256": "42d6a4fc0e3f2b7d67a0c6dee7cc9dfd21e88624fc5062d8135c13c3a25e8025"
+    },
+    {
+      "name": "payloads/SMA66-Pnone-formal-RCE-posthoc/MANIFEST.json",
+      "bytes": 13878,
+      "sha256": "4125d234b63d3eaac377922a9032c69b72494c5f0b0a5f74c434bdf369998f3d"
+    },
+    {
+      "name": "payloads/SMA66-Pnone-formal-RCE-posthoc/evidence.tar.gz",
+      "bytes": 4279845,
+      "sha256": "0f8909c4dfe930b8c9644db28822a13b9c76d298058bef98cb5c0e4f82de91c5"
+    },
+    {
+      "name": "publish_metadata.py",
+      "bytes": 4049,
+      "sha256": "4c68d01456239a624a6d70c23bb95f8be62a459a53afa60bbac42b0e066fe5c0"
+    },
+    {
+      "name": "requirements.txt",
+      "bytes": 240,
+      "sha256": "3b5cf0770735ed6adda651775329099840d710ea40de465c8bfcf5724753210f"
+    },
+    {
+      "name": "test_metadata_sdk_commit.py",
+      "bytes": 7294,
+      "sha256": "a3839bb4e39d7066c33c354adfaf5d6451395e5963b70ee21779eae2de64522d"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 435,
+      "sha256": "4a0c5f9c463a7047c8e611c6192afedc16d97efa04d96d37a5da213c490d6b88"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 6356,
+      "sha256": "fa4212fc98365c6c66d0ff7053ff713d3823ab7e821e05e72e0a711d57b5afec"
+    }
+  ],
+  "archive_member_files": 42,
+  "payload_bytes": 4293723,
+  "oversize_source_manifest_sha256": "8444e4253da3afab9559d533feacba4a1dd7712e617c0c0e4efe1822d705137a"
+}

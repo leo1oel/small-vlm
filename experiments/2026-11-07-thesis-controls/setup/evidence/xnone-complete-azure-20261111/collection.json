@@ -1,0 +1,267 @@
+{
+  "result-files.json": {
+    "bytes": 13280,
+    "sha256": "f384aeda42785feda87d68ec535c557eb69628f759aae8f8f07ef60960de7517"
+  },
+  "capture-collection.json": {
+    "bytes": 17406,
+    "sha256": "084e37dc850398f79045d90c71cd66902469e6278a66924a90a9156988b61f07",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-x-none-s42-a19/collection.json",
+    "stored_name": "capture-collection.json",
+    "stored_bytes": 17406,
+    "stored_sha256": "084e37dc850398f79045d90c71cd66902469e6278a66924a90a9156988b61f07",
+    "compression": null
+  },
+  "capture-completion.json": {
+    "bytes": 311,
+    "sha256": "9a8c942a642b27058af8eee97333b501ba32123004d2c3ae17be57d6c1797158",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-x-none-s42-a19/completion.json",
+    "stored_name": "capture-completion.json",
+    "stored_bytes": 311,
+    "stored_sha256": "9a8c942a642b27058af8eee97333b501ba32123004d2c3ae17be57d6c1797158",
+    "compression": null
+  },
+  "capture-evaluation-validation.json": {
+    "bytes": 8170,
+    "sha256": "55cb629b50966847747ca504ef79a0c103e3144a171965026a52e584bbea4373",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-x-none-s42-a19/evaluation-validation.json",
+    "stored_name": "capture-evaluation-validation.json",
+    "stored_bytes": 8170,
+    "stored_sha256": "55cb629b50966847747ca504ef79a0c103e3144a171965026a52e584bbea4373",
+    "compression": null
+  },
+  "capture-processor-validation.json": {
+    "bytes": 204,
+    "sha256": "a2e499790520a0359000824e97bdca0fd3c2d0d86701abd00e4f3fec3572163c",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-x-none-s42-a19/processor-validation.json",
+    "stored_name": "capture-processor-validation.json",
+    "stored_bytes": 204,
+    "stored_sha256": "a2e499790520a0359000824e97bdca0fd3c2d0d86701abd00e4f3fec3572163c",
+    "compression": null
+  },
+  "azure-comparator-n-none-a01-MANIFEST.json": {
+    "bytes": 15378,
+    "sha256": "86c29b761df724ae457798f2daa67a84a5804b8866dc9b8b7b063e55b0f2bf01",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/comparator-n-none-a01/MANIFEST.json",
+    "stored_name": "azure-comparator-n-none-a01-MANIFEST.json",
+    "stored_bytes": 15378,
+    "stored_sha256": "86c29b761df724ae457798f2daa67a84a5804b8866dc9b8b7b063e55b0f2bf01",
+    "compression": null
+  },
+  "azure-comparator-n-none-a01-return-validation.json": {
+    "bytes": 3123,
+    "sha256": "805b95aeb8dda2672bb2a75b0c3470e073d98845c9abe56cd613c7b9832effeb",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/comparator-n-none-a01/return-validation.json",
+    "stored_name": "azure-comparator-n-none-a01-return-validation.json",
+    "stored_bytes": 3123,
+    "stored_sha256": "805b95aeb8dda2672bb2a75b0c3470e073d98845c9abe56cd613c7b9832effeb",
+    "compression": null
+  },
+  "azure-comparator-n-none-a01-return-receipt-digest.json": {
+    "bytes": 100,
+    "sha256": "01e268f48c88de604725888c9cefc1482602e91c4ee61ef732c2b173c9fc4b9b",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/comparator-n-none-a01/return-identity.json",
+    "stored_name": "azure-comparator-n-none-a01-return-receipt-digest.json",
+    "stored_bytes": 100,
+    "stored_sha256": "01e268f48c88de604725888c9cefc1482602e91c4ee61ef732c2b173c9fc4b9b",
+    "compression": null
+  },
+  "azure-comparator-r-ce-a01-MANIFEST.json": {
+    "bytes": 10318,
+    "sha256": "3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/comparator-r-ce-a01/MANIFEST.json",
+    "stored_name": "azure-comparator-r-ce-a01-MANIFEST.json",
+    "stored_bytes": 10318,
+    "stored_sha256": "3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f",
+    "compression": null
+  },
+  "azure-comparator-r-ce-a01-return-validation.json": {
+    "bytes": 3192,
+    "sha256": "20c84dbcfff771ff2a04dec939acd75ca549bf373a2c4ed6de6e5c627c45a0a9",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/comparator-r-ce-a01/return-validation.json",
+    "stored_name": "azure-comparator-r-ce-a01-return-validation.json",
+    "stored_bytes": 3192,
+    "stored_sha256": "20c84dbcfff771ff2a04dec939acd75ca549bf373a2c4ed6de6e5c627c45a0a9",
+    "compression": null
+  },
+  "azure-comparator-r-ce-a01-return-receipt-digest.json": {
+    "bytes": 100,
+    "sha256": "1ed052cf943899d7bd3224e4ed1c9d8b72815d04508b9232759efae08fe92230",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/comparator-r-ce-a01/return-identity.json",
+    "stored_name": "azure-comparator-r-ce-a01-return-receipt-digest.json",
+    "stored_bytes": 100,
+    "stored_sha256": "1ed052cf943899d7bd3224e4ed1c9d8b72815d04508b9232759efae08fe92230",
+    "compression": null
+  },
+  "azure-comparator-x-none-a01-MANIFEST.json": {
+    "bytes": 11446,
+    "sha256": "17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/comparator-x-none-a01/MANIFEST.json",
+    "stored_name": "azure-comparator-x-none-a01-MANIFEST.json",
+    "stored_bytes": 11446,
+    "stored_sha256": "17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819",
+    "compression": null
+  },
+  "azure-comparator-x-none-a01-return-validation.json": {
+    "bytes": 3123,
+    "sha256": "dd823053d0b47aac6ed4bf58f4f9fa02177711c7540f033b40478a84e0546fc1",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/comparator-x-none-a01/return-validation.json",
+    "stored_name": "azure-comparator-x-none-a01-return-validation.json",
+    "stored_bytes": 3123,
+    "stored_sha256": "dd823053d0b47aac6ed4bf58f4f9fa02177711c7540f033b40478a84e0546fc1",
+    "compression": null
+  },
+  "azure-comparator-x-none-a01-return-receipt-digest.json": {
+    "bytes": 100,
+    "sha256": "b2e8527b0757efe14950354a152f06884051fdcf35e7afaaee83a560bdd774f2",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/comparator-x-none-a01/return-identity.json",
+    "stored_name": "azure-comparator-x-none-a01-return-receipt-digest.json",
+    "stored_bytes": 100,
+    "stored_sha256": "b2e8527b0757efe14950354a152f06884051fdcf35e7afaaee83a560bdd774f2",
+    "compression": null
+  },
+  "azure-final-psep-a01-MANIFEST.json": {
+    "bytes": 7905,
+    "sha256": "71c3e25c0d19a13e8493beab15316a37b061c08ba75bc3148bcbf0cc1e2aa1c5",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/final-psep-a01/MANIFEST.json",
+    "stored_name": "azure-final-psep-a01-MANIFEST.json",
+    "stored_bytes": 7905,
+    "stored_sha256": "71c3e25c0d19a13e8493beab15316a37b061c08ba75bc3148bcbf0cc1e2aa1c5",
+    "compression": null
+  },
+  "azure-final-psep-a01-return-validation.json": {
+    "bytes": 3080,
+    "sha256": "9afa261f05e22d5693484456562d909af99596666a162faa598f0fea16824b60",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/final-psep-a01/return-validation.json",
+    "stored_name": "azure-final-psep-a01-return-validation.json",
+    "stored_bytes": 3080,
+    "stored_sha256": "9afa261f05e22d5693484456562d909af99596666a162faa598f0fea16824b60",
+    "compression": null
+  },
+  "azure-final-psep-a01-return-receipt-digest.json": {
+    "bytes": 100,
+    "sha256": "366b876795d51af50b03c59c9599951bbed688d95bb1cf10408a9881af32b9a6",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/final-psep-a01/return-identity.json",
+    "stored_name": "azure-final-psep-a01-return-receipt-digest.json",
+    "stored_bytes": 100,
+    "stored_sha256": "366b876795d51af50b03c59c9599951bbed688d95bb1cf10408a9881af32b9a6",
+    "compression": null
+  },
+  "azure-final-rjoint-a01-MANIFEST.json": {
+    "bytes": 8212,
+    "sha256": "2f745f3908b2491c17e5411d084557147aefe6f5a179fb9b9160e2901a00aba2",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/final-rjoint-a01/MANIFEST.json",
+    "stored_name": "azure-final-rjoint-a01-MANIFEST.json",
+    "stored_bytes": 8212,
+    "stored_sha256": "2f745f3908b2491c17e5411d084557147aefe6f5a179fb9b9160e2901a00aba2",
+    "compression": null
+  },
+  "azure-final-rjoint-a01-return-validation.json": {
+    "bytes": 3092,
+    "sha256": "a59c0982260c6b1a7058890d357aa9ba8a69714594f02f63950fd6b135d17f0f",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/final-rjoint-a01/return-validation.json",
+    "stored_name": "azure-final-rjoint-a01-return-validation.json",
+    "stored_bytes": 3092,
+    "stored_sha256": "a59c0982260c6b1a7058890d357aa9ba8a69714594f02f63950fd6b135d17f0f",
+    "compression": null
+  },
+  "azure-final-rjoint-a01-return-receipt-digest.json": {
+    "bytes": 100,
+    "sha256": "5f42b5fdbf1f2dd65f1758494d71f757f51b60122af5f5b965bdc9546471cf5d",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/final-rjoint-a01/return-identity.json",
+    "stored_name": "azure-final-rjoint-a01-return-receipt-digest.json",
+    "stored_bytes": 100,
+    "stored_sha256": "5f42b5fdbf1f2dd65f1758494d71f757f51b60122af5f5b965bdc9546471cf5d",
+    "compression": null
+  },
+  "azure-formal-n-none-twopass-a02-MANIFEST.json": {
+    "bytes": 3754,
+    "sha256": "4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-formal-records-a02/formal-n-none-twopass-a02/MANIFEST.json",
+    "stored_name": "azure-formal-n-none-twopass-a02-MANIFEST.json",
+    "stored_bytes": 3754,
+    "stored_sha256": "4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565",
+    "compression": null
+  },
+  "azure-formal-n-none-twopass-a02-return-validation.json": {
+    "bytes": 3183,
+    "sha256": "7957bc99cb7e9d5200df52211a4f0a47b59fab6587376d6c79a83f718c758eca",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-formal-records-a02/formal-n-none-twopass-a02/return-validation.json",
+    "stored_name": "azure-formal-n-none-twopass-a02-return-validation.json",
+    "stored_bytes": 3183,
+    "stored_sha256": "7957bc99cb7e9d5200df52211a4f0a47b59fab6587376d6c79a83f718c758eca",
+    "compression": null
+  },
+  "azure-formal-n-none-twopass-a02-return-receipt-digest.json": {
+    "bytes": 100,
+    "sha256": "8be81bccf43062b84ca0267bd43a6754816bf2ec2d5d1e4e7be8b9cd2bb7a293",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-formal-records-a02/formal-n-none-twopass-a02/return-identity.json",
+    "stored_name": "azure-formal-n-none-twopass-a02-return-receipt-digest.json",
+    "stored_bytes": 100,
+    "stored_sha256": "8be81bccf43062b84ca0267bd43a6754816bf2ec2d5d1e4e7be8b9cd2bb7a293",
+    "compression": null
+  },
+  "azure-formal-n-reader-joint-a02-MANIFEST.json": {
+    "bytes": 3754,
+    "sha256": "94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-formal-records-a02/formal-n-reader-joint-a02/MANIFEST.json",
+    "stored_name": "azure-formal-n-reader-joint-a02-MANIFEST.json",
+    "stored_bytes": 3754,
+    "stored_sha256": "94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f",
+    "compression": null
+  },
+  "azure-formal-n-reader-joint-a02-return-validation.json": {
+    "bytes": 3183,
+    "sha256": "6791dc4ecdbed3ab90bbda201fd834edc4b7fbc1f45d53c4a38d6702bee7a06e",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-formal-records-a02/formal-n-reader-joint-a02/return-validation.json",
+    "stored_name": "azure-formal-n-reader-joint-a02-return-validation.json",
+    "stored_bytes": 3183,
+    "stored_sha256": "6791dc4ecdbed3ab90bbda201fd834edc4b7fbc1f45d53c4a38d6702bee7a06e",
+    "compression": null
+  },
+  "azure-formal-n-reader-joint-a02-return-receipt-digest.json": {
+    "bytes": 100,
+    "sha256": "9c77212a514b41ac5777716017a4eab43700bda820c329ee7d7a7e99038446db",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-formal-records-a02/formal-n-reader-joint-a02/return-identity.json",
+    "stored_name": "azure-formal-n-reader-joint-a02-return-receipt-digest.json",
+    "stored_bytes": 100,
+    "stored_sha256": "9c77212a514b41ac5777716017a4eab43700bda820c329ee7d7a7e99038446db",
+    "compression": null
+  },
+  "azure-formal-n-twopass-rsep-a02-MANIFEST.json": {
+    "bytes": 3754,
+    "sha256": "7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-formal-records-a02/formal-n-twopass-rsep-a02/MANIFEST.json",
+    "stored_name": "azure-formal-n-twopass-rsep-a02-MANIFEST.json",
+    "stored_bytes": 3754,
+    "stored_sha256": "7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786",
+    "compression": null
+  },
+  "azure-formal-n-twopass-rsep-a02-return-validation.json": {
+    "bytes": 3183,
+    "sha256": "a8b1f596517cf144d0600e5cf4bc8108ceba50776279a3ef7004e7d48035cfe8",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-formal-records-a02/formal-n-twopass-rsep-a02/return-validation.json",
+    "stored_name": "azure-formal-n-twopass-rsep-a02-return-validation.json",
+    "stored_bytes": 3183,
+    "stored_sha256": "a8b1f596517cf144d0600e5cf4bc8108ceba50776279a3ef7004e7d48035cfe8",
+    "compression": null
+  },
+  "azure-formal-n-twopass-rsep-a02-return-receipt-digest.json": {
+    "bytes": 100,
+    "sha256": "b11a1a079abf727af9f7550ddbaa522c22acb9cd0a6156eb0d7a6786e58db093",
+    "source": "/private/tmp/small-vlm-hf-delivery-20261108/azure-formal-records-a02/formal-n-twopass-rsep-a02/return-identity.json",
+    "stored_name": "azure-formal-n-twopass-rsep-a02-return-receipt-digest.json",
+    "stored_bytes": 100,
+    "stored_sha256": "b11a1a079abf727af9f7550ddbaa522c22acb9cd0a6156eb0d7a6786e58db093",
+    "compression": null
+  },
+  "azure-delivery-index.json": {
+    "bytes": 17771,
+    "sha256": "8e4ad9ecbfe6c78ee03539d145487706ddba4e7b28d2ba8c2d17bac239cc5d53",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/pr-102/experiments/2026-11-07-thesis-controls/results/azure-delivery.json",
+    "stored_name": "azure-delivery-index.json",
+    "stored_bytes": 17771,
+    "stored_sha256": "8e4ad9ecbfe6c78ee03539d145487706ddba4e7b28d2ba8c2d17bac239cc5d53",
+    "compression": null
+  }
+}

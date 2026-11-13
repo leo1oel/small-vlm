@@ -1,0 +1,110 @@
+{
+  "at": "2026-11-10T06:51:46.975026+00:00",
+  "status": "passed",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "clean": true,
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a16-cost-cache-binding",
+  "jobs_submitted": 0,
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 1838,
+      "sha256": "a2e0fb0f49b98130dcbd50fcca03199cb8294344b832e53e7ca98a64c8349daa"
+    },
+    {
+      "name": "cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "name": "checkpoint_stage.py",
+      "bytes": 4478,
+      "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+    },
+    {
+      "name": "contract_eval.py",
+      "bytes": 3837,
+      "sha256": "14bb6953ece6b9b49447d00ca6fa0e7830e071653ed025f803ed44f3416dabc0"
+    },
+    {
+      "name": "hardware.py",
+      "bytes": 985,
+      "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6201,
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    },
+    {
+      "name": "models-eval-inputs.json",
+      "bytes": 561927,
+      "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f"
+    },
+    {
+      "name": "offline_config_preflight.py",
+      "bytes": 1866,
+      "sha256": "ca53e49030675e4727d8b574d8c7a6ef2bfcc2320dbcdbb8aceb56de645d6f86"
+    },
+    {
+      "name": "processor_contract.py",
+      "bytes": 1150,
+      "sha256": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83"
+    },
+    {
+      "name": "public_python_observer.py",
+      "bytes": 1834,
+      "sha256": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11377,
+      "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 2183,
+      "sha256": "4a0a470d24cf005fc137208f4865ab5449c6ce7da318e8279c765f3d345eb57a"
+    },
+    {
+      "name": "test_cost.py",
+      "bytes": 1822,
+      "sha256": "970bbb455d2eb1107f031dcff1934ec3e004e28e65df41b61fabdf929fe04e50"
+    },
+    {
+      "name": "test_environment.py",
+      "bytes": 1861,
+      "sha256": "3729b52ee4118032837ba9c775fd72a856253790036ae4b99dd6dbdc5a9ed814"
+    },
+    {
+      "name": "test_runtime_cap.py",
+      "bytes": 1721,
+      "sha256": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b"
+    },
+    {
+      "name": "test_training_dependencies.py",
+      "bytes": 3104,
+      "sha256": "7d4a16ac945e04f74e2348c25f7c67625dbd881383936c5c71bcc4f668496f1a"
+    },
+    {
+      "name": "validate_cost.py",
+      "bytes": 968,
+      "sha256": "d096ce5d0ddfecda704ab90229c78d1f2e69da79fad3430879620a39fc55cc25"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 2123,
+      "sha256": "0315083f14b3a2f4d1a3dc2f87cdbfe0ad992aa954855fe34fa59229c7bf2618"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 7616,
+      "sha256": "80ef969b494c29d26bcc8af9bef2ac10d87ef6f4643ee919ceab1ec7cb0a2259"
+    }
+  ]
+}

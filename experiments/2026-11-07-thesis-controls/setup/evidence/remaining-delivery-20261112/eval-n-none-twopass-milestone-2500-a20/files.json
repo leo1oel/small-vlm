@@ -1,0 +1,92 @@
+{
+  "collection.json": {
+    "bytes": 3086,
+    "sha256": "492a3fdb618b78ef4d9a311f1edc84e1af7f937d2e0ae543bc4e35f730213667",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-2500-a20/collection.json",
+    "stored_name": "collection.json",
+    "stored_bytes": 3086,
+    "stored_sha256": "492a3fdb618b78ef4d9a311f1edc84e1af7f937d2e0ae543bc4e35f730213667",
+    "compression": null
+  },
+  "completion.json": {
+    "bytes": 318,
+    "sha256": "1c47dde9df932ce36e7d9ea592b7d06346c4e05e061c718e55222452f592a1e7",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-2500-a20/completion.json",
+    "stored_name": "completion.json",
+    "stored_bytes": 318,
+    "stored_sha256": "1c47dde9df932ce36e7d9ea592b7d06346c4e05e061c718e55222452f592a1e7",
+    "compression": null
+  },
+  "evaluation-validation.json": {
+    "bytes": 1710,
+    "sha256": "010f07342a83e9e43c0a71aedb98198eaabb7c8046d85626977891c5df848fc8",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-2500-a20/evaluation-validation.json",
+    "stored_name": "evaluation-validation.json",
+    "stored_bytes": 1710,
+    "stored_sha256": "010f07342a83e9e43c0a71aedb98198eaabb7c8046d85626977891c5df848fc8",
+    "compression": null
+  },
+  "processor-validation.json": {
+    "bytes": 276,
+    "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-2500-a20/processor-validation.json",
+    "stored_name": "processor-validation.json",
+    "stored_bytes": 276,
+    "stored_sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "compression": null
+  },
+  "azure-return-validation.json": {
+    "bytes": 3281,
+    "sha256": "06351be3fdb9374ea2d8f1d7808caa289144c404ad979e237ccfcf0b5070324c",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/remaining-eval-n-none-twopass-milestone-2500-a20/return-validation.json",
+    "stored_name": "azure-return-validation.json",
+    "stored_bytes": 3281,
+    "stored_sha256": "06351be3fdb9374ea2d8f1d7808caa289144c404ad979e237ccfcf0b5070324c",
+    "compression": null
+  },
+  "azure-MANIFEST.json": {
+    "bytes": 3782,
+    "sha256": "8929875ac936c33635007e18ced2296491950328e2a88153ee5fa2b7c994be3a",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/remaining-eval-n-none-twopass-milestone-2500-a20/MANIFEST.json",
+    "stored_name": "azure-MANIFEST.json",
+    "stored_bytes": 3782,
+    "stored_sha256": "8929875ac936c33635007e18ced2296491950328e2a88153ee5fa2b7c994be3a",
+    "compression": null
+  },
+  "result/coco1000.json": {
+    "bytes": 674454,
+    "sha256": "70f6b2d3f6c80771670b61cb35f305ec1acfb3f659b33101d8e281d13f390d90",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-2500-a20/outputs/coco1000.json",
+    "stored_name": "coco1000.json.gz",
+    "stored_bytes": 136090,
+    "stored_sha256": "d9ef0942adcf52d78f0ecdbd1fd28bb1b2802bc88078060768300a168e85b872",
+    "compression": "gzip"
+  },
+  "result/recap256.header.json": {
+    "bytes": 451,
+    "sha256": "a4e6a4a541815b5e6b4dec37cc9fd54badfb93944cfeaa1d4a50bd916df3a9b8",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-2500-a20/outputs/recap256.header.json",
+    "stored_name": "recap256.header.json",
+    "stored_bytes": 451,
+    "stored_sha256": "a4e6a4a541815b5e6b4dec37cc9fd54badfb93944cfeaa1d4a50bd916df3a9b8",
+    "compression": null
+  },
+  "result/recap256.jsonl": {
+    "bytes": 81650,
+    "sha256": "6dcee60005655da392be14e4a3d712802cdbe074cb798c463434d829e2f44e96",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-2500-a20/outputs/recap256.jsonl",
+    "stored_name": "recap256.jsonl",
+    "stored_bytes": 81650,
+    "stored_sha256": "6dcee60005655da392be14e4a3d712802cdbe074cb798c463434d829e2f44e96",
+    "compression": null
+  },
+  "result/tier_a.json": {
+    "bytes": 2405,
+    "sha256": "fa864b85edb41c8b8cd44bf941b3a4bf9b439fe212a938031206b6cd468c06a2",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-none-twopass-milestone-2500-a20/outputs/tier_a.json",
+    "stored_name": "tier_a.json",
+    "stored_bytes": 2405,
+    "stored_sha256": "fa864b85edb41c8b8cd44bf941b3a4bf9b439fe212a938031206b6cd468c06a2",
+    "compression": null
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "at": "2026-11-11T05:32:21.531969+00:00",
+  "tests": 50,
+  "failures": 0,
+  "errors": 0,
+  "modules": [
+    "test_bootstrap",
+    "test_compare",
+    "test_single_primary",
+    "test_staging_lock",
+    "test_posthoc_binding"
+  ],
+  "test_runtime": "/tmp/small-vlm-sma65-20261108/a01/figure-venv/bin/python",
+  "test_pythonpath": "/tmp/small-vlm-sma66-20261109/a01/pr-102/devtools",
+  "gpu_jobs": 0,
+  "scheduler_calls": 0,
+  "scientific_head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "files": {
+    "README.md": "3b2e08a63669d8deb394bb473caa8c7919eab782ca1e9722eb8e96c16b7e4226",
+    "bootstrap.py": "c5b19a0755e7fee0955f68a4334667387e682c4ef59c39f49d28bb906060cfc2",
+    "contract.py": "4b64ddcff05d355e1d96eb95293c0a86c6faf9ab3a1d5649b85851780cd448e3",
+    "copy_inputs.py": "e4e954151e8e955a437a8a9061a32cf2db74b4f729ba02427d8e3e4dd8060b2b",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "rce-posthoc/collection.json": "6ecb904e4d5656087336a6d2a9101edf8eebb8a08a8aa373e87ee5905ee0645f",
+    "rce-posthoc/posthoc-validation.json": "99816f0fc18f4ba4df41288e26d19ae6a79a552621cb96bb2c3c66630efc6852",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "single_judge_summary.py": "bea1ffb006d80ec78b4ee70c2fabc922520e9b09d4ad9453b0f369b0e4f50929",
+    "submit.py": "662ab97657000e0ac0fbb5d8ef4f71e87827bd53cc9d9d8ed223b6233981bb78",
+    "test_bootstrap.py": "1cbb7be1dabd3dbd0bbfe648b788580aced78cc268babe570657f5812d996df6",
+    "test_compare.py": "e78b0d20b0479f00d63430fd3e6a5dd4c6dfb7f44ced586aec88fa566be575cd",
+    "test_posthoc_binding.py": "bf60e6de406ac3bb337d94c7cab48a491dd8ccf3791b91783606583db4540863",
+    "test_single_primary.py": "691b6ba69c10777884f95f26a827d4747c7d9116edefd5c5eb20d6142993e909",
+    "test_staging_lock.py": "6c2b8ebd3acf9f0f84773ace297974f9437767be708bd037f9f361213ea2262a",
+    "validate_compare.py": "075ac7d6fbfe4bd4fa5466860e91d1978829b2fbfc3d361b2dfbb4f695f3e106",
+    "worker.py": "ae1162a23b0892e86e57ed9fd955eb4246ae385cb36204849978a06b071e216f"
+  }
+}

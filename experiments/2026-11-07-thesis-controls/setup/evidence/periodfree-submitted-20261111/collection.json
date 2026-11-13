@@ -1,0 +1,33 @@
+{
+  "periodfree-a17-identity.json": {
+    "bytes": 14516,
+    "sha256": "6370e0d4ca115d144f5b91d8bf9fecea94b5b00b494bbcf7142522f58b6d59a3"
+  },
+  "imagenet65-a17-submission.json": {
+    "bytes": 762,
+    "sha256": "d177cda6248eaaa7756a95e17562e692f4e74d23ed6ae757239793d6821aefca",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/submissions/periodfree-a17/imagenet65-a17/submission.json",
+    "stored_name": "imagenet65-a17-submission.json",
+    "stored_bytes": 762,
+    "stored_sha256": "d177cda6248eaaa7756a95e17562e692f4e74d23ed6ae757239793d6821aefca",
+    "compression": null
+  },
+  "imagenet65-a17-nas-budget-release.json": {
+    "bytes": 30305,
+    "sha256": "6087f66420de3d4c50cbe93eb45c0ce231e98b96eebdb5b8368f28f173158162",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/submissions/periodfree-a17/imagenet65-a17/nas-budget-release.json",
+    "stored_name": "imagenet65-a17-nas-budget-release.json",
+    "stored_bytes": 30305,
+    "stored_sha256": "6087f66420de3d4c50cbe93eb45c0ce231e98b96eebdb5b8368f28f173158162",
+    "compression": null
+  },
+  "periodfree-a17-deployment.json": {
+    "bytes": 3819,
+    "sha256": "9128012425cd306df6f75602d145750cb117f6ba1f36fc2ed075dbd59281b6df",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/deployment-periodfree-a17.json",
+    "stored_name": "periodfree-a17-deployment.json",
+    "stored_bytes": 3819,
+    "stored_sha256": "9128012425cd306df6f75602d145750cb117f6ba1f36fc2ed075dbd59281b6df",
+    "compression": null
+  }
+}

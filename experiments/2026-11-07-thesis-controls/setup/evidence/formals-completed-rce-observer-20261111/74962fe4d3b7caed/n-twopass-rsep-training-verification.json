@@ -1,0 +1,145 @@
+{
+  "anchor": {
+    "loss": {
+      "actual": 3.4751718044281006,
+      "reference": 3.4751718044281006,
+      "relative_error": 0.0,
+      "tolerance": 0.0001
+    }
+  },
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/n-twopass-rsep/0.6b/s42/cosine/checkpoint-22667",
+  "metrics_rows": 22667,
+  "plan": {
+    "argv": [
+      "n-twopass-rsep",
+      "--size",
+      "0.6b",
+      "--seed",
+      "42",
+      "--mode",
+      "full",
+      "--root",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls"
+    ],
+    "arm": "n-twopass-rsep",
+    "config": "exp-campaign-n-twopass-rsep",
+    "deepspeed": null,
+    "grad_accum": 2,
+    "hub_online": false,
+    "max_steps": 22667,
+    "mode": "full",
+    "nproc": 4,
+    "out": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/n-twopass-rsep/0.6b/s42/cosine",
+    "overrides": [
+      "model=qwen3-0.6b-siglip2-naflex-arm-e-attn-copy-transplant",
+      "model.vision_distill_transplant.checkpoint=/tmp/small-vlm-inputs/6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f/checkpoints/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520",
+      "trainer.milestone_save_steps=[0,1000,2500,5000,10000,22667]",
+      "dataset.batch_token_budget=8000",
+      "trainer.gradient_accumulation_steps=2",
+      "trainer.deepspeed=null",
+      "trainer.max_steps=22667",
+      "trainer.seed=42",
+      "dataset.stream_seed_offset=0",
+      "trainer.output_dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/n-twopass-rsep/0.6b/s42/cosine",
+      "trainer.run_name=n-twopass-rsep-0p6b-s42-cosine",
+      "hydra.run.dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/n-twopass-rsep/0.6b/s42/cosine/hydra"
+    ],
+    "pass_steps": null,
+    "passes": 1,
+    "run": "n-twopass-rsep-0p6b-s42-cosine",
+    "schedule": "cosine",
+    "seed": 42,
+    "segment_steps": null,
+    "size": "0.6b",
+    "throughput": "default",
+    "token_budget": 8000,
+    "world": 4
+  },
+  "precision": {
+    "compute": "bf16 autocast",
+    "master_weights": "fp32 parameters",
+    "promoted_elements": 216403968,
+    "trainable_elements_by_dtype": {
+      "torch.float32": 833883136
+    }
+  },
+  "rows": [
+    {
+      "caption_two_pass_ce": 3.475127696990967,
+      "caption_valid_tokens": 35142.0,
+      "epoch": 1.1353340947640662e-06,
+      "grad_norm": 20.72854232788086,
+      "learning_rate": 0.0,
+      "loss": 3.4751718044281006,
+      "num_input_tokens_seen": 35202,
+      "peak_memory_allocated_gib": 38.16384935379028,
+      "samples_seen": 60.0,
+      "samples_seen_session": 60.0,
+      "step": 1,
+      "total_flos": 167472435036160.0,
+      "train_runtime": 71.4064,
+      "train_tokens_per_second": 492.981
+    },
+    {
+      "caption_two_pass_ce": 1.331192135810852,
+      "caption_valid_tokens": 36383.0,
+      "epoch": 0.02573461792601709,
+      "grad_norm": 1.7744477987289429,
+      "learning_rate": 1.0208861311866714e-13,
+      "loss": 1.331247091293335,
+      "num_input_tokens_seen": 783757445,
+      "peak_memory_allocated_gib": 45.09317207336426,
+      "samples_seen": 1279113.0,
+      "samples_seen_session": 1279113.0,
+      "step": 22667,
+      "step_time_s": 0.975856157951057,
+      "tflops_per_gpu": 41.21064856225126,
+      "total_flos": 3.74415211722965e+18,
+      "train_runtime": 22783.8896,
+      "train_tokens_per_second": 34399.633
+    }
+  ],
+  "self_distill_config": {
+    "self_distill": true,
+    "self_distill_kl_weight": 0.0,
+    "self_distill_second_pass_image_reader": true,
+    "self_distill_second_pass_separate_sources": true,
+    "self_distill_single_pass_ce": false,
+    "self_distill_teacher_connector": true,
+    "self_distill_teacher_norms": true,
+    "self_distill_two_pass_ce_weight": 1.0
+  },
+  "startup": [
+    {
+      "component": "visual_expert",
+      "count": "176.2M (100.0% of 176.2M)",
+      "kind": "parameters",
+      "state": "trainable"
+    },
+    {
+      "component": "self_distill_teacher",
+      "count": "60.9M (100.0% of 60.9M)",
+      "kind": "parameters",
+      "state": "trainable"
+    },
+    {
+      "flex_applied": true,
+      "kind": "throughput",
+      "source_reader_sdpa": false
+    },
+    {
+      "group": "model",
+      "kind": "optimizer",
+      "lr": 2e-05,
+      "weight_decay": 0.0
+    },
+    {
+      "group": "connector",
+      "kind": "optimizer",
+      "lr": 2e-05,
+      "weight_decay": 0.0
+    }
+  ],
+  "status": "passed",
+  "trainer_state_sha256": "5f1088d36b3679bc9a465d17ce16307df5c059574c3ebd77bc7ff4bbeb980b0e"
+}

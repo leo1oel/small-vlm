@@ -1,0 +1,3172 @@
+{
+  "contrasts": {
+    "P+SEP - P": {
+      "COCO-1000 content-token NLL": {
+        "difference": 0.22613814156518064,
+        "ci95": [
+          0.1983891827111981,
+          0.25349574506222955
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "worse"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": 0.23507165524169427,
+        "ci95": [
+          0.2065282039179064,
+          0.2633140681192448
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": -0.2874141454895761,
+        "ci95": [
+          -0.3158078725645293,
+          -0.2582495544157917
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": -0.24679655381735766,
+        "ci95": [
+          -0.27320820123927964,
+          -0.2200459472921485
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": 0.17784917622822355,
+        "ci95": [
+          0.1348082945804009,
+          0.2229885009110906
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": -0.004619766266079406,
+        "ci95": [
+          -0.006285212529839268,
+          -0.0028871431528675394
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": 0.060126885946636455,
+        "ci95": [
+          0.056136323632699874,
+          0.06436777281276213
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "CAPEval C (pp)": {
+        "difference": 0.33411293017039867,
+        "ci95": [
+          -1.752645419173336,
+          2.4798297987048348
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "CAPEval P (pp)": {
+        "difference": -3.7405293326876006,
+        "ci95": [
+          -6.29206259613842,
+          -1.2272929696892492
+        ],
+        "excludes_zero": true,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "worse"
+      },
+      "POPE AUROC, image only": {
+        "difference": -0.0015234074074074178,
+        "ci95": [
+          -0.006782916666666755,
+          0.003688031481481543
+        ],
+        "excludes_zero": false,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": 0.014590518518518558,
+        "ci95": [
+          0.0024033222222221845,
+          0.026330929629629532
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": 0.0039271111111111034,
+        "ci95": [
+          -0.00377132962962968,
+          0.011715266666666621
+        ],
+        "excludes_zero": false,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "matches"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": -0.018373052855811478,
+        "ci95": [
+          -0.02556250832112901,
+          -0.011050459326321396
+        ],
+        "excludes_zero": true,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "worse"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": -0.016,
+        "ci95": [
+          -0.033,
+          0.002
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": 0.018,
+        "ci95": [
+          -0.001,
+          0.036
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "matches"
+      }
+    },
+    "R-SEP - N-dist": {
+      "COCO-1000 content-token NLL": {
+        "difference": -0.0802497030178353,
+        "ci95": [
+          -0.09895212341932413,
+          -0.06205016045812535
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": -0.05219481417913574,
+        "ci95": [
+          -0.07003556357543543,
+          -0.03481486854255297
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": 0.10632628152108736,
+        "ci95": [
+          0.08317725709065768,
+          0.12988681279391828
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": 0.09437321624600381,
+        "ci95": [
+          0.07202143963806354,
+          0.11670761047478141
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": -0.5397245284504263,
+        "ci95": [
+          -0.571894415840381,
+          -0.5075904926399651
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": -0.021740962822226928,
+        "ci95": [
+          -0.02375683363918632,
+          -0.019781512413718425
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": 0.08662148872918507,
+        "ci95": [
+          0.08185199172278645,
+          0.09136992261240437
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "CAPEval C (pp)": {
+        "difference": 1.6772469094553983,
+        "ci95": [
+          -0.8064064162603004,
+          4.222758361397367
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "CAPEval P (pp)": {
+        "difference": 4.396814000044344,
+        "ci95": [
+          1.6050410200083849,
+          7.12606193260861
+        ],
+        "excludes_zero": true,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "POPE AUROC, image only": {
+        "difference": 0.012894296296296237,
+        "ci95": [
+          0.006092240740740709,
+          0.01948894444444446
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": 0.014781777777777783,
+        "ci95": [
+          0.006690022222222217,
+          0.023200607407407474
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": 0.0140851851851852,
+        "ci95": [
+          0.006065466666666635,
+          0.022311777777777764
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": 0.021834642524297697,
+        "ci95": [
+          0.01517773931567035,
+          0.028358407668752496
+        ],
+        "excludes_zero": true,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": 0.09,
+        "ci95": [
+          0.07,
+          0.111
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": 0.067,
+        "ci95": [
+          0.047,
+          0.087
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      }
+    },
+    "P+SEP - X-dist": {
+      "COCO-1000 content-token NLL": {
+        "difference": 0.24491930507912318,
+        "ci95": [
+          0.21688825081716717,
+          0.27241764049616535
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "worse"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": 0.2425238466469315,
+        "ci95": [
+          0.21409215716048202,
+          0.2707902382729386
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": -0.3190674649504327,
+        "ci95": [
+          -0.3483772762980908,
+          -0.28967315258984244
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": -0.2770390936906647,
+        "ci95": [
+          -0.3034632898989031,
+          -0.24954930455481053
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": 0.048010169341242914,
+        "ci95": [
+          0.003462364083681043,
+          0.09433029460860021
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": -0.00507211539003527,
+        "ci95": [
+          -0.006742539311847318,
+          -0.003355152533446954
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": 0.05994530453661212,
+        "ci95": [
+          0.05584444384193917,
+          0.06418565072756684
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "CAPEval C (pp)": {
+        "difference": -0.4744403608419674,
+        "ci95": [
+          -2.8021778216651017,
+          1.8149797328789519
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "CAPEval P (pp)": {
+        "difference": -2.008486436831774,
+        "ci95": [
+          -4.580575611179724,
+          0.6594218499578997
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "POPE AUROC, image only": {
+        "difference": -0.004021185185185239,
+        "ci95": [
+          -0.009716968518518516,
+          0.0011679240740740766
+        ],
+        "excludes_zero": false,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": 0.002474962962963012,
+        "ci95": [
+          -0.009921846296296308,
+          0.014979637037037079
+        ],
+        "excludes_zero": false,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "matches"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": 0.002106074074074149,
+        "ci95": [
+          -0.005670722222222199,
+          0.009819588888888923
+        ],
+        "excludes_zero": false,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "matches"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": -0.013180668353082146,
+        "ci95": [
+          -0.02050326188257223,
+          -0.005858074823592065
+        ],
+        "excludes_zero": true,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "worse"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": -0.042,
+        "ci95": [
+          -0.06,
+          -0.024
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "worse"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": -0.007,
+        "ci95": [
+          -0.025,
+          0.011
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "unresolved"
+      }
+    },
+    "P+SEP - P+R": {
+      "COCO-1000 content-token NLL": {
+        "difference": -0.31036777917558034,
+        "ci95": [
+          -0.3445746802214833,
+          -0.2766358409478882
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": -0.2466363234745481,
+        "ci95": [
+          -0.27810228445264396,
+          -0.21506828707962727
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": -0.22989770810170695,
+        "ci95": [
+          -0.267447219861941,
+          -0.19228480592674838
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": -0.20945875021358018,
+        "ci95": [
+          -0.24391673127857133,
+          -0.17482644726410143
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": -1.323451947303481,
+        "ci95": [
+          -1.3731154967593306,
+          -1.2735844041076074
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": 0.0033462360206373276,
+        "ci95": [
+          0.001891966055894573,
+          0.004802507629455654
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": 0.019101701867116627,
+        "ci95": [
+          0.016223426582133757,
+          0.022021576520285406
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "CAPEval C (pp)": {
+        "difference": -2.3187437353825615,
+        "ci95": [
+          -4.807967530724018,
+          0.09475701919006159
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "CAPEval P (pp)": {
+        "difference": -0.6131858386212983,
+        "ci95": [
+          -3.13550400325437,
+          1.9502379768108378
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "POPE AUROC, image only": {
+        "difference": 0.004247629629629657,
+        "ci95": [
+          -0.000744703703703628,
+          0.009292781481481473
+        ],
+        "excludes_zero": false,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": 0.035783407407407486,
+        "ci95": [
+          0.026837650000000008,
+          0.0445874981481482
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": 0.02447303703703707,
+        "ci95": [
+          0.016276662962962957,
+          0.03239997037037037
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": 0.014911463187325256,
+        "ci95": [
+          0.0071894554653175345,
+          0.022766608973505527
+        ],
+        "excludes_zero": true,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": -0.007,
+        "ci95": [
+          -0.023,
+          0.009
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": 0.02,
+        "ci95": [
+          0.003,
+          0.038
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      }
+    },
+    "P - N-dist": {
+      "COCO-1000 content-token NLL": {
+        "difference": -0.3216302278279217,
+        "ci95": [
+          -0.3510934368980297,
+          -0.29139201945719945
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": -0.2896831943171536,
+        "ci95": [
+          -0.319947298903314,
+          -0.25861346191651763
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": 0.3767257369028081,
+        "ci95": [
+          0.34485396318707046,
+          0.4082219904073878
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": 0.30881618412866785,
+        "ci95": [
+          0.2791083342219919,
+          0.3389798865883662
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": -0.8628192035797813,
+        "ci95": [
+          -0.911057256907755,
+          -0.8159344440913382
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": -0.03063146124569527,
+        "ci95": [
+          -0.03325428146953756,
+          -0.028080204678742973
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": 0.05156252483665752,
+        "ci95": [
+          0.04666088685354394,
+          0.05649045266975999
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "CAPEval C (pp)": {
+        "difference": 3.240895422652855,
+        "ci95": [
+          0.6642044078109183,
+          5.704031667154287
+        ],
+        "excludes_zero": true,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "CAPEval P (pp)": {
+        "difference": 8.662251453780371,
+        "ci95": [
+          5.7399560313010625,
+          11.65830604366709
+        ],
+        "excludes_zero": true,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "POPE AUROC, image only": {
+        "difference": -0.0017677037037037158,
+        "ci95": [
+          -0.009037120370370442,
+          0.005338974074074011
+        ],
+        "excludes_zero": false,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": -0.018659037037037085,
+        "ci95": [
+          -0.030351277777777772,
+          -0.006928262962962971
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": -0.006751851851851787,
+        "ci95": [
+          -0.016210140740740776,
+          0.002611281481481461
+        ],
+        "excludes_zero": false,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "unresolved"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": 0.04047397150845427,
+        "ci95": [
+          0.03275196378644654,
+          0.04806284116628944
+        ],
+        "excludes_zero": true,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": 0.088,
+        "ci95": [
+          0.066,
+          0.11
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": 0.015,
+        "ci95": [
+          -0.006,
+          0.036
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "matches"
+      }
+    },
+    "P+SEP - R-SEP": {
+      "COCO-1000 content-token NLL": {
+        "difference": -0.015242383244905788,
+        "ci95": [
+          -0.030759129477425852,
+          0.000264500086398024
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": -0.0024167248963236077,
+        "ci95": [
+          -0.017465709373786532,
+          0.01265436023889308
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "unresolved"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": -0.01701469010785539,
+        "ci95": [
+          -0.0401162501083095,
+          0.006466130084093476
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "unresolved"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": -0.03235358593469362,
+        "ci95": [
+          -0.05411514750157769,
+          -0.010180059350475158
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": -0.14524549890113136,
+        "ci95": [
+          -0.17314147779244712,
+          -0.11832837280255742
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": -0.013510264689547746,
+        "ci95": [
+          -0.015390418636613067,
+          -0.011621674583821469
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": 0.025067922054108904,
+        "ci95": [
+          0.021338309357152967,
+          0.028893710953249642
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "CAPEval C (pp)": {
+        "difference": 1.8977614433678553,
+        "ci95": [
+          -0.69588883991061,
+          4.39765337624201
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "CAPEval P (pp)": {
+        "difference": 0.5249081210484263,
+        "ci95": [
+          -2.511787235879686,
+          3.5525818890888976
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "POPE AUROC, image only": {
+        "difference": -0.01618540740740737,
+        "ci95": [
+          -0.02282297777777781,
+          -0.009668966666666707
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "worse"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": -0.01885029629629631,
+        "ci95": [
+          -0.027701922222222196,
+          -0.01009990370370364
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": -0.016909925925925884,
+        "ci95": [
+          -0.024695414814814794,
+          -0.008644133333333344
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": 0.00026627612834509385,
+        "ci95": [
+          -0.005325522566901877,
+          0.006124350951937159
+        ],
+        "excludes_zero": false,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": -0.018,
+        "ci95": [
+          -0.036,
+          0.0
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": -0.034,
+        "ci95": [
+          -0.054,
+          -0.014
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      }
+    },
+    "R-SEP - R-JOINT": {
+      "COCO-1000 content-token NLL": {
+        "difference": -0.033546277319023154,
+        "ci95": [
+          -0.05051004126799945,
+          -0.01695213078772844
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": -0.021095960140431025,
+        "ci95": [
+          -0.03807574001247462,
+          -0.004794751824109002
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": -0.039181541951875065,
+        "ci95": [
+          -0.05789554147585486,
+          -0.02054908169129337
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": -0.03278593127488827,
+        "ci95": [
+          -0.05034324608331473,
+          -0.015253958260776138
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": 0.0882133294155979,
+        "ci95": [
+          0.06232929373698379,
+          0.11460247416043842
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": -0.002000665083022435,
+        "ci95": [
+          -0.003331434627538232,
+          -0.0006587515712062288
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "matches"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": 0.023949529811423176,
+        "ci95": [
+          0.021093051120758727,
+          0.02685874121058996
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "CAPEval C (pp)": {
+        "difference": 0.7083194119612486,
+        "ci95": [
+          -1.881188619173861,
+          3.338443582489174
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "CAPEval P (pp)": {
+        "difference": 0.20066245121193305,
+        "ci95": [
+          -2.6816434945992462,
+          3.1000974730412985
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "POPE AUROC, image only": {
+        "difference": 0.0032176296296295703,
+        "ci95": [
+          -0.001746440740740768,
+          0.00846049259259253
+        ],
+        "excludes_zero": false,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": 0.019138444444444458,
+        "ci95": [
+          0.010541214814814865,
+          0.02768918148148142
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": 0.017635999999999985,
+        "ci95": [
+          0.011251470370370364,
+          0.023991377777777694
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": 0.015310877379842897,
+        "ci95": [
+          0.009319664492078284,
+          0.02130209026760751
+        ],
+        "excludes_zero": true,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": 0.027,
+        "ci95": [
+          0.009,
+          0.045
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": 0.019,
+        "ci95": [
+          0.002,
+          0.035
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "matches"
+      }
+    },
+    "R-JOINT - N-dist": {
+      "COCO-1000 content-token NLL": {
+        "difference": -0.04670342569881214,
+        "ci95": [
+          -0.06328291145446777,
+          -0.02983057918027663
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": -0.031098854038704715,
+        "ci95": [
+          -0.04740370570353365,
+          -0.014775178377266792
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": 0.14550782347296243,
+        "ci95": [
+          0.1229251584045939,
+          0.1690418628005207
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": 0.12715914752089208,
+        "ci95": [
+          0.10602405154012687,
+          0.14910029020743013
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": -0.6279378578660242,
+        "ci95": [
+          -0.6560887672035528,
+          -0.5993793715797768
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": -0.019740297739204493,
+        "ci95": [
+          -0.021473276321617673,
+          -0.018025277542445307
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": 0.0626719589177619,
+        "ci95": [
+          0.05877138710941761,
+          0.06660971210704622
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "CAPEval C (pp)": {
+        "difference": 0.9689274974941497,
+        "ci95": [
+          -1.4373565684805116,
+          3.3164017449823127
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "CAPEval P (pp)": {
+        "difference": 4.196151548832411,
+        "ci95": [
+          1.4484146938547757,
+          6.95037902843968
+        ],
+        "excludes_zero": true,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "POPE AUROC, image only": {
+        "difference": 0.009676666666666667,
+        "ci95": [
+          0.0029078333333333096,
+          0.0160448425925926
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": -0.004356666666666675,
+        "ci95": [
+          -0.013053924074074099,
+          0.003916666666666639
+        ],
+        "excludes_zero": false,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "unresolved"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": -0.0035508148148147844,
+        "ci95": [
+          -0.011422903703703724,
+          0.004045199999999959
+        ],
+        "excludes_zero": false,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "unresolved"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": 0.0065237651444548,
+        "ci95": [
+          0.00026627612834509385,
+          0.012781254160564505
+        ],
+        "excludes_zero": true,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": 0.063,
+        "ci95": [
+          0.043,
+          0.084
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": 0.048,
+        "ci95": [
+          0.028,
+          0.068
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      }
+    },
+    "R-JOINT - R-CE": {
+      "COCO-1000 content-token NLL": {
+        "difference": -0.018642297489718018,
+        "ci95": [
+          -0.03437384463659725,
+          -0.002770764384288073
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": -0.026071343426389504,
+        "ci95": [
+          -0.041168516416469035,
+          -0.010692526673255579
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": 0.042805448339015784,
+        "ci95": [
+          0.024588154084112836,
+          0.061471974148924684
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": 0.03375304987265182,
+        "ci95": [
+          0.016340890197568226,
+          0.051741057739732664
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": 0.0065548820994427714,
+        "ci95": [
+          -0.019989824991885858,
+          0.03263517880926299
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": 5.278699818189736e-05,
+        "ci95": [
+          -0.0013705787216000188,
+          0.0014622354934411383
+        ],
+        "excludes_zero": false,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "matches"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": -0.021726156044674205,
+        "ci95": [
+          -0.02452951824587811,
+          -0.018889582029262414
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "CAPEval C (pp)": {
+        "difference": -2.4858002004677644,
+        "ci95": [
+          -5.022852643666829,
+          -0.07910729354666182
+        ],
+        "excludes_zero": true,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "worse"
+      },
+      "CAPEval P (pp)": {
+        "difference": 1.818089077303128,
+        "ci95": [
+          -1.17509705464462,
+          4.771872337675959
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "POPE AUROC, image only": {
+        "difference": -0.0057325925925926224,
+        "ci95": [
+          -0.011013666666666738,
+          -0.0006297740740740737
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": -0.028096962962962935,
+        "ci95": [
+          -0.03636910925925918,
+          -0.01990290000000001
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": -0.021819703703703675,
+        "ci95": [
+          -0.028353344444444407,
+          -0.015233318518518507
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": -0.001997070962588204,
+        "ci95": [
+          -0.007722007722007722,
+          0.003727865796831314
+        ],
+        "excludes_zero": false,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": -0.023,
+        "ci95": [
+          -0.04,
+          -0.006
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "worse"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": -0.027,
+        "ci95": [
+          -0.043,
+          -0.011
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      }
+    },
+    "P - P-none": {
+      "COCO-1000 content-token NLL": {
+        "difference": -0.5445225349193361,
+        "ci95": [
+          -0.5768375274571144,
+          -0.5122909266986339
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": -0.4845434653492786,
+        "ci95": [
+          -0.5172278444782044,
+          -0.45180262281250144
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": 0.8866095860150215,
+        "ci95": [
+          0.8464609793948004,
+          0.9279134917617159
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": 0.7854481976900944,
+        "ci95": [
+          0.7477836847648469,
+          0.8239080519999815
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": -0.22529470312217809,
+        "ci95": [
+          -0.2756492190686213,
+          -0.17651889918793265
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": -0.09140458948644659,
+        "ci95": [
+          -0.09664559118460914,
+          -0.08632025932044338
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": 0.23398197594328474,
+        "ci95": [
+          0.2235939999450495,
+          0.24486078373948233
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "CAPEval C (pp)": {
+        "difference": 14.153023722018041,
+        "ci95": [
+          11.06369885616663,
+          17.125902184453146
+        ],
+        "excludes_zero": true,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "CAPEval P (pp)": {
+        "difference": 24.63840201444265,
+        "ci95": [
+          21.373264798795724,
+          27.900038848080673
+        ],
+        "excludes_zero": true,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "POPE AUROC, image only": {
+        "difference": 0.06560570370370367,
+        "ci95": [
+          0.05430737962962972,
+          0.0768589796296297
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": 0.06466370370370367,
+        "ci95": [
+          0.04956843703703703,
+          0.07988143148148139
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": 0.17936266666666667,
+        "ci95": [
+          0.16096840000000007,
+          0.1979632296296296
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": 0.06031154307016376,
+        "ci95": [
+          0.052323259219810944,
+          0.06829982692051657
+        ],
+        "excludes_zero": true,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": 0.224,
+        "ci95": [
+          0.197,
+          0.25
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": 0.145,
+        "ci95": [
+          0.123,
+          0.168
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      }
+    },
+    "P-none - N-none": {
+      "COCO-1000 content-token NLL": {
+        "difference": 0.06427572918831981,
+        "ci95": [
+          0.043872478803341934,
+          0.08495150184676156
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "worse"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": 0.0804526665988714,
+        "ci95": [
+          0.06138310529271185,
+          0.09967920214488046
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": -0.06386104200394482,
+        "ci95": [
+          -0.08555270488661873,
+          -0.04205757073707185
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": -0.058170275523381776,
+        "ci95": [
+          -0.07864515069727229,
+          -0.0376892342922054
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": -0.09007178687417694,
+        "ci95": [
+          -0.1179300782487053,
+          -0.06192879518967344
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": 0.026571329363255236,
+        "ci95": [
+          0.024509776973259033,
+          0.028625107687050504
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": -0.05746399395896708,
+        "ci95": [
+          -0.06148321836675113,
+          -0.05364017213444739
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "CAPEval C (pp)": {
+        "difference": -4.93150684931507,
+        "ci95": [
+          -8.156480329038985,
+          -1.722773218977516
+        ],
+        "excludes_zero": true,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "worse"
+      },
+      "CAPEval P (pp)": {
+        "difference": -2.596193461891005,
+        "ci95": [
+          -5.477676961533407,
+          0.37982814978792534
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "POPE AUROC, image only": {
+        "difference": -0.016156222222222127,
+        "ci95": [
+          -0.0228518962962963,
+          -0.009305011111111131
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "worse"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": -0.03825014814814809,
+        "ci95": [
+          -0.04795092962962967,
+          -0.02824938888888887
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": -0.15473762962962956,
+        "ci95": [
+          -0.17152649629629635,
+          -0.13635313333333338
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": -0.008787112235388098,
+        "ci95": [
+          -0.015310877379842897,
+          -0.001997070962588204
+        ],
+        "excludes_zero": true,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": -0.018,
+        "ci95": [
+          -0.03,
+          -0.007
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": -0.013,
+        "ci95": [
+          -0.025,
+          -0.001
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "unresolved"
+      }
+    },
+    "P-none - X-none": {
+      "COCO-1000 content-token NLL": {
+        "difference": 0.03767035601919311,
+        "ci95": [
+          0.017682233843114938,
+          0.05759037818672426
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "worse"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": 0.05253623752022296,
+        "ci95": [
+          0.034054599364935115,
+          0.07135024588180144
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": -0.026764056540336367,
+        "ci95": [
+          -0.04667649575548866,
+          -0.0066191100944317715
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": -0.018953192018436205,
+        "ci95": [
+          -0.03796724292160529,
+          0.00028791686707429305
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "unresolved"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": -0.21468999295341162,
+        "ci95": [
+          -0.24724830571211964,
+          -0.18289024994109604
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": 0.02061972336696738,
+        "ci95": [
+          0.018757487768554015,
+          0.02244147485910015
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": -0.04736969298286928,
+        "ci95": [
+          -0.05077720614594848,
+          -0.044105544853790916
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "CAPEval C (pp)": {
+        "difference": -1.80420982292015,
+        "ci95": [
+          -4.661379901040908,
+          1.1482942832560967
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "CAPEval P (pp)": {
+        "difference": -2.32197013773407,
+        "ci95": [
+          -5.321166705472891,
+          0.7006141420380794
+        ],
+        "excludes_zero": false,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "POPE AUROC, image only": {
+        "difference": -0.003848148148148156,
+        "ci95": [
+          -0.009601859259259299,
+          0.0016378648148147714
+        ],
+        "excludes_zero": false,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "matches"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": -0.011126666666666618,
+        "ci95": [
+          -0.01969725185185186,
+          -0.002560866666666669
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": -0.13270955555555553,
+        "ci95": [
+          -0.14904050740740737,
+          -0.11498132962962963
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "worse"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": -0.0065237651444548,
+        "ci95": [
+          -0.0130475302889096,
+          0.0
+        ],
+        "excludes_zero": false,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": -0.015,
+        "ci95": [
+          -0.027,
+          -0.004
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": -0.006,
+        "ci95": [
+          -0.016,
+          0.004
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "matches"
+      }
+    },
+    "X-dist - X-none": {
+      "COCO-1000 content-token NLL": {
+        "difference": -0.5256333424140855,
+        "ci95": [
+          -0.5564994102242331,
+          -0.49466595404086994
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": -0.4394594192342929,
+        "ci95": [
+          -0.47038452325268076,
+          -0.407823997967704
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": 0.8914988489355418,
+        "ci95": [
+          0.8513411310131824,
+          0.9327744156777414
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": 0.7967375455449653,
+        "ci95": [
+          0.7598534023830456,
+          0.8342018872538239
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": -0.3101456891886091,
+        "ci95": [
+          -0.36111095531387133,
+          -0.26001974845515025
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": -0.07033251699552334,
+        "ci95": [
+          -0.074627497919641,
+          -0.06618741587458489
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": 0.18679386437043977,
+        "ci95": [
+          0.1780712108182238,
+          0.19585614152548692
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "CAPEval C (pp)": {
+        "difference": 13.157367190110257,
+        "ci95": [
+          10.18861195417161,
+          16.13168022773295
+        ],
+        "excludes_zero": true,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "CAPEval P (pp)": {
+        "difference": 20.584388980852754,
+        "ci95": [
+          17.33291195396038,
+          23.747964911911644
+        ],
+        "excludes_zero": true,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "POPE AUROC, image only": {
+        "difference": 0.06425533333333333,
+        "ci95": [
+          0.05378564629629619,
+          0.07513582222222222
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": 0.0656525925925926,
+        "ci95": [
+          0.050608692592592666,
+          0.08152267222222219
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": 0.0484741481481481,
+        "ci95": [
+          0.03613922037037041,
+          0.061575275925925876
+        ],
+        "excludes_zero": true,
+        "n_items": 9000,
+        "n_images": 500,
+        "draws": 2000,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": 0.04859539342297963,
+        "ci95": [
+          0.04047397150845427,
+          0.056583677273332446
+        ],
+        "excludes_zero": true,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": 0.235,
+        "ci95": [
+          0.208,
+          0.262
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "better"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": 0.164,
+        "ci95": [
+          0.141,
+          0.187
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "better"
+      }
+    }
+  },
+  "interactions": {
+    "separate softmax x two passes": {
+      "COCO-1000 content-token NLL": {
+        "difference": 0.30638784458301593,
+        "ci95": [
+          0.274565599861159,
+          0.3386220702362734
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "sub-additive"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": 0.28726646942083,
+        "ci95": [
+          0.25380074727615803,
+          0.3204034592492896
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "sub-additive"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": -0.3937404270106636,
+        "ci95": [
+          -0.42894401887547257,
+          -0.35987472736339604
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "sub-additive"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": -0.34116977006336147,
+        "ci95": [
+          -0.37367625604299665,
+          -0.3090633638508711
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "sub-additive"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": 0.7175737046786499,
+        "ci95": [
+          0.6638950949089222,
+          0.7727999274940791
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": 0.017121196556147522,
+        "ci95": [
+          0.014816679141442968,
+          0.0194770908944595
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "sub-additive"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": -0.026494602782548615,
+        "ci95": [
+          -0.030805914133959604,
+          -0.02207427253632423
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "sub-additive"
+      },
+      "CAPEval C (pp)": {
+        "difference": -1.3431339792849997,
+        "ci95": [
+          -4.591341616607799,
+          1.9804179160395063
+        ],
+        "excludes_zero": false,
+        "n": 300,
+        "draws": 10000,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "CAPEval P (pp)": {
+        "difference": -8.137343332731945,
+        "ci95": [
+          -11.96825095826612,
+          -4.271533012267677
+        ],
+        "excludes_zero": true,
+        "n": 300,
+        "draws": 10000,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "sub-additive"
+      },
+      "POPE AUROC, image only": {
+        "difference": -0.014417703703703655,
+        "ci95": [
+          -0.023051488888888923,
+          -0.005964866666666581
+        ],
+        "excludes_zero": true,
+        "n": 9000,
+        "draws": 2000,
+        "n_items": 9000,
+        "n_images": 500,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "sub-additive"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": -0.00019125925925922438,
+        "ci95": [
+          -0.014810761111111148,
+          0.013438581481481424
+        ],
+        "excludes_zero": false,
+        "n": 9000,
+        "draws": 2000,
+        "n_items": 9000,
+        "n_images": 500,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "unresolved"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": -0.010158074074074097,
+        "ci95": [
+          -0.020738259259259262,
+          0.0005439407407406833
+        ],
+        "excludes_zero": false,
+        "n": 9000,
+        "draws": 2000,
+        "n_items": 9000,
+        "n_images": 500,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "unresolved"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": -0.040207695380109175,
+        "ci95": [
+          -0.049793636000532555,
+          -0.030488616695513247
+        ],
+        "excludes_zero": true,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "sub-additive"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": -0.106,
+        "ci95": [
+          -0.13202499999999998,
+          -0.08
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "sub-additive"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": -0.049,
+        "ci95": [
+          -0.075,
+          -0.024
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "sub-additive"
+      }
+    },
+    "two passes x visual prior": {
+      "COCO-1000 content-token NLL": {
+        "difference": -0.38590595701624153,
+        "ci95": [
+          -0.4189112670281368,
+          -0.3526148292252912
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "super-additive"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": -0.370135860916025,
+        "ci95": [
+          -0.40383285577062805,
+          -0.33615039710907785
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "super-additive"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": 0.4405867789067529,
+        "ci95": [
+          0.405843241834067,
+          0.47502110183039253
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "super-additive"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": 0.36698645965204957,
+        "ci95": [
+          0.3344795476629457,
+          0.39917569253398505
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "super-additive"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": -0.7727474167056043,
+        "ci95": [
+          -0.8274091134848665,
+          -0.7203675787742371
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": -0.057202790608950504,
+        "ci95": [
+          -0.06088591010974204,
+          -0.0535734705707823
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "super-additive"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": 0.10902651879562458,
+        "ci95": [
+          0.10222329390616966,
+          0.11586305165832242
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "super-additive"
+      },
+      "CAPEval C (pp)": {
+        "difference": 8.172402271967925,
+        "ci95": [
+          3.9284556963938617,
+          12.304728078934714
+        ],
+        "excludes_zero": true,
+        "n": 300,
+        "draws": 10000,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "super-additive"
+      },
+      "CAPEval P (pp)": {
+        "difference": 11.258444915671376,
+        "ci95": [
+          7.218622655731162,
+          15.25956431969378
+        ],
+        "excludes_zero": true,
+        "n": 300,
+        "draws": 10000,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "super-additive"
+      },
+      "POPE AUROC, image only": {
+        "difference": 0.014388518518518412,
+        "ci95": [
+          0.0051165018518518485,
+          0.023573061111111144
+        ],
+        "excludes_zero": true,
+        "n": 9000,
+        "draws": 2000,
+        "n_items": 9000,
+        "n_images": 500,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "super-additive"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": 0.019591111111111004,
+        "ci95": [
+          0.008271827777777777,
+          0.03166961851851852
+        ],
+        "excludes_zero": true,
+        "n": 9000,
+        "draws": 2000,
+        "n_items": 9000,
+        "n_images": 500,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "super-additive"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": 0.14798577777777777,
+        "ci95": [
+          0.1271074851851853,
+          0.16754620370370374
+        ],
+        "excludes_zero": true,
+        "n": 9000,
+        "draws": 2000,
+        "n_items": 9000,
+        "n_images": 500,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "super-additive"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": 0.04926108374384237,
+        "ci95": [
+          0.03954200505924644,
+          0.05884702436426574
+        ],
+        "excludes_zero": true,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "super-additive"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": 0.106,
+        "ci95": [
+          0.082,
+          0.13
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "super-additive"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": 0.028,
+        "ci95": [
+          0.005,
+          0.051
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "super-additive"
+      }
+    },
+    "visual prior x native two-pass vs tower": {
+      "COCO-1000 content-token NLL": {
+        "difference": -0.018889192505250563,
+        "ci95": [
+          -0.041773202623957985,
+          0.0040230925913600874
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "COCO-1000 caption-token NLL": {
+        "difference": -0.04508404611498573,
+        "ci95": [
+          -0.06656310558623693,
+          -0.0231296482733229
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "super-additive"
+      },
+      "COCO-1000 shuffled gap (content)": {
+        "difference": -0.0048892629205203875,
+        "ci95": [
+          -0.029826370094594573,
+          0.019467018351411534
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "unresolved"
+      },
+      "COCO-1000 shuffled gap (caption)": {
+        "difference": -0.01128934785487079,
+        "ci95": [
+          -0.035185076745995865,
+          0.011764287740307952
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "unresolved"
+      },
+      "COCO-1000 blank gap (caption)": {
+        "difference": 0.08485098606643099,
+        "ci95": [
+          0.042881111798242305,
+          0.12707493958432703
+        ],
+        "excludes_zero": true,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.012,
+        "in_benchmark_set": false,
+        "verdict": "diagnostic"
+      },
+      "ReCap-256 NLL": {
+        "difference": -0.021072072490923244,
+        "ci95": [
+          -0.023220734996499903,
+          -0.018903539271895465
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "super-additive"
+      },
+      "ReCap-256 shuffled gap": {
+        "difference": 0.04718811157284497,
+        "ci95": [
+          0.04355566691537762,
+          0.050916631373807184
+        ],
+        "excludes_zero": true,
+        "n": 256,
+        "draws": 10000,
+        "margin": 0.003,
+        "in_benchmark_set": false,
+        "verdict": "super-additive"
+      },
+      "CAPEval C (pp)": {
+        "difference": 0.9956565319077839,
+        "ci95": [
+          -3.1911256304640205,
+          4.945018294313035
+        ],
+        "excludes_zero": false,
+        "n": 300,
+        "draws": 10000,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "CAPEval P (pp)": {
+        "difference": 4.0540130335898965,
+        "ci95": [
+          -0.16492710256639515,
+          8.404050858493198
+        ],
+        "excludes_zero": false,
+        "n": 300,
+        "draws": 10000,
+        "margin": 2.0,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "POPE AUROC, image only": {
+        "difference": 0.0013503703703703351,
+        "ci95": [
+          -0.005218862962962975,
+          0.008200398148148082
+        ],
+        "excludes_zero": false,
+        "n": 9000,
+        "draws": 2000,
+        "n_items": 9000,
+        "n_images": 500,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "additive"
+      },
+      "POPE AUROC, gray-referenced": {
+        "difference": -0.000988888888888928,
+        "ci95": [
+          -0.01295674444444445,
+          0.010263692592592464
+        ],
+        "excludes_zero": false,
+        "n": 9000,
+        "draws": 2000,
+        "n_items": 9000,
+        "n_images": 500,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "unresolved"
+      },
+      "POPE AUROC, text-referenced": {
+        "difference": 0.13088851851851857,
+        "ci95": [
+          0.11220044629629622,
+          0.14812207592592594
+        ],
+        "excludes_zero": true,
+        "n": 9000,
+        "draws": 2000,
+        "n_items": 9000,
+        "n_images": 500,
+        "margin": 0.01,
+        "in_benchmark_set": false,
+        "verdict": "super-additive"
+      },
+      "SugarCrepe accuracy (pooled)": {
+        "difference": 0.01171614964718413,
+        "ci95": [
+          0.0035947277326587672,
+          0.01997070962588204
+        ],
+        "excludes_zero": true,
+        "n": 7511,
+        "draws": 10000,
+        "margin": 0.01,
+        "in_benchmark_set": true,
+        "verdict": "super-additive"
+      },
+      "ImageNet-100 top-1, period-free": {
+        "difference": -0.011,
+        "ci95": [
+          -0.03,
+          0.008
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": true,
+        "verdict": "unresolved"
+      },
+      "ImageNet-100 top-1, committed": {
+        "difference": -0.019,
+        "ci95": [
+          -0.038,
+          0.0
+        ],
+        "excludes_zero": false,
+        "n": 1000,
+        "draws": 10000,
+        "margin": 0.02,
+        "in_benchmark_set": false,
+        "verdict": "unresolved"
+      }
+    }
+  },
+  "outcomes": [
+    "P+SEP - P is worse on a benchmark of B: in two passes the separate softmax hurts",
+    "Sub-additive on COCO-1000 content-token NLL, CAPEval P (pp), POPE AUROC, image only, SugarCrepe accuracy (pooled), ImageNet-100 top-1, period-free: the second pass supplies part of what the separate softmax supplies",
+    "P+SEP trails or is unresolved against X-dist on some benchmark of B",
+    "Both count: the separate normalization and the new output map each carry part of R-SEP's gain",
+    "Serial composition needs the prior: P - N-dist counts and P-none - N-none does not",
+    "Two passes x visual prior on content-token NLL: super-additive",
+    "P-none trails or is unresolved against X-none on some benchmark of B"
+  ]
+}

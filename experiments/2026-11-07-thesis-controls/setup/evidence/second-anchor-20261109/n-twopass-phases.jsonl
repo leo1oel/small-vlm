@@ -1,0 +1,14 @@
+{"at": "2026-11-09T04:21:14.230562+00:00", "phase": "runtime", "event": "start"}
+{"at": "2026-11-09T04:24:24.704749+00:00", "phase": "runtime", "event": "exit", "exit_code": 0}
+{"at": "2026-11-09T04:24:24.814777+00:00", "phase": "models-eval-cache", "event": "start"}
+{"at": "2026-11-09T04:27:56.594201+00:00", "phase": "models-eval-cache", "event": "exit", "exit_code": 0}
+{"at": "2026-11-09T04:27:57.092684+00:00", "phase": "worker-preflight", "event": "start"}
+{"at": "2026-11-09T04:27:58.772396+00:00", "phase": "worker-preflight", "event": "exit", "exit_code": 0}
+{"at": "2026-11-09T04:27:58.822382+00:00", "phase": "hardware", "event": "start"}
+{"at": "2026-11-09T04:28:06.339817+00:00", "phase": "hardware", "event": "exit", "exit_code": 0}
+{"at": "2026-11-09T04:32:03.817907+00:00", "phase": "public-protocol-fixture", "event": "start"}
+{"at": "2026-11-09T04:32:04.744350+00:00", "phase": "public-protocol-fixture", "event": "exit", "exit_code": 0}
+{"at": "2026-11-09T04:32:04.823923+00:00", "phase": "config-load-validation", "event": "start"}
+{"at": "2026-11-09T04:32:10.247814+00:00", "phase": "config-load-validation", "event": "exit", "exit_code": 0}
+{"at": "2026-11-09T04:32:10.359241+00:00", "phase": "train-n-twopass", "event": "start"}
+{"at": "2026-11-09T04:35:11.910408+00:00", "phase": "train-n-twopass", "event": "exit", "exit_code": 0}

@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "files": {
+    "processor_config.json": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba",
+    "preprocessor_config.json": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+  },
+  "original_parameters_equal": true
+}

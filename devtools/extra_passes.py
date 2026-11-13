@@ -17,14 +17,19 @@ and reading pass in place of pass 1's. A schedule is a string of steps, one per 
       image rows are exactly the committed reading pass's own final image rows
 
 "e" and "t" are the three-pass conditions E2 and T3, "ee" and "tt" their four-pass
-versions. With ``maps`` (fitted for the same schedule by devtools/extra_passes_fit.py)
-the last step's rows go through an affine ridge map into pass 1's final-row space,
-``[x, 1] W``, before the splice.
+versions. A schedule ``d<k>`` (0 <= k <= depth) runs no extra pass and hands the splice
+pass 1's image rows at depth k instead of its final ones: the output of layer k (k = 0,
+the stem rows) through the backbone's final norm, so ``d<depth>`` is the committed path.
+That is the dose-response of the thesis-evidence report (section 1): the reading pass
+reads image rows encoded only k layers deep. With ``maps`` (fitted for the same schedule
+by devtools/extra_passes_fit.py) the last step's rows go through an affine ridge map into
+pass 1's final-row space, ``[x, 1] W``, before the splice.
 
 ``ExtraPasses(model, schedule, ...).install()`` puts a forward hook on the backbone
 (``model.model``) that fires on pass 1, the backbone call made with image rows routed to
 the visual experts outside the reading pass, and replaces that call's image rows in its
-output; pass 1's image rows are the rows its visual mask routes. Each step reruns the
+output; pass 1's image rows are the rows its visual mask routes; a ``d<k>`` schedule
+also hooks layer k to keep that call's output. Each step reruns the
 backbone with pass 1's own arguments (attention mask, positions) and live state (the
 cross-modal masks, the 2D RoPE positions), so an e step is pass 1 with new image-row
 inputs and a t step is the reading pass with new image-row inputs, both over the whole
@@ -49,7 +54,13 @@ from torch import Tensor
 from vlm.models.modeling_vlm import plain_reader_pass, self_distill_two_pass_embeds
 
 SCHEDULE = re.compile(r"[et]+")
+DEPTH = re.compile(r"d(0|[1-9][0-9]*)")
 MAPS = ("raw", "ridge")
+
+
+def valid_schedule(schedule: str) -> bool:
+    """An e/t step string, or ``d<k>`` (pass 1's rows at depth k, no extra pass)."""
+    return bool(SCHEDULE.fullmatch(schedule) or DEPTH.fullmatch(schedule))
 
 
 def rms(rows: Tensor) -> Tensor:
@@ -59,8 +70,11 @@ def rms(rows: Tensor) -> Tensor:
 def parse_condition(name: str) -> tuple[str, str]:
     """``<schedule>[-ridge]`` (e, t, ee, e-ridge, ...) as (schedule, map)."""
     schedule, _, mapped = name.partition("-")
-    if not SCHEDULE.fullmatch(schedule) or mapped not in ("", "ridge"):
-        raise ValueError(f"extra passes {name!r}: expected <e|t>...[-ridge], e.g. e, t-ridge, ee")
+    if not valid_schedule(schedule) or mapped not in ("", "ridge"):
+        raise ValueError(
+            f"extra passes {name!r}: expected <e|t>...[-ridge] or d<k>[-ridge], "
+            "e.g. e, t-ridge, ee, d14-ridge"
+        )
     return schedule, mapped or "raw"
 
 
@@ -85,8 +99,8 @@ class ExtraPasses:
         maps: dict[str, Any] | None = None,
         recorder: Callable[[Tensor, Tensor], None] | None = None,
     ) -> None:
-        if not SCHEDULE.fullmatch(schedule):
-            raise ValueError(f"schedule {schedule!r} must be a string of e and t steps")
+        if not valid_schedule(schedule):
+            raise ValueError(f"schedule {schedule!r} must be a string of e and t steps or d<k>")
         if not getattr(model.config, "self_distill", False):
             raise ValueError("extra passes need a self-distilled (two-pass) checkpoint")
         if any(
@@ -100,6 +114,12 @@ class ExtraPasses:
             raise ValueError("extra passes find pass 1's image rows by the visual-expert mask")
         if maps is not None and maps["schedule"] != schedule:
             raise ValueError(f"maps fitted for schedule {maps['schedule']!r}, not {schedule!r}")
+        depth = DEPTH.fullmatch(schedule)
+        self.pass1_depth = None if depth is None else int(depth.group(1))
+        if self.pass1_depth is not None and self.pass1_depth > len(model.model.layers):
+            raise ValueError(
+                f"pass-1 depth {self.pass1_depth} exceeds the {len(model.model.layers)}-layer stack"
+            )
         self.model = model
         self.schedule = schedule
         self.maps = maps
@@ -109,19 +129,27 @@ class ExtraPasses:
         self._inner = False
         self._reading = False
         self._pending: Tensor | None = None
+        self._tapped: Tensor | None = None
         self._hook = None
+        self._tap = None
 
     def describe(self) -> dict[str, Any]:
-        return {
+        described: dict[str, Any] = {
             "schedule": self.schedule,
-            "passes": len(self.schedule) + 2,
+            "passes": 2 if self.pass1_depth is not None else len(self.schedule) + 2,
             "map": "raw" if self.maps is None else "ridge",
         }
+        if self.pass1_depth is not None:
+            described["pass1_depth"] = self.pass1_depth
+        return described
 
     def install(self) -> ExtraPasses:
         if getattr(self.model, "_second_pass_intervention", None) is not None:
             raise RuntimeError("a second-pass intervention is already installed")
         self._hook = self.model.model.register_forward_hook(self._after_backbone, with_kwargs=True)
+        if self.pass1_depth:
+            layer = self.model.model.layers[self.pass1_depth - 1]
+            self._tap = layer.register_forward_hook(self._keep_layer_output)
         self.model._second_pass_intervention = self.scope
         return self
 
@@ -129,6 +157,10 @@ class ExtraPasses:
         if self._hook is not None:
             self._hook.remove()
             self._hook = None
+        if self._tap is not None:
+            self._tap.remove()
+            self._tap = None
+        self._tapped = None
         if getattr(self.model, "_second_pass_intervention", None) == self.scope:
             self.model._second_pass_intervention = None
         self._pending = None
@@ -136,9 +168,14 @@ class ExtraPasses:
     def _visual_mask(self) -> Tensor | None:
         return self.model.model._visual_routed_modules[0]._visual_mask
 
+    def _keep_layer_output(self, _module: Any, _args: Any, output: Any) -> None:
+        if not (self._inner or self._reading):
+            self._tapped = output[0] if isinstance(output, tuple) else output
+
     def _after_backbone(self, module: Any, args: tuple, kwargs: dict, output: Any) -> Any:
         if self._inner or self._reading:
             return None
+        tapped, self._tapped = self._tapped, None
         mask = self._visual_mask()
         if mask is None or not bool(mask.gt(0).any()):
             return None  # no image rows routed: not a pass 1
@@ -148,9 +185,15 @@ class ExtraPasses:
         stem = kwargs["inputs_embeds"]
         first = output.last_hidden_state
         current = first
+        if self.pass1_depth is not None:
+            if self.pass1_depth == 0:
+                tapped = stem
+            elif tapped is None:
+                raise RuntimeError(f"pass 1 did not run layer {self.pass1_depth}")
+            current = module.norm(tapped)
         self._inner = True
         try:
-            for step in self.schedule:
+            for step in "" if self.pass1_depth is not None else self.schedule:
                 current = self._step(module, kwargs, step, stem, current, rows, mask)
         finally:
             self._inner = False
@@ -232,8 +275,8 @@ def add_arguments(parser: Any) -> None:
         default=None,
         metavar="SCHEDULE[-ridge]",
         help="three-pass eval: extra e (encode) / t (read-as-encoder) passes before the "
-        "two-pass path's reading pass (devtools/extra_passes.py); unset scores the "
-        "committed path",
+        "two-pass path's reading pass, or d<k>: the reading pass reads pass 1's depth-k "
+        "rows (devtools/extra_passes.py); unset scores the committed path",
     )
     parser.add_argument(
         "--extra-passes-maps", type=Path, default=None, help="maps.pt for a -ridge condition"

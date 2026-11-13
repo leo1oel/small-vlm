@@ -1,0 +1,66 @@
+{
+  "status": "metadata-only-inventory",
+  "at": "2026-11-11T05:57:07.865141+00:00",
+  "experiment": "2026-11-07-thesis-controls",
+  "files": [
+    {
+      "arm": "n-twopass-rsep",
+      "files": [
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/n-twopass-rsep/0.6b/s42/cosine/wandb/offline-run-20261110_070500-we0jx9qj/run-we0jx9qj.wandb",
+          "run_id": "we0jx9qj",
+          "bytes": 67348756,
+          "identity": [
+            10485933,
+            5348026374223670,
+            67348756,
+            1794317114227120000,
+            1794317114227120000,
+            33152
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "n-reader-joint",
+      "files": [
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/n-reader-joint/0.6b/s42/cosine/wandb/offline-run-20261110_072454-n3odnymx/run-n3odnymx.wandb",
+          "run_id": "n3odnymx",
+          "bytes": 58978526,
+          "identity": [
+            10485933,
+            5348026374256958,
+            58978526,
+            1794312990577414000,
+            1794312990577414000,
+            33152
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "n-none-twopass",
+      "files": [
+        {
+          "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/n-none-twopass/0.6b/s42/cosine/wandb/offline-run-20261110_074424-glbn6cq5/run-glbn6cq5.wandb",
+          "run_id": "glbn6cq5",
+          "bytes": 66005292,
+          "identity": [
+            10485933,
+            5348026374286846,
+            66005292,
+            1794315477699364000,
+            1794315477699364000,
+            33152
+          ]
+        }
+      ]
+    }
+  ],
+  "wandb_contents_read": false,
+  "private_logs_read": false,
+  "native_queries": 0,
+  "scheduler_calls": 0,
+  "upload_attempts": 0
+}

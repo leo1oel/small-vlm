@@ -1,0 +1,179 @@
+{
+  "status": "passed",
+  "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "arms": [
+    {
+      "arm": "n-twopass-rsep",
+      "label": "P+SEP",
+      "job_id": "74962fe4d3b7caed",
+      "rows": 22667,
+      "audit_sha256": "0bab4327ba44637ce55a2da838f71236dfa5581caf7858849aad623b8bca759b",
+      "original_metrics_sha256": "ab9ce136e3e99671d6e78635886d91e9c3c1726991ba7ef37e30ebaf2497e480",
+      "azure_manifest_sha256": "7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786",
+      "azure_objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-twopass-rsep-a01/7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786/evidence.tar.gz",
+          "bytes": 2936192,
+          "sha256": "731053fdfa84f2581c55fce7f3258e17ca0f7b3be28f4e2148416b97484db350",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-twopass-rsep-a01/7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCA0D37018E\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-twopass-rsep-a01/7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786/MANIFEST.json",
+          "bytes": 3754,
+          "sha256": "7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-twopass-rsep-a01/7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCA0DADB394\"",
+          "version_id": null
+        }
+      ],
+      "final_reported_training_loss": 1.331247091293335,
+      "final_reported_two_pass_ce": 1.331192135810852,
+      "mean_step_time_s": 1.002050812202871,
+      "median_step_time_s": 0.9435359151102602,
+      "step_time_samples": 22666,
+      "peak_memory_gib": 45.96110677719116,
+      "last_reported_train_runtime_seconds": 22783.8896,
+      "reported_training_gpu_hours": 25.31543288888889,
+      "post_warmup_guard": {
+        "at": "2026-11-10T07:20:37.405358+00:00",
+        "grad_norm": 3.1283302307128906,
+        "median": 2.624098300933838,
+        "median_window": [
+          700,
+          880
+        ],
+        "offending_step": 713,
+        "status": "passed",
+        "step": 880,
+        "threshold": 26.24098300933838,
+        "window": [
+          681,
+          880
+        ]
+      }
+    },
+    {
+      "arm": "n-reader-joint",
+      "label": "R-JOINT",
+      "job_id": "009a9f2f9c26a93f",
+      "rows": 22667,
+      "audit_sha256": "f9a78864cb522a1c94fbb40e58d619b88a3fc8e15428480b68c21b985fac22b2",
+      "original_metrics_sha256": "34a954138fc798d0c1bb6fe65711549f81cc4f7dff95e3b5dee41638adbc1308",
+      "azure_manifest_sha256": "94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f",
+      "azure_objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-reader-joint-a01/94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f/evidence.tar.gz",
+          "bytes": 2582198,
+          "sha256": "fa112d4a6ec25550fd410a89a6ce7bd91dfcdaa26b948055e3b928b75c61fff5",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-reader-joint-a01/94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCA1D7A3F26\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-reader-joint-a01/94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f/MANIFEST.json",
+          "bytes": 3754,
+          "sha256": "94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-reader-joint-a01/94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCA1DF001D1\"",
+          "version_id": null
+        }
+      ],
+      "final_reported_training_loss": 1.3465898036956787,
+      "final_reported_two_pass_ce": null,
+      "mean_step_time_s": 0.7668452900218868,
+      "median_step_time_s": 0.7187354861525819,
+      "step_time_samples": 22666,
+      "peak_memory_gib": 35.987788677215576,
+      "last_reported_train_runtime_seconds": 17440.6601,
+      "reported_training_gpu_hours": 19.378511222222222,
+      "post_warmup_guard": {
+        "at": "2026-11-10T07:37:45.583947+00:00",
+        "grad_norm": 3.077826738357544,
+        "median": 2.430243730545044,
+        "median_window": [
+          700,
+          880
+        ],
+        "offending_step": 713,
+        "status": "passed",
+        "step": 880,
+        "threshold": 24.30243730545044,
+        "window": [
+          681,
+          880
+        ]
+      }
+    },
+    {
+      "arm": "n-none-twopass",
+      "label": "P-none",
+      "job_id": "0fc42bc741299b61",
+      "rows": 22667,
+      "audit_sha256": "9694f878f0886f806443d0e5e1328c76029917c1b5beda5ff60641111620e5ec",
+      "original_metrics_sha256": "413778cbe585c9b4ee2591d0d33a2545e64af2c7bed7d9d9502cfe6e4b225797",
+      "azure_manifest_sha256": "4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565",
+      "azure_objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-none-twopass-a01/4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565/evidence.tar.gz",
+          "bytes": 2924075,
+          "sha256": "2c232da6d08e1c94060c437b1bd6910615df296ed80100cc88169f7799bdc58c",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-none-twopass-a01/4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCA5108DFC7\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-none-twopass-a01/4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565/MANIFEST.json",
+          "bytes": 3754,
+          "sha256": "4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-none-twopass-a01/4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCA518E5B4E\"",
+          "version_id": null
+        }
+      ],
+      "final_reported_training_loss": 1.4218887090682983,
+      "final_reported_two_pass_ce": 1.4218367338180542,
+      "mean_step_time_s": 0.8242588341212386,
+      "median_step_time_s": 0.7707201064913534,
+      "step_time_samples": 22666,
+      "peak_memory_gib": 40.848432540893555,
+      "last_reported_train_runtime_seconds": 18767.2527,
+      "reported_training_gpu_hours": 20.852503000000002,
+      "post_warmup_guard": {
+        "at": "2026-11-10T07:57:44.366591+00:00",
+        "grad_norm": 3.12701416015625,
+        "median": 2.525528907775879,
+        "median_window": [
+          700,
+          880
+        ],
+        "offending_step": 713,
+        "status": "passed",
+        "step": 880,
+        "threshold": 25.25528907775879,
+        "window": [
+          681,
+          880
+        ]
+      }
+    }
+  ],
+  "training_steps_per_arm": 22667,
+  "training_changed": false,
+  "training_seed": 42,
+  "interpretation": "Training diagnostics only; reported runtime excludes staging and evaluation allocation time.",
+  "source_sha256": "b58cc207249293ef22e831f6bb306d4603466495287a3b7a16c8b7189b93505d"
+}

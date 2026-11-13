@@ -497,3 +497,42 @@ def test_midswitch_differs_from_n_dist_by_the_visual_attention_layers_alone():
     assert recipe["model.visual_expert.attention"] and not recipe["model.visual_expert.norm"]
     assert recipe["model.cross_modal_mask.mode"] == "image_encoder"
     assert not recipe["model.vision_distill_transplant.continue_distillation"]
+
+
+# SMA-66's two reader controls and the only Hydra key each changes from its comparator.
+SMA66_READERS = {
+    "n-twopass-rsep": ("n-twopass-sep", {"self_distill.second_pass_separate_sources": True}),
+    "n-reader-joint": ("n-reader-sep", {"source_routed_attention.conditional_joint_mass": True}),
+}
+
+
+def _changed(arm, reference):
+    base, recipe = _recipe(reference, "0.6b"), _recipe(arm, "0.6b")
+    assert set(recipe) == set(base)
+    return {key: value for key, value in recipe.items() if value != base[key]}
+
+
+@pytest.mark.parametrize("arm", SMA66_READERS)
+def test_sma66_readers_differ_from_their_comparators_by_one_key(arm):
+    # P+SEP is SMA-65's P+R with the mixed read removed from the second pass (and so
+    # P with R-SEP proper there); R-JOINT is SMA-60's R-SEP with the joint softmax mass.
+    assert campaign.ARMS[arm].experiment == "SMA-66"
+    reference, keys = SMA66_READERS[arm]
+    assert _changed(arm, reference) == {f"model.{key}": value for key, value in keys.items()}
+
+
+def test_sma66_p_none_is_n_none_trained_as_p():
+    # P-none differs from E1.1's N-none by exactly the keys SMA-65's P differs from N-dist
+    # by: the two-pass objective, S-own's second-pass norms and connector, nothing else.
+    assert campaign.ARMS["n-none-twopass"].experiment == "SMA-66"
+    assert campaign.ARMS["n-none-twopass"].stage1 is None
+    assert _changed("n-none-twopass", "n-none") == _changed("n-twopass", "n-dist")
+    assert _changed("n-twopass", "n-dist") == {
+        "model.self_distill.enabled": True,
+        "model.self_distill.teacher_norms": True,
+        "model.self_distill.teacher_connector": True,
+        "model.self_distill.single_pass_ce": False,
+        "model.self_distill.kl_weight": 0.0,
+    }
+    # And P-none differs from P exactly as N-none differs from N-dist: the visual prior.
+    assert _changed("n-none-twopass", "n-twopass") == _changed("n-none", "n-dist")

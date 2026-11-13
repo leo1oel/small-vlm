@@ -71,7 +71,9 @@ def _build(
     config.source_conditional_image_q_rank = 4 if mode == "image_q" else 0
     config.source_conditional_image_q_full = mode == "q_reallocation"
     config.source_conditional_image_temperature = mode == "image_temperature"
+    config.source_conditional_joint_mass = mode == "joint_sources"
     config.source_conditional_separate_sources = mode in {
+        "joint_sources",
         "cross_layer",
         "shared_reader_o",
         "o_scale",
@@ -190,6 +192,7 @@ def test_balanced_mot_is_zero_init_and_receives_gradient() -> None:
         "ffn_sources",
         "q_reallocation",
         "separate_sources",
+        "joint_sources",
         "content_sources",
         "shared_visual_o",
         "image_q",
@@ -217,6 +220,7 @@ def test_source_routing_state_roundtrip_and_cached_decode(mode: str) -> None:
         "q_reallocation",
         "ffn_sources",
         "separate_sources",
+        "joint_sources",
         "content_sources",
         "image_q",
         "image_temperature",

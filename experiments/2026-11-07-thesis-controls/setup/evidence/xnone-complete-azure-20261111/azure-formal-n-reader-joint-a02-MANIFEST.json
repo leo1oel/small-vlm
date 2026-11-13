@@ -1,0 +1,79 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "formal-public-records",
+    "part": "formal-n-reader-joint-a01",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "f4dbfe5d7e61f10f08f77470255abafcba992ffe",
+    "arm": "n-reader-joint",
+    "job_id": "009a9f2f9c26a93f",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed held-out comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Original full public training metrics, terminal receipt and gates; no inference or training rerun.",
+    "retained": "Original NAS, local and existing HF archives remain preserved.",
+    "at": "2026-11-11T07:57:15.324136+00:00"
+  },
+  "file_count": 9,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 732,
+      "sha256": "48dd72edf12c76a492ec5f269012c3e33b648a6449e91ead9c48c9f95afbece1",
+      "source": "scope"
+    },
+    {
+      "path": "formal/n-reader-joint/checkpoint-inventory.json",
+      "bytes": 1471,
+      "sha256": "aefcd7b6d00cd7c1c233ced109a37d859e8fa3f0afd37812789ba74d4bf9eb93",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/checkpoint-inventory.json"
+    },
+    {
+      "path": "formal/n-reader-joint/completion.json",
+      "bytes": 318,
+      "sha256": "23c53c0ca89513cacb1798e2e550176718b9c7cefa7574161c9b02b6a97396f4",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/completion.json"
+    },
+    {
+      "path": "formal/n-reader-joint/n-reader-joint-training-verification.json",
+      "bytes": 4350,
+      "sha256": "f9a78864cb522a1c94fbb40e58d619b88a3fc8e15428480b68c21b985fac22b2",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/n-reader-joint-training-verification.json"
+    },
+    {
+      "path": "formal/n-reader-joint/submission.json",
+      "bytes": 418,
+      "sha256": "93016640f13220b7360cd1aaf61ed7e71df54a98ec51debb60c7cd72d8ea5e44",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/submission.json"
+    },
+    {
+      "path": "formal/n-reader-joint/train-n-reader-joint-metrics.jsonl",
+      "bytes": 11545421,
+      "sha256": "34a954138fc798d0c1bb6fe65711549f81cc4f7dff95e3b5dee41638adbc1308",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/train-n-reader-joint-metrics.jsonl"
+    },
+    {
+      "path": "formal/n-reader-joint/train-n-reader-joint-post-warmup-gate.json",
+      "bytes": 287,
+      "sha256": "942f3b2b9a608da5ea88776720d61d4e782fe5b724212e3ac02edb0b52ea5ef3",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/train-n-reader-joint-post-warmup-gate.json"
+    },
+    {
+      "path": "formal/n-reader-joint/train-n-reader-joint-step1.json",
+      "bytes": 587,
+      "sha256": "c10cfe29d4306b19a7f6fb12dade2b0c975f2914961a232f763882aa2eb04b55",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/train-n-reader-joint-step1.json"
+    },
+    {
+      "path": "formal/n-reader-joint/training-complete.json",
+      "bytes": 822,
+      "sha256": "78ef3485eba7d28b4cec254a3677f358bb88dd3c7b06ffcde7557525367feae8",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261111T045947Z/009a9f2f9c26a93f/training-complete.json"
+    }
+  ],
+  "archive": {
+    "bytes": 2582198,
+    "sha256": "fa112d4a6ec25550fd410a89a6ce7bd91dfcdaa26b948055e3b928b75c61fff5"
+  }
+}

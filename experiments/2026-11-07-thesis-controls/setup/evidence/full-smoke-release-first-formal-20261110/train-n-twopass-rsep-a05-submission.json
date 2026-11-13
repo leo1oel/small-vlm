@@ -1,0 +1,23 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-10T06:49:20.933495+00:00",
+    "job_id": "74962fe4d3b7caed",
+    "cli_exit_code": 0,
+    "config_sha256": "01393bd040c908ce7efd8fd7ad89e827a284743f1558a6dc002e095c10f82fd2",
+    "manifest_sha256": "983b79b36f0506f1b54fc20aade02c081bc716cd83f7ea6ba9d5225d11e648f1",
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "kind": "train",
+    "arm": "n-twopass-rsep",
+    "seed": 42,
+    "gpus": 4,
+    "cpus": 32
+  },
+  "native": {
+    "status": 2,
+    "arnold_trial_status": "disabled",
+    "arnold_trial_id": "304407229"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a05-formal/jobs/train-n-twopass-rsep-a05",
+  "completion": null
+}

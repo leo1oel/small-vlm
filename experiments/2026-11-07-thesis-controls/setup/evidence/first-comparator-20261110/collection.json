@@ -1,0 +1,33 @@
+{
+  "comparator-evaluation-a07-identity.json": {
+    "bytes": 44685,
+    "sha256": "d6598b730a46b911e3aca8954bf941fcb05c3053d23622138104e048f998624b"
+  },
+  "comparator-n-reader-s42-a07-submission.json": {
+    "bytes": 754,
+    "sha256": "f3b9546c4ff808324008accef232c681e5d40f95c5228f3b140727e9b9f783db",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/comparator-a07/n-reader-s42/submission.json",
+    "stored_name": "comparator-n-reader-s42-a07-submission.json",
+    "stored_bytes": 754,
+    "stored_sha256": "f3b9546c4ff808324008accef232c681e5d40f95c5228f3b140727e9b9f783db",
+    "compression": null
+  },
+  "comparator-n-reader-s42-a07-nas-budget-release.json": {
+    "bytes": 22724,
+    "sha256": "d64f85bd20bc354ed119952c7b02557a8d83f096ec79771884c0963d99a51a3b",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/comparator-a07/n-reader-s42/nas-budget-release.json",
+    "stored_name": "comparator-n-reader-s42-a07-nas-budget-release.json",
+    "stored_bytes": 22724,
+    "stored_sha256": "d64f85bd20bc354ed119952c7b02557a8d83f096ec79771884c0963d99a51a3b",
+    "compression": null
+  },
+  "comparator-a07-deployment.json": {
+    "bytes": 16528,
+    "sha256": "ff31359608b7e3d6fa5138d25257c29d4c30106d0269efb8a9d2b0870927c8e4",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-comparator-a07.json",
+    "stored_name": "comparator-a07-deployment.json",
+    "stored_bytes": 16528,
+    "stored_sha256": "ff31359608b7e3d6fa5138d25257c29d4c30106d0269efb8a9d2b0870927c8e4",
+    "compression": null
+  }
+}

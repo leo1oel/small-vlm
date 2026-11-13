@@ -1,0 +1,22 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-11T08:01:58.488740+00:00",
+    "job_id": "dca6c3929ff62892",
+    "cli_exit_code": 0,
+    "config_sha256": "fd7409868d756560df3511990abebe53c8593810d09d64e2fae545f1b57f8b9a",
+    "manifest_sha256": "1c62ffcecf8c32ff8ad93b7e89250619f7d1dfb63cd9af2de2a3c3ddc203dea6",
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "arm": "n-none-twopass",
+    "kind": "posttrain-eval",
+    "gpus": 1,
+    "cpus": 8
+  },
+  "native": {
+    "status": 2,
+    "arnold_trial_status": "disabled",
+    "arnold_trial_id": "304447614"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a20-eval-observer/jobs/eval-n-none-twopass-final-22667-a20",
+  "completion": null
+}

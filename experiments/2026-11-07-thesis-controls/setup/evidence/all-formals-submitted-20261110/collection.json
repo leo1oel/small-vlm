@@ -1,0 +1,33 @@
+{
+  "formal-training-a05-identity.json": {
+    "bytes": 11443,
+    "sha256": "a176db4803fc7a82d3903fef7351d06967b77271c29de53c2b6c4a59857719a7"
+  },
+  "train-n-none-twopass-a05-submission.json": {
+    "bytes": 759,
+    "sha256": "305f2de4c89a3e05f4089942eeacf39b338a20b5034ac2c1db0d3ff70202a280",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/formal-a05/n-none-twopass/submission.json",
+    "stored_name": "train-n-none-twopass-a05-submission.json",
+    "stored_bytes": 759,
+    "stored_sha256": "305f2de4c89a3e05f4089942eeacf39b338a20b5034ac2c1db0d3ff70202a280",
+    "compression": null
+  },
+  "train-n-none-twopass-a05-nas-budget-release.json": {
+    "bytes": 22514,
+    "sha256": "34c4c23ea41ccdba16410658b6cb166a8468727dd11a19ef29888c24f095169e",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/formal-a05/n-none-twopass/nas-budget-release.json",
+    "stored_name": "train-n-none-twopass-a05-nas-budget-release.json",
+    "stored_bytes": 22514,
+    "stored_sha256": "34c4c23ea41ccdba16410658b6cb166a8468727dd11a19ef29888c24f095169e",
+    "compression": null
+  },
+  "formal-a05-deployment.json": {
+    "bytes": 3457,
+    "sha256": "897ab8dd18736a794c9af36e62a866177ecc067273290de8067022fdd7fef85f",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-formal-a05.json",
+    "stored_name": "formal-a05-deployment.json",
+    "stored_bytes": 3457,
+    "stored_sha256": "897ab8dd18736a794c9af36e62a866177ecc067273290de8067022fdd7fef85f",
+    "compression": null
+  }
+}

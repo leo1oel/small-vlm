@@ -1,0 +1,56 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "remaining-inference-cost-a16",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+    "native_jobs": [
+      "ea9fadd82b99759b"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-12T22:30:44.045993+00:00"
+  },
+  "file_count": 5,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 698,
+      "sha256": "e402d4f9577e55389946515f832471142b61165aa9758f147ce198e7c54c064d",
+      "source": "scope"
+    },
+    {
+      "path": "receipts/inference-cost-a17/collection.json",
+      "bytes": 1123,
+      "sha256": "de8ba3d3de6b9bd779727f60be395b24ed52f6a4230f028c7e9cb256793cdb27",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-analysis/inference-cost-a17/collection.json"
+    },
+    {
+      "path": "receipts/inference-cost-a17/completion.json",
+      "bytes": 319,
+      "sha256": "857279746efcd37ab04609aaef426d7756ebc4a39cd65725c899c0ebb89a4d0e",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-analysis/inference-cost-a17/completion.json"
+    },
+    {
+      "path": "receipts/inference-cost-a17/cost-validation.json",
+      "bytes": 539,
+      "sha256": "03347a2e13306a250267387197c9884bc1849c9d2714374a174a36b0dd44203f",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-analysis/inference-cost-a17/cost-validation.json"
+    },
+    {
+      "path": "results/inference-cost-a17/inference-cost.json",
+      "bytes": 7855,
+      "sha256": "6a4c52762d4cd6b98ec55309dda4a493b8d3ab233f88f1f14e099ebb98192530",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-analysis/inference-cost-a17/outputs/inference-cost.json"
+    }
+  ],
+  "archive": {
+    "bytes": 2700,
+    "sha256": "b7e2544c537a80b861781fa921f1ce0a4df0b53ecb5053ab9466b5fdd2bebb23"
+  }
+}

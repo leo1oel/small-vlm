@@ -1,0 +1,24 @@
+{
+  "anchor": {
+    "loss": {
+      "actual": 4.4895477294921875,
+      "reference": 4.4895477294921875,
+      "relative_error": 0.0,
+      "tolerance": 0.0001
+    }
+  },
+  "row": {
+    "epoch": 1.1353340947640662e-06,
+    "grad_norm": 76.25628662109375,
+    "learning_rate": 0.0,
+    "loss": 4.4895477294921875,
+    "num_input_tokens_seen": 35202,
+    "peak_memory_allocated_gib": 28.49505853652954,
+    "samples_seen": 60.0,
+    "samples_seen_session": 60.0,
+    "step": 1,
+    "total_flos": 166937963266048.0,
+    "train_runtime": 59.3455,
+    "train_tokens_per_second": 593.17
+  }
+}

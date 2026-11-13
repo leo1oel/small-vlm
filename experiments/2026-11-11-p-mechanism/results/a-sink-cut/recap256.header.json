@@ -1,0 +1,30 @@
+{
+  "checkpoint": "/gpfs/scrubbed/jiawei/svlm-sma65-tillicum-score/ckpt/n-twopass-s42/checkpoint-22667",
+  "saved_gate": 1.0,
+  "base_gate": 1.0,
+  "dtype": "fp32",
+  "conditions": [
+    "image",
+    "shuffled"
+  ],
+  "gates": [],
+  "max_caption_tokens": 0,
+  "self_distill_path": "two_pass",
+  "two_pass_split": {
+    "name": "a-sink-cut",
+    "boundary": 14,
+    "cut_layers": [
+      0,
+      14
+    ],
+    "keep_sink": false,
+    "insert": null,
+    "image_handling": false,
+    "image_rope": null
+  },
+  "validation": {
+    "key": "000003369564",
+    "model_loss": 1.6900999546051025,
+    "scorer": 1.690099981191347
+  }
+}

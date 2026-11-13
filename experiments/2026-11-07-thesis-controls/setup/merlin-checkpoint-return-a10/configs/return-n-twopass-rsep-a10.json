@@ -1,0 +1,112 @@
+{
+  "approval_id": 6718977979,
+  "arm": "n-twopass-rsep",
+  "checkpoints": [
+    {
+      "manifest": "inputs/n-twopass-rsep-1000.json",
+      "manifest_sha256": "9d5de328e40e683e0dcb6de9047ce16259fc7dc5d7875aaebea09594444b9139",
+      "step": 1000
+    },
+    {
+      "manifest": "inputs/n-twopass-rsep-2500.json",
+      "manifest_sha256": "e6ec8d0a3bc197144d0b7e861b78d3c93d8110675ccc32a2d24fc7c65c214155",
+      "step": 2500
+    },
+    {
+      "manifest": "inputs/n-twopass-rsep-5000.json",
+      "manifest_sha256": "623b292633197bd0b8e7d4177424eaadff99294f5ee73142e111830f59e2f9ea",
+      "step": 5000
+    },
+    {
+      "manifest": "inputs/n-twopass-rsep-10000.json",
+      "manifest_sha256": "c1ae0326b0e68e61841a2251c1ccf89643a033ab85eb5fb69b5733728b3af360",
+      "step": 10000
+    },
+    {
+      "manifest": "inputs/n-twopass-rsep-22667.json",
+      "manifest_sha256": "4160dc61c7b878436e970cc6d2d970e0ee84fa3ad88fa2fcfda944ee46e0ad26",
+      "step": 22667
+    }
+  ],
+  "code_sources": {
+    "devtools/api_errors.py": "1db7b7f5c66b32a04939e39854f73c13970f8a345e398fc234420b3e92d54c56",
+    "devtools/campaign.py": "bd5bf3662a7e25e2959d5529beb2c630de5e0877c4ccea25932cae6029375062",
+    "devtools/checkpoint_return.py": "8357c5433585cc4379c6b01325f86acf674be94b0ef3d15a612a9d5150ab0b0c",
+    "devtools/clusters/merlin.sh": "180de55293c8ab36c64effbd8a999a8cc22d592cd07f4d36e88851ed61ca66c5",
+    "devtools/eval_capeval_caption.py": "bafe763151c15c65cc0edcdbe5f93ef49527a6f8a970c1039ded3ee3e4ae9533",
+    "devtools/eval_capeval_judge.py": "8b3747dadd1c5fc339b7bd6b8763711649ac69f6ed75f4342f88dd7cdc201f2f",
+    "devtools/eval_capeval_judge.slurm": "a81721ffe03d65e3587d67758f74f979a5ca4636bfc8b0a0210bbe1f7b249a3d",
+    "devtools/eval_stats.py": "0a0a38ea8e3b2ff6f82408eb2095696757e5e7299d27f04bb0d18d2069a77a18",
+    "devtools/eval_tier_a.sh": "30cbea195cf2313344ba656c5d15ca0b54192dfe2de11f2791565562f89cb861",
+    "devtools/eval_tier_a.slurm": "13d5192be83f24ba0c0b89b9caa5f28c2bccc30e853384c7dd1738153abbd0b4",
+    "devtools/fetch_azure_assets.py": "4c4bb9ce2a1d2fedb2df804d7d3695db0ff252a3ef3256493f6bd90acefa220d",
+    "devtools/likelihood_suite.py": "fc538b7251038485c675c34e51bee27f509ab99fd5237c7fc308488bbc7e115c",
+    "devtools/paper_heldout_eval.py": "73f46ef60ad6a1f9dade4a514e608af6bb0efa3105aa121b34e63139e2858111",
+    "devtools/paper_heldout_score.py": "9877ab0d69f8b2d850c847c303112885c09cc67e603b9a86de620e825a7ee3ba",
+    "devtools/public_training_metrics.py": "7b8401e05d7a3f44a08b155adb3577a5e2fbf56fc38f401d8c728dc67844f06f",
+    "devtools/read_shock_score.py": "e0b990b14f3dab9de65ca32274e982926a269dcd2c3e5188de2a29a543ae5e4a",
+    "devtools/train_campaign.py": "3a78f4792157fadb627d4fe56bc82a701268392e16cf6fa5c2585c23aa7d3b29",
+    "devtools/train_campaign.slurm": "541969af4f3cddd727a4bbef7a36dc522b33adb70b81907450c3df3bb2d580b6",
+    "experiments/2026-11-07-thesis-controls/README.md": "6ebba34e77b1ce7e1035318747d5c50f1b25c6c0b4bcf632ee2de9114b79fbb0",
+    "src/vlm/config/config_schema.py": "ed2e00901630b7d74097d6c00c69eb557547dfd660a07f6f75d068a7435a35b1",
+    "src/vlm/config/exp-campaign-n-none-twopass.yaml": "96a990d00f8bb69568f42ff30ddb89aca5bf7044c984bf7d40cd9b76dcc316d5",
+    "src/vlm/config/exp-campaign-n-reader-joint.yaml": "02b7af494b24c0933bd0ab1f44e2883890cc7f44d2c40ef495f06caa817b92cc",
+    "src/vlm/config/exp-campaign-n-reader-sep.yaml": "641281b4006e0d0cf300ee0f2193d59a8f73c022e2b9a1dda221b4a75128a035",
+    "src/vlm/config/exp-campaign-n-twopass-rsep.yaml": "15daf1d9ad44f127b139eacaedeae5ddb4699322fe56cef4b03f9f55192c25b7",
+    "src/vlm/config/exp-campaign-n-twopass-sep.yaml": "c083ea4764b58bdbdd24e59ae46b15823e035044111221e58510e88cd5b583a8",
+    "src/vlm/config/exp-campaign-n-twopass.yaml": "2f2e111e3755178a2ef69cc11ae70002e2ef6d2d1df05e9ebb0c5ab7530edfd5",
+    "src/vlm/models/modeling_vlm.py": "e4811f29a61e6c0468b649ee2b8afce4ccd612b3f01c2e8f19fbf23ce693a3f2",
+    "src/vlm/train/optimizer.py": "d14b5a3aec3f00deb7a08150e7006d784760692ca0987ce80b29a428711a624d",
+    "src/vlm/train/set_trainable.py": "e2f5f248e6e013f64fac23ce2fbab2680e96d732bd610c15595f21ecc6730dc8",
+    "src/vlm/train/throughput.py": "8815ceffc1030adb935cbb69413a2621e15746800d414e050dc4d6936a3916ee",
+    "src/vlm/train/vlm_trainer.py": "f9509b0d8b5131073ed571a43ad182687d93c2cb6754f79a1b547e8ce41356d7",
+    "src/vlm/vlm.py": "b88b74c2b1ea3ab452bb330984158e27df1c4ee1debf07aeff838ed6cd535390",
+    "tests/test_thesis_controls.py": "78e598d3d1f65f0016ae9267ff13afcd658b8eff8778204dbec699b4720be9cb",
+    "tests/test_twopass_reader.py": "a12aa90cf50b5cafb92796dd75911af8f2800cdd22c70827058a043b3b18e049",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a10-return/jobs/return-n-twopass-rsep-a10",
+  "cpus": 4,
+  "dependencies": {
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a05-formal/jobs/train-n-twopass-rsep-a05/worker/checkpoint-inventory.json": "d8f0352ee1b95d80e110e78bcbbcd7437a6b0952165051cd2659b80c87f71b52",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a05-formal/jobs/train-n-twopass-rsep-a05/worker/completion.json": "774ff1d8e307a500342fc99d17d1b066627aeb1ccd92c269d1b97df5a4783c92",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a05-formal/jobs/train-n-twopass-rsep-a05/worker/n-twopass-rsep-training-verification.json": "0bab4327ba44637ce55a2da838f71236dfa5581caf7858849aad623b8bca759b",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a05-formal/jobs/train-n-twopass-rsep-a05/worker/train-n-twopass-rsep-post-warmup-gate.json": "0dbb47efec4c5b8507217126d0e39fbe13422fdae6488cfe7f5f7fd2e76c34cc",
+    "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a05-formal/jobs/train-n-twopass-rsep-a05/worker/training-complete.json": "c03e203f5f0d91837cf7e3e0b9027da62108834039ebefc862d9c79af422813f"
+  },
+  "experiment": "2026-11-07-thesis-controls",
+  "formal_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a05-formal/jobs/train-n-twopass-rsep-a05/worker/completion.json",
+  "gpus": 0,
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "kind": "checkpoint-return",
+  "memory_mib": 64000,
+  "optimizer": false,
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr102-approved-a01",
+  "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed",
+  "run_name": "n-twopass-rsep-s42",
+  "runner": "seed",
+  "sources": {
+    "README.md": "8c62ffd3d817f3559f0f728515081a198f2e2271c80e2c0983e16ab697f09bb6",
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "checkpoint_stage.py": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "contract.py": "2512dc27d5716e98124e4f04d78d875283777f2c105502c8c48af2e851875977",
+    "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "submit.py": "44ec9a4104a9e175a8744daf762d7e1577761303b1926f3dfe969b9986c8dda9",
+    "test_return.py": "499a0c893dd3a6aa1bc529f6b6d9170ca2831729ac769f0d2c49e1e70b0a3538",
+    "test_runtime_cap.py": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "upload_from_cache.py": "33f09a5f5bbf3916ea54011808d0fefd2826320dc8c6a39dd65a8addb7c765ed",
+    "validation.json": "4afa753cf575b8e757e8b3d28009fbc0d13474647a7eef2ad5d60c8de2d0f563",
+    "worker.py": "bd877c87960d1c91ed745908a9932e334a8837a328aa49d05e6c99821a4c1f4a"
+  },
+  "steps": [
+    1000,
+    2500,
+    5000,
+    10000,
+    22667
+  ],
+  "timeout_seconds": 43200,
+  "training_complete": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a05-formal/jobs/train-n-twopass-rsep-a05/worker/training-complete.json"
+}

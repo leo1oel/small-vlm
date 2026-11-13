@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "at": "2026-11-12T07:19:31.758222+00:00",
+  "experiment": "2026-11-07-thesis-controls",
+  "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "source_commit": "64f8d5cb0652e012b822cb1064e4417b1a20d8fb",
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "psep-rjoint-model-return-records-20261112",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "64f8d5cb0652e012b822cb1064e4417b1a20d8fb",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Full verification receipts for ten Azure checkpoints (P+SEP and R-JOINT), 100 model files; no model payloads reuploaded. P-none return, remaining diagnostics and recovery-state delivery stay pending.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-12T07:19:05.114645+00:00"
+  },
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/psep-rjoint-model-return-records-20261112/2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1",
+  "manifest_sha256": "2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1",
+  "objects": [
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/psep-rjoint-model-return-records-20261112/2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1/evidence.tar.gz",
+      "bytes": 11173,
+      "sha256": "884d1f22fcc44ac112f00f63544797b5f566677c88cb7d7aa3bd6209e2249c7e",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/psep-rjoint-model-return-records-20261112/2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1/evidence.tar.gz",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF408D4B3ABF0E\"",
+      "version_id": null
+    },
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/psep-rjoint-model-return-records-20261112/2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1/MANIFEST.json",
+      "bytes": 4220,
+      "sha256": "2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/psep-rjoint-model-return-records-20261112/2e169e51488654f3abb8ecb4253087cadb90685ac4f8a98c01530b5f6be32cc1/MANIFEST.json",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF408D4BA4F07E\"",
+      "version_id": null
+    }
+  ],
+  "archive_reopen": {
+    "files": 11,
+    "bytes": 94077,
+    "per_member_sha256_verified": true
+  },
+  "checkpoint_payloads_reuploaded": false,
+  "hf_uploaded": false,
+  "scientific_acceptance": "pending prescribed paired comparison and owner review",
+  "all_experiment_closeout_complete": false
+}
