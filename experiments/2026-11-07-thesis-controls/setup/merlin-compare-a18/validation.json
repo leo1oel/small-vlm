@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "at": "2026-11-10T06:57:30.937728+00:00",
+  "tests": 44,
+  "failures": 0,
+  "errors": 0,
+  "modules": [
+    "test_bootstrap",
+    "test_compare",
+    "test_single_primary",
+    "test_staging_lock"
+  ],
+  "gpu_jobs": 0,
+  "scheduler_calls": 0,
+  "scientific_head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "files": {
+    "README.md": "4f4238207a5755a87fc2dba85500cca95fce563ef42500a32e2d1a88440ad60b",
+    "bootstrap.py": "c5b19a0755e7fee0955f68a4334667387e682c4ef59c39f49d28bb906060cfc2",
+    "contract.py": "a390c3df584b32100cab47100e1c0d647a881191d4c72e9ca11d4c29ed9178d9",
+    "copy_inputs.py": "e4e954151e8e955a437a8a9061a32cf2db74b4f729ba02427d8e3e4dd8060b2b",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "single_judge_summary.py": "bea1ffb006d80ec78b4ee70c2fabc922520e9b09d4ad9453b0f369b0e4f50929",
+    "submit.py": "662ab97657000e0ac0fbb5d8ef4f71e87827bd53cc9d9d8ed223b6233981bb78",
+    "test_bootstrap.py": "1cbb7be1dabd3dbd0bbfe648b788580aced78cc268babe570657f5812d996df6",
+    "test_compare.py": "34417cc4d45fa275e0fbe55c9da50c57c1f32ab54681d72d8004cee966e1ffef",
+    "test_single_primary.py": "691b6ba69c10777884f95f26a827d4747c7d9116edefd5c5eb20d6142993e909",
+    "test_staging_lock.py": "6c2b8ebd3acf9f0f84773ace297974f9437767be708bd037f9f361213ea2262a",
+    "validate_compare.py": "075ac7d6fbfe4bd4fa5466860e91d1978829b2fbfc3d361b2dfbb4f695f3e106",
+    "worker.py": "ae1162a23b0892e86e57ed9fd955eb4246ae385cb36204849978a06b071e216f"
+  }
+}

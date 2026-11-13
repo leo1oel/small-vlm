@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "at": "2026-11-12T22:31:25.826693+00:00",
+  "experiment": "2026-11-07-thesis-controls",
+  "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "source_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "remaining-inference-cost-a16",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+    "native_jobs": [
+      "ea9fadd82b99759b"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-12T22:30:44.045993+00:00"
+  },
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-inference-cost-a16/97f7fdcd3ba9bb346da81ed518ca27bcb40f7e05061286575a003fb6e1458a66",
+  "manifest_sha256": "97f7fdcd3ba9bb346da81ed518ca27bcb40f7e05061286575a003fb6e1458a66",
+  "objects": [
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-inference-cost-a16/97f7fdcd3ba9bb346da81ed518ca27bcb40f7e05061286575a003fb6e1458a66/evidence.tar.gz",
+      "bytes": 2700,
+      "sha256": "b7e2544c537a80b861781fa921f1ce0a4df0b53ecb5053ab9466b5fdd2bebb23",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-inference-cost-a16/97f7fdcd3ba9bb346da81ed518ca27bcb40f7e05061286575a003fb6e1458a66/evidence.tar.gz",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF410CAF327FB1\"",
+      "version_id": null
+    },
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-inference-cost-a16/97f7fdcd3ba9bb346da81ed518ca27bcb40f7e05061286575a003fb6e1458a66/MANIFEST.json",
+      "bytes": 2233,
+      "sha256": "97f7fdcd3ba9bb346da81ed518ca27bcb40f7e05061286575a003fb6e1458a66",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-inference-cost-a16/97f7fdcd3ba9bb346da81ed518ca27bcb40f7e05061286575a003fb6e1458a66/MANIFEST.json",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF410CAFA753D4\"",
+      "version_id": null
+    }
+  ],
+  "archive_reopen": {
+    "files": 5,
+    "bytes": 10534,
+    "per_member_sha256_verified": true
+  },
+  "checkpoint_payloads_reuploaded": false,
+  "hf_uploaded": false,
+  "scientific_acceptance": "pending prescribed paired comparison and owner review",
+  "all_experiment_closeout_complete": false
+}

@@ -84,10 +84,13 @@ POPE's AUROC resamples images rather than items, because each image carries 18 q
 ```bash
 uv run --no-sync python devtools/eval_stats.py compare <eval dir A> <eval dir B> --output diff.json
 uv run --no-sync python devtools/eval_stats.py decide --a <A seed 42> <A seed 43> --b <B seed 42> <B seed 43>
+uv run --no-sync python devtools/eval_stats.py interaction <A> <B> <C> <D> --output interaction.json
 ```
 
 `compare` reports B minus A with its interval on every measurement both directories hold.
 For COCO-1000 that is caption-token, content-token (no EOS and no last word, see [the EOS note](#caption-evaluation-precision-control-era)) and with-EOS NLL and gaps.
+It also pairs the period-free ImageNet-100 top-1 (`imagenet100_zeroshot_no_period`) when both directories' per-item rows carry a `correct_no_period` field, which main's scorer does not write yet.
+`interaction` is the paired 2x2 contrast (D minus C) minus (B minus A) on the same images (CAPEval: each arm its own judge pass per sampled image; POPE: the same image clusters), under `compare`'s keys: with A and B one row of a factorial and C and D the other, it says whether B's change over A is the same change in the other row; zero means the two factors add.
 `decide` applies the campaign's rule to the headline metrics of two arms with matched seeds: a difference counts when every seed pair's interval excludes zero on the same side and the mean difference exceeds twice the seed spread (the larger within-arm range over seeds); between one and two seed spreads, add a third seed.
 
 ### Tier B

@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "arm": "n-reader-joint",
+  "checkpoint": "/tmp/small-vlm-checkpoints/e52c1e910019088023d7ff489856916c03d5cda2cbb176dc43110378045e666d",
+  "self_distill_path": "single",
+  "profile": "milestone",
+  "step": 1000,
+  "coco_images": 1000,
+  "recap_images": 256,
+  "likelihood_items": {},
+  "period_free_top1": null,
+  "geometry_and_centroid": true,
+  "caption_count": 0,
+  "pending_judge_passes": 0,
+  "files": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-reader-joint-s42-1000/coco1000.json",
+      "bytes": 674416,
+      "sha256": "15d04af415e13c2d18b6fb27eb45394358411292e3d67244a112902ecef39210"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-reader-joint-s42-1000/recap256.jsonl",
+      "bytes": 81537,
+      "sha256": "2d89502bc3782a5369f7eb8e67ec51b034f5868cd5db789f90e09dd3755fa2b5"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-reader-joint-s42-1000/recap256.header.json",
+      "bytes": 416,
+      "sha256": "e036cb5bf3c7b20f8faa7653f0d6aecc9c2b9b2cefd418c019d684ead4f6f0dc"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-reader-joint-s42-1000/geometry.json",
+      "bytes": 61341,
+      "sha256": "0c3c65bb745c1952481e5d8846185dca168362025297235843e96c27e743582a"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-reader-joint-s42-1000/centroid_probe.json",
+      "bytes": 1072,
+      "sha256": "a4c86f92d7d1f53c726614758eb6101576ba500c4cdf9ec5e62955a598d57527"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-reader-joint-s42-1000/tier_a.json",
+      "bytes": 7368,
+      "sha256": "624a06017763ac391d791a3d40d76db1317adf10721b566953f053ed5ced8bcf"
+    }
+  ],
+  "scientific_acceptance": false,
+  "caption_token_nll": 4.678847322442126,
+  "content_token_nll": 4.640167257920083
+}

@@ -1,0 +1,24 @@
+# This exact native job identifier is evidence, not an English word.
+[default]
+extend-ignore-re = ['\b3a1b12f306e25daa\b']
+
+# Keep the root accepted vocabulary when using an experiment-local config.
+[default.extend-words]
+"oce" = "oce"
+"Nd" = "Nd"
+"pn" = "pn"
+"strat" = "strat"
+"ist" = "ist"
+"consol" = "consol"
+"PN" = "PN"
+"arange" = "arange"
+"mis" = "mis"
+"meaned" = "meaned"
+"nce" = "nce"
+"thw" = "thw"
+"BA" = "BA"
+"dbe" = "dbe"
+"ded" = "ded"
+"ede" = "ede"
+"aded" = "aded"
+"eacf" = "eacf"

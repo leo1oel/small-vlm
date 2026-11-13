@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-13T06:05:46.572178+00:00",
+  "status": "passed",
+  "phase": "completed",
+  "exit_code": 0,
+  "child_exit_code": 0,
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "arm": "n-reader-joint",
+  "kind": "posttrain-eval",
+  "elapsed_seconds": 994.0184379690327,
+  "scientific_acceptance": false
+}

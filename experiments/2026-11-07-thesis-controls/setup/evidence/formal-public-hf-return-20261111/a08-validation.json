@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "at": "2026-11-11T05:40:08.720153+00:00",
+  "tests": 5,
+  "test_file": "test_metadata_sdk_commit.py",
+  "test_sha256": "a3839bb4e39d7066c33c354adfaf5d6451395e5963b70ee21779eae2de64522d",
+  "runtime": "huggingface-hub==1.30.0; httpx==0.28.1",
+  "credentials_used": false,
+  "hub_writes": 0,
+  "localhost_only": true,
+  "test_output_sha256": "4ec93a5426d5dba2d661641405678fe58a5e417a56d4edcf9dfba1c2be22018a"
+}

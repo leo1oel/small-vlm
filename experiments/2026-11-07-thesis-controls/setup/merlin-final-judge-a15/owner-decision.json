@@ -1,0 +1,6 @@
+{
+  "comment_id": 6759855593,
+  "url": "https://github.com/leo1oel/small-vlm/pull/102#issuecomment-6759855593",
+  "body_sha256": "ed1e6b80b4e949d5705defab91ea57e292876d930356fa08221c9fc7f712efc5",
+  "decision": "One CAPEval judge pass per arm; other settings unchanged"
+}

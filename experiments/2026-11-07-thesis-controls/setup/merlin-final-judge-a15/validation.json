@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "at": "2026-11-10T06:37:39.262267+00:00",
+  "tests": 23,
+  "owner_comment": 6759855593,
+  "judge_passes": 1,
+  "scheduler_calls": 0,
+  "judge_api_calls": 0,
+  "scientific_changes": "Owner-authorized judge pass count only; unchanged training and metrics",
+  "files": {
+    "worker.py": "528d16f9fb2e51dd7e77b488989062c60973dd540e089372f146b88fbe9725e6",
+    "submit.py": "702713719b222a6c5ac1b60d44f520d0992dd0582fe531aa48aff669ec134e18",
+    "owner-decision.json": "96ebd47a44dc2f635ff66993eb7add7e0d067f30db72476e5635cfbe7df07fad",
+    "public_python_observer.py": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786",
+    "test_validation.py": "fdac82d893e733afb2871ea943ffb3deb4accf817fc06fd2e54d5b34d2c849a1",
+    "observe_python.sh": "93d1d89ba344477de6672e2c8320884bc942d040bb4efd0f94695e8035062b9e",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "validate_judges.py": "8473ae708fb62e94693fe2b0b22aa58ffe479551c82df0963d17966c3954ced2",
+    "README.md": "438b0c4891fe5a4c41e258b7ba77e773576c4ba4b6c15d7d444e0745fe600bd3",
+    "test_submit.py": "52899276ac18e65d67a910e0f370d59794d3e3a495b09b00cab90a54dd9ea983",
+    "test_runtime_cap.py": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "judge-inputs.json": "7fdfbc77ca5815c23e08c9fd5a9bdecc016f447ee1b35a806e4f2bc0e2f933a7",
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+  }
+}

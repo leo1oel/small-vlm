@@ -1,0 +1,83 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "training-figures-a01",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "6100ce66e9fe76e9f2c80dae3bdc1ad73aa9e865",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Three training diagnostic plots and complete source/SHA/provenance and rendering identities from the three accepted full-precision public curves; not held-out comparisons or scientific acceptance.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T09:31:17.681264+00:00"
+  },
+  "file_count": 10,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 754,
+      "sha256": "75a52933ef821744a3e77b90afbf5aee2bcbefa205ecd71c23c4ab0d847afb6a",
+      "source": "scope"
+    },
+    {
+      "path": "figures/post-warmup-gradient-check.png",
+      "bytes": 153361,
+      "sha256": "d559799b5aedca4e9b1736957dc9d629a4ec884855977cda73be80f0f1c6b7f4",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/training-figures-a01/post-warmup-gradient-check.png"
+    },
+    {
+      "path": "figures/training-loss.png",
+      "bytes": 174161,
+      "sha256": "211fb257b5901f1a10f131891cd34f765301350c13d77c84b4469f0dcd313833",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/training-figures-a01/training-loss.png"
+    },
+    {
+      "path": "figures/training-resources.png",
+      "bytes": 108632,
+      "sha256": "cf39e7766eddd8f6a9c4bd42f1e6402b101f4826cfa3eb07e225044abb5cecad",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/training-figures-a01/training-resources.png"
+    },
+    {
+      "path": "receipts/training-figures/README.md",
+      "bytes": 1148,
+      "sha256": "be7a9c9bc279a00e57a5b966564ca236072a3012ca0ff943cbcf4e030e1d26fa",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/training-figures-a01/README.md"
+    },
+    {
+      "path": "receipts/training-figures/archive-preparation-schema-fix.json",
+      "bytes": 310,
+      "sha256": "3f343b4c557b7cd7add419cfab62d7714978d3c26da181ec447a7e8b1290a85a",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/training-figures-a01/archive-preparation-schema-fix.json"
+    },
+    {
+      "path": "receipts/training-figures/plot-requirements.txt",
+      "bytes": 186,
+      "sha256": "0c008fa401973b3947d0dcd208832189d9c3903cbc38fad524f507507c69065f",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/training-figures-a01/plot-requirements.txt"
+    },
+    {
+      "path": "receipts/training-figures/preparation.json",
+      "bytes": 9828,
+      "sha256": "b58cc207249293ef22e831f6bb306d4603466495287a3b7a16c8b7189b93505d",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/training-figures-a01/preparation.json"
+    },
+    {
+      "path": "receipts/training-figures/render-source.py.txt",
+      "bytes": 11123,
+      "sha256": "415d5a4d4f2b11c325e3f6a95496c951cb4dbfe3c3b7c3a7e694ed7491ab4c5a",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/training-figures-a01/render-source.py"
+    },
+    {
+      "path": "receipts/training-figures/visual-review.json",
+      "bytes": 379,
+      "sha256": "372d1d94ecccfe247bf1b00e0b7f9c50a835226e8d7cd0e80608aedfcd880673",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/training-figures-a01/visual-review.json"
+    }
+  ],
+  "archive": {
+    "bytes": 424150,
+    "sha256": "3c8880fef0af917239fc50e7caa4dfec95d88dfc97a3a77dc42258af6d0f28f4"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "status": "diagnosed-and-corrected-before-upload",
+  "issue": "Archive preparation adapter treated public completion_dependencies list as dict; no archive, deployment or upload marker was created. Uses the existing exact list schema.",
+  "scientific_change": false,
+  "remote_mutation_before_fix": false
+}

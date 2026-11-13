@@ -1,0 +1,116 @@
+{
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-10-14-p1a-e11-factorial-0p6b/x-none/0.6b/s42/cosine/checkpoint-22667",
+  "files": [
+    {
+      "name": "chat_template.jinja",
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "identity": [
+        5348026239086453,
+        4168,
+        1792189782935089000,
+        1792189782935089000,
+        33152
+      ]
+    },
+    {
+      "name": "checkpoint_complete.json",
+      "bytes": 39,
+      "sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11",
+      "identity": [
+        5348026239086692,
+        39,
+        1792189793365305000,
+        1792189793391228843,
+        33152
+      ]
+    },
+    {
+      "name": "config.json",
+      "bytes": 15080,
+      "sha256": "1aa4cdbbc825931d97d25e3b0c1c51455948f309ef0b685e95176365157cd2a9",
+      "identity": [
+        5348026239086417,
+        15080,
+        1792189771075253000,
+        1792189771075253000,
+        33152
+      ]
+    },
+    {
+      "name": "generation_config.json",
+      "bytes": 214,
+      "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7",
+      "identity": [
+        5348026239086420,
+        214,
+        1792189771133789000,
+        1792189771133789000,
+        33152
+      ]
+    },
+    {
+      "name": "model.safetensors",
+      "bytes": 3810627992,
+      "sha256": "b90b2e85653bfe18d69e9484aad4d8bfd668e364a83cd50b9a5b190889e4a554",
+      "identity": [
+        5348026239086429,
+        3810627992,
+        1792189782735776000,
+        1792189782735776000,
+        33152
+      ]
+    },
+    {
+      "name": "processor_config.json",
+      "bytes": 422,
+      "sha256": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d",
+      "identity": [
+        5348026239086457,
+        422,
+        1792189783319654000,
+        1792189783319654000,
+        33152
+      ]
+    },
+    {
+      "name": "tokenizer.json",
+      "bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "identity": [
+        5348026239086455,
+        11422650,
+        1792189783178973000,
+        1792189783178973000,
+        33152
+      ]
+    },
+    {
+      "name": "tokenizer_config.json",
+      "bytes": 754,
+      "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5",
+      "identity": [
+        5348026239086454,
+        754,
+        1792189782962331000,
+        1792189782962331000,
+        33152
+      ]
+    },
+    {
+      "name": "trainer_state.json",
+      "bytes": 12747591,
+      "sha256": "14d39a7defdc251a150434bba81e6b0bbf6e5ede4399d4d778e31903d45f0ecd",
+      "identity": [
+        5348026239086670,
+        12747591,
+        1792189792302788000,
+        1792189792302788000,
+        33152
+      ]
+    }
+  ],
+  "accepted_return_manifest": true,
+  "processor_verified": true,
+  "large_source_bytes_read": 0
+}

@@ -1,0 +1,164 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "final-rjoint-a01",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "f966e16b6dadbf5cbffcf28d2a144d9ebedc5b09",
+    "native_jobs": [
+      "e62f8a430ffdb77f"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T08:58:48.022379+00:00"
+  },
+  "file_count": 23,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 686,
+      "sha256": "59613385f60237da155a804b68ac96d2354032e696442bc693de6cde74de4d36",
+      "source": "scope"
+    },
+    {
+      "path": "receipts/judge-n-reader-joint-s42-a15/collection.json",
+      "bytes": 12147,
+      "sha256": "081deba5c1bcaf998b62c0324cd3eb01e69e557e4aa71c80735e86fc12e95fa1",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/collection.json"
+    },
+    {
+      "path": "receipts/judge-n-reader-joint-s42-a15/completion.json",
+      "bytes": 229,
+      "sha256": "e9d9aa08d8826523f9eb1044af259fe1f580ace56070339bd43d26646ff749b6",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/completion.json"
+    },
+    {
+      "path": "receipts/judge-n-reader-joint-s42-a15/judge-validation.json",
+      "bytes": 1836,
+      "sha256": "4818f28171309b1d2e02411f090b4bac7268ef5a0ad5e2ffed70e032ce719b11",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/judge-validation.json"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/capeval-caption-stats.json",
+      "bytes": 257,
+      "sha256": "0ae2e89e3cd64f90d1052f519976500ee829d3aac791f4c1ad12f399cbf8fcb3",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/capeval-caption-stats.json"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/capeval-captions.json",
+      "bytes": 1189992,
+      "sha256": "608d6115290760de32f11d52b79d864b039e2472deab6d722a7cb4a2f4f3fb56",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/capeval-captions.json"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/capeval-captions.metadata.json",
+      "bytes": 1331,
+      "sha256": "844a55c98bbe18401540f66507590f12c9712413dfe98b3c41c4fdec663071cf",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/capeval-captions.metadata.json"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/centroid_probe.json",
+      "bytes": 1072,
+      "sha256": "afd55e3f052029ba1785970f5cd6381b57e846ecd20d76fc8dbf8babeefe1645",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/centroid_probe.json"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/coco1000.json",
+      "bytes": 674425,
+      "sha256": "492ac334fa994f3ceec600413f79acec5334206b3f58c1644cf81d931b1cf32b",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/coco1000.json"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/geometry.json",
+      "bytes": 61279,
+      "sha256": "3c4ace202677cf3fb198afe88b261e0cc26302f4765a2a724afd063f44bc7d1c",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/geometry.json"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/judge/pass-1/judge_errors.json",
+      "bytes": 178,
+      "sha256": "46a7410b43104fc5770cd90326c34ada16642954863c05548e9e4d29a56c38a0",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/judge/pass-1/judge_errors.json"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/judge/pass-1/judge_metadata.json",
+      "bytes": 675,
+      "sha256": "d8f0807c4ff20bd28c940c27a116828be49269db1e5526e55484c4264a4062e1",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/judge/pass-1/judge_metadata.json"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/judge/pass-1/metrics.json",
+      "bytes": 7649,
+      "sha256": "203b281aed979756c9d1a2692338fdffbcc81270c3797237febd3484c511d08c",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/judge/pass-1/metrics.json"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/judge/pass-1/verdicts.jsonl",
+      "bytes": 54641,
+      "sha256": "4cda963d576d52653289aa785b5c79de45739fd766e98157dbf8f1a9b910b714",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/judge/pass-1/verdicts.jsonl"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/likelihood/imagenet100_zeroshot.json",
+      "bytes": 1428,
+      "sha256": "65dd1f0c0d642adea0cc82a994d6192c51b0d59ab0692f3af9111123855de04f",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/likelihood/imagenet100_zeroshot.json"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/likelihood/imagenet100_zeroshot.jsonl",
+      "bytes": 260850,
+      "sha256": "cfaf21a27e289018fd6171c1a1567d0634a3cf0d77538c2a71b7a5d5bc989d30",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/likelihood/imagenet100_zeroshot.jsonl"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/likelihood/pope.json",
+      "bytes": 3579,
+      "sha256": "3bf59c78a78213046d1a310dcfcf7bf755537dbe7fb3d09978934cea5107ea31",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/likelihood/pope.json"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/likelihood/pope.jsonl",
+      "bytes": 3150270,
+      "sha256": "630e4198aefb1bdaf1cfd367b3e974fad2553b71c7104a51138ea4cea12153fb",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/likelihood/pope.jsonl"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/likelihood/sugarcrepe.json",
+      "bytes": 5452,
+      "sha256": "b28a96e1afb7e04d262afdfc5ce2844f567b544385af00d5e62e2e62a0c2dbd4",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/likelihood/sugarcrepe.json"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/likelihood/sugarcrepe.jsonl",
+      "bytes": 3428219,
+      "sha256": "6650f2cec9e1744e0c3f35e07ab874e020b0b6a533eb6f9bfc87a1134ba64b97",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/likelihood/sugarcrepe.jsonl"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/recap256.header.json",
+      "bytes": 417,
+      "sha256": "bd89d89ac7855346212bc327a2ab76363fcd8ef7379996d5bb426c2afbc66240",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/recap256.header.json"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/recap256.jsonl",
+      "bytes": 81610,
+      "sha256": "0c5677a1a590fdc6ac02de65931d10b3e77284cf1d6b8161744e51c7d4fa5d90",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/recap256.jsonl"
+    },
+    {
+      "path": "results/judge-n-reader-joint-s42-a15/tier_a.json",
+      "bytes": 16155,
+      "sha256": "3c180b9bcce1572ac91685828698f3daf98e94e420c7cd4c3ee23ee104e844ad",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/tier_a.json"
+    }
+  ],
+  "archive": {
+    "bytes": 1590694,
+    "sha256": "bc74a41a54cee53c9bb3c72deaccd1b0ed3b8e7c0563f9384af51382294a42ad"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "tests": 20,
+  "hydra_compositions": 10,
+  "hydra_version": "1.3.2",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "arm_count": 5,
+  "seed": 42,
+  "scientific_changes": false,
+  "scheduler_calls": 0,
+  "gpu_model_steps": 0,
+  "source_sha256": {
+    "worker.py": "d11007904334e543704a1d47c2437071bc745a50ee156278c5ede62ab9eddf9b",
+    "submit.py": "94c7efe53f98ebcb0fb05f0ed5351043e239e608f1aa00adf55d03c0af2c37d0",
+    "protocol_fixture.py": "c729af4b7f99e30ff0d1e19c444aa7cdc0c8f0989fadfebd078617fac89e9b58",
+    "shared_cache.py": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "metric_guard.py": "f4f0cf20f2465ca41d38b2fcac13b28f27cda3b8e273bc5498518ede8f400527",
+    "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "eval_gate.py": "b070e436740cdf3c78e497843b8d5777db5e0e2f9d22daf74d5d23163a754045",
+    "test_guards.py": "a516b5c41962127c3306a3cb3e5c167622e97c0c22457afef41bba4f636f7437",
+    "test_runtime_cap.py": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "checkpoint_stage.py": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "compose_validate.py": "1ec383e379f40f0599512a9bdf62170523ad2ee8d8249add583ea0e4b0cb62d9",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "contract.py": "c8ae2cf68c431402eb15210c7d768dde95622127c45424a03c28e59bcf5b2d85"
+  },
+  "runtime_reader_limit": 8
+}

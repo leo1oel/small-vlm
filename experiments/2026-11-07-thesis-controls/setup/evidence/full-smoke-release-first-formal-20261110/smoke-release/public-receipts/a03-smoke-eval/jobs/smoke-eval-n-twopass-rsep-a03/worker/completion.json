@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-10T05:25:55.404668+00:00",
+  "status": "passed",
+  "phase": "completed",
+  "exit_code": 0,
+  "child_exit_code": 0,
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "arm": "n-twopass-rsep",
+  "kind": "smoke-evaluation",
+  "elapsed_seconds": 2055.4395843199454,
+  "scientific_acceptance": false
+}

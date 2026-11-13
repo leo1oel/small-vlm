@@ -1,0 +1,115 @@
+{
+  "status": "prepared-not-deployed",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "setup": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a23-wandb",
+  "config_sha256": "1e5e524305470c0e9848dbffbd0a5703645962a5dcc342d41cce87c5ff838907",
+  "manifest_sha256": "ef9505838a49d7f0353ae28e1ef68e3527324bddf4cc57af0f7ad9213010f79f",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 1647,
+      "sha256": "ade8733c195000030dabeb8c8b8d8f0a581666e9c7cfb21b63a69d025441694e"
+    },
+    {
+      "name": "cache_stage.py",
+      "bytes": 722,
+      "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91"
+    },
+    {
+      "name": "checkpoint_stage.py",
+      "bytes": 4478,
+      "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05"
+    },
+    {
+      "name": "configs/upload-completed-formals-a23.json",
+      "bytes": 10687,
+      "sha256": "1e5e524305470c0e9848dbffbd0a5703645962a5dcc342d41cce87c5ff838907"
+    },
+    {
+      "name": "contract.py",
+      "bytes": 3012,
+      "sha256": "b4e7e75611413470f68ce507712bf46dffafc7bd8fcbc07f98b9b89c4297a7e0"
+    },
+    {
+      "name": "input_cache.py",
+      "bytes": 6201,
+      "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1"
+    },
+    {
+      "name": "inputs/n-none-twopass.json",
+      "bytes": 418,
+      "sha256": "b82e2a32da6c083759660cb8d4ba1ab9c15d8af9e85adc0f69d167b489cd52dd"
+    },
+    {
+      "name": "inputs/n-reader-joint.json",
+      "bytes": 418,
+      "sha256": "3184155fd7aff7484899542e33f73b78433bbfdbffa927f1f77f61711f8f30f5"
+    },
+    {
+      "name": "inputs/n-twopass-rsep.json",
+      "bytes": 418,
+      "sha256": "bf8472043bd03b960b4fdc3c339dc1c32650c1e5e824da790d0737ca7de4c873"
+    },
+    {
+      "name": "manifests/upload-completed-formals-a23.yaml",
+      "bytes": 2093,
+      "sha256": "ef9505838a49d7f0353ae28e1ef68e3527324bddf4cc57af0f7ad9213010f79f"
+    },
+    {
+      "name": "ranged_copy.py",
+      "bytes": 7347,
+      "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12"
+    },
+    {
+      "name": "runtime_stage.py",
+      "bytes": 11377,
+      "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9"
+    },
+    {
+      "name": "source-reuse.json",
+      "bytes": 1194,
+      "sha256": "f8fe75cf902b62e2fb0e929387d123295a4da51e37dc71f3cde78721a6cda0c6"
+    },
+    {
+      "name": "submit.py",
+      "bytes": 2835,
+      "sha256": "b26c6ab7cee7a1f17a608a11a8c7eb50999aefcd86bd8ad6d9eca0d9b5ff0664"
+    },
+    {
+      "name": "sync_entry.py",
+      "bytes": 4821,
+      "sha256": "13c135c56092e92faca025964bfb33e03fb1b6aade26076c1de2e39c1e002d60"
+    },
+    {
+      "name": "test_package.py",
+      "bytes": 8177,
+      "sha256": "6949377759e2684aa11f22ef7034627eff26269639e91ce47fac92f8165f4c59"
+    },
+    {
+      "name": "test_wandb_sync_driver.py",
+      "bytes": 7648,
+      "sha256": "0d7fd6fa97602f28ec30c301e656c06fde3fc92fa4b2da398199fe9058da1a83"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 247,
+      "sha256": "d55134ba2dbe175da69c67fb85a1a324709173d5a90753739cf6806bfb8b722c"
+    },
+    {
+      "name": "wandb_sync_driver.py",
+      "bytes": 8414,
+      "sha256": "f2836937957f74101b5c8188f2301853b7bb9e93ab198de1539461aab8671a52"
+    },
+    {
+      "name": "worker.py",
+      "bytes": 5275,
+      "sha256": "41df6812790a2b2f1fa2de76c5f649159ab23b3eae8448053a793434ee2cae96"
+    }
+  ],
+  "tests": 19,
+  "original_records_bytes": 192332574,
+  "gpus": 0,
+  "scheduler_calls": 0,
+  "credential_reads": 0,
+  "upload_calls": 0
+}

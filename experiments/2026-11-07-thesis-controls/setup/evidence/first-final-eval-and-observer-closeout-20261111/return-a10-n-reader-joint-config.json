@@ -1,0 +1,41 @@
+{
+  "status": "fresh-validated-not-submitted",
+  "arm": "n-reader-joint",
+  "files": [
+    {
+      "name": "inputs/n-reader-joint-1000.json",
+      "bytes": 2466,
+      "sha256": "e52c1e910019088023d7ff489856916c03d5cda2cbb176dc43110378045e666d"
+    },
+    {
+      "name": "inputs/n-reader-joint-2500.json",
+      "bytes": 2468,
+      "sha256": "a6441fa06e505f2aff83765c5478f7a836d48c3b223adb3f4e0e1b05717e4963"
+    },
+    {
+      "name": "inputs/n-reader-joint-5000.json",
+      "bytes": 2468,
+      "sha256": "65757461e5057f0ff34101616e5bebc55b82f6a13998f9c0418dc2eb07fc14a0"
+    },
+    {
+      "name": "inputs/n-reader-joint-10000.json",
+      "bytes": 2469,
+      "sha256": "98ac48e9fc6338ebc8ca38bf1ef5e46298176f6b7421cb7b20f17c22c8186742"
+    },
+    {
+      "name": "inputs/n-reader-joint-22667.json",
+      "bytes": 2471,
+      "sha256": "26f3ed1f1d3329bbb5eb136d5d71c100d321a0c686bc5217b4d1326fe10ea144"
+    },
+    {
+      "name": "configs/return-n-reader-joint-a10.json",
+      "bytes": 8173,
+      "sha256": "c08b19521d2aa5f1f26dd60778455296d2fb7a0b654f3a62925dd25eb00543d3"
+    },
+    {
+      "name": "manifests/return-n-reader-joint-a10.yaml",
+      "bytes": 2092,
+      "sha256": "cb80d0dd17ae6bb5d915c2cffeba3192e1231f6d0ec2c55393191b74a6fccfce"
+    }
+  ]
+}

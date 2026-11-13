@@ -1,0 +1,25 @@
+{
+  "at": "2026-11-11T07:15:46.702671+00:00",
+  "status": "passed",
+  "scope": "Lossless Git documentation storage only; original launch package, deployed bytes, raw capture and historical source SHA receipts unchanged.",
+  "files": [
+    {
+      "logical_path": "setup/merlin-anchor-a01/scores-inputs.json",
+      "stored_path": "setup/merlin-anchor-a01/scores-inputs.json.gz",
+      "raw_bytes": 3036367,
+      "raw_sha256": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+      "stored_bytes": 378470,
+      "stored_sha256": "c813df3ce8482a5afea089af171bac58f0eb25965605f567c5810d98434a104d",
+      "original_preserved": "/tmp/small-vlm-sma66-20261109/a01/documentation-compression-20261111-a01/scores-inputs.json"
+    },
+    {
+      "logical_path": "setup/merlin-anchor-a01/models-eval-inputs.json",
+      "stored_path": "setup/merlin-anchor-a01/models-eval-inputs.json.gz",
+      "raw_bytes": 561927,
+      "raw_sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+      "stored_bytes": 87371,
+      "stored_sha256": "8b01ced47da1231f9499918e5dbee3ee3d25741eb2ff40fdffa54eca48587bd0",
+      "original_preserved": "/tmp/small-vlm-sma66-20261109/a01/documentation-compression-20261111-a01/models-eval-inputs.json"
+    }
+  ]
+}

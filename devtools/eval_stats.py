@@ -10,6 +10,10 @@ enters the interval as well as image sampling.
                                   launcher wrote (see docs/evaluation-harnesses.md)
   compare <eval dir A> <eval dir B> [--output file]
                                   paired differences B - A on every shared measurement
+  interaction <A> <B> <C> <D> [--output file]
+                                  the paired 2x2 interaction (D - C) - (B - A) on every
+                                  measurement all four hold: is B's change over A the
+                                  same change in the other row of the factorial
   caption-stats <captions.json> --checkpoint <ckpt> --max-new-tokens N --output <file>
                                   captions at the generation cap and looping captions
   decide --a <dir seed 1> <dir seed 2> --b <dir seed 1> <dir seed 2> [--output file]
@@ -544,20 +548,14 @@ def compare(dir_a: Path, dir_b: Path, draws: int = DRAWS) -> dict[str, Any]:
             )
         except FileNotFoundError:
             pass
-    for name, field in (
-        ("sugarcrepe", "correct"),
-        ("imagenet100_zeroshot", "correct"),
-    ):
+    for name, field, out_name in ITEM_ACCURACIES:
         pa = _find(dir_a / "likelihood", f"{name}.jsonl")
         pb = _find(dir_b / "likelihood", f"{name}.jsonl")
         if pa and pb:
             rows_a, rows_b = read_jsonl(pa), read_jsonl(pb)
-            out[name] = _paired_rows(rows_a, rows_b, field, draws)
-            # Without the closing period (likelihood_suite.py --period-free).
-            if name == "sugarcrepe" and all("correct_no_period" in r for r in rows_a + rows_b):
-                out["sugarcrepe_no_period"] = _paired_rows(
-                    rows_a, rows_b, "correct_no_period", draws
-                )
+            if not all(field in r for r in rows_a + rows_b):
+                continue
+            out[out_name] = _paired_rows(rows_a, rows_b, field, draws)
     pa = _find(dir_a / "likelihood", "pope.jsonl")
     pb = _find(dir_b / "likelihood", "pope.jsonl")
     if pa and pb:
@@ -576,6 +574,191 @@ def compare(dir_a: Path, dir_b: Path, draws: int = DRAWS) -> dict[str, Any]:
                 out[f"pope_{field}"] = pope_paired_auroc(
                     rows_a, rows_b, min(draws, 2000), score=field
                 )
+    return out
+
+
+# Per-item 0/1 accuracies of the likelihood suite: (file, field, output name). The
+# period-free fields (the likelihood without the sentence-ending period; SugarCrepe's only
+# under likelihood_suite.py --period-free) are compared only where the scorer wrote them.
+ITEM_ACCURACIES = (
+    ("sugarcrepe", "correct", "sugarcrepe"),
+    ("sugarcrepe", "correct_no_period", "sugarcrepe_no_period"),
+    ("imagenet100_zeroshot", "correct", "imagenet100_zeroshot"),
+    ("imagenet100_zeroshot", "correct_no_period", "imagenet100_zeroshot_no_period"),
+)
+
+
+def _contrast_entry(point: float, sampled: np.ndarray, n: int, draws: int) -> dict[str, Any]:
+    low, high = np.nanquantile(sampled, [0.025, 0.975])
+    return {
+        "difference": float(point),
+        "ci95": [float(low), float(high)],
+        "excludes_zero": bool(low > 0 or high < 0),
+        "n": n,
+        "draws": draws,
+    }
+
+
+def _shared_keys(key_arrays: Sequence[np.ndarray]) -> list[np.ndarray]:
+    """Positions, in each key-sorted array, of the keys every array holds."""
+    common = key_arrays[0]
+    for keys in key_arrays[1:]:
+        common = np.intersect1d(common, keys)
+    if len(common) == 0:
+        raise ValueError("no shared images")
+    return [np.searchsorted(keys, common) for keys in key_arrays]
+
+
+def contrast(
+    dirs: Sequence[Path], weights: Sequence[float], draws: int = DRAWS, seed: int = SEED
+) -> dict[str, Any]:
+    """A paired linear contrast sum_k w_k * metric_k over several evaluation dirs.
+
+    Every arm is resampled with the same image indices (CAPEval: the same images, then
+    one judge pass per sampled image drawn independently for each arm; POPE: the same
+    image clusters), as `compare` does for two arms; with weights (-1, +1) the point
+    values are `compare`'s. Only measurements every dir holds are reported, under the
+    same keys as `compare`'s output, each as {difference, ci95, excludes_zero, n, draws}.
+    """
+    if len(dirs) != len(weights) or len(dirs) < 2:
+        raise ValueError("give one weight per evaluation dir, at least two dirs")
+    w = np.asarray(weights, dtype=np.float64)
+    out: dict[str, Any] = {"dirs": [str(Path(d).resolve()) for d in dirs], "weights": w.tolist()}
+    cocos = [_find(Path(d), "coco1000.json") for d in dirs]
+    if all(cocos):
+        rows = [coco1000_rows(path) for path in cocos if path is not None]
+        positions = _shared_keys([r["keys"] for r in rows])
+        idx = _indices(len(positions[0]), draws, seed)
+        result: dict[str, Any] = {}
+        for prefix, nll_key, tok_key in (
+            ("caption_token", "caption_nll", "caption_tokens"),
+            ("content_token", "content_nll", "content_tokens"),
+            ("with_eos", "nll", "tokens"),
+        ):
+            if not all(nll_key in r for r in rows):
+                continue
+            nll = [r[nll_key][p] for r, p in zip(rows, positions, strict=True)]
+            tok = [r[tok_key][p] for r, p in zip(rows, positions, strict=True)]
+            entries = {}
+            for name, column in (
+                ("nll_correct", lambda x: x[:, 0]),
+                ("gap_shuffled", lambda x: x[:, 1] - x[:, 0]),
+                ("gap_blank", lambda x: x[:, 2] - x[:, 0]),
+            ):
+                values = [column(x) for x in nll]
+                point = sum(wk * v.sum() / t.sum() for wk, v, t in zip(w, values, tok, strict=True))
+                sampled = sum(
+                    wk * v[idx].sum(1) / t[idx].sum(1)
+                    for wk, v, t in zip(w, values, tok, strict=True)
+                )
+                entries[name] = _contrast_entry(point, sampled, len(positions[0]), draws)
+            result[prefix] = entries
+        out["coco1000"] = result
+    recaps = [_find(Path(d), "recap256.jsonl") for d in dirs]
+    if all(recaps):
+        rows = [recap_rows(path) for path in recaps if path is not None]
+        positions = _shared_keys([r["keys"] for r in rows])
+        idx = _indices(len(positions[0]), draws, seed)
+        tok = [r["tokens"][p] for r, p in zip(rows, positions, strict=True)]
+        image = [r["image"][p] for r, p in zip(rows, positions, strict=True)]
+        series = {"nll_image": image}
+        for condition in RECAP_GAPS:
+            if all(condition in r for r in rows):
+                series[f"gap_{condition}"] = [
+                    r[condition][p] - x for r, p, x in zip(rows, positions, image, strict=True)
+                ]
+        result = {}
+        for name, values in series.items():
+            point = sum(wk * v.sum() / t.sum() for wk, v, t in zip(w, values, tok, strict=True))
+            sampled = sum(
+                wk * v[idx].sum(1) / t[idx].sum(1) for wk, v, t in zip(w, values, tok, strict=True)
+            )
+            result[name] = _contrast_entry(point, sampled, len(positions[0]), draws)
+        out["recap256"] = result
+    if all((Path(d) / "judge").is_dir() for d in dirs):
+        try:
+            passes = [load_judge_passes(Path(d) / "judge") for d in dirs]
+        except FileNotFoundError:
+            passes = []
+        if passes:
+            out["capeval"] = _capeval_contrast(passes, w, draws, seed)
+    for name, field, out_name in ITEM_ACCURACIES:
+        paths = [_find(Path(d) / "likelihood", f"{name}.jsonl") for d in dirs]
+        if not all(paths):
+            continue
+        rows = [read_jsonl(path) for path in paths if path is not None]
+        if not all(field in r for arm in rows for r in arm):
+            continue
+        by_key = [{r["key"]: float(r[field]) for r in arm} for arm in rows]
+        keys = sorted(set.intersection(*(set(v) for v in by_key)))
+        values = np.stack([np.asarray([v[k] for k in keys]) for v in by_key])
+        combined = (w[:, None] * values).sum(0)
+        sampled = combined[_indices(len(keys), draws, seed)].mean(axis=1)
+        out[out_name] = _contrast_entry(float(combined.mean()), sampled, len(keys), draws)
+    popes = [_find(Path(d) / "likelihood", "pope.jsonl") for d in dirs]
+    if all(popes):
+        rows = [read_jsonl(path) for path in popes if path is not None]
+        for score, out_name in (
+            ("llr", "pope"),
+            ("logp_image", "pope_logp_image"),
+            ("llr_text", "pope_llr_text"),
+        ):
+            if all(score in r for arm in rows for r in arm):
+                out[out_name] = _pope_contrast(rows, w, min(draws, 2000), seed, score)
+    return out
+
+
+def _capeval_contrast(
+    passes: Sequence[dict[str, np.ndarray]], w: np.ndarray, draws: int, seed: int
+) -> dict[str, Any]:
+    images = passes[0]["images"]
+    if not all(np.array_equal(p["images"], images) for p in passes[1:]):
+        raise ValueError("CAPEval arms were judged on different images")
+    n_images = len(images)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(n_images, size=(draws, n_images))
+    picks = [rng.integers(p["counts"].shape[0], size=(draws, n_images)) for p in passes]
+    sampled = sum(
+        wk * _capeval_metrics(p["counts"][pick, idx])
+        for wk, p, pick in zip(w, passes, picks, strict=True)
+    )
+    point = sum(wk * _capeval_metrics(p["counts"]).mean(0) for wk, p in zip(w, passes, strict=True))
+    out: dict[str, Any] = {
+        field: _contrast_entry(float(point[k]), sampled[:, k], n_images, draws)
+        for k, field in enumerate(CAPEVAL_FIELDS)
+    }
+    return out | {"n_images": n_images, "passes": [int(p["counts"].shape[0]) for p in passes]}
+
+
+def _pope_contrast(
+    rows: Sequence[list[dict]], w: np.ndarray, draws: int, seed: int, score: str
+) -> dict[str, Any]:
+    by_key = [{r["key"]: r for r in arm} for arm in rows]
+    keys = sorted(set.intersection(*(set(v) for v in by_key)))
+    labels = np.asarray([by_key[0][k]["label"] for k in keys])
+    scores = [np.asarray([v[k][score] for k in keys]) for v in by_key]
+    images = np.asarray([by_key[0][k]["image_key"] for k in keys])
+    names, inverse = np.unique(images, return_inverse=True)
+    members = [np.flatnonzero(inverse == k) for k in range(len(names))]
+    point = sum(wk * auroc(s, labels) for wk, s in zip(w, scores, strict=True))
+    sampled = np.empty(draws)
+    for draw, idx in enumerate(_indices(len(names), draws, seed)):
+        chosen = np.concatenate([members[k] for k in idx])
+        sampled[draw] = sum(
+            wk * auroc(s[chosen], labels[chosen]) for wk, s in zip(w, scores, strict=True)
+        )
+    entry = _contrast_entry(point, sampled, len(keys), draws)
+    return entry | {"n_items": len(keys), "n_images": len(names)}
+
+
+def interaction(
+    dir_a: Path, dir_b: Path, dir_c: Path, dir_d: Path, draws: int = DRAWS
+) -> dict[str, Any]:
+    """The paired 2x2 interaction (D - C) - (B - A): with A, B one row of a factorial and
+    C, D the other, how much B's change over A differs in the other row. Zero means the
+    two factors add."""
+    out = contrast([dir_a, dir_b, dir_c, dir_d], [1.0, -1.0, -1.0, 1.0], draws)
+    out["contrast"] = "(D - C) - (B - A)"
     return out
 
 
@@ -758,6 +941,11 @@ def main() -> None:
     p.add_argument("eval_dir_b", type=Path)
     p.add_argument("--output", type=Path)
     p.add_argument("--draws", type=int, default=DRAWS)
+    p = sub.add_parser("interaction", help="the paired 2x2 interaction (D - C) - (B - A)")
+    for name in ("a", "b", "c", "d"):
+        p.add_argument(f"eval_dir_{name}", type=Path)
+    p.add_argument("--output", type=Path)
+    p.add_argument("--draws", type=int, default=DRAWS)
     p = sub.add_parser("decide", help="the section 5.5 decision rule over seeds")
     p.add_argument(
         "--a", type=Path, nargs="+", required=True, help="arm A's eval dirs, one per seed"
@@ -784,6 +972,11 @@ def main() -> None:
         output = args.output
     elif args.command == "decide":
         result = decide(args.a, args.b, args.draws)
+        output = args.output
+    elif args.command == "interaction":
+        result = interaction(
+            args.eval_dir_a, args.eval_dir_b, args.eval_dir_c, args.eval_dir_d, args.draws
+        )
         output = args.output
     elif args.command == "summarize":
         result = summarize(args.eval_dir)

@@ -1,0 +1,16 @@
+defaults:
+  - exp-campaign-n-twopass-sep
+  - _self_
+
+# SMA-66 P+SEP: SMA-65's P with R-SEP proper in the second pass. Each layer's text
+# queries read text keys alone in the plain softmax and the second pass's image rows
+# alone in a separate softmax, written through a per-layer W_O that starts at zero, so
+# the second pass has no mixed read; image rows keep P's plain read. Step 0 is P with
+# the second pass's text blind to the image (the caption alone, at its two-pass
+# positions), which on the image-first caption template is R-SEP's text-blind step 0.
+model:
+  self_distill:
+    second_pass_separate_sources: true
+
+trainer:
+  run_name: campaign-n-twopass-rsep

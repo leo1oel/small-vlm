@@ -1,0 +1,182 @@
+{
+  "anchor": {
+    "loss": {
+      "actual": 12.35725212097168,
+      "reference": 12.357720375061035,
+      "relative_error": 3.789162362829043e-05,
+      "tolerance": 0.0001
+    }
+  },
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a01/n-twopass/0.6b/s42/cosine-smoke/checkpoint-4",
+  "metrics_rows": 4,
+  "plan": {
+    "argv": [
+      "n-twopass",
+      "--size",
+      "0.6b",
+      "--seed",
+      "42",
+      "--mode",
+      "smoke",
+      "--root",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a01"
+    ],
+    "arm": "n-twopass",
+    "config": "exp-campaign-n-twopass",
+    "deepspeed": null,
+    "grad_accum": 2,
+    "hub_online": false,
+    "max_steps": 22667,
+    "mode": "smoke",
+    "nproc": 4,
+    "out": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a01/n-twopass/0.6b/s42/cosine-smoke",
+    "overrides": [
+      "model=qwen3-0.6b-siglip2-naflex-arm-e-attn-copy-transplant",
+      "model.vision_distill_transplant.checkpoint=/tmp/small-vlm-inputs/6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f/checkpoints/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520",
+      "dataset.batch_token_budget=8000",
+      "trainer.gradient_accumulation_steps=2",
+      "trainer.deepspeed=null",
+      "trainer.max_steps=22667",
+      "trainer.seed=42",
+      "dataset.stream_seed_offset=0",
+      "trainer.milestone_save_steps=[]",
+      "trainer.save_steps=1000000",
+      "trainer.output_dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a01/n-twopass/0.6b/s42/cosine-smoke",
+      "trainer.run_name=n-twopass-0p6b-s42-cosine-smoke",
+      "hydra.run.dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a01/n-twopass/0.6b/s42/cosine-smoke/hydra"
+    ],
+    "pass_steps": null,
+    "passes": 1,
+    "run": "n-twopass-0p6b-s42-cosine-smoke",
+    "schedule": "cosine",
+    "seed": 42,
+    "segment_steps": 4,
+    "size": "0.6b",
+    "throughput": "default",
+    "token_budget": 8000,
+    "world": 4
+  },
+  "precision": {
+    "compute": "bf16 autocast",
+    "master_weights": "fp32 parameters",
+    "promoted_elements": 157683712,
+    "trainable_elements_by_dtype": {
+      "torch.float32": 775162880
+    }
+  },
+  "rows": [
+    {
+      "caption_two_pass_ce": 12.357720375061035,
+      "caption_valid_tokens": 35142.0,
+      "epoch": 1.1353340947640662e-06,
+      "grad_norm": 393.17510986328125,
+      "learning_rate": 0.0,
+      "loss": 12.35725212097168,
+      "num_input_tokens_seen": 35202,
+      "peak_memory_allocated_gib": 33.91776371002197,
+      "samples_seen": 60.0,
+      "samples_seen_session": 60.0,
+      "step": 1,
+      "total_flos": 152974403829760.0,
+      "train_runtime": 73.9044,
+      "train_tokens_per_second": 476.318
+    },
+    {
+      "caption_two_pass_ce": 11.764103889465332,
+      "caption_valid_tokens": 35407.0,
+      "epoch": 2.2706681895281325e-06,
+      "grad_norm": 362.7569885253906,
+      "learning_rate": 2.9368575624082232e-08,
+      "loss": 11.767979621887207,
+      "num_input_tokens_seen": 70662,
+      "peak_memory_allocated_gib": 38.03650188446045,
+      "samples_seen": 113.0,
+      "samples_seen_session": 113.0,
+      "step": 2,
+      "step_time_s": 3.587399217998609,
+      "tflops_per_gpu": 10.850927194971836,
+      "total_flos": 308651415830528.0,
+      "train_runtime": 77.4911,
+      "train_tokens_per_second": 911.872
+    },
+    {
+      "caption_two_pass_ce": 11.770276069641113,
+      "caption_valid_tokens": 36434.0,
+      "epoch": 3.4060022842921987e-06,
+      "grad_norm": 434.9082946777344,
+      "learning_rate": 5.8737151248164464e-08,
+      "loss": 11.771049499511719,
+      "num_input_tokens_seen": 107146,
+      "peak_memory_allocated_gib": 39.45206832885742,
+      "samples_seen": 163.0,
+      "samples_seen_session": 163.0,
+      "step": 3,
+      "step_time_s": 0.8051766380667686,
+      "tflops_per_gpu": 17.85622585224444,
+      "total_flos": 466666718756864.0,
+      "train_runtime": 78.2963,
+      "train_tokens_per_second": 1368.469
+    },
+    {
+      "caption_two_pass_ce": 11.939568519592285,
+      "caption_valid_tokens": 35844.0,
+      "epoch": 4.541336379056265e-06,
+      "grad_norm": 394.563232421875,
+      "learning_rate": 8.810572687224672e-08,
+      "loss": 11.94161605834961,
+      "num_input_tokens_seen": 143043,
+      "peak_memory_allocated_gib": 39.15292024612427,
+      "samples_seen": 216.0,
+      "samples_seen_session": 216.0,
+      "step": 4,
+      "step_time_s": 0.7788048159563914,
+      "tflops_per_gpu": 22.83127261042081,
+      "total_flos": 625183895322624.0,
+      "train_runtime": 79.075,
+      "train_tokens_per_second": 1808.953
+    }
+  ],
+  "self_distill_config": {
+    "self_distill": true,
+    "self_distill_kl_weight": 0.0,
+    "self_distill_second_pass_image_reader": false,
+    "self_distill_second_pass_separate_sources": false,
+    "self_distill_single_pass_ce": false,
+    "self_distill_teacher_connector": true,
+    "self_distill_teacher_norms": true,
+    "self_distill_two_pass_ce_weight": 1.0
+  },
+  "startup": [
+    {
+      "component": "visual_expert",
+      "count": "176.2M (100.0% of 176.2M)",
+      "kind": "parameters",
+      "state": "trainable"
+    },
+    {
+      "component": "self_distill_teacher",
+      "count": "2.2M (100.0% of 2.2M)",
+      "kind": "parameters",
+      "state": "trainable"
+    },
+    {
+      "flex_applied": true,
+      "kind": "throughput",
+      "source_reader_sdpa": false
+    },
+    {
+      "group": "model",
+      "kind": "optimizer",
+      "lr": 2e-05,
+      "weight_decay": 0.0
+    },
+    {
+      "group": "connector",
+      "kind": "optimizer",
+      "lr": 2e-05,
+      "weight_decay": 0.0
+    }
+  ],
+  "status": "passed",
+  "trainer_state_sha256": "0f4c1c41fce770c8708320fe643e42f58e229d82f4a7191f68fb128d52fb432e"
+}

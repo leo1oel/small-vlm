@@ -1,0 +1,23 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-09T04:33:29.802285+00:00",
+    "job_id": "b7521a129ec47aa1",
+    "cli_exit_code": 0,
+    "config_sha256": "38b4538989ae7ba25926a92610ea91110015e6f2237f080a207524c111d29959",
+    "manifest_sha256": "c18b96835c6856e392624979cc657536fa43ef13e3afbb1932418fdfc7974b82",
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "kind": "smoke",
+    "arm": "n-reader-sep",
+    "seed": 42,
+    "gpus": 4,
+    "cpus": 32
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304371537"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a01-anchors/jobs/anchor-n-reader-sep-a01",
+  "completion": null
+}

@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "arm": "n-reader-joint",
+  "job_id": "83002b6512bf51d3",
+  "checkpoints": 5,
+  "files": 50,
+  "optimizer": false,
+  "payload_bytes": 16714978259,
+  "record_bytes": 15075,
+  "record_sha256": "4f3e837440b5fc4cfb1187de34cb67ac402886af7a1b0886f221ee276efc75a8",
+  "evidence_sha256": {
+    "completion.json": "71c10b31afefabdc957d67cfe370fbd5ff6e45841dac29bcbe77e62a7d55eb6f",
+    "return-validation.json": "ab739ae6d3d10ca33550aa7773b87053c2c77d7e7fffeb93215f15051d021868",
+    "staged-checkpoints.json": "28dd97a15a2e68ea33019075e17946d8a64cf097a85a910ec0a60af47fe72b23"
+  },
+  "verification": "approved uploader verifies byte counts and full downloaded SHA; verified existing blobs follow its recorded SHA reuse protocol",
+  "native_queries": 0,
+  "uploads": 0,
+  "worker_mutations": 0
+}

@@ -1,0 +1,176 @@
+{
+  "result_dir": "results/n-reader-joint-s42",
+  "files": {
+    "capeval-caption-stats.json": {
+      "bytes": 257,
+      "sha256": "0ae2e89e3cd64f90d1052f519976500ee829d3aac791f4c1ad12f399cbf8fcb3",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/capeval-caption-stats.json",
+      "stored_name": "capeval-caption-stats.json",
+      "stored_bytes": 257,
+      "stored_sha256": "0ae2e89e3cd64f90d1052f519976500ee829d3aac791f4c1ad12f399cbf8fcb3",
+      "compression": null
+    },
+    "capeval-captions.json": {
+      "bytes": 1189992,
+      "sha256": "608d6115290760de32f11d52b79d864b039e2472deab6d722a7cb4a2f4f3fb56",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/capeval-captions.json",
+      "stored_name": "capeval-captions.json.gz",
+      "stored_bytes": 283347,
+      "stored_sha256": "7b38826a60c1b979007c04eadf07f61a68d48dec1d9911497f3688956a0bbc06",
+      "compression": "gzip"
+    },
+    "capeval-captions.metadata.json": {
+      "bytes": 1331,
+      "sha256": "844a55c98bbe18401540f66507590f12c9712413dfe98b3c41c4fdec663071cf",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/capeval-captions.metadata.json",
+      "stored_name": "capeval-captions.metadata.json",
+      "stored_bytes": 1331,
+      "stored_sha256": "844a55c98bbe18401540f66507590f12c9712413dfe98b3c41c4fdec663071cf",
+      "compression": null
+    },
+    "centroid_probe.json": {
+      "bytes": 1072,
+      "sha256": "afd55e3f052029ba1785970f5cd6381b57e846ecd20d76fc8dbf8babeefe1645",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/centroid_probe.json",
+      "stored_name": "centroid_probe.json",
+      "stored_bytes": 1072,
+      "stored_sha256": "afd55e3f052029ba1785970f5cd6381b57e846ecd20d76fc8dbf8babeefe1645",
+      "compression": null
+    },
+    "coco1000.json": {
+      "bytes": 674425,
+      "sha256": "492ac334fa994f3ceec600413f79acec5334206b3f58c1644cf81d931b1cf32b",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/coco1000.json",
+      "stored_name": "coco1000.json.gz",
+      "stored_bytes": 136293,
+      "stored_sha256": "f1585837c5895d6a176157b77c1e4ea863e5c988f2c97bf9d3c72e5f54bbc02c",
+      "compression": "gzip"
+    },
+    "geometry.json": {
+      "bytes": 61279,
+      "sha256": "3c4ace202677cf3fb198afe88b261e0cc26302f4765a2a724afd063f44bc7d1c",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/geometry.json",
+      "stored_name": "geometry.json",
+      "stored_bytes": 61279,
+      "stored_sha256": "3c4ace202677cf3fb198afe88b261e0cc26302f4765a2a724afd063f44bc7d1c",
+      "compression": null
+    },
+    "judge/pass-1/judge_errors.json": {
+      "bytes": 178,
+      "sha256": "46a7410b43104fc5770cd90326c34ada16642954863c05548e9e4d29a56c38a0",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/judge/pass-1/judge_errors.json",
+      "stored_name": "judge_errors.json",
+      "stored_bytes": 178,
+      "stored_sha256": "46a7410b43104fc5770cd90326c34ada16642954863c05548e9e4d29a56c38a0",
+      "compression": null
+    },
+    "judge/pass-1/judge_metadata.json": {
+      "bytes": 675,
+      "sha256": "d8f0807c4ff20bd28c940c27a116828be49269db1e5526e55484c4264a4062e1",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/judge/pass-1/judge_metadata.json",
+      "stored_name": "judge_metadata.json",
+      "stored_bytes": 675,
+      "stored_sha256": "d8f0807c4ff20bd28c940c27a116828be49269db1e5526e55484c4264a4062e1",
+      "compression": null
+    },
+    "judge/pass-1/metrics.json": {
+      "bytes": 7649,
+      "sha256": "203b281aed979756c9d1a2692338fdffbcc81270c3797237febd3484c511d08c",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/judge/pass-1/metrics.json",
+      "stored_name": "metrics.json",
+      "stored_bytes": 7649,
+      "stored_sha256": "203b281aed979756c9d1a2692338fdffbcc81270c3797237febd3484c511d08c",
+      "compression": null
+    },
+    "judge/pass-1/verdicts.jsonl": {
+      "bytes": 54641,
+      "sha256": "4cda963d576d52653289aa785b5c79de45739fd766e98157dbf8f1a9b910b714",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/judge/pass-1/verdicts.jsonl",
+      "stored_name": "verdicts.jsonl",
+      "stored_bytes": 54641,
+      "stored_sha256": "4cda963d576d52653289aa785b5c79de45739fd766e98157dbf8f1a9b910b714",
+      "compression": null
+    },
+    "likelihood/imagenet100_zeroshot.json": {
+      "bytes": 1428,
+      "sha256": "65dd1f0c0d642adea0cc82a994d6192c51b0d59ab0692f3af9111123855de04f",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/likelihood/imagenet100_zeroshot.json",
+      "stored_name": "imagenet100_zeroshot.json",
+      "stored_bytes": 1428,
+      "stored_sha256": "65dd1f0c0d642adea0cc82a994d6192c51b0d59ab0692f3af9111123855de04f",
+      "compression": null
+    },
+    "likelihood/imagenet100_zeroshot.jsonl": {
+      "bytes": 260850,
+      "sha256": "cfaf21a27e289018fd6171c1a1567d0634a3cf0d77538c2a71b7a5d5bc989d30",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/likelihood/imagenet100_zeroshot.jsonl",
+      "stored_name": "imagenet100_zeroshot.jsonl",
+      "stored_bytes": 260850,
+      "stored_sha256": "cfaf21a27e289018fd6171c1a1567d0634a3cf0d77538c2a71b7a5d5bc989d30",
+      "compression": null
+    },
+    "likelihood/pope.json": {
+      "bytes": 3579,
+      "sha256": "3bf59c78a78213046d1a310dcfcf7bf755537dbe7fb3d09978934cea5107ea31",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/likelihood/pope.json",
+      "stored_name": "pope.json",
+      "stored_bytes": 3579,
+      "stored_sha256": "3bf59c78a78213046d1a310dcfcf7bf755537dbe7fb3d09978934cea5107ea31",
+      "compression": null
+    },
+    "likelihood/pope.jsonl": {
+      "bytes": 3150270,
+      "sha256": "630e4198aefb1bdaf1cfd367b3e974fad2553b71c7104a51138ea4cea12153fb",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/likelihood/pope.jsonl",
+      "stored_name": "pope.jsonl.gz",
+      "stored_bytes": 378872,
+      "stored_sha256": "6a623934998718651616e43e2afc455d434c0fc3ec08d3195d3d4dc91c5da9fe",
+      "compression": "gzip"
+    },
+    "likelihood/sugarcrepe.json": {
+      "bytes": 5452,
+      "sha256": "b28a96e1afb7e04d262afdfc5ce2844f567b544385af00d5e62e2e62a0c2dbd4",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/likelihood/sugarcrepe.json",
+      "stored_name": "sugarcrepe.json",
+      "stored_bytes": 5452,
+      "stored_sha256": "b28a96e1afb7e04d262afdfc5ce2844f567b544385af00d5e62e2e62a0c2dbd4",
+      "compression": null
+    },
+    "likelihood/sugarcrepe.jsonl": {
+      "bytes": 3428219,
+      "sha256": "6650f2cec9e1744e0c3f35e07ab874e020b0b6a533eb6f9bfc87a1134ba64b97",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/likelihood/sugarcrepe.jsonl",
+      "stored_name": "sugarcrepe.jsonl.gz",
+      "stored_bytes": 667298,
+      "stored_sha256": "059057157e78efd55e9ff7f507008e19a3cf32bca4082b9d9c813343c065c36e",
+      "compression": "gzip"
+    },
+    "recap256.header.json": {
+      "bytes": 417,
+      "sha256": "bd89d89ac7855346212bc327a2ab76363fcd8ef7379996d5bb426c2afbc66240",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/recap256.header.json",
+      "stored_name": "recap256.header.json",
+      "stored_bytes": 417,
+      "stored_sha256": "bd89d89ac7855346212bc327a2ab76363fcd8ef7379996d5bb426c2afbc66240",
+      "compression": null
+    },
+    "recap256.jsonl": {
+      "bytes": 81610,
+      "sha256": "0c5677a1a590fdc6ac02de65931d10b3e77284cf1d6b8161744e51c7d4fa5d90",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/recap256.jsonl",
+      "stored_name": "recap256.jsonl",
+      "stored_bytes": 81610,
+      "stored_sha256": "0c5677a1a590fdc6ac02de65931d10b3e77284cf1d6b8161744e51c7d4fa5d90",
+      "compression": null
+    },
+    "tier_a.json": {
+      "bytes": 16155,
+      "sha256": "3c180b9bcce1572ac91685828698f3daf98e94e420c7cd4c3ee23ee104e844ad",
+      "source": "/private/tmp/small-vlm-sma66-20261109/a01/completed-judges/judge-n-reader-joint-s42-a15/outputs/tier_a.json",
+      "stored_name": "tier_a.json",
+      "stored_bytes": 16155,
+      "stored_sha256": "3c180b9bcce1572ac91685828698f3daf98e94e420c7cd4c3ee23ee104e844ad",
+      "compression": null
+    }
+  }
+}

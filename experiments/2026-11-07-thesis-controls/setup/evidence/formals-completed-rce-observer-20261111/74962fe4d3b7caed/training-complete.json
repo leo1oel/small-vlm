@@ -1,0 +1,26 @@
+{
+  "arm": "n-twopass-rsep",
+  "at": "2026-11-10T13:25:21.206737+00:00",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/n-twopass-rsep/0.6b/s42/cosine/checkpoint-22667",
+  "full_evaluation_and_checkpoint_return_required": true,
+  "global_step": 22667,
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "status": "passed",
+  "step1": {
+    "caption_two_pass_ce": 3.475127696990967,
+    "caption_valid_tokens": 35142.0,
+    "epoch": 1.1353340947640662e-06,
+    "grad_norm": 20.72854232788086,
+    "learning_rate": 0.0,
+    "loss": 3.4751718044281006,
+    "num_input_tokens_seen": 35202,
+    "peak_memory_allocated_gib": 38.16384935379028,
+    "samples_seen": 60.0,
+    "samples_seen_session": 60.0,
+    "step": 1,
+    "total_flos": 167472435036160.0,
+    "train_runtime": 71.4064,
+    "train_tokens_per_second": 492.981
+  },
+  "train_gpus": 4
+}

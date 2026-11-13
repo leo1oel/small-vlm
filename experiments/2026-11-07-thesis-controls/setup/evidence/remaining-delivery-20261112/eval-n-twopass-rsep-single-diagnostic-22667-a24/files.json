@@ -1,0 +1,83 @@
+{
+  "collection.json": {
+    "bytes": 1991,
+    "sha256": "ef7ed94fd71bae47536ffe8c08d867344c4cf7e8432ec39aecdfaddf908397d8",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-twopass-rsep-single-diagnostic-22667-a24/collection.json",
+    "stored_name": "collection.json",
+    "stored_bytes": 1991,
+    "stored_sha256": "ef7ed94fd71bae47536ffe8c08d867344c4cf7e8432ec39aecdfaddf908397d8",
+    "compression": null
+  },
+  "completion.json": {
+    "bytes": 318,
+    "sha256": "0b45b1239a0ee3fc22cbbbce4a4ce25fced4ed86e433d85539190f869fa8e700",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-twopass-rsep-single-diagnostic-22667-a24/completion.json",
+    "stored_name": "completion.json",
+    "stored_bytes": 318,
+    "stored_sha256": "0b45b1239a0ee3fc22cbbbce4a4ce25fced4ed86e433d85539190f869fa8e700",
+    "compression": null
+  },
+  "evaluation-validation.json": {
+    "bytes": 1161,
+    "sha256": "159fceafadc2b0f194fdbed6c1c050c594316a7acda9e2f1ebacd3da98aaa8b7",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-twopass-rsep-single-diagnostic-22667-a24/evaluation-validation.json",
+    "stored_name": "evaluation-validation.json",
+    "stored_bytes": 1161,
+    "stored_sha256": "159fceafadc2b0f194fdbed6c1c050c594316a7acda9e2f1ebacd3da98aaa8b7",
+    "compression": null
+  },
+  "processor-validation.json": {
+    "bytes": 276,
+    "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-twopass-rsep-single-diagnostic-22667-a24/processor-validation.json",
+    "stored_name": "processor-validation.json",
+    "stored_bytes": 276,
+    "stored_sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "compression": null
+  },
+  "diagnostic-protocol.json": {
+    "bytes": 354,
+    "sha256": "adce49ffd6a782b8beca30970c2a21635aa51a57e6578291cf9fe563b3ff8b8f",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-twopass-rsep-single-diagnostic-22667-a24/diagnostic-protocol.json",
+    "stored_name": "diagnostic-protocol.json",
+    "stored_bytes": 354,
+    "stored_sha256": "adce49ffd6a782b8beca30970c2a21635aa51a57e6578291cf9fe563b3ff8b8f",
+    "compression": null
+  },
+  "azure-return-validation.json": {
+    "bytes": 3335,
+    "sha256": "ae1801ed9d7ec58e5f223dccdb0d092e6638364a52e6fb37e69d6cff09358a8a",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/remaining-eval-n-twopass-rsep-single-diagnostic-22667-a24/return-validation.json",
+    "stored_name": "azure-return-validation.json",
+    "stored_bytes": 3335,
+    "stored_sha256": "ae1801ed9d7ec58e5f223dccdb0d092e6638364a52e6fb37e69d6cff09358a8a",
+    "compression": null
+  },
+  "azure-MANIFEST.json": {
+    "bytes": 3584,
+    "sha256": "d5ffc3011957604d6145cd52b39b0e51451621cacbfa76f5c3d22ec1d1c3214b",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/remaining-eval-n-twopass-rsep-single-diagnostic-22667-a24/MANIFEST.json",
+    "stored_name": "azure-MANIFEST.json",
+    "stored_bytes": 3584,
+    "stored_sha256": "d5ffc3011957604d6145cd52b39b0e51451621cacbfa76f5c3d22ec1d1c3214b",
+    "compression": null
+  },
+  "result/coco1000.json": {
+    "bytes": 676834,
+    "sha256": "e0906ac1fcfe721cb45a8f97ae088a233194c6456eb5c6d8ba47d00fbff8d2f1",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-twopass-rsep-single-diagnostic-22667-a24/outputs/coco1000.json",
+    "stored_name": "coco1000.json.gz",
+    "stored_bytes": 133058,
+    "stored_sha256": "14259d5c481c26235c6a3657465f2a297c25799897a5a058d14520b03bb8b8a4",
+    "compression": "gzip"
+  },
+  "result/tier_a.json": {
+    "bytes": 1786,
+    "sha256": "0479f11c55a9228d9243313a9151798635b6e8cdcc00f5c74c6022888edf2664",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-twopass-rsep-single-diagnostic-22667-a24/outputs/tier_a.json",
+    "stored_name": "tier_a.json",
+    "stored_bytes": 1786,
+    "stored_sha256": "0479f11c55a9228d9243313a9151798635b6e8cdcc00f5c74c6022888edf2664",
+    "compression": null
+  }
+}

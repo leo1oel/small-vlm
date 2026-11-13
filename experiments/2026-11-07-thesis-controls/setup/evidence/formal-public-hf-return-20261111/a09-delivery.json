@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "repo": "funnyhappy2/small-vlm-results",
+  "private": true,
+  "revision": "0b82bc40cab28aa2a27de4189e3e7f8f189c57a8",
+  "files": [
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261111-a09/SMA66-Pnone-formal-RCE-posthoc/MANIFEST.json",
+      "bytes": 13878,
+      "sha256": "4125d234b63d3eaac377922a9032c69b72494c5f0b0a5f74c434bdf369998f3d",
+      "revision": "0b82bc40cab28aa2a27de4189e3e7f8f189c57a8",
+      "full_remote_readback": true
+    },
+    {
+      "path": "delivery-20261108-a01/increments/public-results-20261111-a09/SMA66-Pnone-formal-RCE-posthoc/evidence.tar.gz",
+      "bytes": 4279845,
+      "sha256": "0f8909c4dfe930b8c9644db28822a13b9c76d298058bef98cb5c0e4f82de91c5",
+      "revision": "0b82bc40cab28aa2a27de4189e3e7f8f189c57a8",
+      "full_remote_readback": true
+    }
+  ],
+  "full_fixed_revision_byte_sha_readback": true,
+  "source_large_bytes_read": 0,
+  "quota_at_commit": {
+    "private_limit_bytes": 1000000000000,
+    "used_bytes": 948758695357
+  },
+  "at": "2026-11-11T05:47:21.773522+00:00",
+  "scope": {
+    "experiment": "SMA66",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "included": "P-none completed formal public metrics and passed terminal gates; all original R-CE results and the labelled post-hoc observer audit, with the failed original receipt retained.",
+    "prior_delivery": "b336e5e49197092a09d84e65d17c8ab68e7dd944",
+    "excluded": "No model weights, optimizer, private logs, credentials or FreeMorph repository. Prescribed remaining evaluations continue; scientific acceptance of the new controls is pending.",
+    "source_large_bytes_read": 0,
+    "new_gpu_jobs": 0,
+    "oversize_preparation_preserved": "a07 exceeded the local 8 MiB metadata bound before any secret read, Hub write, deployment or job. These two fresh subsets preserve every original archive member without re-running inference or judging."
+  },
+  "archive_member_files": 42,
+  "archive_reopen_full_bytes_sha256_verified": true,
+  "new_gpu_jobs": 0,
+  "prior_snapshot_preserved": {
+    "revision": "b336e5e49197092a09d84e65d17c8ab68e7dd944",
+    "repo_files": 36,
+    "all_file_identities_unchanged": true
+  },
+  "delivery": {
+    "sdk": "huggingface-hub==1.30.0",
+    "upload_file_threads": 1,
+    "new_objects": 2,
+    "model_objects_reuploaded": 0,
+    "science_runs": 0
+  }
+}

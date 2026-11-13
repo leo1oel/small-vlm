@@ -1,0 +1,22 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-10T04:48:26.942601+00:00",
+    "job_id": "3a1b12f306e25daa",
+    "cli_exit_code": 0,
+    "config_sha256": "1ced52a4332a819a422a8f28ec9778d2da6823c28c3c6408ffdbcffbee9467d3",
+    "manifest_sha256": "1ffdb886ddbd7bd29cf806d66cd2a57cdc3057d001d404af97af88371c0e9fe6",
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "arm": "n-twopass-rsep",
+    "kind": "smoke-evaluation",
+    "gpus": 1,
+    "cpus": 4
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304403657"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a03-smoke-eval/jobs/smoke-eval-n-twopass-rsep-a03",
+  "completion": null
+}

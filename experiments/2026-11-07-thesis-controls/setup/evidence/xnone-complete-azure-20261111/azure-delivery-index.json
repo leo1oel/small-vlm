@@ -1,0 +1,279 @@
+{
+  "status": "partial-closeout",
+  "at": "2026-11-11T09:14:32.830611+00:00",
+  "experiment": "2026-11-07-thesis-controls",
+  "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/",
+  "optimizer": false,
+  "model_reupload": false,
+  "accepted_public_archives": [
+    {
+      "part": "comparator-n-none-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-n-none-a01/86c29b761df724ae457798f2daa67a84a5804b8866dc9b8b7b063e55b0f2bf01",
+      "manifest_sha256": "86c29b761df724ae457798f2daa67a84a5804b8866dc9b8b7b063e55b0f2bf01",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-n-none-a01/86c29b761df724ae457798f2daa67a84a5804b8866dc9b8b7b063e55b0f2bf01/evidence.tar.gz",
+          "bytes": 1329427,
+          "sha256": "d58e9ebefe6ec2c7ed71606a0a12ab0b08a35a0480793fd8ceec2709d1a87eec",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-n-none-a01/86c29b761df724ae457798f2daa67a84a5804b8866dc9b8b7b063e55b0f2bf01/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD1A2800047\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-n-none-a01/86c29b761df724ae457798f2daa67a84a5804b8866dc9b8b7b063e55b0f2bf01/MANIFEST.json",
+          "bytes": 15378,
+          "sha256": "86c29b761df724ae457798f2daa67a84a5804b8866dc9b8b7b063e55b0f2bf01",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-n-none-a01/86c29b761df724ae457798f2daa67a84a5804b8866dc9b8b7b063e55b0f2bf01/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD1A31BCF6F\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 44,
+        "bytes": 7945017,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-comparator-n-none-a01-return-validation.json"
+    },
+    {
+      "part": "comparator-r-ce-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-r-ce-a01/3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f",
+      "manifest_sha256": "3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-r-ce-a01/3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f/evidence.tar.gz",
+          "bytes": 1329095,
+          "sha256": "d68c2d93b418648de88990d0fbbe7d09d5ff4f138b831c7e79927f8995df42d4",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-r-ce-a01/3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD1F677F79D\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-r-ce-a01/3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f/MANIFEST.json",
+          "bytes": 10318,
+          "sha256": "3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-r-ce-a01/3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD1F6F91DF3\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 31,
+        "bytes": 7741296,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-comparator-r-ce-a01-return-validation.json"
+    },
+    {
+      "part": "comparator-x-none-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-x-none-a01/17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819",
+      "manifest_sha256": "17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-x-none-a01/17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819/evidence.tar.gz",
+          "bytes": 1317782,
+          "sha256": "6d02edb8eae91f7ae372b4821b2415b8d3adc8b1999ff1e67b61ba09d1c28df0",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-x-none-a01/17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD426A5953B\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-x-none-a01/17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819/MANIFEST.json",
+          "bytes": 11446,
+          "sha256": "17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-x-none-a01/17ab1df88c5fe373ec024e9932a38cb247605209c9dd39c07bf2965427975819/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD4271407AA\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 32,
+        "bytes": 7896659,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-comparator-x-none-a01-return-validation.json"
+    },
+    {
+      "part": "final-psep-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-psep-a01/71c3e25c0d19a13e8493beab15316a37b061c08ba75bc3148bcbf0cc1e2aa1c5",
+      "manifest_sha256": "71c3e25c0d19a13e8493beab15316a37b061c08ba75bc3148bcbf0cc1e2aa1c5",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-psep-a01/71c3e25c0d19a13e8493beab15316a37b061c08ba75bc3148bcbf0cc1e2aa1c5/evidence.tar.gz",
+          "bytes": 1573585,
+          "sha256": "fda3094926a508ebf82bea3a9c475bd81a131a8e2ddbbf98e229cf8128f162e8",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-psep-a01/71c3e25c0d19a13e8493beab15316a37b061c08ba75bc3148bcbf0cc1e2aa1c5/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCE0B8A68BB\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-psep-a01/71c3e25c0d19a13e8493beab15316a37b061c08ba75bc3148bcbf0cc1e2aa1c5/MANIFEST.json",
+          "bytes": 7905,
+          "sha256": "71c3e25c0d19a13e8493beab15316a37b061c08ba75bc3148bcbf0cc1e2aa1c5",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-psep-a01/71c3e25c0d19a13e8493beab15316a37b061c08ba75bc3148bcbf0cc1e2aa1c5/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCE0C01C291\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 21,
+        "bytes": 8895836,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-final-psep-a01-return-validation.json"
+    },
+    {
+      "part": "final-rjoint-a01",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-rjoint-a01/2f745f3908b2491c17e5411d084557147aefe6f5a179fb9b9160e2901a00aba2",
+      "manifest_sha256": "2f745f3908b2491c17e5411d084557147aefe6f5a179fb9b9160e2901a00aba2",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-rjoint-a01/2f745f3908b2491c17e5411d084557147aefe6f5a179fb9b9160e2901a00aba2/evidence.tar.gz",
+          "bytes": 1590694,
+          "sha256": "bc74a41a54cee53c9bb3c72deaccd1b0ed3b8e7c0563f9384af51382294a42ad",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-rjoint-a01/2f745f3908b2491c17e5411d084557147aefe6f5a179fb9b9160e2901a00aba2/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD21CBE663E\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-rjoint-a01/2f745f3908b2491c17e5411d084557147aefe6f5a179fb9b9160e2901a00aba2/MANIFEST.json",
+          "bytes": 8212,
+          "sha256": "2f745f3908b2491c17e5411d084557147aefe6f5a179fb9b9160e2901a00aba2",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-rjoint-a01/2f745f3908b2491c17e5411d084557147aefe6f5a179fb9b9160e2901a00aba2/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FD21D4C5585\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 23,
+        "bytes": 8954377,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-final-rjoint-a01-return-validation.json"
+    },
+    {
+      "part": "formal-n-none-twopass-a02",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-none-twopass-a01/4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565",
+      "manifest_sha256": "4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-none-twopass-a01/4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565/evidence.tar.gz",
+          "bytes": 2924075,
+          "sha256": "2c232da6d08e1c94060c437b1bd6910615df296ed80100cc88169f7799bdc58c",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-none-twopass-a01/4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCA5108DFC7\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-none-twopass-a01/4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565/MANIFEST.json",
+          "bytes": 3754,
+          "sha256": "4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-none-twopass-a01/4c921e32f06749b3a81e171caf7292ab5448aa9a0cb4ac664614b0dbe31f3565/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCA518E5B4E\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 9,
+        "bytes": 13272350,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-formal-n-none-twopass-a02-return-validation.json"
+    },
+    {
+      "part": "formal-n-reader-joint-a02",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-reader-joint-a01/94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f",
+      "manifest_sha256": "94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-reader-joint-a01/94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f/evidence.tar.gz",
+          "bytes": 2582198,
+          "sha256": "fa112d4a6ec25550fd410a89a6ce7bd91dfcdaa26b948055e3b928b75c61fff5",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-reader-joint-a01/94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCA1D7A3F26\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-reader-joint-a01/94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f/MANIFEST.json",
+          "bytes": 3754,
+          "sha256": "94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-reader-joint-a01/94f2001093462cab5b5a0621558a6d5017b2ee0b2843fde609c99a36a60bfa7f/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCA1DF001D1\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 9,
+        "bytes": 11554406,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-formal-n-reader-joint-a02-return-validation.json"
+    },
+    {
+      "part": "formal-n-twopass-rsep-a02",
+      "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-twopass-rsep-a01/7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786",
+      "manifest_sha256": "7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786",
+      "objects": [
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-twopass-rsep-a01/7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786/evidence.tar.gz",
+          "bytes": 2936192,
+          "sha256": "731053fdfa84f2581c55fce7f3258e17ca0f7b3be28f4e2148416b97484db350",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-twopass-rsep-a01/7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786/evidence.tar.gz",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCA0D37018E\"",
+          "version_id": null
+        },
+        {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-twopass-rsep-a01/7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786/MANIFEST.json",
+          "bytes": 3754,
+          "sha256": "7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786",
+          "reused": false,
+          "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/formal-n-twopass-rsep-a01/7d6ca59ac2682cfc0106d996e308d116ee1521c4f407bb301a244b2a5478a786/MANIFEST.json",
+          "full_remote_sha_readback": true,
+          "etag": "\"0x8DF3FCA0DADB394\"",
+          "version_id": null
+        }
+      ],
+      "archive_members": {
+        "files": 9,
+        "bytes": 13274305,
+        "per_member_sha256_verified": true
+      },
+      "validation_file": "setup/evidence/xnone-complete-azure-20261111/azure-formal-n-twopass-rsep-a02-return-validation.json"
+    }
+  ],
+  "all_experiment_closeout_complete": false,
+  "scientific_acceptance": "Pending prescribed paired results and owner review"
+}

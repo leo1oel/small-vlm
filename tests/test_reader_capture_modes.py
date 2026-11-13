@@ -27,6 +27,8 @@ ARMS: dict[str, dict[str, Any]] = {
     "n-reader-avr": {**CONDITIONAL, "source_conditional_query_gate": True},
     "n-reader-sep": SEPARATE,
     "n-reader-text-kv": {**SEPARATE, "source_conditional_text_kv_image_read": True},
+    # SMA-66's R-JOINT: R-SEP's two paths under the joint softmax.
+    "n-reader-joint": {**SEPARATE, "source_conditional_joint_mass": True},
     "n-reader-kv-copy": {**NATIVE, "separate_image_reader": True},
     "n-reader-gains": {
         **NATIVE,
@@ -36,6 +38,9 @@ ARMS: dict[str, dict[str, Any]] = {
 }
 # Arms whose text reads the image only through the zero-initialized reader at the start.
 BLIND = {"n-reader-sep", "n-reader-text-kv"}
+# Arms whose visual message is the zero-initialized reader's write alone at the start:
+# BLIND, and R-JOINT, whose native O sees only the joint softmax's text part.
+SILENT = BLIND | {"n-reader-joint"}
 READER = ("conditional_image_", "image_reader_")
 
 
@@ -114,10 +119,16 @@ def test_capture_at_the_readers_start_is_n_dists_or_a_zero_message(arm):
     base = n_dist()
     reference, native, _ = capture(base)
     bridge, start, _ = capture(arm_model(arm, base, started=False))
-    if arm not in BLIND:
+    if arm not in SILENT:
         torch.testing.assert_close(start, native, rtol=1e-5, atol=1e-5)
+    if arm == "n-reader-joint":
+        # The joint softmax is N-dist's: at the first layer, whose input is N-dist's,
+        # the image keys hold N-dist's mass.
+        assert bridge.layer_records[0]["attention_image_mass"] == pytest.approx(
+            reference.layer_records[0]["attention_image_mass"], rel=1e-4, abs=1e-6
+        )
     for index in range(LAYERS):
-        if arm in BLIND:
+        if arm in SILENT:
             assert torch.count_nonzero(bridge.messages[index]) == 0
             assert torch.count_nonzero(bridge.write[index]) == 0
             continue

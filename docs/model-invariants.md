@@ -219,6 +219,11 @@ Armed, the forward recomputes the class forward's plain read with the same opera
 Every second-pass call site passes the pass's image rows; text-only calls pass none, and cached decode steps read the prompt's image keys from a per-layer boolean record kept from the prefill, which `generate` clears.
 Pinned by `tests/test_twopass_reader.py`.
 
+`self_distill.second_pass_separate_sources` (SMA-66, requires the reader) makes it R-SEP proper: the plain read of text queries also drops the image keys, so second-pass text reads text keys in one softmax and image keys only through the separate softmax and W_O; image rows and text before the first image key keep the plain read.
+A fresh reader then leaves the second pass's text rows independent of the image, but the loss is not: on the image-first caption template the last image row predicts the first caption token, and it still reads the image rows as in P.
+It is structural and serialized (`self_distill_second_pass_separate_sources`), checked against the run config on load like the other teacher options.
+Pinned by `tests/test_thesis_controls.py`.
+
 ## Self-describing checkpoint fields
 
 Inference rebuilds prompts and masks from the saved `config.json`, so any field that records how the model was trained must be correct on both the fresh-build and reload paths of `load_model`.

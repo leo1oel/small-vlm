@@ -1,0 +1,110 @@
+{
+  "collection.json": {
+    "bytes": 4237,
+    "sha256": "57df7f9879109bd5cf89368f2a2ad92cb27bd83663b49992312147d3084a9707",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/collection.json",
+    "stored_name": "collection.json",
+    "stored_bytes": 4237,
+    "stored_sha256": "57df7f9879109bd5cf89368f2a2ad92cb27bd83663b49992312147d3084a9707",
+    "compression": null
+  },
+  "completion.json": {
+    "bytes": 318,
+    "sha256": "5beca26c8ff724d7a4f0c3b10b7ff7f0aeee852a94258194038c4bd9ed542688",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/completion.json",
+    "stored_name": "completion.json",
+    "stored_bytes": 318,
+    "stored_sha256": "5beca26c8ff724d7a4f0c3b10b7ff7f0aeee852a94258194038c4bd9ed542688",
+    "compression": null
+  },
+  "evaluation-validation.json": {
+    "bytes": 2211,
+    "sha256": "9238b4161eabf7888200b6183f197a5d40da8dc8e0208d6ba72cf06eba1fe791",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/evaluation-validation.json",
+    "stored_name": "evaluation-validation.json",
+    "stored_bytes": 2211,
+    "stored_sha256": "9238b4161eabf7888200b6183f197a5d40da8dc8e0208d6ba72cf06eba1fe791",
+    "compression": null
+  },
+  "processor-validation.json": {
+    "bytes": 276,
+    "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/processor-validation.json",
+    "stored_name": "processor-validation.json",
+    "stored_bytes": 276,
+    "stored_sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "compression": null
+  },
+  "azure-return-validation.json": {
+    "bytes": 3282,
+    "sha256": "6c9bae0e00dfa1c095f6f1c306bf13168771d1d918cdf2658dff182f5d60e3a1",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/remaining-eval-n-reader-joint-milestone-5000-a20/return-validation.json",
+    "stored_name": "azure-return-validation.json",
+    "stored_bytes": 3282,
+    "stored_sha256": "6c9bae0e00dfa1c095f6f1c306bf13168771d1d918cdf2658dff182f5d60e3a1",
+    "compression": null
+  },
+  "azure-MANIFEST.json": {
+    "bytes": 4458,
+    "sha256": "e4c76688e1e4aa265127e28b71f6c9f668f813195c7d7471f8b32f9302822028",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/azure-results-66-20261111/remaining-eval-n-reader-joint-milestone-5000-a20/MANIFEST.json",
+    "stored_name": "azure-MANIFEST.json",
+    "stored_bytes": 4458,
+    "stored_sha256": "e4c76688e1e4aa265127e28b71f6c9f668f813195c7d7471f8b32f9302822028",
+    "compression": null
+  },
+  "result/centroid_probe.json": {
+    "bytes": 1072,
+    "sha256": "ba10a7eb7e3e3b0bd50df331469e499c2e34e92c84db4b66fc29864a744bcbb2",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/outputs/centroid_probe.json",
+    "stored_name": "centroid_probe.json",
+    "stored_bytes": 1072,
+    "stored_sha256": "ba10a7eb7e3e3b0bd50df331469e499c2e34e92c84db4b66fc29864a744bcbb2",
+    "compression": null
+  },
+  "result/coco1000.json": {
+    "bytes": 674422,
+    "sha256": "49b554592c45662a90107bc742547a33371135e75a7cd37a6d1f7846ca567a17",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/outputs/coco1000.json",
+    "stored_name": "coco1000.json.gz",
+    "stored_bytes": 136333,
+    "stored_sha256": "52c79dbd4fb18b058db1e09f1137dfe48a25391a9b1affe3e64a38ba6a0caf36",
+    "compression": "gzip"
+  },
+  "result/geometry.json": {
+    "bytes": 61377,
+    "sha256": "c53eb7e30f5bd5291f98be16b8685b177943fb383d3ebba9adf95e32aeb85f3b",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/outputs/geometry.json",
+    "stored_name": "geometry.json",
+    "stored_bytes": 61377,
+    "stored_sha256": "c53eb7e30f5bd5291f98be16b8685b177943fb383d3ebba9adf95e32aeb85f3b",
+    "compression": null
+  },
+  "result/recap256.header.json": {
+    "bytes": 416,
+    "sha256": "b0e2a55edfd6125881c190693cfcdbffaf4ff027e328d384be91e54a31e1dd57",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/outputs/recap256.header.json",
+    "stored_name": "recap256.header.json",
+    "stored_bytes": 416,
+    "stored_sha256": "b0e2a55edfd6125881c190693cfcdbffaf4ff027e328d384be91e54a31e1dd57",
+    "compression": null
+  },
+  "result/recap256.jsonl": {
+    "bytes": 81704,
+    "sha256": "2b3330ee74d80c25164b5584350c48fb654f8bb7bf0203470daee483e564d48a",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/outputs/recap256.jsonl",
+    "stored_name": "recap256.jsonl",
+    "stored_bytes": 81704,
+    "stored_sha256": "2b3330ee74d80c25164b5584350c48fb654f8bb7bf0203470daee483e564d48a",
+    "compression": null
+  },
+  "result/tier_a.json": {
+    "bytes": 7354,
+    "sha256": "1d6be778f4665a9e18a952b5951adc70d302f614014fd1951fc3ed4187170150",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/outputs/tier_a.json",
+    "stored_name": "tier_a.json",
+    "stored_bytes": 7354,
+    "stored_sha256": "1d6be778f4665a9e18a952b5951adc70d302f614014fd1951fc3ed4187170150",
+    "compression": null
+  }
+}

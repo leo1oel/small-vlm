@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "at": "2026-11-08T17:18:58.666577+00:00",
+  "tests": 20,
+  "modules": [
+    "test_guards",
+    "test_runtime_cap"
+  ],
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "native_jobs": 0,
+  "credential_reads": 0,
+  "large_source_reads": 0,
+  "files": {
+    "worker.py": "482b110d0088d77508a4ce582e987426f8feadd505cccd7672d07f29d8c9cddf",
+    "submit.py": "5817102d206fa057e8583e879bb5d1f2d323f68c15bf2c7e7685f20abede802d",
+    "protocol_fixture.py": "c729af4b7f99e30ff0d1e19c444aa7cdc0c8f0989fadfebd078617fac89e9b58",
+    "shared_cache.py": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "metric_guard.py": "f4f0cf20f2465ca41d38b2fcac13b28f27cda3b8e273bc5498518ede8f400527",
+    "input_cache.py": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "all-inputs.json": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+    "README.md": "a3222a0b8247684af2c0da7e6b5810166f7b213304f0a0798a5fc8233cc3fca2",
+    "runtime-cap-validation.json": "3c2eb38f7aa81b90a87dede38d10da7b0b9c874751e06b53905cfb4360079979",
+    "compose-all-five.json": "70911ce22c5d433655447ffd0d08707899c3fe679d897aa335824c5647aa8bb7",
+    "test_guards.py": "a55000985509b4243f4e4200a1e6806b8e7d0e5a5a147d3c8ba1d98924df8283",
+    "models-eval-inputs.json": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "test_runtime_cap.py": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "compose_validate.py": "1ec383e379f40f0599512a9bdf62170523ad2ee8d8249add583ea0e4b0cb62d9",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "contract.py": "31a947b1e2e29f90b0f20a618c843fdf834cb08d98ffc578a9ba5dec9b163559"
+  }
+}
