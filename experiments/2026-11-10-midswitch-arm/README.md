@@ -22,14 +22,14 @@ output_root: $VLM_RUNS_ROOT/2026-11-10-midswitch-arm on seed's cluster; the Till
 gpu_budget: 1 job x 4 GPUs x 2.5-3.5 h on seed's cluster (about 10-14 GPU-h; merlin's E1.1 N-dist took about 11), plus its smoke and tier-A evaluation (about 1-2 GPU-h) and one CAPEval judge pass; already spent on Tillicum, two 400-step smokes on one H200 and 2.3 MIG slice-hours of comparator scoring, then 0.9 MIG slice-hours scoring M's returned checkpoint
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs: [{"id": "b828112a1e115a05", "kind": "smoke", "arm": "n-midswitch"}]
-result: "Primary reading (CAPEval and the centroid probe pending from seed): M closes -0.195 [-0.253, -0.144] of G on COCO-1000 content-token NLL, 0.066 [0.051, 0.082] nats worse than N-dist, against P's 0.945; A and B are both needed, the single pass itself is the limit"
+result: "M closes -0.195 [-0.253, -0.144] of G on COCO-1000 content-token NLL, 0.066 [0.051, 0.082] nats worse than N-dist, against P's 0.945: A and B are both needed, the single pass itself is the limit; CAPEval coverage level with N-dist and precision 3-5 pp lower (one judge pass; the paired test waits for the per-image verdicts)"
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 tldr:
   question: When a single-pass native model's image rows switch to the language weights halfway up, does it get most of the two-pass model's gain on caption likelihood, or does the single pass itself stay the limit?
   answer: "No. Switching the image rows to the language weights halfway up a single pass makes the model slightly worse than the plain single pass: it closes -20% [-25%, -14%] of the gap, where the two-pass model closes 95% [91%, 98%]. It also uses the image less, and is level with or below the plain single pass on every other measurement."
-  meaning: "The two-pass gain needs both things at once: text reading a fully encoded image, and image rows processed by the language weights. Each alone closes at most 5% of the gap; together they close 95%. Caption quality (CAPEval) is still pending."
+  meaning: "The two-pass gain needs both things at once: text reading a fully encoded image, and image rows processed by the language weights. Each alone closes at most 5% of the gap; together they close 95%. Caption quality agrees: in one judge pass the switched model's captions cover as much as the plain single pass's, but are 3-5 points less precise."
   needs_decision:
-  progress: "Seed: the 22,667-step formal run, final Tier-A GPU evaluation and single 300-image CAPEval pass complete; all five model checkpoints verified on Azure. Complete output/recovery archive delivery remains in progress."
+  progress: "Seed finished the 22,667-step run, the final evaluation and the one CAPEval judge pass, and verified all five checkpoints on Azure; its output archive is still uploading. The Tillicum readout is done; only the paired CAPEval test waits, for the per-image judge verdicts to reach git."
   eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
@@ -229,7 +229,7 @@ M closes −0.195 [−0.253, −0.144] of G on COCO-1000 content-token NLL, agai
 That is the second pre-registered reading (at or below 0.15 of G), and no interval straddles either threshold.
 The result is stronger than that reading: M is not a little better than N-dist, it is worse, by 0.066 [0.051, 0.082] nats (margin 0.012), and it lands below C1's untrained estimate of 0.155 as well.
 Running the upper image rows on the language weights, while text reads them at the same layer, takes away from what the single pass already had.
-This is a partial readout: CAPEval (one judge pass) and the centroid probe are still being rerun by seed, and their rows are pending below.
+CAPEval and the centroid probe, from seed's evaluation, point the same way (below); only CAPEval's paired image bootstrap still waits for M's per-image judge verdicts.
 
 M's rows are the Tillicum rescoring of seed's returned final checkpoint (`checkpoint-22667`, `model.safetensors` sha256 `1ed41682…`, fetched from Azure and verified against `results/seed-delivery-progress-20261113/checkpoints.json`), scored on H200 MIG slices with `score.sh` at `593e13e2` (jobs 463220 and 463221, rows in `results/n-midswitch-s42/`).
 `readout.py --no-capeval` (job 463270) wrote [`results/readout.md`](results/readout.md) and `results/readout.json`, with every comparator on the same paired bootstrap draws (1,000 COCO-1000 images).
@@ -257,13 +257,29 @@ M against N-dist (merlin) on the rest of the readout, paired 95% CI, SMA-64's ve
 | SugarCrepe accuracy (pooled)              | 0.7568 | 0.7478 | 0.7972 | −0.0089 [−0.0149, −0.0031] unresolved | −0.250 [−0.479, −0.079] |
 | SugarCrepe, both captions end in a period | 0.7677 | 0.7654 | 0.8110 | −0.0023 [−0.0087, +0.0041] matches    | −0.056 [−0.236, 0.094]  |
 | ImageNet-100 top-1, period-free           |  0.180 |  0.137 |  0.268 | −0.043 [−0.059, −0.027] worse         | −0.381 [−0.584, −0.229] |
-| CAPEval C and P (one judge pass)          |        |        |        | pending (seed's rerun)                |                         |
-| Centroid probe                            |        |        |        | pending (seed's rerun)                |                         |
 
 All 18 measurements and the other contrasts (M against the Tillicum anchor, X-dist, P and R-SEP) are in `results/readout.md`.
 M is better than N-dist on none of them: 12 are worse at the margin, 4 unresolved and 2 match (the SugarCrepe pairs whose captions both end in a period).
 The shuffled gaps show where the likelihood goes: M's captions depend less on the image (content-token gap 0.62 against N-dist's 0.82), so with the upper image rows on the text projections, text takes less from the image, rather than reading the same amount at a different cost.
 Against the Tillicum anchor as the zero point the share is the same, −0.199 [−0.257, −0.150], so the cluster term is not what moves it.
+
+CAPEval and the centroid probe come from seed's evaluation on its cluster (`results/seed-delivery-progress-20261113-a02/n-midswitch/tier_a.json`): M's one judge pass over the 300 images (the owner's rule), against the comparators' committed three-pass judgements.
+These are summaries, not yet the paired test: M's per-image verdicts (`judge/pass-1/verdicts.jsonl`, sha256 `95117d47…` in seed's `judge-validation.json`) are on seed's cluster and not in git or on Azure yet, so `readout.py`'s CAPEval contrasts wait for them.
+
+| Arm                     | Judge passes | CAPEval C, pass 1 (mean) | CAPEval P, pass 1 (mean) | Centroid probe, last layer (best) | Captions looping / at the 2,048 cap |
+| ----------------------- | -----------: | ------------------------ | ------------------------ | --------------------------------- | ----------------------------------- |
+| M                       |            1 | 42.15 [39.36, 45.01]     | 35.18 [32.32, 38.10]     | 0.299 (0.391)                     | 42 / 25                             |
+| N-dist (merlin)         |            3 | 41.90 (43.41)            | 39.94 (38.56)            | not recorded                      | 47 / 28                             |
+| N-dist, Tillicum anchor |            3 | 42.35 (43.02)            | 38.86 (38.40)            | 0.383 (0.507)                     | 47 / 28                             |
+| X-dist (merlin)         |            3 | 46.53 (46.85)            | 46.35 (45.94)            | not recorded                      | 48 / 29                             |
+| R-SEP                   |            3 | 42.85 (43.13)            | 44.67 (44.30)            | 0.701 (0.714)                     | 42 / 27                             |
+| P, two-pass             |            3 | 44.41 (45.28)            | 48.93 (47.91)            | not recorded                      | 40 / 27                             |
+
+M's intervals are seed's two-level image bootstrap; the comparators' passes are E1.1's (`2026-10-14-p1a-e11-factorial-0p6b`), SMA-56's (`2026-10-20-readdepth-selfret-2x2-0p6b`) and SMA-65's (`2026-11-07-twopass-reader`, on its branch), and their centroid values come from the same tier-A records where those recorded one.
+Coverage is level: M's C is +0.25 pp against N-dist's first pass and −1.27 against its three-pass mean, inside SMA-64's 2.0 pp margin.
+Precision is lower: M's P is −4.75 pp against N-dist's first pass and −3.38 against its mean (−3.68 and −3.22 against the Tillicum anchor), beyond the margin on the point estimates, and N-dist's first-pass P lies above M's 95% interval.
+So M's captions cover as much as N-dist's, but more of what they say is wrong, which fits text taking less from the image.
+The centroid probe reads less ImageNet class information from M's image rows than from the anchor's, 0.299 against 0.383 at the last layer and 0.391 against 0.507 at the best, so running the upper image rows on the text projections leaves them less class-separable as well.
 
 Checks on M's rows.
 The scorer's cross-entropy on COCO-1000's first image equals the full model forward exactly (4.28446 both, `first_image_full_forward_validation`), and the returned `config.json` records `visual_expert_layers` 0-13.
@@ -365,6 +381,8 @@ The [a07 direct-read handoff](setup/merlin-hdfs-direct-a07/README.md) is deploye
 
 - 2026-11-13: the results stage started on what seed had delivered, at firstmate's request: `checkpoint-22667` fetched from Azure on the Tillicum login node with every file's sha256 checked, scored on two MIG slices at `593e13e2` (463220 COCO-1000, ReCap-256 and ImageNet-100 in 35 min; 463221 POPE and SugarCrepe in 19 min), collected into `results/n-midswitch-s42/`, and read out with `readout.py --no-capeval` (463270, debug QoS, CPU only). The primary reading is in Results; CAPEval and the centroid probe wait for seed's rerun.
 
+- 2026-11-13: seed delivered the final evaluation, the one CAPEval judge pass and the centroid probe (`results/seed-delivery-progress-20261113-a02/`). Its COCO-1000 content-token NLL, 4.740563, and ImageNet-100 top-1 (0.107 committed form, 0.137 period-free) equal the Tillicum rescoring. CAPEval and the centroid probe went into Results against the comparators' committed judgements. The paired CAPEval contrasts wait for M's per-image verdicts, which seed's judge wrote as `judge/pass-1/verdicts.jsonl` but which are not in git or on Azure yet; `experiments.py collect` of seed's `eval/n-midswitch` into `results/n-midswitch/` (the Run section's step) supplies them, and `readout.py` then runs with CAPEval.
+
 ## Seed recovery a12
 
 The a11 run stopped at step 1: loss 11.260964393615723 versus the smoke reference 11.258867263793945 (relative difference 0.018626%). Source hashes, model/data identities, seed, precision, optimizer setup and first-batch counts match; the numerical cause is not proven. The 0.01% own-smoke cutoff was an operational direct-launch addition, not an approved SMA68 scientific criterion. Under the owner's request to repair and continue, a12 records this comparison diagnostically without marking the previous gate passed. Nonfinite values, changed first-batch counts and source/config identity mismatches still stop the run.
@@ -379,12 +397,12 @@ The first final-evaluation job stopped at the centroid probe because the operati
 
 [Exact recovery evidence and native receipt](results/seed-delivery-progress-20261113/status.json). Overall Seed delivery remains in progress until the remaining evaluation and complete output/recovery archive have verified Azure receipts and final PR records.
 
-## Seed delivery progress — 2026-11-13
+## Seed delivery progress — 2026-11-13, final evaluation
 
 The prescribed midswitch arm completed training, the final GPU evaluation (including geometry and centroid) and one 300-image CAPEval judge pass. All five retained model checkpoints / 50 files have full Azure byte/SHA verification. The complete output/recovery archive is still in progress; this snapshot does not mark overall Seed delivery complete.
 
-| Arm | COCO content-token NLL | COCO caption-token NLL | CAPEval C | CAPEval P |
-| --- | ---: | ---: | ---: | ---: |
-| n-midswitch | 4.740563 | 4.913892 | 42.1450 | 35.1831 |
+| Arm         | COCO content-token NLL | COCO caption-token NLL | CAPEval C | CAPEval P |
+| ----------- | ---------------------: | ---------------------: | --------: | --------: |
+| n-midswitch |               4.740563 |               4.913892 |   42.1450 |   35.1831 |
 
 [Bound result and model-delivery receipts](results/seed-delivery-progress-20261113-a02/status.json). [Model paths](results/seed-delivery-progress-20261113-a02/n-midswitch/checkpoints.json). Separate Tillicum readout and scientific decision rules retain their existing ownership.
