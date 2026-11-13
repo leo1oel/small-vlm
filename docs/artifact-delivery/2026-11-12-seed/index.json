@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-13T09:02:05.098644+00:00",
+  "at": "2026-11-13T09:05:56.147122+00:00",
   "status": "SMA66-results-delivered-training-and-recovery-in-progress",
   "all_requested_artifacts_verified": false,
   "acceptance": "All requested experiment artifacts verified on Azure and GitHub PR submitted; no merge, W&B sync or additional scientific acceptance required.",
@@ -923,6 +923,34 @@
       "sha256": "3e01ef2c66455c13add48c9769670c6b7313bd395015aa3e5ca68ca27546cf6e",
       "original_bytes": 1112,
       "original_sha256": "693ef51b61c79af2f6ea6a9c9debe5739ffbf706736436ca800bbbdc0de7ae17"
+    },
+    {
+      "path": "closeout-progress-20261113/controller/handoff.json.gz",
+      "bytes": 315,
+      "sha256": "327fd60e5fb8774899ffe9fb352e9fba67d650962f40e776c325f85340a4564e",
+      "original_bytes": 469,
+      "original_sha256": "31c07b0b5aecec67ea7032b2e06fb458b219340417de9f90b263733bf5426860"
+    },
+    {
+      "path": "closeout-progress-20261113/controller/finish_coordinator_a07.py.gz",
+      "bytes": 2248,
+      "sha256": "265a19457dc9e57ff5c4c9ac16db5c665037a1878a4082cd97ce092c3d497535",
+      "original_bytes": 7053,
+      "original_sha256": "0491edacccae2d9d24e95d5d5a2278132ac5393196a648f9137814d9bb946ebd"
+    },
+    {
+      "path": "closeout-progress-20261113/controller/downstream_ops.py.gz",
+      "bytes": 3245,
+      "sha256": "b86166ce36829218db4f485d797dfa58da3cf93015ac991853f6f28e34b19b68",
+      "original_bytes": 9812,
+      "original_sha256": "564b6bb6aaa85e720580e6cfea00fa53bb2473f4ce841da2a24860e89f8ebaeb"
+    },
+    {
+      "path": "closeout-progress-20261113/controller/test_submission_recovery.py.gz",
+      "bytes": 1107,
+      "sha256": "c316067f139042be2b9466950185b5119e60459797f82ac2e05008943b0ffaa3",
+      "original_bytes": 3487,
+      "original_sha256": "da774b60243af3227e50e29ad41ac30cfe6bbfaaa034b349c1b4ecfe2a5d4254"
     }
   ],
   "coordinator": {
@@ -933,7 +961,12 @@
     "formal_priority": true,
     "automatic_job_retries": false,
     "future_input_route": "CPU full-SHA HDFS mirror -> existing approved gates -> direct HDFS training reads",
-    "original_live_workers_preserved": true
+    "original_live_workers_preserved": true,
+    "active_version": "a07",
+    "latest_handoff_at": "2026-11-13T09:04:58.466600+00:00",
+    "read_only_preflight_retry": true,
+    "native_submission_replayed": false,
+    "cpu_checks_passed": 24
   },
   "continuation": {
     "existing_sma66": "finite collection, full Azure SHA readback, PR102 publication",

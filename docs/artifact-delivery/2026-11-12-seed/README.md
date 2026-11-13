@@ -20,6 +20,6 @@ Delivery remains in progress under the owner-defined Azure-plus-PR criterion. Me
 3. Return all five retained model checkpoints per arm, archive every eligible formal/smoke/recovery output, and verify complete Azure coverage.
 4. Publish results to #114/#115 and mark #116 complete only after all delivery audits pass.
 
-The active controller advances completed arms independently. Twenty CPU checks passed; the remaining-list publication bug and the nonexistent-smoke archive-root bug are fixed in the future closeout entrypoints. Running training/upload jobs are unchanged.
+The active controller advances completed arms independently. Twenty-four CPU checks passed; the remaining-list publication bug and the nonexistent-smoke archive-root bug are fixed in the future closeout entrypoints. Running training/upload jobs are unchanged.
 
 [Exact progress and bound receipts](index.json). [Current evidence](closeout-progress-20261113/). [Earlier progress snapshots](HISTORY-20261113-progress.md).
