@@ -1,0 +1,59 @@
+{
+  "task": "imagenet100_zeroshot",
+  "template": "A photo of {article} {name}.",
+  "primary": "top-1 accuracy of the total caption log-likelihood over 100 class prompts",
+  "classes": "every tenth of the sorted 1000 ImageNet-1k synsets",
+  "selection_sha256": "e993563efd25c8c3b3c80e1a9b07cdcbccf88cf93c27d85d747a82d8a4d70e1f",
+  "n_items": 1000,
+  "summary": {
+    "top1": {
+      "value": 0.195,
+      "ci95": [
+        0.171,
+        0.22
+      ],
+      "n": 1000
+    },
+    "top1_debiased": {
+      "value": 0.117,
+      "ci95": [
+        0.098,
+        0.138
+      ],
+      "n": 1000
+    },
+    "top1_text_debiased": {
+      "value": 0.206,
+      "ci95": [
+        0.182,
+        0.231
+      ],
+      "n": 1000
+    },
+    "top1_no_period": {
+      "value": 0.276,
+      "ci95": [
+        0.248,
+        0.304
+      ],
+      "n": 1000
+    },
+    "top5": 0.461,
+    "chance": 0.01
+  },
+  "scorer": {
+    "checkpoint": "/gpfs/scrubbed/jiawei/svlm-true-recursive-arm-l/2026-11-11-recursive-encoder/n-loop/0.6b/s42/cosine/checkpoint-22667",
+    "config_sha256": "704be36c03b775fd0142cf8e33cf6a9a35025137d11663c8b54b5e21ec8fcc93",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "self_distill_path": "two_pass",
+    "validation": {
+      "text": "A photo of a buckeye.",
+      "model_loss": 4.891051769256592,
+      "scorer_mean_nll": 4.891051701136997
+    }
+  },
+  "limit": 0,
+  "seconds": 6116.8
+}
