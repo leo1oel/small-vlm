@@ -1,0 +1,41 @@
+{
+  "status": "fresh-validated-not-submitted",
+  "arm": "n-none-twopass",
+  "files": [
+    {
+      "name": "inputs/n-none-twopass-1000.json",
+      "bytes": 2466,
+      "sha256": "d471f7dabb4068c3f35a090467a1deeb401e9c2ce4212cfababea2455917117f"
+    },
+    {
+      "name": "inputs/n-none-twopass-2500.json",
+      "bytes": 2468,
+      "sha256": "98e662dd73d7b780c2ec4ddc82d4a51bf210befe89781e3ba0bcbb6c0c0c5988"
+    },
+    {
+      "name": "inputs/n-none-twopass-5000.json",
+      "bytes": 2468,
+      "sha256": "c3fa8eeaaa69d0b6ab1a8c575299994a893f1630f765221e8b69fa6c8961dcf4"
+    },
+    {
+      "name": "inputs/n-none-twopass-10000.json",
+      "bytes": 2469,
+      "sha256": "c3a5edfcc757eb1a7ceee190335288beb2f2c23b3a4fa93173375e6de39cf95a"
+    },
+    {
+      "name": "inputs/n-none-twopass-22667.json",
+      "bytes": 2471,
+      "sha256": "e21d052b785a221c06a76306a22bd140a07a7cd75761e330d43e66c0bd501dfc"
+    },
+    {
+      "name": "configs/return-n-none-twopass-a10.json",
+      "bytes": 8173,
+      "sha256": "dac82ffb60183bcefea8a55ec63b3839db6d77072f47038bd08c1bf3ff99b3bb"
+    },
+    {
+      "name": "manifests/return-n-none-twopass-a10.yaml",
+      "bytes": 2090,
+      "sha256": "93de4b35384929956c5a800fa18b07457edd01f860522fed0d5cc974c143b85e"
+    }
+  ]
+}

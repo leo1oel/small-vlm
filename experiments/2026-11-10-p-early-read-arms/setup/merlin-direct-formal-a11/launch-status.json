@@ -1,0 +1,91 @@
+{
+  "at": "2026-11-13T04:35:18.502140+00:00",
+  "authorization": "explicit-owner-direct-start",
+  "azure_delivery_complete": false,
+  "evaluation_complete": false,
+  "files": [
+    {
+      "bytes": 792,
+      "path": "owner-direct-launch.json",
+      "sha256": "3f842776a561c08f742000c85a282da5c0edf69be504ab461749d21535292300"
+    },
+    {
+      "bytes": 835,
+      "path": "hardware.py",
+      "sha256": "edb4b988fda6c9fa7edaa220b66f5011435836dc574b036b2ab1b386ba41792d"
+    },
+    {
+      "bytes": 8257,
+      "path": "configs/train-n-twopass-cut14-a11.json",
+      "sha256": "0e09b42fb2a38faa0453927a335ceddae0a9294ea51c67c0c98d99498d2af25b"
+    },
+    {
+      "bytes": 2506,
+      "path": "manifests/train-n-twopass-cut14-a11.yaml",
+      "sha256": "419d78538381d39ab80acd7a1c952c923ff483681488f060d233b1826acce1c1"
+    },
+    {
+      "bytes": 640,
+      "path": "receipts/train-n-twopass-cut14-a11.json",
+      "sha256": "67485a9ef75a17c2db338d80c918960938bca537927e96e3021ff08058a2d83b"
+    },
+    {
+      "bytes": 8263,
+      "path": "configs/train-n-twopass-insert14-a11.json",
+      "sha256": "ff2e3de4f3e0688a7e9b945305d6e2b966762236de65d48dea676e9fcdb5437a"
+    },
+    {
+      "bytes": 2515,
+      "path": "manifests/train-n-twopass-insert14-a11.yaml",
+      "sha256": "8c18688352f9982d93e24bbcc4201055ee80600ba8f9e219d35fa50d751cbb0d"
+    },
+    {
+      "bytes": 646,
+      "path": "receipts/train-n-twopass-insert14-a11.json",
+      "sha256": "de5b09c645b53b0e69c858903ac8a0e8e7c4c09922272f1b06a668c3f3ddd794"
+    },
+    {
+      "bytes": 265,
+      "path": "hardware-fixture.json",
+      "sha256": "7d310bd248b001b5d7a9222606fee5c870f4707c521d42cf52a53e6a6c349c7e"
+    }
+  ],
+  "formal_jobs": [
+    {
+      "arm": "n-twopass-cut14",
+      "at": "2026-11-13T04:34:24.329349+00:00",
+      "cli_exit_code": 0,
+      "config_sha256": "0e09b42fb2a38faa0453927a335ceddae0a9294ea51c67c0c98d99498d2af25b",
+      "cpus": 32,
+      "gpus": 4,
+      "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+      "job_id": "96dc31716e3c3943",
+      "kind": "train",
+      "manifest_sha256": "419d78538381d39ab80acd7a1c952c923ff483681488f060d233b1826acce1c1",
+      "seed": 42
+    },
+    {
+      "arm": "n-twopass-insert14",
+      "at": "2026-11-13T04:35:12.961210+00:00",
+      "cli_exit_code": 0,
+      "config_sha256": "ff2e3de4f3e0688a7e9b945305d6e2b966762236de65d48dea676e9fcdb5437a",
+      "cpus": 32,
+      "gpus": 4,
+      "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+      "job_id": "4666837941191c93",
+      "kind": "train",
+      "manifest_sha256": "8c18688352f9982d93e24bbcc4201055ee80600ba8f9e219d35fa50d751cbb0d",
+      "seed": 42
+    }
+  ],
+  "gpus_per_job": 4,
+  "host_or_gpu_uuid_blacklist": false,
+  "previous_smoke_training_steps": 0,
+  "scientific_commit": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "seed": 42,
+  "smoke_gate_complete": false,
+  "status": "formal-jobs-submitted",
+  "train_steps": 22667,
+  "training_complete": false,
+  "training_data": "HDFS FUSE direct reads; no full corpus precopy"
+}

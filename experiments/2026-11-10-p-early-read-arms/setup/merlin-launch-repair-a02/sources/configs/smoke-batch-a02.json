@@ -1,0 +1,99 @@
+{
+  "anchors": {
+    "n-twopass": {
+      "keys": [
+        "loss"
+      ],
+      "row": {
+        "loss": 12.357720375061035
+      },
+      "tolerance": 0.0001
+    }
+  },
+  "approval_id": 6790811608,
+  "arm": "n-twopass",
+  "campaign_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-p-early-read-arms-smoke-a02",
+  "code_sources": {
+    "devtools/campaign.py": "cf2fd6537e644eb8aa73cdfa84a3f88813e35aa9d73e4eb4777c8fdd36c709b5",
+    "devtools/clusters/merlin.sh": "180de55293c8ab36c64effbd8a999a8cc22d592cd07f4d36e88851ed61ca66c5",
+    "devtools/eval_capeval_caption.py": "bafe763151c15c65cc0edcdbe5f93ef49527a6f8a970c1039ded3ee3e4ae9533",
+    "devtools/eval_capeval_judge.py": "8b3747dadd1c5fc339b7bd6b8763711649ac69f6ed75f4342f88dd7cdc201f2f",
+    "devtools/eval_capeval_judge.slurm": "a81721ffe03d65e3587d67758f74f979a5ca4636bfc8b0a0210bbe1f7b249a3d",
+    "devtools/eval_stats.py": "734478013791301f0788838bcf6f9c969d5f72aa3247baf1912aa01d828825f8",
+    "devtools/eval_tier_a.sh": "30cbea195cf2313344ba656c5d15ca0b54192dfe2de11f2791565562f89cb861",
+    "devtools/eval_tier_a.slurm": "13d5192be83f24ba0c0b89b9caa5f28c2bccc30e853384c7dd1738153abbd0b4",
+    "devtools/likelihood_suite.py": "9f8578fdd66c0a1b785a448b7ccdb6a2636a7a4d2df9c8ba36c6c48841d10d86",
+    "devtools/paper_heldout_eval.py": "73f46ef60ad6a1f9dade4a514e608af6bb0efa3105aa121b34e63139e2858111",
+    "devtools/paper_heldout_score.py": "ac99ac5673ac482920c1a7798e1c26c523d7d7ec80eda2b00ef4d8b32a04385f",
+    "devtools/public_training_metrics.py": "7b8401e05d7a3f44a08b155adb3577a5e2fbf56fc38f401d8c728dc67844f06f",
+    "devtools/read_shock_score.py": "2b2fd850739040c14243a6b9aed59c9dae564a2469eee7273159414adb465a1f",
+    "devtools/train_campaign.py": "3a78f4792157fadb627d4fe56bc82a701268392e16cf6fa5c2585c23aa7d3b29",
+    "devtools/train_campaign.slurm": "541969af4f3cddd727a4bbef7a36dc522b33adb70b81907450c3df3bb2d580b6",
+    "src/vlm/config/config_schema.py": "4453c397b25d42dc77fa21623d3c1dde0feb37ac82e876c0dc7673ba8cb988cd",
+    "src/vlm/config/exp-campaign-n-reader-sep.yaml": "641281b4006e0d0cf300ee0f2193d59a8f73c022e2b9a1dda221b4a75128a035",
+    "src/vlm/config/exp-campaign-n-twopass-cut14.yaml": "6b532bd41617fb43962570014dfe124869b45982dc6d4432fbaaaf4363493090",
+    "src/vlm/config/exp-campaign-n-twopass-insert14.yaml": "3f8d3de8096c32e36c3c24faf30f3f8183a7c2533f2bab3fb3600f6a2ebfc8b0",
+    "src/vlm/config/exp-campaign-n-twopass-sep.yaml": "c083ea4764b58bdbdd24e59ae46b15823e035044111221e58510e88cd5b583a8",
+    "src/vlm/config/exp-campaign-n-twopass.yaml": "2f2e111e3755178a2ef69cc11ae70002e2ef6d2d1df05e9ebb0c5ab7530edfd5",
+    "src/vlm/models/modeling_vlm.py": "2b8e02fff8af1449ef31a4f48d1834b41fc5fa1b601ee300fdbf66d496c70481",
+    "src/vlm/train/optimizer.py": "d14b5a3aec3f00deb7a08150e7006d784760692ca0987ce80b29a428711a624d",
+    "src/vlm/train/set_trainable.py": "e2f5f248e6e013f64fac23ce2fbab2680e96d732bd610c15595f21ecc6730dc8",
+    "src/vlm/train/throughput.py": "8815ceffc1030adb935cbb69413a2621e15746800d414e050dc4d6936a3916ee",
+    "src/vlm/train/vlm_trainer.py": "f9509b0d8b5131073ed571a43ad182687d93c2cb6754f79a1b547e8ce41356d7",
+    "src/vlm/vlm.py": "280ab37355ce3a541b68db373fea0f76644c2e11bb29ffe149dd77010a290ce2",
+    "tests/test_twopass_early_read.py": "49894b46af9ed4f98de8af5269993fc41411b8959e689ce638abb21fa528c208",
+    "tests/test_twopass_reader.py": "a12aa90cf50b5cafb92796dd75911af8f2800cdd22c70827058a043b3b18e049",
+    "uv.lock": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-10-p-early-read-arms/a02-native/jobs/smoke-batch-a02",
+  "cpus": 32,
+  "experiment": "2026-11-10-p-early-read-arms",
+  "gpus": 4,
+  "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "kind": "smoke",
+  "memory_mib": 512000,
+  "pr": 115,
+  "public_metrics": 1,
+  "repo": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-launch-pr115-approved-a01",
+  "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed",
+  "scientific_base": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "seed": 42,
+  "shared_mount": {
+    "fstype": "virtio_pfs_010309",
+    "target": "/mnt/bn/tiktok-mm-5"
+  },
+  "shared_receipt_sha256": "e618f02dac7efb32d089cc8084e21e520b004ec86590d539b039b49f324e5e45",
+  "shared_root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/shared-inputs/stage2-9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+  "smoke_arms": [
+    "n-twopass",
+    "n-twopass-cut14",
+    "n-twopass-insert14"
+  ],
+  "sources": {
+    "README.md": "512a34237bbce69dbb18f074ca875a6a4010685f45a650ab005f6cfa7b4077ac",
+    "all-inputs.json": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+    "cache_stage.py": "26f8b343c4620d567ff0643986c2c0027899708e3f6e81f83d9a4fe9baf49746",
+    "checkpoint_stage.py": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "compose_validate.py": "4dfa7d020d6354d149285ea81401a28058bfc8c4b4b7eba2ad4cdda5c9608670",
+    "contract.py": "03e9b45bf3c9cc3fa38b4d504238a490648344a6b706a883936d38d07045747b",
+    "eval_gate.py": "2b5c45c4234bceda9d333350faaa44b81e38d41d963417d7597f78c0b7657af3",
+    "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "input_cache.py": "c1f177a43ed01126b0872f56a40c30a8a29e0d574937243be46ee24be541b6d7",
+    "metric_guard.py": "51305baad5856770f8113739a1812f4fc231ed76985d076d9e7059af7e949a09",
+    "models-eval-inputs.json": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "processor_contract.py": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83",
+    "protocol_fixture.py": "c729af4b7f99e30ff0d1e19c444aa7cdc0c8f0989fadfebd078617fac89e9b58",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "scores-inputs.json": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+    "shared_cache.py": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c",
+    "submit.py": "1da34c2dc96ae29a299cad86d54ceb340608fedc75e054b35a2f0b2afdb2106d",
+    "worker.py": "109a5d9aa6c0375ce63d37e091a299b806bc582e85eacecabd004e98c058ccc9"
+  },
+  "stage_completion": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-10-24-route-selfdistill/a02-shared/jobs/prepare-shared-a02/worker/completion.json",
+  "stage_completion_sha256": "2d5167c2f7345fc57c0c2be93a69d9f991f2f6ce1e8f5a5a6459a04d087d9421",
+  "stage_head": "0c06930c2717cca10d9494822fbb57f97b1bcb8c",
+  "stage_role": "smoke-batch",
+  "timeout_seconds": 57500,
+  "tqdm_disable": 1
+}

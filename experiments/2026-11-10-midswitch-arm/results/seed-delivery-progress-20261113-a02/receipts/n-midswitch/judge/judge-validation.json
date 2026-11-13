@@ -1,0 +1,47 @@
+{
+  "at": "2026-11-13T14:37:16.479050+00:00",
+  "status": "passed",
+  "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+  "arm": "n-midswitch",
+  "samples": 300,
+  "passes": 1,
+  "captions_sha256": "88e4fcf9b0ae5ea7f9caffcd3601248eff7f1c321a59ed0f9d0388a9f966bbee",
+  "summaries": [
+    {
+      "C": 42.145,
+      "P": 35.1831,
+      "yes1": 2219,
+      "no1": 4088,
+      "not_mentioned1": 8658,
+      "total1": 14965,
+      "n_images": 300
+    }
+  ],
+  "files": [
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm/eval/n-midswitch/judge/pass-1/judge_metadata.json",
+      "bytes": 666,
+      "sha256": "f24fbd73313ade80e7884e4b7e38f7afb9c9eac35bee964014566bf2a07f2fb9"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm/eval/n-midswitch/judge/pass-1/verdicts.jsonl",
+      "bytes": 54606,
+      "sha256": "95117d47df890cce8bfedd988671bf86eed9e8f6e0b8c18817c63600809f8ab9"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm/eval/n-midswitch/judge/pass-1/judge_errors.json",
+      "bytes": 169,
+      "sha256": "aa5b40a8cd66401bff1a7e9fb721d0fad43a3b5c031bcaa463e054e849b44ea1"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm/eval/n-midswitch/judge/pass-1/metrics.json",
+      "bytes": 7631,
+      "sha256": "019cc20d7de1c527887d06b8086390ee5d8d711935c10c0ed16094b70184cba1"
+    },
+    {
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm/eval/n-midswitch/tier_a.json",
+      "bytes": 16320,
+      "sha256": "51a7f4631ba8c3b83f260fb9f8051e19d63174fddf1d28f9e53079cda397d547"
+    }
+  ]
+}

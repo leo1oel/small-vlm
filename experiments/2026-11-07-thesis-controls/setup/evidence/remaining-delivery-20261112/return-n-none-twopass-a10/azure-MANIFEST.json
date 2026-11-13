@@ -1,0 +1,59 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "remaining-return-n-none-twopass-a10",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Full P-none five-checkpoint Azure return receipts. Model payloads are already verified and are not uploaded again.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-12T14:55:41.553961+00:00"
+  },
+  "file_count": 6,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 687,
+      "sha256": "852706207908d7dcd71e01e31e6b3773667faa007489a18f455309ca0b723d7e",
+      "source": "scope"
+    },
+    {
+      "path": "receipts/return-n-none-twopass-a10/checkpoints.json",
+      "bytes": 15075,
+      "sha256": "cbc6f22f6070420d36831838799a87442b0b3474d86fbd0131f5ba9cde0630a8",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-none-twopass-a10/checkpoints.json"
+    },
+    {
+      "path": "receipts/return-n-none-twopass-a10/collection.json",
+      "bytes": 866,
+      "sha256": "bc17e64609e5f202e2c45f04675fa88fba1ef30de4b29da2c6625ccdcee84851",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-none-twopass-a10/collection.json"
+    },
+    {
+      "path": "receipts/return-n-none-twopass-a10/completion.json",
+      "bytes": 288,
+      "sha256": "fdf71a7e14116bb2bda4c1c58c3428efa8cb2328b32ef4ea48c89f77775c5b9e",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-none-twopass-a10/completion.json"
+    },
+    {
+      "path": "receipts/return-n-none-twopass-a10/return-validation.json",
+      "bytes": 1624,
+      "sha256": "aa69f79e3ea2a10eef839a86cba050a6f7f56dc4614b75cd6b42427c4a9fc1ba",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-none-twopass-a10/return-validation.json"
+    },
+    {
+      "path": "receipts/return-n-none-twopass-a10/staged-checkpoints.json",
+      "bytes": 28776,
+      "sha256": "cdd5386d7f2ba2e498abaa39487e47f2f449e4c73ba285b2ab9b3c02f958401b",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-returns/return-n-none-twopass-a10/staged-checkpoints.json"
+    }
+  ],
+  "archive": {
+    "bytes": 6175,
+    "sha256": "5f0808e42d5cf2fbaa68936006dd24020420da49b0630df0ff034fe5246b3c3b"
+  }
+}

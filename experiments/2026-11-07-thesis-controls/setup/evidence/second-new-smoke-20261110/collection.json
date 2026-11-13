@@ -1,0 +1,132 @@
+{
+  "new-arm-training-a02-identity.json": {
+    "bytes": 10652,
+    "sha256": "8001c0142308c8f73a40cfa1c901c08345c2089abd349f92e34fc4990fb37e83"
+  },
+  "smoke-n-reader-joint-a02-submission.json": {
+    "bytes": 761,
+    "sha256": "b0a47ccac4d575c51b318f44c5714d80dda20937f752db61a4fe98b9cd260509",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/training-a02/n-reader-joint/submission.json",
+    "stored_name": "smoke-n-reader-joint-a02-submission.json",
+    "stored_bytes": 761,
+    "stored_sha256": "b0a47ccac4d575c51b318f44c5714d80dda20937f752db61a4fe98b9cd260509",
+    "compression": null
+  },
+  "smoke-n-reader-joint-a02-nas-budget-release.json": {
+    "bytes": 17064,
+    "sha256": "9a37606a6c8598f5959259368b91815eeb4f9938952089f2570bf5ba680dc6a6",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/training-a02/n-reader-joint/nas-budget-release.json",
+    "stored_name": "smoke-n-reader-joint-a02-nas-budget-release.json",
+    "stored_bytes": 17064,
+    "stored_sha256": "9a37606a6c8598f5959259368b91815eeb4f9938952089f2570bf5ba680dc6a6",
+    "compression": null
+  },
+  "training-a02-deployment.json": {
+    "bytes": 3309,
+    "sha256": "2aac345008130174b9ffb6510e8249955121b298e415888e565983834421982c",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-training-a02.json",
+    "stored_name": "training-a02-deployment.json",
+    "stored_bytes": 3309,
+    "stored_sha256": "2aac345008130174b9ffb6510e8249955121b298e415888e565983834421982c",
+    "compression": null
+  },
+  "psep-completion.json": {
+    "bytes": 318,
+    "sha256": "dfcd5259b3d3332bee0911eee996b5524ddb285fad83bbda53c0beb91b0addbf",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T041909Z/44ee1ce30f6eadf7/completion.json",
+    "stored_name": "psep-completion.json",
+    "stored_bytes": 318,
+    "stored_sha256": "dfcd5259b3d3332bee0911eee996b5524ddb285fad83bbda53c0beb91b0addbf",
+    "compression": null
+  },
+  "psep-training-gate.json": {
+    "bytes": 1075,
+    "sha256": "a18739e2b3f10d5524720ce6d34ec1516bbc17ce73d4caa8c980b852ce76d12b",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T041909Z/44ee1ce30f6eadf7/training-gate.json",
+    "stored_name": "psep-training-gate.json",
+    "stored_bytes": 1075,
+    "stored_sha256": "a18739e2b3f10d5524720ce6d34ec1516bbc17ce73d4caa8c980b852ce76d12b",
+    "compression": null
+  },
+  "psep-n-twopass-rsep-training-verification.json": {
+    "bytes": 5842,
+    "sha256": "dd48b4da7646a425f80ed9ef8cc6bf5ded848511fd86e94cede644dccecf7df9",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T041909Z/44ee1ce30f6eadf7/n-twopass-rsep-training-verification.json",
+    "stored_name": "psep-n-twopass-rsep-training-verification.json",
+    "stored_bytes": 5842,
+    "stored_sha256": "dd48b4da7646a425f80ed9ef8cc6bf5ded848511fd86e94cede644dccecf7df9",
+    "compression": null
+  },
+  "psep-train-n-twopass-rsep-metrics.jsonl": {
+    "bytes": 2166,
+    "sha256": "5a34231de8ff0d1ce477ac3e00db57c128f3da25b31fa0ced67c756a6bef91a3",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T041909Z/44ee1ce30f6eadf7/train-n-twopass-rsep-metrics.jsonl",
+    "stored_name": "psep-train-n-twopass-rsep-metrics.jsonl",
+    "stored_bytes": 2166,
+    "stored_sha256": "5a34231de8ff0d1ce477ac3e00db57c128f3da25b31fa0ced67c756a6bef91a3",
+    "compression": null
+  },
+  "psep-shared-input-verification.json": {
+    "bytes": 724,
+    "sha256": "a13e57c20fb778fee7357e2036ae3773f80d51fe61e5d5b2fae578cf29fc817d",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T041909Z/44ee1ce30f6eadf7/shared-input-verification.json",
+    "stored_name": "psep-shared-input-verification.json",
+    "stored_bytes": 724,
+    "stored_sha256": "a13e57c20fb778fee7357e2036ae3773f80d51fe61e5d5b2fae578cf29fc817d",
+    "compression": null
+  },
+  "psep-models-cache.json": {
+    "bytes": 545,
+    "sha256": "5a08ec1a35144a710aae7ebffdeded13c60d54d02258da79fd7f833198d55713",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T041909Z/44ee1ce30f6eadf7/models-cache.json",
+    "stored_name": "psep-models-cache.json",
+    "stored_bytes": 545,
+    "stored_sha256": "5a08ec1a35144a710aae7ebffdeded13c60d54d02258da79fd7f833198d55713",
+    "compression": null
+  },
+  "psep-runtime.json": {
+    "bytes": 2307,
+    "sha256": "e7af862a54b0f8eda3540e78651ed7a3dac823e05fb0e8f14e4ce426ac2953ad",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T041909Z/44ee1ce30f6eadf7/runtime.json",
+    "stored_name": "psep-runtime.json",
+    "stored_bytes": 2307,
+    "stored_sha256": "e7af862a54b0f8eda3540e78651ed7a3dac823e05fb0e8f14e4ce426ac2953ad",
+    "compression": null
+  },
+  "psep-checkpoint-inventory.json": {
+    "bytes": 365,
+    "sha256": "195b3d9ff87b4085fbada2cb356918eb6ce0378d1aecae3333d96d8756df1295",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/current-closeout-observations/20261110T041909Z/44ee1ce30f6eadf7/checkpoint-inventory.json",
+    "stored_name": "psep-checkpoint-inventory.json",
+    "stored_bytes": 365,
+    "stored_sha256": "195b3d9ff87b4085fbada2cb356918eb6ce0378d1aecae3333d96d8756df1295",
+    "compression": null
+  },
+  "eval-preparer-diagnosis.json": {
+    "bytes": 480,
+    "sha256": "a7ff9a71c78490d36ee9d86cbf73234f50f8a614240624d657b89759398df3ec",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/smoke-eval-preparation-source-fix-a01/diagnosis.json",
+    "stored_name": "eval-preparer-diagnosis.json",
+    "stored_bytes": 480,
+    "stored_sha256": "a7ff9a71c78490d36ee9d86cbf73234f50f8a614240624d657b89759398df3ec",
+    "compression": null
+  },
+  "eval-preparer-validation.json": {
+    "bytes": 882,
+    "sha256": "e233d17ef3c794a7b59df318f57cbf30103179cd88b7b91814fa31e0b88e6792",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/smoke-eval-preparation-source-fix-a01/validation.json",
+    "stored_name": "eval-preparer-validation.json",
+    "stored_bytes": 882,
+    "stored_sha256": "e233d17ef3c794a7b59df318f57cbf30103179cd88b7b91814fa31e0b88e6792",
+    "compression": null
+  },
+  "smoke-eval-a03-config-preparation.json": {
+    "bytes": 611,
+    "sha256": "b0f90b6d2e50be2815714c361341b0480fe2e65182f60543a65f05826b97fa67",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/smoke-eval-a03-n-twopass-rsep-config.json",
+    "stored_name": "smoke-eval-a03-config-preparation.json",
+    "stored_bytes": 611,
+    "stored_sha256": "b0f90b6d2e50be2815714c361341b0480fe2e65182f60543a65f05826b97fa67",
+    "compression": null
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "at": "2026-11-11T08:58:33.795748+00:00",
+  "experiment": "2026-11-07-thesis-controls",
+  "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "source_commit": "f966e16b6dadbf5cbffcf28d2a144d9ebedc5b09",
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "comparator-r-ce-a01",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "f966e16b6dadbf5cbffcf28d2a144d9ebedc5b09",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Accepted R-CE labelled post-hoc observer audit; the original wrapper failure is retained. All three saved judge passes are preserved with pass 1 primary. Exact rescored per-item files, zero new inference or judge calls.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T08:55:48.791313+00:00"
+  },
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-r-ce-a01/3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f",
+  "manifest_sha256": "3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f",
+  "objects": [
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-r-ce-a01/3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f/evidence.tar.gz",
+      "bytes": 1329095,
+      "sha256": "d68c2d93b418648de88990d0fbbe7d09d5ff4f138b831c7e79927f8995df42d4",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-r-ce-a01/3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f/evidence.tar.gz",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF3FD1F677F79D\"",
+      "version_id": null
+    },
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-r-ce-a01/3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f/MANIFEST.json",
+      "bytes": 10318,
+      "sha256": "3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/comparator-r-ce-a01/3d0de868968368652044643a8f90e7bb7f8084ca3596cb1ced76da267538169f/MANIFEST.json",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF3FD1F6F91DF3\"",
+      "version_id": null
+    }
+  ],
+  "archive_reopen": {
+    "files": 31,
+    "bytes": 7741296,
+    "per_member_sha256_verified": true
+  },
+  "checkpoint_payloads_reuploaded": false,
+  "hf_uploaded": false,
+  "scientific_acceptance": "pending prescribed paired comparison and owner review",
+  "all_experiment_closeout_complete": false
+}

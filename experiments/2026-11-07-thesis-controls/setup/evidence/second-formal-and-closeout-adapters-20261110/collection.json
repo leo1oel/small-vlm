@@ -1,0 +1,108 @@
+{
+  "compare-a18-identity.json": {
+    "bytes": 5780,
+    "sha256": "9bc6ed929a49ebc9881abdf913cc98e39ccacc1b29df2ab0712f3e09cfd6fdd4"
+  },
+  "cost-a16-identity.json": {
+    "bytes": 7758,
+    "sha256": "bd754e91355f4b3020de4881745c646fdd551fe461cbe1e5da27bebc10f59ee4"
+  },
+  "formal-training-a05-identity.json": {
+    "bytes": 11443,
+    "sha256": "a176db4803fc7a82d3903fef7351d06967b77271c29de53c2b6c4a59857719a7"
+  },
+  "periodfree-a17-identity.json": {
+    "bytes": 14236,
+    "sha256": "41f90b15a89b2147f5e33e4435fb50372671cdf3a8d533a9571a7cb9323503d7"
+  },
+  "train-n-reader-joint-a05-submission.json": {
+    "bytes": 759,
+    "sha256": "c9ece4ffffea7ae2007e0a81163424025b6ceb13689b796d53cd12d4221c9b92",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/formal-a05/n-reader-joint/submission.json",
+    "stored_name": "train-n-reader-joint-a05-submission.json",
+    "stored_bytes": 759,
+    "stored_sha256": "c9ece4ffffea7ae2007e0a81163424025b6ceb13689b796d53cd12d4221c9b92",
+    "compression": null
+  },
+  "train-n-reader-joint-a05-nas-budget-release.json": {
+    "bytes": 20390,
+    "sha256": "db5356278d29307301c04ec8e8160fa3ecd21ecc1907304315323fc28b28d0af",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/formal-a05/n-reader-joint/nas-budget-release.json",
+    "stored_name": "train-n-reader-joint-a05-nas-budget-release.json",
+    "stored_bytes": 20390,
+    "stored_sha256": "db5356278d29307301c04ec8e8160fa3ecd21ecc1907304315323fc28b28d0af",
+    "compression": null
+  },
+  "formal-a05-deployment.json": {
+    "bytes": 3457,
+    "sha256": "897ab8dd18736a794c9af36e62a866177ecc067273290de8067022fdd7fef85f",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-formal-a05.json",
+    "stored_name": "formal-a05-deployment.json",
+    "stored_bytes": 3457,
+    "stored_sha256": "897ab8dd18736a794c9af36e62a866177ecc067273290de8067022fdd7fef85f",
+    "compression": null
+  },
+  "future-closeout/deployment-cost-a16.json": {
+    "bytes": 3342,
+    "sha256": "0c2f21e9d8467d0f3eb77ac3193cc7ecceca5e8fcd2740167950f746e97ecd32",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-cost-a16.json",
+    "stored_name": "deployment-cost-a16.json",
+    "stored_bytes": 3342,
+    "stored_sha256": "0c2f21e9d8467d0f3eb77ac3193cc7ecceca5e8fcd2740167950f746e97ecd32",
+    "compression": null
+  },
+  "future-closeout/deployment-periodfree-a17.json": {
+    "bytes": 3819,
+    "sha256": "9128012425cd306df6f75602d145750cb117f6ba1f36fc2ed075dbd59281b6df",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-periodfree-a17.json",
+    "stored_name": "deployment-periodfree-a17.json",
+    "stored_bytes": 3819,
+    "stored_sha256": "9128012425cd306df6f75602d145750cb117f6ba1f36fc2ed075dbd59281b6df",
+    "compression": null
+  },
+  "future-closeout/deployment-compare-a18.json": {
+    "bytes": 2552,
+    "sha256": "e1dc4143d59fc99ea0b20fd90545eca94b8edf6d2f8b7cca36b30228951108a6",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-compare-a18.json",
+    "stored_name": "deployment-compare-a18.json",
+    "stored_bytes": 2552,
+    "stored_sha256": "e1dc4143d59fc99ea0b20fd90545eca94b8edf6d2f8b7cca36b30228951108a6",
+    "compression": null
+  },
+  "future-closeout/periodfree-a17-config.json": {
+    "bytes": 2054,
+    "sha256": "d3c8a0ae5801b39366e116f4e69ba79cf6c81c4fbf224ea81a884c82c859d54e",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/periodfree-a17-config.json",
+    "stored_name": "periodfree-a17-config.json",
+    "stored_bytes": 2054,
+    "stored_sha256": "d3c8a0ae5801b39366e116f4e69ba79cf6c81c4fbf224ea81a884c82c859d54e",
+    "compression": null
+  },
+  "future-closeout/future-auxiliary-a16-a18-transition.json": {
+    "bytes": 719,
+    "sha256": "f0cc2cada11be07749595a13d7315228e99d5b9dfe75a5171869db2892390c52",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/future-auxiliary-a16-a18-transition.json",
+    "stored_name": "future-auxiliary-a16-a18-transition.json",
+    "stored_bytes": 719,
+    "stored_sha256": "f0cc2cada11be07749595a13d7315228e99d5b9dfe75a5171869db2892390c52",
+    "compression": null
+  },
+  "future-closeout/closeout_selection.py": {
+    "bytes": 1172,
+    "sha256": "c1ca37770835ab4ba3a1138054683ad3cb6a1686b83f6f8b5332bf6041d139c0",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/closeout_selection.py",
+    "stored_name": "closeout_selection.py",
+    "stored_bytes": 1172,
+    "stored_sha256": "c1ca37770835ab4ba3a1138054683ad3cb6a1686b83f6f8b5332bf6041d139c0",
+    "compression": null
+  },
+  "small-vlm-public-results-delivery.json": {
+    "bytes": 2030,
+    "sha256": "893dc54d6d4efef3ab6dbe2726f3468301a5d774fceca0e5cdcbf0837e27ea63",
+    "source": "/tmp/small-vlm-hf-delivery-20261108/public-results-increment-a04-delivery.json",
+    "stored_name": "small-vlm-public-results-delivery.json",
+    "stored_bytes": 2030,
+    "stored_sha256": "893dc54d6d4efef3ab6dbe2726f3468301a5d774fceca0e5cdcbf0837e27ea63",
+    "compression": null
+  }
+}

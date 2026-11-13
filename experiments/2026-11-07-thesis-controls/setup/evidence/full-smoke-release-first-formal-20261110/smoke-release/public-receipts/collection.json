@@ -1,0 +1,178 @@
+{
+  "at": "2026-11-10T06:46:16.741167+00:00",
+  "root": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls",
+  "files": [
+    {
+      "name": "a05-formal/release/full-smoke-gate.json",
+      "exists": false
+    },
+    {
+      "name": "a01-anchors/jobs/anchor-n-twopass-a01/worker/completion.json",
+      "exists": true,
+      "bytes": 313,
+      "sha256": "dd379b45fb0aeea2fef8760bdf58ac5a312f24139f507978a6dcb7a340762fa1"
+    },
+    {
+      "name": "a01-anchors/jobs/anchor-n-twopass-a01/worker/anchor-gate.json",
+      "exists": true,
+      "bytes": 1120,
+      "sha256": "d5f31c6cbedde030af225617cd5486d80a7e295c9bd626154ae1406bea827ae5"
+    },
+    {
+      "name": "a01-anchors/jobs/anchor-n-reader-sep-a01/worker/completion.json",
+      "exists": true,
+      "bytes": 317,
+      "sha256": "81524040bcb73900523c17cdfd53d9fc113a7d6d9f3b81c5f6c082ae2cabd01f"
+    },
+    {
+      "name": "a01-anchors/jobs/anchor-n-reader-sep-a01/worker/anchor-gate.json",
+      "exists": true,
+      "bytes": 1024,
+      "sha256": "3a29f8538a8b96d988be8e64963e704f3d058d4bd3b3e6f09dad15ad1edfc008"
+    },
+    {
+      "name": "a02-training/jobs/smoke-n-twopass-rsep-a02/worker/completion.json",
+      "exists": true,
+      "bytes": 318,
+      "sha256": "dfcd5259b3d3332bee0911eee996b5524ddb285fad83bbda53c0beb91b0addbf"
+    },
+    {
+      "name": "a02-training/jobs/smoke-n-twopass-rsep-a02/worker/training-gate.json",
+      "exists": true,
+      "bytes": 1075,
+      "sha256": "a18739e2b3f10d5524720ce6d34ec1516bbc17ce73d4caa8c980b852ce76d12b"
+    },
+    {
+      "name": "a02-training/jobs/smoke-n-twopass-rsep-a02/worker/n-twopass-rsep-training-verification.json",
+      "exists": true,
+      "bytes": 5842,
+      "sha256": "dd48b4da7646a425f80ed9ef8cc6bf5ded848511fd86e94cede644dccecf7df9"
+    },
+    {
+      "name": "a03-smoke-eval/jobs/smoke-eval-n-twopass-rsep-a03/worker/completion.json",
+      "exists": true,
+      "bytes": 321,
+      "sha256": "f49731f55f04a574ebd884fbe94ca31cde3c54e0b838b3aa136a2c59e4914cfa"
+    },
+    {
+      "name": "a03-smoke-eval/jobs/smoke-eval-n-twopass-rsep-a03/worker/evaluation-validation.json",
+      "exists": true,
+      "bytes": 3811,
+      "sha256": "f9b1b6678a231fbb3a6b7e157852ae015ed6cf1171844f8b4270b9273aa41360"
+    },
+    {
+      "name": "a03-smoke-eval/jobs/smoke-eval-n-twopass-rsep-a03/worker/processor-validation.json",
+      "exists": true,
+      "bytes": 276,
+      "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb"
+    },
+    {
+      "name": "a04-smoke-judge/jobs/judge-n-twopass-rsep-a04/worker/completion.json",
+      "exists": true,
+      "bytes": 230,
+      "sha256": "ed2bc8d95a4163b869a8ad5034d28571638f8e83754ee515c918cd970ec05e26"
+    },
+    {
+      "name": "a04-smoke-judge/jobs/judge-n-twopass-rsep-a04/worker/judge-validation.json",
+      "exists": true,
+      "bytes": 1717,
+      "sha256": "d4399254c65662a325644b5ce0ddb0cd0bf36b7deb3640942eaa94bb87947af4"
+    },
+    {
+      "name": "a02-training/jobs/smoke-n-reader-joint-a02/worker/completion.json",
+      "exists": true,
+      "bytes": 318,
+      "sha256": "c55c2f2109de165da74ebeaad46e6d68c8cf0160eeea82b36ee7309bd8d6869b"
+    },
+    {
+      "name": "a02-training/jobs/smoke-n-reader-joint-a02/worker/training-gate.json",
+      "exists": true,
+      "bytes": 992,
+      "sha256": "e191f5b814e184d97844c86d7ad72fd64e362d54c38251322ccf1850a27a0375"
+    },
+    {
+      "name": "a02-training/jobs/smoke-n-reader-joint-a02/worker/n-reader-joint-training-verification.json",
+      "exists": true,
+      "bytes": 5348,
+      "sha256": "eea602aec5850b687eabec8b75f0b89d05f4385436180659aee007429d2e7696"
+    },
+    {
+      "name": "a03-smoke-eval/jobs/smoke-eval-n-reader-joint-a03/worker/completion.json",
+      "exists": true,
+      "bytes": 321,
+      "sha256": "06e7a7ea9eaaeb41fb6d571b4e6859b99c11902fabda693093942a0d1984be0a"
+    },
+    {
+      "name": "a03-smoke-eval/jobs/smoke-eval-n-reader-joint-a03/worker/evaluation-validation.json",
+      "exists": true,
+      "bytes": 4303,
+      "sha256": "4cc24907bc15ee768392fe910cb8efadeff28b257c4c555b6856cf07ae2fdf8a"
+    },
+    {
+      "name": "a03-smoke-eval/jobs/smoke-eval-n-reader-joint-a03/worker/processor-validation.json",
+      "exists": true,
+      "bytes": 276,
+      "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb"
+    },
+    {
+      "name": "a04-smoke-judge/jobs/judge-n-reader-joint-a04/worker/completion.json",
+      "exists": true,
+      "bytes": 230,
+      "sha256": "5b9274f99926ad54a1861910b030fa52c51504247158987a2144e670317cef73"
+    },
+    {
+      "name": "a04-smoke-judge/jobs/judge-n-reader-joint-a04/worker/judge-validation.json",
+      "exists": true,
+      "bytes": 1710,
+      "sha256": "43a5933014d99818aded57a498f76d4fa1965ade1127b4ad8b369fbc258b2b65"
+    },
+    {
+      "name": "a02-training/jobs/smoke-n-none-twopass-a02/worker/completion.json",
+      "exists": true,
+      "bytes": 318,
+      "sha256": "581b382f3d642a83301e4e1308416a91d6cbb23d6b8ef2e32f2005c969fea998"
+    },
+    {
+      "name": "a02-training/jobs/smoke-n-none-twopass-a02/worker/training-gate.json",
+      "exists": true,
+      "bytes": 1072,
+      "sha256": "f1eb81e01c3148aecc08059cb6993855b727dc3d30fa6d8eea2eab27b825467c"
+    },
+    {
+      "name": "a02-training/jobs/smoke-n-none-twopass-a02/worker/n-none-twopass-training-verification.json",
+      "exists": true,
+      "bytes": 5593,
+      "sha256": "74d4602287c9556403e58d10daf300a9c4296cf51f05904971e04612aeab8e0c"
+    },
+    {
+      "name": "a03-smoke-eval/jobs/smoke-eval-n-none-twopass-a03/worker/completion.json",
+      "exists": true,
+      "bytes": 321,
+      "sha256": "5d830f480eebc94f44f1a5ad64ada0b9949e69375cda6b2d7552883de00e21f8"
+    },
+    {
+      "name": "a03-smoke-eval/jobs/smoke-eval-n-none-twopass-a03/worker/evaluation-validation.json",
+      "exists": true,
+      "bytes": 3812,
+      "sha256": "dd25a80027f373425045edec44d768b38b9ac3f5b87859fea9c603e67e8ef8eb"
+    },
+    {
+      "name": "a03-smoke-eval/jobs/smoke-eval-n-none-twopass-a03/worker/processor-validation.json",
+      "exists": true,
+      "bytes": 276,
+      "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb"
+    },
+    {
+      "name": "a04-smoke-judge/jobs/judge-n-none-twopass-a04/worker/completion.json",
+      "exists": true,
+      "bytes": 230,
+      "sha256": "2abc87b4e6f674ca798a0cb27f41389c654c03a694537d1de3725affeece931b"
+    },
+    {
+      "name": "a04-smoke-judge/jobs/judge-n-none-twopass-a04/worker/judge-validation.json",
+      "exists": true,
+      "bytes": 1710,
+      "sha256": "25da2bc209a40855b268a0ed525db6d6387867b54fda4c49276de03857f055f3"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "at": "2026-11-12T15:17:26.924048+00:00",
+  "experiment": "2026-11-07-thesis-controls",
+  "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "source_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "remaining-eval-n-twopass-rsep-single-diagnostic-22667-a24",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+    "native_jobs": [
+      "b3da2b9673920f23"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-12T15:16:33.078285+00:00"
+  },
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-twopass-rsep-single-diagnostic-22667-a24/d5ffc3011957604d6145cd52b39b0e51451621cacbfa76f5c3d22ec1d1c3214b",
+  "manifest_sha256": "d5ffc3011957604d6145cd52b39b0e51451621cacbfa76f5c3d22ec1d1c3214b",
+  "objects": [
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-twopass-rsep-single-diagnostic-22667-a24/d5ffc3011957604d6145cd52b39b0e51451621cacbfa76f5c3d22ec1d1c3214b/evidence.tar.gz",
+      "bytes": 139624,
+      "sha256": "bd72eff2733c7a72ac8157c11b33f3fdd9de2250fe6b49c26af84c993a330670",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-twopass-rsep-single-diagnostic-22667-a24/d5ffc3011957604d6145cd52b39b0e51451621cacbfa76f5c3d22ec1d1c3214b/evidence.tar.gz",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF40D00EDB8B74\"",
+      "version_id": null
+    },
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-twopass-rsep-single-diagnostic-22667-a24/d5ffc3011957604d6145cd52b39b0e51451621cacbfa76f5c3d22ec1d1c3214b/MANIFEST.json",
+      "bytes": 3584,
+      "sha256": "d5ffc3011957604d6145cd52b39b0e51451621cacbfa76f5c3d22ec1d1c3214b",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-twopass-rsep-single-diagnostic-22667-a24/d5ffc3011957604d6145cd52b39b0e51451621cacbfa76f5c3d22ec1d1c3214b/MANIFEST.json",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF40D00F5F1C66\"",
+      "version_id": null
+    }
+  ],
+  "archive_reopen": {
+    "files": 8,
+    "bytes": 683447,
+    "per_member_sha256_verified": true
+  },
+  "checkpoint_payloads_reuploaded": false,
+  "hf_uploaded": false,
+  "scientific_acceptance": "pending prescribed paired comparison and owner review",
+  "all_experiment_closeout_complete": false
+}

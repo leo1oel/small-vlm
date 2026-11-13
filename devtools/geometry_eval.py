@@ -30,7 +30,9 @@ conditional reader's separate W_O, a gained-head reader's image-only read), chec
 against the real attention output; its L2 norm over the residual entering the layer is
 the per-layer `write`. With source-separated attention (R-SEP, R-TKV) text reads the
 image in a softmax of its own, so the native softmax's image mass is 0, its image-versus-
-text margin is omitted, and the message is the reader's image-only read alone.
+text margin is omitted, and the message is the reader's image-only read alone. With the
+joint mass kept (R-JOINT) the native softmax's image mass is the joint one, and the
+message is the reader's write of the joint softmax's image part alone.
 
 --save-features also writes geometry_features.npz (every image's pooled states, the
 sampled token rows, and the per-image attention and write values) and

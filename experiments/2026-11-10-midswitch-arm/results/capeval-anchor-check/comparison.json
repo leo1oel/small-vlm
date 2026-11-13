@@ -1,0 +1,30 @@
+{
+  "regenerated": "/gpfs/scrubbed/jiawei/svlm-midswitch-arm/eval-capeval-check/n-dist-tillicum-s42/capeval-captions.json",
+  "committed": "experiments/2026-10-20-readdepth-selfret-2x2-0p6b/results/n-dist/capeval-captions.json.gz",
+  "job": 447967,
+  "commit": "a145b40c5ca4b7eef792934689e6f767e3032bb8",
+  "images": [
+    "DK001.jpg",
+    "DK002.jpeg",
+    "DK003.jpeg",
+    "DK004.jpeg",
+    "DK005.webp",
+    "DK006.jpeg",
+    "DK007.jpeg",
+    "DK008.webp",
+    "DK009.jpg",
+    "DK010.jpeg",
+    "DK011.jpg",
+    "DK012.png",
+    "DK013.jpg",
+    "DK014.jpg",
+    "DK015.jpg",
+    "DK016.jpeg",
+    "DK017.jpeg",
+    "DK018.jpg",
+    "DK019.png",
+    "DK020.jpg"
+  ],
+  "identical": 20,
+  "n": 20
+}

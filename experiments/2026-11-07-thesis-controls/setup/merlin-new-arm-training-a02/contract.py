@@ -1,0 +1,62 @@
+"""The three approved SMA66 training smokes only; complete evaluation gates still required."""
+import hashlib,json,re,subprocess
+from pathlib import Path
+HEAD='9acf895ea5568ef2976b2d59b98e28cb93f0d538'
+ID='2026-11-07-thesis-controls'
+ARMS=['n-twopass-rsep','n-reader-joint','n-none-twopass']
+ANCHORS={'n-twopass':12.357720375061035,'n-reader-sep':3.469667911529541}
+LOCK='47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560'
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def validate_checkpoint_config(arm,c):
+ assert arm in ARMS
+ if arm=='n-reader-joint':
+  expected={'self_distill':False,'source_routed_attention_mode':'conditional_image_reader','source_conditional_separate_sources':True,'source_conditional_joint_mass':True,'vision_distill_transplant':True,'vision_distill_transplant_applied':True}
+ else:
+  separate=arm=='n-twopass-rsep'
+  expected={'self_distill':True,'self_distill_single_pass_ce':False,'self_distill_kl_weight':0.,'self_distill_two_pass_ce_weight':1.,'self_distill_teacher_norms':True,'self_distill_teacher_connector':True,'self_distill_second_pass_image_reader':separate,'self_distill_second_pass_separate_sources':separate,'vision_distill_transplant':separate,'vision_distill_transplant_applied':separate}
+  if not separate:expected['visual_expert_init_from_text']=True
+ for k,v in expected.items():assert c.get(k,False if v is False else None)==v,'checkpoint option mismatch: '+k
+ return expected
+def validate_startup(arm,facts):
+ throughput=[r for r in facts if r.get('kind')=='throughput'];assert throughput
+ if arm!='n-reader-joint':
+  teachers=[r for r in facts if r.get('kind')=='parameters' and r.get('component')=='self_distill_teacher']
+  assert len(teachers)==1 and teachers[0]['state']=='trainable' and teachers[0]['count'].split()[0]==('60.9M' if arm=='n-twopass-rsep' else '2.2M')
+  assert all(r['flex_applied'] for r in throughput)
+  return {'teacher':teachers[0],'flex_attention':True}
+ writers=[r for r in facts if r.get('kind')=='parameters' and r.get('component')=='visual_expert']
+ assert len(writers)==1 and writers[0]['state']=='trainable' and re.search(r'\(100(?:\.0+)?% of ',writers[0]['count'])
+ assert all(not r['flex_applied'] and r['source_reader_sdpa'] for r in throughput)
+ return {'all_visual_experts_trainable':writers[0],'conditional_image_o_proj_in_visual_expert_group':True,'flex_attention':False,'source_reader_sdpa':True}
+def validate_initial_anchors(c):
+ expected={}
+ for arm in ANCHORS:
+  base=Path(c['root'])/'setup'/ID/'a01-anchors/jobs'/('anchor-'+arm+'-a01')/'worker'
+  for name in ('completion.json','anchor-gate.json'):expected[str(base/name)]=(arm,name)
+ assert set(c['anchor_dependencies'])==set(expected)
+ for path,(arm,name) in expected.items():
+  assert sha(path)==c['anchor_dependencies'][path]
+  x=json.loads(Path(path).read_text());assert x['status']=='passed' and x['head']==HEAD
+  if name=='completion.json':assert x['exit_code']==0 and x['phase']=='completed' and x['passed_arms']==[arm]
+  else:
+   assert x['arm']==arm and x['train_steps']==4 and x['train_gpus']==4
+   anchor=x['anchor']['loss'];assert anchor['reference']==ANCHORS[arm] and anchor['tolerance']==1e-4
+   assert abs(anchor['actual']-ANCHORS[arm])/abs(ANCHORS[arm])<=1e-4
+def validate_identity(c,s,require_gate=False):
+ assert not require_gate,'this package cannot submit formal training'
+ s=Path(s);assert c['head']==c['scientific_base']==HEAD and c['pr']==102 and c['experiment']==ID
+ assert c['kind']=='smoke' and c['stage_role']=='new-arm-training' and c['arm'] in ARMS
+ assert c['step1_anchor'] is None and c['approval_id']==6718977979
+ assert (c['gpus'],c['cpus'],c['memory_mib'])==(4,32,512000)
+ assert c['seed']==42 and c['public_metrics']==c['tqdm_disable']==1 and c['timeout_seconds']==21500
+ validate_initial_anchors(c)
+ repo=Path(c['repo']);assert subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()==HEAD
+ assert not subprocess.check_output(['git','-C',str(repo),'status','--porcelain'],text=True).strip()
+ assert sha(repo/'uv.lock')==LOCK
+ for n,h in c['sources'].items():assert sha(s/n)==h,'operational source changed'
+ for n,h in c['code_sources'].items():assert sha(repo/n)==h,'approved source changed'
+ assert sha(c['stage_completion'])==c['stage_completion_sha256']
+ st=json.loads(Path(c['stage_completion']).read_text());assert st['status']=='passed' and st['exit_code']==0 and st['head']==c['stage_head']
+ receipt=Path(c['shared_root'])/'completion.json';assert sha(receipt)==c['shared_receipt_sha256']
+ shared=json.loads(receipt.read_text());assert shared['status']=='passed' and shared['full_sha256_verified'] is True
+ assert shared['manifest_sha256']==sha(s/'all-inputs.json') and (shared['files'],shared['bytes'])==(15765,585613985799)

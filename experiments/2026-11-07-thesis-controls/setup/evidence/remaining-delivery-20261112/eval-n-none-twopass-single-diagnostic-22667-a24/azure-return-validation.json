@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "at": "2026-11-13T04:21:53.992305+00:00",
+  "experiment": "2026-11-07-thesis-controls",
+  "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "source_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "remaining-eval-n-none-twopass-single-diagnostic-22667-a24",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+    "native_jobs": [
+      "be860043fdea8f32"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-13T04:21:21.203415+00:00"
+  },
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-none-twopass-single-diagnostic-22667-a24/a9c3ea279c335be1000d0b508412e9c025ba5290883e60eaf3fefecf77785471",
+  "manifest_sha256": "a9c3ea279c335be1000d0b508412e9c025ba5290883e60eaf3fefecf77785471",
+  "objects": [
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-none-twopass-single-diagnostic-22667-a24/a9c3ea279c335be1000d0b508412e9c025ba5290883e60eaf3fefecf77785471/evidence.tar.gz",
+      "bytes": 144271,
+      "sha256": "06242c5e7b6783076ef7be8dd95a435217bda799ff8a761848f5d88fc86167e4",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-none-twopass-single-diagnostic-22667-a24/a9c3ea279c335be1000d0b508412e9c025ba5290883e60eaf3fefecf77785471/evidence.tar.gz",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF413DA4EAA134\"",
+      "version_id": null
+    },
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-none-twopass-single-diagnostic-22667-a24/a9c3ea279c335be1000d0b508412e9c025ba5290883e60eaf3fefecf77785471/MANIFEST.json",
+      "bytes": 3584,
+      "sha256": "a9c3ea279c335be1000d0b508412e9c025ba5290883e60eaf3fefecf77785471",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-none-twopass-single-diagnostic-22667-a24/a9c3ea279c335be1000d0b508412e9c025ba5290883e60eaf3fefecf77785471/MANIFEST.json",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF413DA57EB237\"",
+      "version_id": null
+    }
+  ],
+  "archive_reopen": {
+    "files": 8,
+    "bytes": 681430,
+    "per_member_sha256_verified": true
+  },
+  "checkpoint_payloads_reuploaded": false,
+  "hf_uploaded": false,
+  "scientific_acceptance": "pending prescribed paired comparison and owner review",
+  "all_experiment_closeout_complete": false
+}

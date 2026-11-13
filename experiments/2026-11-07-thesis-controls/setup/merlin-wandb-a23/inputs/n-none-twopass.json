@@ -1,0 +1,16 @@
+{
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/n-none-twopass/0.6b/s42/cosine/wandb/offline-run-20261110_074424-glbn6cq5",
+  "files": [
+    {
+      "name": "run-glbn6cq5.wandb",
+      "bytes": 66005292,
+      "identity": [
+        5348026374286846,
+        66005292,
+        1794315477699364000,
+        1794315477699364000,
+        33152
+      ]
+    }
+  ]
+}

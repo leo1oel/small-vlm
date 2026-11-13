@@ -1,0 +1,55 @@
+{
+  "smoke-judge-a04-identity.json": {
+    "bytes": 7897,
+    "sha256": "ce250dd5414b4a1fd167df4e229b020b02cb87c5b04072f784667323e465ff42"
+  },
+  "judge-n-none-twopass-a04-submission.json": {
+    "bytes": 753,
+    "sha256": "5480edf3b0ec256ef3e9e634bc9a887bf7ef1c88b783af8faa07197faad8eed6",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/submissions/smoke-judge-a04/n-none-twopass/submission.json",
+    "stored_name": "judge-n-none-twopass-a04-submission.json",
+    "stored_bytes": 753,
+    "stored_sha256": "5480edf3b0ec256ef3e9e634bc9a887bf7ef1c88b783af8faa07197faad8eed6",
+    "compression": null
+  },
+  "judge-n-none-twopass-a04-nas-budget-release.json": {
+    "bytes": 19226,
+    "sha256": "a50106120599ef3668aacd5d1c2b676ef67b8669af0453e01825754e1141614d",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/submissions/smoke-judge-a04/n-none-twopass/nas-budget-release.json",
+    "stored_name": "judge-n-none-twopass-a04-nas-budget-release.json",
+    "stored_bytes": 19226,
+    "stored_sha256": "a50106120599ef3668aacd5d1c2b676ef67b8669af0453e01825754e1141614d",
+    "compression": null
+  },
+  "smoke-judge-a04-deployment.json": {
+    "bytes": 2245,
+    "sha256": "08550f9d6d0542f584bee74e4a0bb1ea1278677727f4d53b7148591fc005d9a4",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/deployment-smoke-judge-a04.json",
+    "stored_name": "smoke-judge-a04-deployment.json",
+    "stored_bytes": 2245,
+    "stored_sha256": "08550f9d6d0542f584bee74e4a0bb1ea1278677727f4d53b7148591fc005d9a4",
+    "compression": null
+  },
+  "final-judge-a15-identity.json": {
+    "bytes": 5702,
+    "sha256": "be3d565ddb16e515e41d980bc072fc4e9ce1c5cccf22c7a478c668424cc8e6d3"
+  },
+  "final-judge-a15-deployment.json": {
+    "bytes": 2705,
+    "sha256": "630f32678cb7ab024f60ccd2aa0a8ee4340fb37fbce77ad480667f84ea5f3eed",
+    "source": "deployment-final-judge-a15.json",
+    "stored_name": "final-judge-a15-deployment.json",
+    "stored_bytes": 2705,
+    "stored_sha256": "630f32678cb7ab024f60ccd2aa0a8ee4340fb37fbce77ad480667f84ea5f3eed",
+    "compression": null
+  },
+  "prior-three-pass-judge-held.json": {
+    "bytes": 228,
+    "sha256": "bcd06d7632bbb649fc9a627083eac618b6e4f55aa3be2e3073e0fe2a3f7ee8a1",
+    "source": "final-judge-a09-superseded.json",
+    "stored_name": "prior-three-pass-judge-held.json",
+    "stored_bytes": 228,
+    "stored_sha256": "bcd06d7632bbb649fc9a627083eac618b6e4f55aa3be2e3073e0fe2a3f7ee8a1",
+    "compression": null
+  }
+}

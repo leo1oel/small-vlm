@@ -1,0 +1,121 @@
+{
+  "posteval-a20-identity.json": {
+    "bytes": 32978,
+    "sha256": "24f539c5209a83bf79f9c936e3088061454c390452089f28d2afddb526bbc384"
+  },
+  "eval-n-twopass-rsep-final-22667-a20-submission.json": {
+    "bytes": 769,
+    "sha256": "8ff9dae5533aca2145c3c627cba0de28a66e74f23228c8a1b104b4871b816cdf",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/posteval-a20/eval-n-twopass-rsep-final-22667-a20/submission.json",
+    "stored_name": "eval-n-twopass-rsep-final-22667-a20-submission.json",
+    "stored_bytes": 769,
+    "stored_sha256": "8ff9dae5533aca2145c3c627cba0de28a66e74f23228c8a1b104b4871b816cdf",
+    "compression": null
+  },
+  "eval-n-twopass-rsep-final-22667-a20-nas-budget-release.json": {
+    "bytes": 24166,
+    "sha256": "d845b06ba4ca1650ac84fac5bac946b8b6ed3d71f79286cc7053c922ea631905",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/posteval-a20/eval-n-twopass-rsep-final-22667-a20/nas-budget-release.json",
+    "stored_name": "eval-n-twopass-rsep-final-22667-a20-nas-budget-release.json",
+    "stored_bytes": 24166,
+    "stored_sha256": "d845b06ba4ca1650ac84fac5bac946b8b6ed3d71f79286cc7053c922ea631905",
+    "compression": null
+  },
+  "posteval-a20-deployment.json": {
+    "bytes": 4127,
+    "sha256": "dc950300711666ea0945624fdf018bcc69d32ec28d97d910d79b396dd1973651",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-posteval-a20.json",
+    "stored_name": "posteval-a20-deployment.json",
+    "stored_bytes": 4127,
+    "stored_sha256": "dc950300711666ea0945624fdf018bcc69d32ec28d97d910d79b396dd1973651",
+    "compression": null
+  },
+  "wandb-a23-identity.json": {
+    "bytes": 7864,
+    "sha256": "7f58dfdaacdc27ed4694d3fa5945ae368782926d44b1e8c9053f52718f356bcb"
+  },
+  "checkpoint-return-a10-identity.json": {
+    "bytes": 14406,
+    "sha256": "1ba4f604b550be79ccc1b4a146eb9381317fe28e5be12acaff0b8f316f717c36"
+  },
+  "cost-a16-identity.json": {
+    "bytes": 10981,
+    "sha256": "f7f2fc4e28edddf829bcee1d83f57be99591b0930bd742967f984db8df90d174"
+  },
+  "public-collectors-a20-identity.json": {
+    "bytes": 5818,
+    "sha256": "017506b45d95358dd6132f3f71d1003b5af693bb74c7ed212976980a595ba2fa"
+  },
+  "deployment-wandb-a23.json": {
+    "bytes": 3640,
+    "sha256": "15d84513bc59730233cde561d33619ee6ae51fa6bd0ef472f9a5e278702a7b18",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-wandb-a23.json",
+    "stored_name": "deployment-wandb-a23.json",
+    "stored_bytes": 3640,
+    "stored_sha256": "15d84513bc59730233cde561d33619ee6ae51fa6bd0ef472f9a5e278702a7b18",
+    "compression": null
+  },
+  "wandb-a23-preparation.json": {
+    "bytes": 3615,
+    "sha256": "f0e2eda70b6ffd330659d4e8bc696ce53a9cee6dd3aa6d4da798ca832e88be22",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/wandb-a23-preparation.json",
+    "stored_name": "wandb-a23-preparation.json",
+    "stored_bytes": 3615,
+    "stored_sha256": "f0e2eda70b6ffd330659d4e8bc696ce53a9cee6dd3aa6d4da798ca832e88be22",
+    "compression": null
+  },
+  "wandb-formal-public-inventory-20261111.json": {
+    "bytes": 1917,
+    "sha256": "2cc7018e97c9c41bf028686a79dbf0f2ba2c3e58a2a8317af2424d086098ac91",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/wandb-formal-public-inventory-20261111.json",
+    "stored_name": "wandb-formal-public-inventory-20261111.json",
+    "stored_bytes": 1917,
+    "stored_sha256": "2cc7018e97c9c41bf028686a79dbf0f2ba2c3e58a2a8317af2424d086098ac91",
+    "compression": null
+  },
+  "wandb-a23-observer-validation.json": {
+    "bytes": 516,
+    "sha256": "f44bd928717e744bb610a39bb22a5d9975074d4a827e552980fa372d257b91a6",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/wandb-a23-observer-validation.json",
+    "stored_name": "wandb-a23-observer-validation.json",
+    "stored_bytes": 516,
+    "stored_sha256": "f44bd928717e744bb610a39bb22a5d9975074d4a827e552980fa372d257b91a6",
+    "compression": null
+  },
+  "cost-a16-config.json": {
+    "bytes": 1341,
+    "sha256": "22fc6208498738d2d8cab2c5de5997a211a2c1f19b988a9e427f5c74abd202c7",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/cost-a16-config.json",
+    "stored_name": "cost-a16-config.json",
+    "stored_bytes": 1341,
+    "stored_sha256": "22fc6208498738d2d8cab2c5de5997a211a2c1f19b988a9e427f5c74abd202c7",
+    "compression": null
+  },
+  "return-a10-n-twopass-rsep-config.json": {
+    "bytes": 1272,
+    "sha256": "b46342d3df158c7ca2cdb16670d830e8d18faa940fc61605946d77fe5d8ef76e",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/return-a10-n-twopass-rsep-config.json",
+    "stored_name": "return-a10-n-twopass-rsep-config.json",
+    "stored_bytes": 1272,
+    "stored_sha256": "b46342d3df158c7ca2cdb16670d830e8d18faa940fc61605946d77fe5d8ef76e",
+    "compression": null
+  },
+  "return-a10-n-reader-joint-config.json": {
+    "bytes": 1272,
+    "sha256": "fcb34db7c3b000bca9ca5fc3c686c6dcb791efc7cfb59e87651de4c7d19a51ae",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/return-a10-n-reader-joint-config.json",
+    "stored_name": "return-a10-n-reader-joint-config.json",
+    "stored_bytes": 1272,
+    "stored_sha256": "fcb34db7c3b000bca9ca5fc3c686c6dcb791efc7cfb59e87651de4c7d19a51ae",
+    "compression": null
+  },
+  "return-a10-n-none-twopass-config.json": {
+    "bytes": 1272,
+    "sha256": "ac52ff80ada10ea63cf43052ecf34cf578ec3c38e07c0f63b0f10c52699c9a3b",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/return-a10-n-none-twopass-config.json",
+    "stored_name": "return-a10-n-none-twopass-config.json",
+    "stored_bytes": 1272,
+    "stored_sha256": "ac52ff80ada10ea63cf43052ecf34cf578ec3c38e07c0f63b0f10c52699c9a3b",
+    "compression": null
+  }
+}

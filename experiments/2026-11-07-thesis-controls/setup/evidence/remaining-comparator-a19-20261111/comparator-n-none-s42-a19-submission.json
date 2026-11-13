@@ -1,0 +1,22 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-11T05:24:55.588510+00:00",
+    "job_id": "b349ec616c9bcc12",
+    "cli_exit_code": 0,
+    "config_sha256": "d58121192c9fdfe7b092ff64ec5b44a75e82199d0570c9edf16da2c80568a2a7",
+    "manifest_sha256": "550d209fb803d72fbf64a07a117fb79b93f3a1ece0710ddee067423434411d83",
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "arm": "n-none-s42",
+    "kind": "comparator",
+    "gpus": 1,
+    "cpus": 8
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304443076"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a19-comparator-observer/jobs/comparator-n-none-s42-a19",
+  "completion": null
+}

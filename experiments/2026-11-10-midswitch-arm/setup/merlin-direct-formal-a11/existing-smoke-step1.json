@@ -1,0 +1,17 @@
+{
+  "anchor": null,
+  "row": {
+    "epoch": 1.1353340947640662e-06,
+    "grad_norm": 266.6734619140625,
+    "learning_rate": 0.0,
+    "loss": 11.258867263793945,
+    "num_input_tokens_seen": 35202,
+    "peak_memory_allocated_gib": 22.811216831207275,
+    "samples_seen": 60.0,
+    "samples_seen_session": 60.0,
+    "step": 1,
+    "total_flos": 130692885250048.0,
+    "train_runtime": 53.9788,
+    "train_tokens_per_second": 652.145
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-11T08:34:43.582412+00:00",
+    "job_id": "e62f8a430ffdb77f",
+    "cli_exit_code": 0,
+    "config_sha256": "c5008ab09dbf4581575dba90c23eb1c661f5e07d793313ca2d6cb11145c28d2f",
+    "manifest_sha256": "027fa948d1f4305a3e428a13cb34addd72f5baeeaab66b5138ba3983935fb0c0",
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "kind": "tier-a-judge",
+    "arm": "n-reader-joint-s42",
+    "gpus": 0,
+    "cpus": 4
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304449109"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a15-judge-single/jobs/judge-n-reader-joint-s42-a15",
+  "completion": null
+}

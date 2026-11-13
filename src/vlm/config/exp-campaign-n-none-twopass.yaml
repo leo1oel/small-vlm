@@ -1,0 +1,11 @@
+defaults:
+  - exp-campaign-n-twopass
+  - override model: qwen3-0.6b-native-arm-e-text-init
+  - _self_
+
+# SMA-66 P-none: SMA-65's P (S-own's two passes, trained on the two-pass CE alone) on
+# N-none's init instead of the Stage-1 transplant: the visual Q/K/V/O copied from the
+# language weights and a fresh patch stem, no visual prior. The native counterpart of
+# X-none, trained and evaluated two-pass. The launcher passes the model file per size.
+trainer:
+  run_name: campaign-n-none-twopass

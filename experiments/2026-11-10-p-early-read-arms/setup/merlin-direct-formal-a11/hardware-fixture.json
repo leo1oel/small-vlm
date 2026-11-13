@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "CPU_only": true,
+  "checks": [
+    "healthy capabilities accepted with old host and UUID n124-174-050",
+    "healthy capabilities accepted with old host and UUID n124-173-212",
+    "unavailable rejected",
+    "wrong-count rejected"
+  ]
+}

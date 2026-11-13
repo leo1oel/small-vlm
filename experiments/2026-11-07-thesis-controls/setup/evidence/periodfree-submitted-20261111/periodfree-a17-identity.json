@@ -1,0 +1,317 @@
+{
+  "README.md": {
+    "bytes": 2314,
+    "sha256": "9b4088030bb555d712138a322d2754628aa38af0eea5380e4a8fd1e49abea7c5",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/README.md",
+    "stored_name": "README.md",
+    "stored_bytes": 2314,
+    "stored_sha256": "9b4088030bb555d712138a322d2754628aa38af0eea5380e4a8fd1e49abea7c5",
+    "compression": null
+  },
+  "accepted-comparator-audits.json": {
+    "bytes": 1266,
+    "sha256": "2dcfd362112066cdccb2665755a01aa2ab20dfde3639ad5bbfc7b20b1cee9b52",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/accepted-comparator-audits.json",
+    "stored_name": "accepted-comparator-audits.json",
+    "stored_bytes": 1266,
+    "stored_sha256": "2dcfd362112066cdccb2665755a01aa2ab20dfde3639ad5bbfc7b20b1cee9b52",
+    "compression": null
+  },
+  "accepted65.py": {
+    "bytes": 3733,
+    "sha256": "2e35375062e99e8ead414adf6a0b02b2b36bdf95953756e67f14af5cbf29e9da",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/accepted65.py",
+    "stored_name": "accepted65.py",
+    "stored_bytes": 3733,
+    "stored_sha256": "2e35375062e99e8ead414adf6a0b02b2b36bdf95953756e67f14af5cbf29e9da",
+    "compression": null
+  },
+  "cache_stage.py": {
+    "bytes": 722,
+    "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/cache_stage.py",
+    "stored_name": "cache_stage.py",
+    "stored_bytes": 722,
+    "stored_sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "compression": null
+  },
+  "checkpoint_stage.py": {
+    "bytes": 4478,
+    "sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/checkpoint_stage.py",
+    "stored_name": "checkpoint_stage.py",
+    "stored_bytes": 4478,
+    "stored_sha256": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "compression": null
+  },
+  "configs/imagenet65-a17.json": {
+    "bytes": 14245,
+    "sha256": "124597c2736e16205a4911176477b5efa32cd99197a9dd6e38ed5b962589b399",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/configs/imagenet65-a17.json",
+    "stored_name": "imagenet65-a17.json",
+    "stored_bytes": 14245,
+    "stored_sha256": "124597c2736e16205a4911176477b5efa32cd99197a9dd6e38ed5b962589b399",
+    "compression": null
+  },
+  "contract_eval.py": {
+    "bytes": 2972,
+    "sha256": "c0a25a2ccd13f2b6b0b7a93a42b0313a8bdbb6bbb51da5b455e262be1a96c476",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/contract_eval.py",
+    "stored_name": "contract_eval.py",
+    "stored_bytes": 2972,
+    "stored_sha256": "c0a25a2ccd13f2b6b0b7a93a42b0313a8bdbb6bbb51da5b455e262be1a96c476",
+    "compression": null
+  },
+  "hardware.py": {
+    "bytes": 985,
+    "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/hardware.py",
+    "stored_name": "hardware.py",
+    "stored_bytes": 985,
+    "stored_sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "compression": null
+  },
+  "input_cache.py": {
+    "bytes": 6201,
+    "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/input_cache.py",
+    "stored_name": "input_cache.py",
+    "stored_bytes": 6201,
+    "stored_sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "compression": null
+  },
+  "inputs/n-dist-s42-copy.json": {
+    "bytes": 8125,
+    "sha256": "729d25e6a38608238b9b2c42414e3e912bcbba7a647aff1eb956a61075ced127",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/inputs/n-dist-s42-copy.json",
+    "stored_name": "n-dist-s42-copy.json",
+    "stored_bytes": 8125,
+    "stored_sha256": "729d25e6a38608238b9b2c42414e3e912bcbba7a647aff1eb956a61075ced127",
+    "compression": null
+  },
+  "inputs/n-dist-s42.json": {
+    "bytes": 3249,
+    "sha256": "10644f43c644e3726c32f0f8935ea3547e6221cea1d175dfbae4870449ca2a9a",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/inputs/n-dist-s42.json",
+    "stored_name": "n-dist-s42.json",
+    "stored_bytes": 3249,
+    "stored_sha256": "10644f43c644e3726c32f0f8935ea3547e6221cea1d175dfbae4870449ca2a9a",
+    "compression": null
+  },
+  "inputs/n-reader-sep-s42-copy.json": {
+    "bytes": 10100,
+    "sha256": "2c4b178dbf5d799ed323ddbc8706738e4a7d9fa54c654bc998f1ac8a427a0a75",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/inputs/n-reader-sep-s42-copy.json",
+    "stored_name": "n-reader-sep-s42-copy.json",
+    "stored_bytes": 10100,
+    "stored_sha256": "2c4b178dbf5d799ed323ddbc8706738e4a7d9fa54c654bc998f1ac8a427a0a75",
+    "compression": null
+  },
+  "inputs/n-reader-sep-s42.json": {
+    "bytes": 3253,
+    "sha256": "aa10f3ef302eab2d2e429386429dfdf675065369774b0969346ee366dc5938b9",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/inputs/n-reader-sep-s42.json",
+    "stored_name": "n-reader-sep-s42.json",
+    "stored_bytes": 3253,
+    "stored_sha256": "aa10f3ef302eab2d2e429386429dfdf675065369774b0969346ee366dc5938b9",
+    "compression": null
+  },
+  "inputs/n-twopass-s42-twopass-copy.json": {
+    "bytes": 17883,
+    "sha256": "3a00b9093fbdaa1a4a011ebab4df3b2b12137e5ffe09b8ff83e731dfd6467904",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/inputs/n-twopass-s42-twopass-copy.json",
+    "stored_name": "n-twopass-s42-twopass-copy.json",
+    "stored_bytes": 17883,
+    "stored_sha256": "3a00b9093fbdaa1a4a011ebab4df3b2b12137e5ffe09b8ff83e731dfd6467904",
+    "compression": null
+  },
+  "inputs/n-twopass-s42-twopass.json": {
+    "bytes": 2465,
+    "sha256": "234917470c49a6f3bc9fcdeef4f3c492296c4ec57ddabda590cfa9dcd07f5e8c",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/inputs/n-twopass-s42-twopass.json",
+    "stored_name": "n-twopass-s42-twopass.json",
+    "stored_bytes": 2465,
+    "stored_sha256": "234917470c49a6f3bc9fcdeef4f3c492296c4ec57ddabda590cfa9dcd07f5e8c",
+    "compression": null
+  },
+  "inputs/n-twopass-sep-s42-twopass-copy.json": {
+    "bytes": 17905,
+    "sha256": "c8e43fba53c1daeef9d5d0b9b28bb6db0731bd0a83cfacc732a90e0dfcbf438d",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/inputs/n-twopass-sep-s42-twopass-copy.json",
+    "stored_name": "n-twopass-sep-s42-twopass-copy.json",
+    "stored_bytes": 17905,
+    "stored_sha256": "c8e43fba53c1daeef9d5d0b9b28bb6db0731bd0a83cfacc732a90e0dfcbf438d",
+    "compression": null
+  },
+  "inputs/n-twopass-sep-s42-twopass.json": {
+    "bytes": 2469,
+    "sha256": "95b1a5411c38ca20ff1e65e80304330b4bd8ce9155d731064239842c17542a76",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/inputs/n-twopass-sep-s42-twopass.json",
+    "stored_name": "n-twopass-sep-s42-twopass.json",
+    "stored_bytes": 2469,
+    "stored_sha256": "95b1a5411c38ca20ff1e65e80304330b4bd8ce9155d731064239842c17542a76",
+    "compression": null
+  },
+  "inputs/x-dist-s42-copy.json": {
+    "bytes": 8121,
+    "sha256": "e17d1668ff105002360e3a8c977657f08964bfeb2657200df72d380c35a66f18",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/inputs/x-dist-s42-copy.json",
+    "stored_name": "x-dist-s42-copy.json",
+    "stored_bytes": 8121,
+    "stored_sha256": "e17d1668ff105002360e3a8c977657f08964bfeb2657200df72d380c35a66f18",
+    "compression": null
+  },
+  "inputs/x-dist-s42.json": {
+    "bytes": 2951,
+    "sha256": "d509a8fa329433631b5474d073565a6af577e8ce35e022c834bf1f403d0f0472",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/inputs/x-dist-s42.json",
+    "stored_name": "x-dist-s42.json",
+    "stored_bytes": 2951,
+    "stored_sha256": "d509a8fa329433631b5474d073565a6af577e8ce35e022c834bf1f403d0f0472",
+    "compression": null
+  },
+  "manifests/imagenet65-a17.yaml": {
+    "bytes": 2157,
+    "sha256": "6f85109e19603f8df95cbaf2ff7ca41be6cc77cf9bd2a683a1dc707fc8daff25",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/manifests/imagenet65-a17.yaml",
+    "stored_name": "imagenet65-a17.yaml",
+    "stored_bytes": 2157,
+    "stored_sha256": "6f85109e19603f8df95cbaf2ff7ca41be6cc77cf9bd2a683a1dc707fc8daff25",
+    "compression": null
+  },
+  "models-eval-inputs.json": {
+    "bytes": 561927,
+    "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/models-eval-inputs.json",
+    "stored_name": "models-eval-inputs.json.gz",
+    "stored_bytes": 87371,
+    "stored_sha256": "8b01ced47da1231f9499918e5dbee3ee3d25741eb2ff40fdffa54eca48587bd0",
+    "compression": "gzip"
+  },
+  "offline_config_preflight.py": {
+    "bytes": 1866,
+    "sha256": "28e0721ba514b6b46df91bbea7a86a135709866e1d52c34c7cb27ec6aaea7444",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/offline_config_preflight.py",
+    "stored_name": "offline_config_preflight.py",
+    "stored_bytes": 1866,
+    "stored_sha256": "28e0721ba514b6b46df91bbea7a86a135709866e1d52c34c7cb27ec6aaea7444",
+    "compression": null
+  },
+  "preserve_eval.py": {
+    "bytes": 5691,
+    "sha256": "c26c77f74225f74af15092bc33beab88e765219f6db933bdb2ed8eb49d68be76",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/preserve_eval.py",
+    "stored_name": "preserve_eval.py",
+    "stored_bytes": 5691,
+    "stored_sha256": "c26c77f74225f74af15092bc33beab88e765219f6db933bdb2ed8eb49d68be76",
+    "compression": null
+  },
+  "processor_contract.py": {
+    "bytes": 1150,
+    "sha256": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/processor_contract.py",
+    "stored_name": "processor_contract.py",
+    "stored_bytes": 1150,
+    "stored_sha256": "ba53283b7f21bfb8abcc7e6aadac583bbb89e2f961f27b3abc19c063fa499b83",
+    "compression": null
+  },
+  "public_python_observer.py": {
+    "bytes": 1834,
+    "sha256": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/public_python_observer.py",
+    "stored_name": "public_python_observer.py",
+    "stored_bytes": 1834,
+    "stored_sha256": "1c8972aa025b91516beeb4eadc84f03d48bdd124154c1494799547f65ebf8786",
+    "compression": null
+  },
+  "ranged_copy.py": {
+    "bytes": 7347,
+    "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/ranged_copy.py",
+    "stored_name": "ranged_copy.py",
+    "stored_bytes": 7347,
+    "stored_sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "compression": null
+  },
+  "runtime_stage.py": {
+    "bytes": 11377,
+    "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/runtime_stage.py",
+    "stored_name": "runtime_stage.py",
+    "stored_bytes": 11377,
+    "stored_sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "compression": null
+  },
+  "scores-inputs.json": {
+    "bytes": 3036367,
+    "sha256": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/scores-inputs.json",
+    "stored_name": "scores-inputs.json.gz",
+    "stored_bytes": 378470,
+    "stored_sha256": "c813df3ce8482a5afea089af171bac58f0eb25965605f567c5810d98434a104d",
+    "compression": "gzip"
+  },
+  "submit.py": {
+    "bytes": 2193,
+    "sha256": "16182a663e226c117df35c15580c1f16428177f12e7d5bc08f1754f0c06718bd",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/submit.py",
+    "stored_name": "submit.py",
+    "stored_bytes": 2193,
+    "stored_sha256": "16182a663e226c117df35c15580c1f16428177f12e7d5bc08f1754f0c06718bd",
+    "compression": null
+  },
+  "test_dependencies.py": {
+    "bytes": 4191,
+    "sha256": "8749860ab3d016e7a8b10ee6cec8504314d69c0111a371d953424506766446a1",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/test_dependencies.py",
+    "stored_name": "test_dependencies.py",
+    "stored_bytes": 4191,
+    "stored_sha256": "8749860ab3d016e7a8b10ee6cec8504314d69c0111a371d953424506766446a1",
+    "compression": null
+  },
+  "test_environment.py": {
+    "bytes": 1856,
+    "sha256": "851122b7fe63058611c9a383c54255b6ab6c6b485d34be8d43494ef3e308ec05",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/test_environment.py",
+    "stored_name": "test_environment.py",
+    "stored_bytes": 1856,
+    "stored_sha256": "851122b7fe63058611c9a383c54255b6ab6c6b485d34be8d43494ef3e308ec05",
+    "compression": null
+  },
+  "test_preserve_eval.py": {
+    "bytes": 6245,
+    "sha256": "a91c1a1b4bdc84b8d980145c89c2a5bbf7d50c1239f608ea2d85c1775d071429",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/test_preserve_eval.py",
+    "stored_name": "test_preserve_eval.py",
+    "stored_bytes": 6245,
+    "stored_sha256": "a91c1a1b4bdc84b8d980145c89c2a5bbf7d50c1239f608ea2d85c1775d071429",
+    "compression": null
+  },
+  "test_runtime_cap.py": {
+    "bytes": 1721,
+    "sha256": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/test_runtime_cap.py",
+    "stored_name": "test_runtime_cap.py",
+    "stored_bytes": 1721,
+    "stored_sha256": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "compression": null
+  },
+  "validation.json": {
+    "bytes": 2413,
+    "sha256": "393a8fb01c053446408282c0d66e4cddd8447a0282b7dd186913a07582f9ef60",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/validation.json",
+    "stored_name": "validation.json",
+    "stored_bytes": 2413,
+    "stored_sha256": "393a8fb01c053446408282c0d66e4cddd8447a0282b7dd186913a07582f9ef60",
+    "compression": null
+  },
+  "worker.py": {
+    "bytes": 8419,
+    "sha256": "12c34e29f716af2cc0665c49d6813c1b61a7b641eb821183e1db3ef9d65f76e0",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/periodfree-a17/worker.py",
+    "stored_name": "worker.py",
+    "stored_bytes": 8419,
+    "stored_sha256": "12c34e29f716af2cc0665c49d6813c1b61a7b641eb821183e1db3ef9d65f76e0",
+    "compression": null
+  }
+}

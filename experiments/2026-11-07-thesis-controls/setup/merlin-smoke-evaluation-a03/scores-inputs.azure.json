@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "status": "verified-archive-locator",
+  "original_path": "experiments/2026-11-07-thesis-controls/setup/merlin-smoke-evaluation-a03/scores-inputs.json.gz",
+  "bytes": 3036367,
+  "sha256": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+  "stored_bytes": 378470,
+  "stored_sha256": "c813df3ce8482a5afea089af171bac58f0eb25965605f567c5810d98434a104d",
+  "archive_member": "receipts/input-manifests/82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee.json",
+  "manifest_sha256": "b382c381d4c8889fc15fce129304f51ae1cb1d0f057d22582a0e59aaba338211",
+  "archive_url": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/operational-manifests-a01/b382c381d4c8889fc15fce129304f51ae1cb1d0f057d22582a0e59aaba338211/evidence.tar.gz",
+  "manifest_url": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/operational-manifests-a01/b382c381d4c8889fc15fce129304f51ae1cb1d0f057d22582a0e59aaba338211/MANIFEST.json",
+  "keep_in_git": "experiments/2026-11-07-thesis-controls/setup/merlin-posteval-a20/scores-inputs.json.gz",
+  "original_git_commit": "32ab03a4f980e81024ee735f8cc27c1c53a55b60",
+  "full_remote_sha_readback": true,
+  "scientific_source_unchanged": true
+}

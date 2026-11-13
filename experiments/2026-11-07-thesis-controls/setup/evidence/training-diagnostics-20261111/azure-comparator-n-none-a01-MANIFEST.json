@@ -1,0 +1,290 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "comparator-n-none-a01",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "f966e16b6dadbf5cbffcf28d2a144d9ebedc5b09",
+    "native_jobs": [
+      "b349ec616c9bcc12"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T08:54:48.044855+00:00"
+  },
+  "file_count": 44,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 691,
+      "sha256": "2dc678138dcac91f787a285d653d953de900fe30dfbf676f2157a3abca3d272a",
+      "source": "scope"
+    },
+    {
+      "path": "receipts/comparator-n-none-s42-a19/collection.json",
+      "bytes": 24506,
+      "sha256": "f2a913f7d44d2eaf078bc6653bc7c7a0ab9708aa8eca970118e883c110ac7bf9",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/collection.json"
+    },
+    {
+      "path": "receipts/comparator-n-none-s42-a19/completion.json",
+      "bytes": 311,
+      "sha256": "9178256dcd6cb92b02b3094e8a0f4af43cb915278cbbe7fa3f480cfe3f0b40a9",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/completion.json"
+    },
+    {
+      "path": "receipts/comparator-n-none-s42-a19/evaluation-validation.json",
+      "bytes": 11312,
+      "sha256": "e31da518982315d0aabf72add453a02a510345cb99458c9d888730e2e4f93933",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/evaluation-validation.json"
+    },
+    {
+      "path": "receipts/comparator-n-none-s42-a19/processor-validation.json",
+      "bytes": 276,
+      "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/processor-validation.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/centroid_probe.json",
+      "bytes": 1076,
+      "sha256": "292752380113244c285a406d4deade891d42d461d3cabfeaf06e8bffd5d31d9b",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/centroid_probe.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/coco1000.json",
+      "bytes": 673981,
+      "sha256": "ac2c391b0cb94b844b29886c9e1a95e21fcdaf8d501d02d21b2eabfe812f4f45",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/coco1000.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/geometry.json",
+      "bytes": 61287,
+      "sha256": "14304edd9d873e27550368e1eec1bb237735b5be50e0f83aa5d91fa6013b004e",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/geometry.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-1/2026-10-14-p1a-e11-factorial-0p6b-n-none-s42.json",
+      "bytes": 921,
+      "sha256": "aa1350b6e84cbc41c99cd0271c650605680b81816b6f7242cfeea2f794e8bb13",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-1/2026-10-14-p1a-e11-factorial-0p6b-n-none-s42.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-1/judge_metadata.json",
+      "bytes": 674,
+      "sha256": "bca7a29ce2dd4ac28232ebb2ea9db94b943b5694cdc6a38a307ef13b038859c4",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-1/judge_metadata.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-1/metrics.json",
+      "bytes": 7627,
+      "sha256": "91e744d838e9be805e7a9238ffbbdaa96cc433051383497c4024328070e6b34c",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-1/metrics.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-1/per_category.csv",
+      "bytes": 427,
+      "sha256": "7b6c290123a31c825f41ff76c82217ddad3a9202a1bab59d1ddc768a0cbff34a",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-1/per_category.csv"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-1/per_tag.csv",
+      "bytes": 4964,
+      "sha256": "f7c419b172cab2a25882b742b41f14a9763a5519db288e7497a57d8dd41dc8e4",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-1/per_tag.csv"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-1/report.md",
+      "bytes": 926,
+      "sha256": "1f6f49bb9bc111ecc04501715e606172c0ea7a8fe0f1278cf82133ba5e05f027",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-1/report.md"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-1/results_summary.json",
+      "bytes": 1051,
+      "sha256": "ad27ea9bc887935ff9eb044f2bdf3e19751a4c0013a4b0cb415559f2f7298a46",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-1/results_summary.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-1/summary.csv",
+      "bytes": 96,
+      "sha256": "0be68c5b49fd4ffdfcfa2ec31373dc7652b3ed95edc70290b1ef4e8b525760b0",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-1/summary.csv"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-1/verdicts.jsonl",
+      "bytes": 54533,
+      "sha256": "e053fe0bceb922d2f8c72aeaf31fbeaf20cafebe9c3e2970b0d10841b51e54d8",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-1/verdicts.jsonl"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-2/2026-10-14-p1a-e11-factorial-0p6b-n-none-s42.json",
+      "bytes": 922,
+      "sha256": "c8118f9dcfefe5b353587318ec465bf1e2f50ea911e32307388216924bf06a5e",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-2/2026-10-14-p1a-e11-factorial-0p6b-n-none-s42.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-2/judge_metadata.json",
+      "bytes": 674,
+      "sha256": "bca7a29ce2dd4ac28232ebb2ea9db94b943b5694cdc6a38a307ef13b038859c4",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-2/judge_metadata.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-2/metrics.json",
+      "bytes": 7628,
+      "sha256": "e01bed2a5052a17ea1519187cefb75fe52ce9393d247350aa82508d40db1ddc1",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-2/metrics.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-2/per_category.csv",
+      "bytes": 428,
+      "sha256": "cfc5a94fbf2f1701ccb9058d132a324c4f3dd60d9dfbe368d70436309b6c8cce",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-2/per_category.csv"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-2/per_tag.csv",
+      "bytes": 4964,
+      "sha256": "4ac0abec14e7396350922025afac0b82bffaa695a8c03b8abd06b96965ffe358",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-2/per_tag.csv"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-2/report.md",
+      "bytes": 927,
+      "sha256": "afe48ace00505bf27f5c0df8266297cd82e8c005752857ea71873949ab560b35",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-2/report.md"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-2/results_summary.json",
+      "bytes": 1052,
+      "sha256": "e74e2a8c7f8170f6d7b6b1bbda6a65aefb4edb7cdef3093200ebaf1768ec6957",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-2/results_summary.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-2/summary.csv",
+      "bytes": 96,
+      "sha256": "3f2c3ced6ec6744a144223098305529918beb323359a34ba71fa2dc2b88b46bc",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-2/summary.csv"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-2/verdicts.jsonl",
+      "bytes": 54523,
+      "sha256": "146ff74713ec68737824f0f97bae7eed917f980b189e328c597d22e57ddc5f8f",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-2/verdicts.jsonl"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-3/2026-10-14-p1a-e11-factorial-0p6b-n-none-s42.json",
+      "bytes": 920,
+      "sha256": "8591a7d7a723fa77543b4432f29607dc2ef05ce58b9e4e61670d1db5e854a997",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-3/2026-10-14-p1a-e11-factorial-0p6b-n-none-s42.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-3/judge_metadata.json",
+      "bytes": 674,
+      "sha256": "bca7a29ce2dd4ac28232ebb2ea9db94b943b5694cdc6a38a307ef13b038859c4",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-3/judge_metadata.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-3/metrics.json",
+      "bytes": 7626,
+      "sha256": "b90853088ffd2ca1769bb2336cb60f9735f95bd8a53df0bff90cbba376f9e8e8",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-3/metrics.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-3/per_category.csv",
+      "bytes": 426,
+      "sha256": "749367afd7868fcfe3a8495e4a30e04b900d81016578a373b1831d9ef112dec7",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-3/per_category.csv"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-3/per_tag.csv",
+      "bytes": 4964,
+      "sha256": "e83ae0194b2cba70aa41b6ddbb9bbef07e9deee0903852fe5da2676db14bafc9",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-3/per_tag.csv"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-3/report.md",
+      "bytes": 925,
+      "sha256": "207a6fa4a287dc3974bc51771c0f11c0fb8ca9902f1d96670f6ed3a9700ebab5",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-3/report.md"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-3/results_summary.json",
+      "bytes": 1050,
+      "sha256": "5e7b32b6865735e12171d20daa7092d57338689794961feda3293714d6d04e46",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-3/results_summary.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-3/summary.csv",
+      "bytes": 96,
+      "sha256": "8953654a04ef01c561f55c8129599e1b45680029fd27fba95be0a2c71fc6cca4",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-3/summary.csv"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/judge/pass-3/verdicts.jsonl",
+      "bytes": 54540,
+      "sha256": "6d755844213b163ba69bc616f2893fd9b36900d2b626351aca14c04dcbd28dd8",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/judge/pass-3/verdicts.jsonl"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/likelihood/imagenet100_zeroshot.json",
+      "bytes": 1428,
+      "sha256": "c34071a0dcef92d4212746f0fb4af2eced8db67c2c7d8852bd21f8f4496b0ab6",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/likelihood/imagenet100_zeroshot.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/likelihood/imagenet100_zeroshot.jsonl",
+      "bytes": 261310,
+      "sha256": "288c283c5d258a2d7f0589cb8a4b56de90b9b2e259101d3bd76952615a04b618",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/likelihood/imagenet100_zeroshot.jsonl"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/likelihood/pope.json",
+      "bytes": 3610,
+      "sha256": "ebc299048f1be862e5f308c42a512639b79257891a9369d15462a2bf96e2a2c8",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/likelihood/pope.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/likelihood/pope.jsonl",
+      "bytes": 3141114,
+      "sha256": "7afd85a971b736d1aa50217a49ba1eab8d279db98ecb1b4da7f3b9a7bc85ce54",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/likelihood/pope.jsonl"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/likelihood/sugarcrepe.json",
+      "bytes": 5431,
+      "sha256": "3177acee15095520d83a354013afeb77a3043a76326224df2185b4a981e4f47f",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/likelihood/sugarcrepe.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/likelihood/sugarcrepe.jsonl",
+      "bytes": 3427237,
+      "sha256": "56f627e3965ebbc8f6b71dfdda02d81cb1064fb734c029c577d9100471850452",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/likelihood/sugarcrepe.jsonl"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/recap256.header.json",
+      "bytes": 435,
+      "sha256": "6345540ce46766489c91c6f9f5b3c69deb38b724db013905695da9042b9c556d",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/recap256.header.json"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/recap256.jsonl",
+      "bytes": 101210,
+      "sha256": "b91e270999889425c26ae524793aeb5ae79db8e68504a7da82a3085fad38bca3",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/recap256.jsonl"
+    },
+    {
+      "path": "results/comparator-n-none-s42-a19/tier_a.json",
+      "bytes": 16148,
+      "sha256": "34986c5f0c28edbb8b1061b21341ba4c475d5242a34d8e67d749c666c0df1f2f",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-comparators/comparator-n-none-s42-a19/outputs/tier_a.json"
+    }
+  ],
+  "archive": {
+    "bytes": 1329427,
+    "sha256": "d58e9ebefe6ec2c7ed71606a0a12ab0b08a35a0480793fd8ceec2709d1a87eec"
+  }
+}

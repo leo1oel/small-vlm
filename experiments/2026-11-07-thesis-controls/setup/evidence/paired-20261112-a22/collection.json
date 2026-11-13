@@ -1,0 +1,338 @@
+{
+  "at": "2026-11-12T06:23:17.298242+00:00",
+  "status": "passed",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "arm": "compare",
+  "kind": "compare",
+  "job_id": "4bc0824236bc611e",
+  "files": [
+    {
+      "name": "interaction-separate-softmax-x-two-passes.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/interaction-separate-softmax-x-two-passes.json",
+      "bytes": 5563,
+      "sha256": "f10afb5f325d54354d8d8f83809a208910d63169d96f9f8b028d4f53c1ccf144",
+      "source_stat": [
+        10485933,
+        5348026380859621,
+        5563,
+        1794463943177888000,
+        1794463943220876112,
+        33152
+      ],
+      "transport_bytes": 1494,
+      "transport_sha256": "871d919f9206c07442a17c95a9732de349bc178fbb6920a25fb93cf5b585d85c"
+    },
+    {
+      "name": "interaction-two-passes-x-visual-prior.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/interaction-two-passes-x-visual-prior.json",
+      "bytes": 5509,
+      "sha256": "58dd669de6475d541d2c8121140d8f559a03ba95eab3ecb86ee9d327beea77f1",
+      "source_stat": [
+        10485933,
+        5348026380861370,
+        5509,
+        1794464087815860000,
+        1794464087844346855,
+        33152
+      ],
+      "transport_bytes": 1448,
+      "transport_sha256": "60a66721eea6f134907cf0e91cbfea3c5fdb47b8ae00e7c97f67e517facd6cc4"
+    },
+    {
+      "name": "interaction-visual-prior-x-native-two-pass-vs-tower.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/interaction-visual-prior-x-native-two-pass-vs-tower.json",
+      "bytes": 5574,
+      "sha256": "7b642bf4a20c7d1f18c5da8b58bff0fb74f86135eedacfa714cc4db18c0ba649",
+      "source_stat": [
+        10485933,
+        5348026380863523,
+        5574,
+        1794464233567761000,
+        1794464233641256452,
+        33152
+      ],
+      "transport_bytes": 1517,
+      "transport_sha256": "9ce7c7a6cbdbbfe0331e1e470f2b9f1a1da946f9b567f08bdabc7862e471697e"
+    },
+    {
+      "name": "n-none-twopass-s42-twopass-vs-n-none-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/n-none-twopass-s42-twopass-vs-n-none-s42.json",
+      "bytes": 5155,
+      "sha256": "394a411ad3082ff038df7e4598bf0ca20ae8d00d86a47ce6d389c47584041533",
+      "source_stat": [
+        10485933,
+        5348026380846587,
+        5155,
+        1794463642137588000,
+        1794463642167063805,
+        33152
+      ],
+      "transport_bytes": 1385,
+      "transport_sha256": "08d3432658d23ea4e856441891c30f973516d8e97a443d4e56aba4fd2bdc86fc"
+    },
+    {
+      "name": "n-none-twopass-s42-twopass-vs-x-none-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/n-none-twopass-s42-twopass-vs-x-none-s42.json",
+      "bytes": 5141,
+      "sha256": "91ba08003498c06c0d838e32c561b5bf6d58551e1293816dbd9fbcc35f503117",
+      "source_stat": [
+        10485933,
+        5348026380853430,
+        5141,
+        1794463723065423000,
+        1794463723095921184,
+        33152
+      ],
+      "transport_bytes": 1395,
+      "transport_sha256": "95f474351b4b7b2f4200b0719748c6d8b7eccf9cb039d1e50818f514b29ea735"
+    },
+    {
+      "name": "n-reader-joint-s42-vs-n-dist-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/n-reader-joint-s42-vs-n-dist-s42.json",
+      "bytes": 5126,
+      "sha256": "eb197fddbb18230d078b0f688ef3cd4eb1e82a15e6e6047137ec0e7342c83e5a",
+      "source_stat": [
+        10485933,
+        5348026380835082,
+        5126,
+        1794463412770039000,
+        1794463412797851078,
+        33152
+      ],
+      "transport_bytes": 1410,
+      "transport_sha256": "704e00c91a9194e7586d801083e1951ee97168889f151a2219e5faf5aae84d67"
+    },
+    {
+      "name": "n-reader-joint-s42-vs-n-reader-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/n-reader-joint-s42-vs-n-reader-s42.json",
+      "bytes": 5183,
+      "sha256": "bc8baf38fc5b8c11bb8eafb1505e564c216d90401552eaa94dafb58004254969",
+      "source_stat": [
+        10485933,
+        5348026380837623,
+        5183,
+        1794463491619454000,
+        1794463491648131841,
+        33152
+      ],
+      "transport_bytes": 1425,
+      "transport_sha256": "9d0247cdbf87e8c817c8a88e28d627a598ceabbde3526f5d63812cccf82570af"
+    },
+    {
+      "name": "n-reader-sep-s42-vs-n-dist-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/n-reader-sep-s42-vs-n-dist-s42.json",
+      "bytes": 5103,
+      "sha256": "41f25ed35f2cafc05451cfe62ed3e2824ca384a3d4bb6bcf500c5688381f6baa",
+      "source_stat": [
+        10485933,
+        5348026380803251,
+        5103,
+        1794462951377332000,
+        1794462951788851134,
+        33152
+      ],
+      "transport_bytes": 1360,
+      "transport_sha256": "e216d9a6455b5afe3acc06a682c76edd72f6f13687bdbd73427e4587f5e5231f"
+    },
+    {
+      "name": "n-reader-sep-s42-vs-n-reader-joint-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/n-reader-sep-s42-vs-n-reader-joint-s42.json",
+      "bytes": 5154,
+      "sha256": "6a97fff79e34c5028d20517cd7bf10979da8f20916acb4decbb6ee4602a13eb3",
+      "source_stat": [
+        10485933,
+        5348026380829965,
+        5154,
+        1794463335188006000,
+        1794463335219313770,
+        33152
+      ],
+      "transport_bytes": 1392,
+      "transport_sha256": "b9a4fb2c0918b1d96556daa5e31a1909e785784665c2bbca839d0f38f442ad4e"
+    },
+    {
+      "name": "n-twopass-rsep-s42-twopass-vs-n-reader-sep-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/n-twopass-rsep-s42-twopass-vs-n-reader-sep-s42.json",
+      "bytes": 5186,
+      "sha256": "67255c177a16d9ad078a2e53dd15a0d0e171bf34b3d8017ebae02766deb1d0b7",
+      "source_stat": [
+        10485933,
+        5348026380826211,
+        5186,
+        1794463257023389000,
+        1794463257082922418,
+        33152
+      ],
+      "transport_bytes": 1425,
+      "transport_sha256": "01b8434c95a818a48d30187bb507460e26c6fb0e45f79be781eb998753cd02c6"
+    },
+    {
+      "name": "n-twopass-rsep-s42-twopass-vs-n-twopass-s42-twopass.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/n-twopass-rsep-s42-twopass-vs-n-twopass-s42-twopass.json",
+      "bytes": 5151,
+      "sha256": "cbcb1edaa461cc844e00c2d07425ac1e7c0699e266a8e5496cb53039d75bb9d9",
+      "source_stat": [
+        10485933,
+        5348026380795449,
+        5151,
+        1794462875063533000,
+        1794462875086003134,
+        33152
+      ],
+      "transport_bytes": 1423,
+      "transport_sha256": "3e59aed986af7ed476fb5be83e5a3bdd730cc6567c651f8493d1088e522e2cfb"
+    },
+    {
+      "name": "n-twopass-rsep-s42-twopass-vs-n-twopass-sep-s42-twopass.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/n-twopass-rsep-s42-twopass-vs-n-twopass-sep-s42-twopass.json",
+      "bytes": 5158,
+      "sha256": "4d6ed442d6a8a8b9bdc9dc88e96b31dbe373f275187a25c4636854e4d35610fd",
+      "source_stat": [
+        10485933,
+        5348026380811981,
+        5158,
+        1794463104969991000,
+        1794463105001062631,
+        33152
+      ],
+      "transport_bytes": 1419,
+      "transport_sha256": "64127b8f8cfef933f073e62d6410b08d5ad76d30b1f1513b5fbf7b7e06d70058"
+    },
+    {
+      "name": "n-twopass-rsep-s42-twopass-vs-x-dist-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/n-twopass-rsep-s42-twopass-vs-x-dist-s42.json",
+      "bytes": 5151,
+      "sha256": "548d857eb60e4a71386bf21245178dd1e8d87b00de36114c5dc7119e65137f6a",
+      "source_stat": [
+        10485933,
+        5348026380807722,
+        5151,
+        1794463028484285000,
+        1794463028796623120,
+        33152
+      ],
+      "transport_bytes": 1414,
+      "transport_sha256": "6c263cfab3311398a9730fe24cbffac59f395b72bee4171e365daea141afd51b"
+    },
+    {
+      "name": "n-twopass-s42-twopass-vs-n-dist-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/n-twopass-s42-twopass-vs-n-dist-s42.json",
+      "bytes": 5112,
+      "sha256": "3903a75008625ae045daf9d1c1c7db4fff0977bb282d88b65715d2b34458b0fe",
+      "source_stat": [
+        10485933,
+        5348026380824103,
+        5112,
+        1794463179858927000,
+        1794463179899976022,
+        33152
+      ],
+      "transport_bytes": 1392,
+      "transport_sha256": "c2c82b28c237e46fbd4d4c088c6338569847377399a836c714b5c1093f31d0e3"
+    },
+    {
+      "name": "n-twopass-s42-twopass-vs-n-none-twopass-s42-twopass.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/n-twopass-s42-twopass-vs-n-none-twopass-s42-twopass.json",
+      "bytes": 5108,
+      "sha256": "8a400e96df6c0fa9f786d8fee0be7fd32dbb31cb6190d2b43ec40101054a63ec",
+      "source_stat": [
+        10485933,
+        5348026380841956,
+        5108,
+        1794463568352037000,
+        1794463568379504696,
+        33152
+      ],
+      "transport_bytes": 1380,
+      "transport_sha256": "2d0bca3d9fa38610a365026c12fd5625a3f9f5f189a8ab85d0a47881a4efdb13"
+    },
+    {
+      "name": "readout.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/readout.json",
+      "bytes": 82774,
+      "sha256": "361d92a34d3d167a243eff8ba25b41fe11a97434ac3b60f3a23b5652bec8c93e",
+      "source_stat": [
+        10485933,
+        5348026380863542,
+        82774,
+        1794464234664622000,
+        1794464234664622000,
+        33152
+      ],
+      "transport_bytes": 12699,
+      "transport_sha256": "cb03f87ddbecffa502c10e516f93bf03e08ce76982167c26043baeeb10c14a0a"
+    },
+    {
+      "name": "readout.md",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/readout.md",
+      "bytes": 11149,
+      "sha256": "ded3f248babd00db2c4f8101a526afe5335d19dc9d946ba5ce65d2fd961115e5",
+      "source_stat": [
+        10485933,
+        5348026380863529,
+        11149,
+        1794464234845624000,
+        1794464234845624000,
+        33152
+      ],
+      "transport_bytes": 4000,
+      "transport_sha256": "be73d909b12dc7023b948c44c8b643158fcd536942d8f6d81c881868a2b8a985"
+    },
+    {
+      "name": "single-pass-provenance.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/single-pass-provenance.json",
+      "bytes": 15948,
+      "sha256": "4c36b505b187dca98112dde067334dfd09ed1ef7492ce4531f0dc7d5cc65ea57",
+      "source_stat": [
+        10485933,
+        5348026380863573,
+        15948,
+        1794464238246948000,
+        1794464238246948000,
+        33152
+      ],
+      "transport_bytes": 4448,
+      "transport_sha256": "f8d89467fa70f1ae7c5ae48c7a046a7ec0bf3607b7ae25f1e85d8f339ba1baa2"
+    },
+    {
+      "name": "single-pass-summaries.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/single-pass-summaries.json",
+      "bytes": 188006,
+      "sha256": "17c7781ae90a4d4f4e63bf0bfcce9208e5d2714701100c7be176fb6eaaa064ee",
+      "source_stat": [
+        10485933,
+        5348026380863568,
+        188006,
+        1794464237951096000,
+        1794464237951096000,
+        33152
+      ],
+      "transport_bytes": 39060,
+      "transport_sha256": "61bc571d2db5002c828bd0af737ce1d0aee2a2356d4d0992278c7857591daf14"
+    },
+    {
+      "name": "x-dist-s42-vs-x-none-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/comparisons/x-dist-s42-vs-x-none-s42.json",
+      "bytes": 5078,
+      "sha256": "cee2f1ceeaaa81c1cc9b80514f6b5064496628598ab8aec94ba03db69299c402",
+      "source_stat": [
+        10485933,
+        5348026380856553,
+        5078,
+        1794463799292073000,
+        1794463799356262466,
+        33152
+      ],
+      "transport_bytes": 1386,
+      "transport_sha256": "e4e588c2fcdb49aa252bbf75d0a4b5ca9e0d441031c659e8f7d00a8e28e714de"
+    }
+  ],
+  "evidence_sha256": {
+    "completion.json": "b75513b01b57c3ed9b07426be90cfa3b36fb767b5df9a40c8686af1f166bf8c5",
+    "compare-validation.json": "95780d89a4ab088d9012b32edb40d14a62bba4657f1ee32d8c28e95b89a67163"
+  },
+  "native_queries": 0,
+  "scheduler_mutations": 0,
+  "worker_mutations": 0,
+  "scientific_acceptance": false
+}

@@ -1,0 +1,161 @@
+{
+  "anchor": null,
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a02/n-reader-joint/0.6b/s42/cosine-smoke/checkpoint-4",
+  "metrics_rows": 4,
+  "plan": {
+    "argv": [
+      "n-reader-joint",
+      "--size",
+      "0.6b",
+      "--seed",
+      "42",
+      "--mode",
+      "smoke",
+      "--root",
+      "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a02"
+    ],
+    "arm": "n-reader-joint",
+    "config": "exp-campaign-n-reader-joint",
+    "deepspeed": null,
+    "grad_accum": 2,
+    "hub_online": false,
+    "max_steps": 22667,
+    "mode": "smoke",
+    "nproc": 4,
+    "out": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a02/n-reader-joint/0.6b/s42/cosine-smoke",
+    "overrides": [
+      "model=qwen3-0.6b-siglip2-naflex-arm-e-conditional-image-reader",
+      "model.vision_distill_transplant.checkpoint=/tmp/small-vlm-inputs/6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f/checkpoints/campaign-siglip2-naflex-imagenet-10ep-arm-e-attn-copy/checkpoint-12520",
+      "dataset.batch_token_budget=8000",
+      "trainer.gradient_accumulation_steps=2",
+      "trainer.deepspeed=null",
+      "trainer.max_steps=22667",
+      "trainer.seed=42",
+      "dataset.stream_seed_offset=0",
+      "trainer.milestone_save_steps=[]",
+      "trainer.save_steps=1000000",
+      "trainer.output_dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a02/n-reader-joint/0.6b/s42/cosine-smoke",
+      "trainer.run_name=n-reader-joint-0p6b-s42-cosine-smoke",
+      "hydra.run.dir=/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a02/n-reader-joint/0.6b/s42/cosine-smoke/hydra"
+    ],
+    "pass_steps": null,
+    "passes": 1,
+    "run": "n-reader-joint-0p6b-s42-cosine-smoke",
+    "schedule": "cosine",
+    "seed": 42,
+    "segment_steps": 4,
+    "size": "0.6b",
+    "throughput": "default",
+    "token_budget": 8000,
+    "world": 4
+  },
+  "precision": {
+    "compute": "bf16 autocast",
+    "master_weights": "fp32 parameters",
+    "promoted_elements": 155583488,
+    "trainable_elements_by_dtype": {
+      "torch.float32": 831718400
+    }
+  },
+  "rows": [
+    {
+      "epoch": 1.1353340947640662e-06,
+      "grad_norm": 76.25628662109375,
+      "learning_rate": 0.0,
+      "loss": 4.4895477294921875,
+      "num_input_tokens_seen": 35202,
+      "peak_memory_allocated_gib": 28.49505853652954,
+      "samples_seen": 60.0,
+      "samples_seen_session": 60.0,
+      "step": 1,
+      "total_flos": 166937963266048.0,
+      "train_runtime": 40.3039,
+      "train_tokens_per_second": 873.413
+    },
+    {
+      "epoch": 2.2706681895281325e-06,
+      "grad_norm": 77.59156036376953,
+      "learning_rate": 2.9368575624082232e-08,
+      "loss": 4.476174354553223,
+      "num_input_tokens_seen": 70662,
+      "peak_memory_allocated_gib": 33.940343379974365,
+      "samples_seen": 113.0,
+      "samples_seen_session": 113.0,
+      "step": 2,
+      "step_time_s": 0.8601133180782199,
+      "tflops_per_gpu": 49.430375267673256,
+      "total_flos": 336825226887168.0,
+      "train_runtime": 41.1632,
+      "train_tokens_per_second": 1716.632
+    },
+    {
+      "epoch": 3.4060022842921987e-06,
+      "grad_norm": 69.42868041992188,
+      "learning_rate": 5.8737151248164464e-08,
+      "loss": 4.4162116050720215,
+      "num_input_tokens_seen": 107146,
+      "peak_memory_allocated_gib": 34.966957569122314,
+      "samples_seen": 163.0,
+      "samples_seen_session": 163.0,
+      "step": 3,
+      "step_time_s": 0.964270852971822,
+      "tflops_per_gpu": 46.9317954958893,
+      "total_flos": 509264237953024.0,
+      "train_runtime": 42.1275,
+      "train_tokens_per_second": 2543.377
+    },
+    {
+      "epoch": 4.541336379056265e-06,
+      "grad_norm": 82.91498565673828,
+      "learning_rate": 8.810572687224672e-08,
+      "loss": 4.508040428161621,
+      "num_input_tokens_seen": 143043,
+      "peak_memory_allocated_gib": 34.55189228057861,
+      "samples_seen": 216.0,
+      "samples_seen_session": 216.0,
+      "step": 4,
+      "step_time_s": 0.7412084490060806,
+      "tflops_per_gpu": 50.23208553738061,
+      "total_flos": 682250907680768.0,
+      "train_runtime": 42.8686,
+      "train_tokens_per_second": 3336.779
+    }
+  ],
+  "self_distill_config": {
+    "self_distill": false,
+    "self_distill_kl_weight": 1.0,
+    "self_distill_second_pass_image_reader": false,
+    "self_distill_second_pass_separate_sources": false,
+    "self_distill_single_pass_ce": true,
+    "self_distill_teacher_connector": false,
+    "self_distill_teacher_norms": false,
+    "self_distill_two_pass_ce_weight": 1.0
+  },
+  "startup": [
+    {
+      "component": "visual_expert",
+      "count": "234.9M (100.0% of 234.9M)",
+      "kind": "parameters",
+      "state": "trainable"
+    },
+    {
+      "flex_applied": false,
+      "kind": "throughput",
+      "source_reader_sdpa": true
+    },
+    {
+      "group": "model",
+      "kind": "optimizer",
+      "lr": 2e-05,
+      "weight_decay": 0.0
+    },
+    {
+      "group": "connector",
+      "kind": "optimizer",
+      "lr": 2e-05,
+      "weight_decay": 0.0
+    }
+  ],
+  "status": "passed",
+  "trainer_state_sha256": "fc63acb0d0d65d437808375a0f987d0ada2f76a948c3c81f99e804dfb384577d"
+}

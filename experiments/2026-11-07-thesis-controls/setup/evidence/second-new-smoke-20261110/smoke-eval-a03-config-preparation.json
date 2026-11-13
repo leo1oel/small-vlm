@@ -1,0 +1,21 @@
+{
+  "status": "fresh-validated-not-submitted",
+  "arm": "n-twopass-rsep",
+  "files": [
+    {
+      "name": "inputs/n-twopass-rsep-4.json",
+      "bytes": 2475,
+      "sha256": "e5ad66398b59ffc0f55a83af85d8edbe5a99615a9b520229990c070bfbb19fee"
+    },
+    {
+      "name": "configs/smoke-eval-n-twopass-rsep-a03.json",
+      "bytes": 7827,
+      "sha256": "1ced52a4332a819a422a8f28ec9778d2da6823c28c3c6408ffdbcffbee9467d3"
+    },
+    {
+      "name": "manifests/smoke-eval-n-twopass-rsep-a03.yaml",
+      "bytes": 2150,
+      "sha256": "1ffdb886ddbd7bd29cf806d66cd2a57cdc3057d001d404af97af88371c0e9fe6"
+    }
+  ]
+}

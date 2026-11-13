@@ -1,0 +1,209 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "comparator-r-ce-a01",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "f966e16b6dadbf5cbffcf28d2a144d9ebedc5b09",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Accepted R-CE labelled post-hoc observer audit; the original wrapper failure is retained. All three saved judge passes are preserved with pass 1 primary. Exact rescored per-item files, zero new inference or judge calls.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T08:55:48.791313+00:00"
+  },
+  "file_count": 31,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 776,
+      "sha256": "bc80b2614d50f3c28d8c657ef2116a7e5f43d4ee066f68767502e8ec4d6d9505",
+      "source": "scope"
+    },
+    {
+      "path": "receipts/n-reader-s42/original-failed-completion.json",
+      "bytes": 312,
+      "sha256": "362b3dfb09fa14167381df8e8eba18883b71629aa19f0258e5abf949792511d0",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/completion.json"
+    },
+    {
+      "path": "receipts/n-reader-s42/posthoc-validation.json",
+      "bytes": 7413,
+      "sha256": "99816f0fc18f4ba4df41288e26d19ae6a79a552621cb96bb2c3c66630efc6852",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/posthoc-validation.json"
+    },
+    {
+      "path": "receipts/r-ce/collection.json",
+      "bytes": 17409,
+      "sha256": "6ecb904e4d5656087336a6d2a9101edf8eebb8a08a8aa373e87ee5905ee0645f",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/collection.json"
+    },
+    {
+      "path": "results/n-reader-s42/centroid_probe.json",
+      "bytes": 1080,
+      "sha256": "f443782687a79fe428b22c48290e1140c7d1ecc2ebf70ab9404c50628397cf7d",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/centroid_probe.json"
+    },
+    {
+      "path": "results/n-reader-s42/coco1000.json",
+      "bytes": 674217,
+      "sha256": "37edf1cb0282de603b94339f6d16b2fe1507031aafe0b37a36683650c31e5bbe",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/coco1000.json"
+    },
+    {
+      "path": "results/n-reader-s42/geometry.json",
+      "bytes": 61429,
+      "sha256": "e5d558da1572a301500fa9ce795108caedd845e04ba175cac799f4621e884896",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/geometry.json"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-1/judge_errors.json.gz",
+      "bytes": 139,
+      "sha256": "ac796ae28fcfab235784f0ad0e060129feda338721553b3dad5da1b0c1369157",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-1/judge_errors.json.gz"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-1/judge_metadata.json.gz",
+      "bytes": 443,
+      "sha256": "43970a14d476a03ccae5c528f565b58ecfc83149b0b8ff91a37e45ccfc032529",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-1/judge_metadata.json.gz"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-1/metrics.json.gz",
+      "bytes": 1422,
+      "sha256": "b636fb2f5cfdcaf66ec23287f842337d31bb095acd845de8b98464228b31c3ce",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-1/metrics.json.gz"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-1/results_summary.json.gz",
+      "bytes": 442,
+      "sha256": "143af483588d68d7b97bdbac2b1cf7856616d364bfa4708293ae37ee08649283",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-1/results_summary.json.gz"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-1/verdicts.jsonl.gz",
+      "bytes": 7648,
+      "sha256": "c2f2a38226a51f54c6cfcf9d5fab9811bb892e996228a6a79f8e31a48e9807f5",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-1/verdicts.jsonl.gz"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-2/judge_errors.json.gz",
+      "bytes": 139,
+      "sha256": "ac796ae28fcfab235784f0ad0e060129feda338721553b3dad5da1b0c1369157",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-2/judge_errors.json.gz"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-2/judge_metadata.json.gz",
+      "bytes": 443,
+      "sha256": "43970a14d476a03ccae5c528f565b58ecfc83149b0b8ff91a37e45ccfc032529",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-2/judge_metadata.json.gz"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-2/metrics.json.gz",
+      "bytes": 1416,
+      "sha256": "606ba93927687c8e88b6627816feceeb7da31deadf647d0cb110ba4c9bfe3384",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-2/metrics.json.gz"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-2/results_summary.json.gz",
+      "bytes": 439,
+      "sha256": "a5b88af0d9191c4b39e5c543eb17d44278e123e46286b4d60e92f05a076bd76d",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-2/results_summary.json.gz"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-2/verdicts.jsonl.gz",
+      "bytes": 7630,
+      "sha256": "48bc235b37b71dc45db43ff92b0faca7a06c6904fb72f7fb6ba8385ecfe8d646",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-2/verdicts.jsonl.gz"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-3/judge_errors.json.gz",
+      "bytes": 139,
+      "sha256": "ac796ae28fcfab235784f0ad0e060129feda338721553b3dad5da1b0c1369157",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-3/judge_errors.json.gz"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-3/judge_metadata.json.gz",
+      "bytes": 443,
+      "sha256": "43970a14d476a03ccae5c528f565b58ecfc83149b0b8ff91a37e45ccfc032529",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-3/judge_metadata.json.gz"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-3/metrics.json.gz",
+      "bytes": 1412,
+      "sha256": "bf7b4b9ed0621d942a0626099c80f3cffdab6faf30bbc1b95914dcb1e1f27e1c",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-3/metrics.json.gz"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-3/results_summary.json.gz",
+      "bytes": 428,
+      "sha256": "7ee432a59ff03db03c8bea149d4d662e266b16a0079c507944f3e4834c6d5675",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-3/results_summary.json.gz"
+    },
+    {
+      "path": "results/n-reader-s42/judge/pass-3/verdicts.jsonl.gz",
+      "bytes": 7593,
+      "sha256": "3a3cbd2471bc1fc863cb6fa521423f3689f00a9fb87df3f48bbfb0da92edfa84",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/judge/pass-3/verdicts.jsonl.gz"
+    },
+    {
+      "path": "results/n-reader-s42/likelihood/imagenet100_zeroshot.json",
+      "bytes": 1442,
+      "sha256": "39bceb2e263fbe58011064fa2ff849eaa8f89a582a1f29943bc541d262f61b91",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/likelihood/imagenet100_zeroshot.json"
+    },
+    {
+      "path": "results/n-reader-s42/likelihood/imagenet100_zeroshot.jsonl",
+      "bytes": 261102,
+      "sha256": "81002dcdf76c1f8b759f6f564ab7ca76cd39cc70afa2cc8d016fda58c305828e",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/likelihood/imagenet100_zeroshot.jsonl"
+    },
+    {
+      "path": "results/n-reader-s42/likelihood/pope.json",
+      "bytes": 3581,
+      "sha256": "c447a2675da8f2a2275b6ffda7eb5e16a6fd9a0cf7f2858586637e2ebff0c9ad",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/likelihood/pope.json"
+    },
+    {
+      "path": "results/n-reader-s42/likelihood/pope.jsonl",
+      "bytes": 3150203,
+      "sha256": "4d4dbf4f1222fd36aceecf6df88e560cb2696e6cc3bc293f19884e0df0fae97b",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/likelihood/pope.jsonl"
+    },
+    {
+      "path": "results/n-reader-s42/likelihood/sugarcrepe.json",
+      "bytes": 5452,
+      "sha256": "6bdc466c9c9b4813b0ed41331a9cc0ffa371cf7fb1c9e0519b47f1412af8fd0b",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/likelihood/sugarcrepe.json"
+    },
+    {
+      "path": "results/n-reader-s42/likelihood/sugarcrepe.jsonl",
+      "bytes": 3428706,
+      "sha256": "0b5e5607efc8544905790a8fdcda469618c6d5de59c1e718de58bbdbe883e167",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/likelihood/sugarcrepe.jsonl"
+    },
+    {
+      "path": "results/n-reader-s42/recap256.header.json",
+      "bytes": 416,
+      "sha256": "9ee6a4b4a750eb0f1a87a13ace4474ad4f73e6a36c59d371250254878efbff6a",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/recap256.header.json"
+    },
+    {
+      "path": "results/n-reader-s42/recap256.jsonl",
+      "bytes": 81568,
+      "sha256": "b9b2a2c09ccc1042aa1fd3d87b3723d4b3f18fe7976cc7c7b96ba4030be1b8fa",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/recap256.jsonl"
+    },
+    {
+      "path": "results/n-reader-s42/tier_a.json",
+      "bytes": 16014,
+      "sha256": "1aafb8bf4982d665edfc819c79895b8889701c221118b1eb4ee7287e86c50223",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/rce-posthoc-audit-20261111/capture/outputs/tier_a.json"
+    }
+  ],
+  "archive": {
+    "bytes": 1329095,
+    "sha256": "d68c2d93b418648de88990d0fbbe7d09d5ff4f138b831c7e79927f8995df42d4"
+  }
+}

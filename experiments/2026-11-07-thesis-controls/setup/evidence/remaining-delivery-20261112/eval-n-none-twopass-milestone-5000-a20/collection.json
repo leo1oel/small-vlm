@@ -1,0 +1,85 @@
+{
+  "at": "2026-11-13T06:03:30.440787+00:00",
+  "status": "passed",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "arm": "n-none-twopass",
+  "profile": "milestone",
+  "step": 5000,
+  "job_id": "5b534ce3ddceb72e",
+  "files": [
+    {
+      "name": "coco1000.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-none-twopass-s42-twopass-5000/coco1000.json",
+      "bytes": 674522,
+      "sha256": "e43294ef8e70f2854be5a2968593d1218b66e4dfa5f8be1612a244943f6a0259",
+      "source_stat": [
+        10485933,
+        5348026385624292,
+        674522,
+        1794549602090497000,
+        1794549602090497000,
+        33152
+      ],
+      "transport_bytes": 185619,
+      "transport_sha256": "5cdf0526c7274c0399560a3eb0198dab26612c7943a671756409b4ef5f04afb0"
+    },
+    {
+      "name": "recap256.header.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-none-twopass-s42-twopass-5000/recap256.header.json",
+      "bytes": 451,
+      "sha256": "230478fb4c9f041d35f595c313caeda487b29164a07ef23f42318fd2db04b0ef",
+      "source_stat": [
+        10485933,
+        5348026385627220,
+        451,
+        1794549649033792000,
+        1794549649033792000,
+        33152
+      ],
+      "transport_bytes": 299,
+      "transport_sha256": "190567bfb0ba48211358ab8d805b2225a4b99fb14fe95deeb94459b87b7fbea8"
+    },
+    {
+      "name": "recap256.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-none-twopass-s42-twopass-5000/recap256.jsonl",
+      "bytes": 81528,
+      "sha256": "7c1e40a5a36030f41d4f8bde21ac30b42d0e7f944e491139f2709a4152c63d8f",
+      "source_stat": [
+        10485933,
+        5348026385627233,
+        81528,
+        1794549706493048000,
+        1794549706493048000,
+        33152
+      ],
+      "transport_bytes": 23491,
+      "transport_sha256": "0a79cb223bbdc9fcfb8e8c6162b0fe54abd9a2917e0bda605155c186152e3f7d"
+    },
+    {
+      "name": "tier_a.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-none-twopass-s42-twopass-5000/tier_a.json",
+      "bytes": 2406,
+      "sha256": "162a2401cd518c3b12c2b141be41f96d9a7afeda5dff806cf598d92ec85426ff",
+      "source_stat": [
+        10485933,
+        5348026385632175,
+        2406,
+        1794549716319490000,
+        1794549716467743240,
+        33152
+      ],
+      "transport_bytes": 978,
+      "transport_sha256": "22dd8e6915706d7b530ccce902d8e2cf1c7f2510ebe8e39d598ec0b55254e879"
+    }
+  ],
+  "evidence_sha256": {
+    "completion.json": "9ea7fecd6debe5869401d172ca883109c0ea764bd407222971844c5a6dabed68",
+    "evaluation-validation.json": "2ba1fbbe2bc72f231db11ce3ca6bcc5bf45ed3f6ba20747fbc8bb41725df09ae",
+    "processor-validation.json": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb"
+  },
+  "native_queries": 0,
+  "scheduler_mutations": 0,
+  "worker_mutations": 0,
+  "scientific_acceptance": false,
+  "pending_judge_passes": 0
+}

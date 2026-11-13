@@ -1,0 +1,15 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/svlm-p-early-read-arms/eval-sink/n-twopass-insert14-s42-twopass",
+  "host": "tillicum-login01",
+  "collected": "2026-11-13T13:27:23+00:00",
+  "files": {
+    "checkpoint-463187.txt": {
+      "sha256": "b6bb22da4e9ae913b314a2157f949515d8f248fb140de4cd2c0dde4dce63911a",
+      "bytes": 237
+    },
+    "coco1000-sink-swap.json.gz": {
+      "sha256": "ddf78bb78d2a74753f7e1b36d894018e6770a21b3089fa9fc1c8ca50bc3b8888",
+      "bytes": 673684
+    }
+  }
+}

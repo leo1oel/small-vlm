@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-11T08:27:33.289529+00:00",
+  "scope": "local record preparation only",
+  "original_recorder": "prepare_closeout_records_a20_once.py",
+  "error": "No new actual submissions to record",
+  "cause": "The comparator-a19 submission kind is handled by the existing auxiliary recorder.",
+  "correct_recorder": "prepare_auxiliary_records_a19_once.py",
+  "failed_record_batch_created": false,
+  "scheduler_invocations_repeated": 0,
+  "worker_changes": 0,
+  "scientific_changes": 0
+}

@@ -154,6 +154,14 @@ class SecondPassSplit:
             for layer in model.model.layers
         ):
             raise ValueError("second-pass image readers are not supported by the splits")
+        if any(
+            int(getattr(model.config, field, 0) or 0)
+            for field in (
+                "self_distill_second_pass_text_image_cut_layers",
+                "self_distill_second_pass_image_insert_layer",
+            )
+        ):
+            raise ValueError("the model already runs an early-read split in its second pass")
         self.depth = len(model.model.layers)
         if not 0 < boundary < self.depth:
             raise ValueError(f"boundary {boundary} must lie inside the {self.depth}-layer stack")

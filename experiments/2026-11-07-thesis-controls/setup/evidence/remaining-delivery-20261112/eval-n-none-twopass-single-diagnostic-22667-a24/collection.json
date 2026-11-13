@@ -1,0 +1,54 @@
+{
+  "at": "2026-11-13T04:21:20.783573+00:00",
+  "status": "passed",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "arm": "n-none-twopass",
+  "profile": "single-diagnostic",
+  "step": 22667,
+  "job_id": "be860043fdea8f32",
+  "files": [
+    {
+      "name": "coco1000.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-none-twopass-s42-single-a24/coco1000.json",
+      "bytes": 674825,
+      "sha256": "f166ff9d501a435e6d215f365103c1342c58023ca6b3454da8a3a408295057f9",
+      "source_stat": [
+        10485933,
+        5348026385253186,
+        674825,
+        1794543471495900000,
+        1794543471495900000,
+        33152
+      ],
+      "transport_bytes": 187699,
+      "transport_sha256": "4b4cafabf08912d8ec5cb3046e34b2f24ce755f65271963b60873464ad83c90b"
+    },
+    {
+      "name": "tier_a.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/n-none-twopass-s42-single-a24/tier_a.json",
+      "bytes": 1780,
+      "sha256": "4de4cca2e6cdaaffaedaa4769fcac0c4d94c6916c1db9732dc78bb9144b0304c",
+      "source_stat": [
+        10485933,
+        5348026385253359,
+        1780,
+        1794543476633479000,
+        1794543476685156983,
+        33152
+      ],
+      "transport_bytes": 759,
+      "transport_sha256": "9e44870312e77fe04959dd8da8731767f2943d1d4046b16ed7aff66c15c148f6"
+    }
+  ],
+  "evidence_sha256": {
+    "completion.json": "cce0256bb555fe8768e485a22a735b9037a5a2ed0b9e09b27743bf5f3a620c37",
+    "evaluation-validation.json": "1a7216d8a3f93cf8eeb859e4c92c6a864bd6fd6268eafb1310d3a67567816177",
+    "processor-validation.json": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "diagnostic-protocol.json": "adce49ffd6a782b8beca30970c2a21635aa51a57e6578291cf9fe563b3ff8b8f"
+  },
+  "native_queries": 0,
+  "scheduler_mutations": 0,
+  "worker_mutations": 0,
+  "scientific_acceptance": false,
+  "pending_judge_passes": 0
+}

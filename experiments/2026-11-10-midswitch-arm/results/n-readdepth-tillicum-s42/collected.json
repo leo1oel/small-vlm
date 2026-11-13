@@ -1,0 +1,19 @@
+{
+  "source": "/gpfs/scrubbed/jiawei/svlm-midswitch-arm/eval/n-readdepth-tillicum-s42",
+  "host": "tillicum-login01",
+  "collected": "2026-11-11T05:56:55+00:00",
+  "files": {
+    "checkpoint-448039.txt": {
+      "sha256": "d7f256f5e77352f24c0ad4a3c881f5472b10ecb3bb617da9312633d990964e56",
+      "bytes": 304
+    },
+    "coco1000.json.gz": {
+      "sha256": "a59288d86f545b61aa675289543d49ad61b6e1023891a43bc0c5a0070b1cacdf",
+      "bytes": 673580
+    },
+    "timings.tsv": {
+      "sha256": "be1a2b5b34371a455752efea6494a94097acabfa253bf05767c13a2c78f7c895",
+      "bytes": 20
+    }
+  }
+}

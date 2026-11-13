@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "status": "verified-archive-locator",
+  "original_path": "experiments/2026-11-07-thesis-controls/setup/merlin-new-arm-training-a02/all-inputs.json.gz",
+  "bytes": 5609421,
+  "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+  "stored_bytes": 833118,
+  "stored_sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691",
+  "archive_member": "receipts/input-manifests/9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315.json",
+  "manifest_sha256": "b382c381d4c8889fc15fce129304f51ae1cb1d0f057d22582a0e59aaba338211",
+  "archive_url": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/operational-manifests-a01/b382c381d4c8889fc15fce129304f51ae1cb1d0f057d22582a0e59aaba338211/evidence.tar.gz",
+  "manifest_url": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/operational-manifests-a01/b382c381d4c8889fc15fce129304f51ae1cb1d0f057d22582a0e59aaba338211/MANIFEST.json",
+  "keep_in_git": "experiments/2026-11-07-thesis-controls/setup/merlin-anchor-a01/all-inputs.json.gz",
+  "original_git_commit": "32ab03a4f980e81024ee735f8cc27c1c53a55b60",
+  "full_remote_sha_readback": true,
+  "scientific_source_unchanged": true
+}

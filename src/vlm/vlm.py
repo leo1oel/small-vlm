@@ -881,6 +881,7 @@ _SOURCE_ROUTING_STRUCTURE: tuple[tuple[str, str, Any], ...] = (
     ("conditional_query_gate", "source_conditional_query_gate", False),
     ("conditional_preserve_image_mass", "source_conditional_preserve_image_mass", False),
     ("conditional_separate_sources", "source_conditional_separate_sources", False),
+    ("conditional_joint_mass", "source_conditional_joint_mass", False),
     ("conditional_text_kv_image_read", "source_conditional_text_kv_image_read", False),
     ("conditional_cross_layer_source", "source_conditional_cross_layer_source", 0),
     ("conditional_precomputed_source", "source_conditional_precomputed_source", "none"),
@@ -1001,6 +1002,8 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         or source_routing.conditional_query_gate
     ):
         raise ValueError("separate sources requires ungated normalized conditional reader")
+    if source_routing.conditional_joint_mass and not source_routing.conditional_separate_sources:
+        raise ValueError("joint-mass separate sources requires conditional_separate_sources")
     if source_routing_mode not in {
         "none",
         "balanced",
@@ -1192,14 +1195,37 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
                 self_distill_errors.append("single_pass_ce=false requires kl_weight=0")
             if trainer_cfg.aux_exit_layers:
                 self_distill_errors.append("single_pass_ce=false cannot stack with aux exits")
+        cut = int(self_distill.second_pass_text_image_cut_layers)
+        insert = int(self_distill.second_pass_image_insert_layer)
+        if cut < 0 or insert < 0:
+            self_distill_errors.append("the second-pass cut and insertion layers must be >= 0")
+        if insert and insert != cut:
+            self_distill_errors.append(
+                "second_pass_image_insert_layer needs second_pass_text_image_cut_layers at the "
+                "same layer"
+            )
+        if cut and self_distill.second_pass_image_reader:
+            self_distill_errors.append(
+                "the second-pass early-read split cannot stack with second_pass_image_reader"
+            )
+        if self_distill.second_pass_separate_sources and not self_distill.second_pass_image_reader:
+            self_distill_errors.append(
+                "second_pass_separate_sources requires second_pass_image_reader=true"
+            )
         if self_distill_errors:
             raise ValueError("invalid self_distill config: " + "; ".join(self_distill_errors))
     elif self_distill.teacher_norms or self_distill.teacher_connector:
         raise ValueError("invalid self_distill config: teacher options require enabled=true")
-    elif self_distill.second_pass_image_reader or not self_distill.single_pass_ce:
+    elif (
+        self_distill.second_pass_image_reader
+        or self_distill.second_pass_separate_sources
+        or not self_distill.single_pass_ce
+        or self_distill.second_pass_text_image_cut_layers
+        or self_distill.second_pass_image_insert_layer
+    ):
         raise ValueError(
-            "invalid self_distill config: second_pass_image_reader and single_pass_ce=false "
-            "require enabled=true"
+            "invalid self_distill config: second_pass_image_reader, second_pass_separate_sources, "
+            "single_pass_ce=false and the second-pass cut and insertion require enabled=true"
         )
     if reverse_native.enabled:
         reverse_errors = []
@@ -2331,6 +2357,7 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         config.source_conditional_separate_sources = bool(
             source_routing.conditional_separate_sources
         )
+        config.source_conditional_joint_mass = bool(source_routing.conditional_joint_mass)
         config.source_conditional_text_kv_image_read = bool(
             source_routing.conditional_text_kv_image_read
         )
@@ -2376,6 +2403,9 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         config.self_distill_teacher_connector = bool(model_cfg.self_distill.teacher_connector)
         config.self_distill_second_pass_image_reader = bool(
             model_cfg.self_distill.second_pass_image_reader
+        )
+        config.self_distill_second_pass_separate_sources = bool(
+            model_cfg.self_distill.second_pass_separate_sources
         )
         # Ordinary globally-active LoRA. Structural fields must precede model
         # construction so checkpoints can reload their temporary training form.
@@ -3140,7 +3170,12 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
         )
     model.config.image_depth_router_penalty_layer_weights = layer_weights
     model.config.image_depth_router_blind_alarm_logs = int(image_router.blind_alarm_logs)
-    for option in ("teacher_norms", "teacher_connector", "second_pass_image_reader"):
+    for option in (
+        "teacher_norms",
+        "teacher_connector",
+        "second_pass_image_reader",
+        "second_pass_separate_sources",
+    ):
         if bool(getattr(model.config, f"self_distill_{option}", False)) != bool(
             getattr(self_distill, option)
         ):
@@ -3151,6 +3186,24 @@ def load_model(model_cfg: ModelConfig, trainer_cfg: TrainerConfig):
     model.config.self_distill_two_pass_ce_weight = float(self_distill.two_pass_ce_weight)
     model.config.self_distill_kl_weight = float(self_distill.kl_weight)
     model.config.self_distill_single_pass_ce = bool(self_distill.single_pass_ce)
+    # The P early-read split changes what the second pass computes, at inference too,
+    # so a checkpoint carries it (config.json) and a run cannot change it on reload.
+    for option in ("second_pass_text_image_cut_layers", "second_pass_image_insert_layer"):
+        field = f"self_distill_{option}"
+        wanted = int(getattr(self_distill, option))
+        held = getattr(model.config, field, None)
+        if held is not None and int(held) != wanted:
+            raise ValueError(f"model.self_distill.{option} differs from the checkpoint's {held}")
+        setattr(model.config, field, wanted)
+    if self_distill.enabled:
+        from .models.modeling_vlm import self_distill_early_read_layers
+
+        cut, _ = self_distill_early_read_layers(model.config)
+        if cut >= len(model.model.layers):
+            raise ValueError(
+                f"model.self_distill.second_pass_text_image_cut_layers={cut} must lie inside "
+                f"the {len(model.model.layers)}-layer stack"
+            )
     log.info(model.config)
 
     total_params = sum(p.numel() for p in model.parameters())

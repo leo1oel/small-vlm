@@ -1,0 +1,92 @@
+{
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "remaining-eval-n-reader-joint-milestone-5000-a20",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+    "native_jobs": [
+      "c1d536c529d23831"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-13T06:08:19.175457+00:00"
+  },
+  "file_count": 11,
+  "files": [
+    {
+      "path": "SCOPE.json",
+      "bytes": 718,
+      "sha256": "40ef5955135608140ca2e5c0515588fe33d45ca8c12bea6be4e95423ae87acba",
+      "source": "scope"
+    },
+    {
+      "path": "receipts/eval-n-reader-joint-milestone-5000-a20/collection.json",
+      "bytes": 4237,
+      "sha256": "57df7f9879109bd5cf89368f2a2ad92cb27bd83663b49992312147d3084a9707",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/collection.json"
+    },
+    {
+      "path": "receipts/eval-n-reader-joint-milestone-5000-a20/completion.json",
+      "bytes": 318,
+      "sha256": "5beca26c8ff724d7a4f0c3b10b7ff7f0aeee852a94258194038c4bd9ed542688",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/completion.json"
+    },
+    {
+      "path": "receipts/eval-n-reader-joint-milestone-5000-a20/evaluation-validation.json",
+      "bytes": 2211,
+      "sha256": "9238b4161eabf7888200b6183f197a5d40da8dc8e0208d6ba72cf06eba1fe791",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/evaluation-validation.json"
+    },
+    {
+      "path": "receipts/eval-n-reader-joint-milestone-5000-a20/processor-validation.json",
+      "bytes": 276,
+      "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/processor-validation.json"
+    },
+    {
+      "path": "results/eval-n-reader-joint-milestone-5000-a20/centroid_probe.json",
+      "bytes": 1072,
+      "sha256": "ba10a7eb7e3e3b0bd50df331469e499c2e34e92c84db4b66fc29864a744bcbb2",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/outputs/centroid_probe.json"
+    },
+    {
+      "path": "results/eval-n-reader-joint-milestone-5000-a20/coco1000.json",
+      "bytes": 674422,
+      "sha256": "49b554592c45662a90107bc742547a33371135e75a7cd37a6d1f7846ca567a17",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/outputs/coco1000.json"
+    },
+    {
+      "path": "results/eval-n-reader-joint-milestone-5000-a20/geometry.json",
+      "bytes": 61377,
+      "sha256": "c53eb7e30f5bd5291f98be16b8685b177943fb383d3ebba9adf95e32aeb85f3b",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/outputs/geometry.json"
+    },
+    {
+      "path": "results/eval-n-reader-joint-milestone-5000-a20/recap256.header.json",
+      "bytes": 416,
+      "sha256": "b0e2a55edfd6125881c190693cfcdbffaf4ff027e328d384be91e54a31e1dd57",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/outputs/recap256.header.json"
+    },
+    {
+      "path": "results/eval-n-reader-joint-milestone-5000-a20/recap256.jsonl",
+      "bytes": 81704,
+      "sha256": "2b3330ee74d80c25164b5584350c48fb654f8bb7bf0203470daee483e564d48a",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/outputs/recap256.jsonl"
+    },
+    {
+      "path": "results/eval-n-reader-joint-milestone-5000-a20/tier_a.json",
+      "bytes": 7354,
+      "sha256": "1d6be778f4665a9e18a952b5951adc70d302f614014fd1951fc3ed4187170150",
+      "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-reader-joint-milestone-5000-a20/outputs/tier_a.json"
+    }
+  ],
+  "archive": {
+    "bytes": 180052,
+    "sha256": "cb0b41c41681da0f27d0d8db5b97d7d8768ea08e711d5f61beb6b92963fb3cab"
+  }
+}

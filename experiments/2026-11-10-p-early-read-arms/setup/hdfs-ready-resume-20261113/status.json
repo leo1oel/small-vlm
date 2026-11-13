@@ -1,0 +1,123 @@
+{
+  "at": "2026-11-13T04:04:08.962831+00:00",
+  "status": "ready-HDFS-original-smokes-submitted-closeout-resumed",
+  "training_corpus_bytes": 575135408302,
+  "active_input_unique_bytes": 78387067380,
+  "input_validation": "metadata-only-user-requested-no-repeated-full-HDFS-readback",
+  "SMA67_smoke": "3bfbaed53ee5da4c",
+  "SMA68_smoke": "466bc26922478deb",
+  "gpus_per_smoke": 4,
+  "scientific_scope_unchanged": true,
+  "sma66_remaining_deliveries": 13,
+  "sma66_accepted_deliveries": 3,
+  "maximum_total_source_readers": 64,
+  "training_steps_verified": false,
+  "all_requested_artifacts_verified": false,
+  "files": [
+    {
+      "path": "readiness-terminal.json.gz",
+      "bytes": 2176,
+      "sha256": "20c644dc37787cb1186cf4de2e68051f880699b86088cdfde344e1157bf3d85f"
+    },
+    {
+      "path": "diagnosis.json.gz",
+      "bytes": 868,
+      "sha256": "cf67b808b632c520cf1a09cb93b34b2db4cc6da72be09bdc1c2cd711fd62eb21"
+    },
+    {
+      "path": "build.json.gz",
+      "bytes": 1505,
+      "sha256": "31b29ce81eb4ad9fdbb70782309c256adaee29cab0367884220e0dbc30f7b241"
+    },
+    {
+      "path": "validation-final.json.gz",
+      "bytes": 593,
+      "sha256": "9b832b02d5c5a12b2610725d888d25caaa78564d7ed53e0f813db08953a0e01d"
+    },
+    {
+      "path": "operations-installed.json.gz",
+      "bytes": 143,
+      "sha256": "1eccb21b057a20937904e90b16b1beb1d1977c73bf602663f61a7ad16f472b77"
+    },
+    {
+      "path": "future-input-update.json.gz",
+      "bytes": 1579,
+      "sha256": "e708e400fc9aefabec700625b7ce1c49234944e2e6e870da11b9b59aadcd3148"
+    },
+    {
+      "path": "publication-snapshot.json.gz",
+      "bytes": 4923,
+      "sha256": "b82a7d5cabfc6e9e1f9430edcbe96ab1e186406692bccf789c3e6e4de1bd2c8d"
+    },
+    {
+      "path": "controllers/submission.json.gz",
+      "bytes": 727,
+      "sha256": "f450c05983f580277a90ced1d3227f5d3cb3cb3e71dd9a74edceac7adb2044cd"
+    },
+    {
+      "path": "67/configs/smoke-batch-a08.json.gz",
+      "bytes": 8063,
+      "sha256": "30c090b96bff68a7d7a89abc72ef73983fa2bf6b84a2743ecb8f380e7801c058"
+    },
+    {
+      "path": "67/hdfs_inputs.py.gz",
+      "bytes": 4996,
+      "sha256": "ad754a8294267c718c3f90dfb1b262d1f5f0900d784d20bad18e821884b74fc3"
+    },
+    {
+      "path": "67/hdfs_route.py.gz",
+      "bytes": 2734,
+      "sha256": "1fc966846feff219f6c93ccd81f30ed16d5d9f7c3e4f74d6f48f4cadd6d27456"
+    },
+    {
+      "path": "67/worker.py.gz",
+      "bytes": 18177,
+      "sha256": "37e08fe3e245ca9a7c06f77f5a0b5136bc9671b3e8a01c29c702e2171b90fc3b"
+    },
+    {
+      "path": "67/submission.json.gz",
+      "bytes": 621,
+      "sha256": "84601079ec005f4693c6fa4ccfbba6f8b360bb606e25a0e66203264e73a8515e"
+    },
+    {
+      "path": "68/configs/smoke-batch-a08.json.gz",
+      "bytes": 7717,
+      "sha256": "0a2243d9fa08dc3d8aa79d365d722a138493a899a1d311368bf1f1838da43947"
+    },
+    {
+      "path": "68/hdfs_inputs.py.gz",
+      "bytes": 4996,
+      "sha256": "ad754a8294267c718c3f90dfb1b262d1f5f0900d784d20bad18e821884b74fc3"
+    },
+    {
+      "path": "68/hdfs_route.py.gz",
+      "bytes": 2734,
+      "sha256": "1fc966846feff219f6c93ccd81f30ed16d5d9f7c3e4f74d6f48f4cadd6d27456"
+    },
+    {
+      "path": "68/worker.py.gz",
+      "bytes": 18177,
+      "sha256": "37e08fe3e245ca9a7c06f77f5a0b5136bc9671b3e8a01c29c702e2171b90fc3b"
+    },
+    {
+      "path": "68/submission.json.gz",
+      "bytes": 619,
+      "sha256": "56e0bab361d7ee939f6705110a0dae6f96940ace43c132f67f5b02e9b2e25772"
+    },
+    {
+      "path": "launch_coordinator_a06.py.gz",
+      "bytes": 5395,
+      "sha256": "7e49ab18c8ef702a5cc6c3879c3d4c5e26063fc8bd484d3a136cc210659140bc"
+    },
+    {
+      "path": "finish_coordinator_a04.py.gz",
+      "bytes": 6280,
+      "sha256": "298a080a652d2178c1a8bb7c6f05e1f3a672ecad9634fcf04bfcf77c30344eb3"
+    },
+    {
+      "path": "await_formal_publications_a06_once.py.gz",
+      "bytes": 2166,
+      "sha256": "e1b57c3b0c14f200e773978f3358c4ebf395d2b5cbebbf195360f26b575537cf"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "anchor_policy": "diagnostic-only-for-owner-direct-SMA68-recovery",
+  "at": "2026-11-13T08:18:18.317442+00:00",
+  "azure_delivery_complete": false,
+  "code_data_seed_precision_unchanged": true,
+  "files": [
+    {
+      "bytes": 1247,
+      "path": "experiments/2026-11-10-midswitch-arm/setup/merlin-recovery-a12/owner-direct-launch.json",
+      "sha256": "e9178148f6b3a7989585e707ba88798e78a255819f99f16ab5980b4ec38fed69"
+    },
+    {
+      "bytes": 1430,
+      "path": "experiments/2026-11-10-midswitch-arm/setup/merlin-recovery-a12/recovery-policy.json",
+      "sha256": "27b5dfa42f1d9db5ce522bfa453351237fa9867b95a9bd6f1aa0becc175ca23b"
+    },
+    {
+      "bytes": 8509,
+      "path": "experiments/2026-11-10-midswitch-arm/setup/merlin-recovery-a12/metric_guard.py",
+      "sha256": "ed2d42b9f046a4d4e6dc4226f9d13618033f40d06f21eb17239d5ac80b5e505c"
+    },
+    {
+      "bytes": 5488,
+      "path": "experiments/2026-11-10-midswitch-arm/setup/merlin-recovery-a12/contract.py",
+      "sha256": "9b044e1adf5593e34c99bb423a8cd55e1acbd6c6eb1d58305f92f6f5273b61d1"
+    },
+    {
+      "bytes": 3534,
+      "path": "experiments/2026-11-10-midswitch-arm/setup/merlin-recovery-a12/submit.py",
+      "sha256": "a57f65ef43f76deff1730b24511d1444d0893497885a0eeb3dbb1dcd1bb49b1d"
+    },
+    {
+      "bytes": 835,
+      "path": "experiments/2026-11-10-midswitch-arm/setup/merlin-recovery-a12/hardware.py",
+      "sha256": "edb4b988fda6c9fa7edaa220b66f5011435836dc574b036b2ab1b386ba41792d"
+    },
+    {
+      "bytes": 8547,
+      "path": "experiments/2026-11-10-midswitch-arm/setup/merlin-recovery-a12/configs/train-n-midswitch-a12.json",
+      "sha256": "92d8858a6953c3ac2ee47b711bc7655fbe061af13443b83f2cc3a08fe363759c"
+    },
+    {
+      "bytes": 2506,
+      "path": "experiments/2026-11-10-midswitch-arm/setup/merlin-recovery-a12/manifests/train-n-midswitch-a12.yaml",
+      "sha256": "78b2f728d49dc4f38aad94481c407f30e9a6b9f19246c12737f4380877c16ccb"
+    },
+    {
+      "bytes": 1412,
+      "path": "experiments/2026-11-10-midswitch-arm/setup/merlin-recovery-a12/test_anchor_recovery.py",
+      "sha256": "c1ae188054c0744925de98b99a6f545aefb566fdd995ba478b115e5bf2bf5146"
+    },
+    {
+      "bytes": 178,
+      "path": "experiments/2026-11-10-midswitch-arm/setup/merlin-recovery-a12/test-results.json",
+      "sha256": "f15901e6c388e5a03c28850eb63583581f1ae3520768a01efb267a1f4a2fa885"
+    },
+    {
+      "bytes": 19709,
+      "path": "experiments/2026-11-10-midswitch-arm/setup/merlin-recovery-a12/previous-comparison.json",
+      "sha256": "16d60f02ad1ef3c9581da061085df344acc7b27ad7450683ed0b0d38f67ad21c"
+    },
+    {
+      "bytes": 629,
+      "path": "experiments/2026-11-10-midswitch-arm/setup/merlin-recovery-a12/submission.json",
+      "sha256": "a180cdb71252e9782881a147f5ccecfdf31015621c93c65db08e6795851a821d"
+    }
+  ],
+  "first_batch_identity_and_finite_metrics_enforced": true,
+  "job_id": "77ec73d30bd8e670",
+  "no_host_or_gpu_uuid_blacklist": true,
+  "numerical_cause": "not-proven",
+  "previous_anchor_gate_passed": false,
+  "previous_failed_job": "5582be57b86fb56d",
+  "scientific_commit": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+  "status": "formal-recovery-submitted",
+  "training_complete": false
+}

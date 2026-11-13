@@ -130,6 +130,8 @@ Every Phase-1b arm is launched the same way; `campaign.py list` marks the arms t
 | N6, N8       | `n6-weighted-ce`, `n8-pairwise`                                                                      | CE weighted by X-sig's per-token image gain; shuffled-image pairwise loss                                               |
 | N9           | `n9-causal-image`, `n9-causal-1d-rope`                                                               | causal image rows; causal image rows with 1D RoPE (the 1.7B pilot's front end)                                          |
 | SMA-60       | `n-reader`, `n-reader-avr`, `n-reader-sep`, `n-reader-text-kv`, `n-reader-kv-copy`, `n-reader-gains` | reader variants on N-dist's CE-only recipe, no retention, each compared with SMA-58's `n-dist`                          |
+| SMA-65       | `n-twopass`, `n-twopass-sep`                                                                         | the two-pass model trained on its two-pass CE alone, without and with R-SEP's second-pass image softmax                 |
+| midswitch    | `n-midswitch`                                                                                        | N-dist whose image rows use the text Q/K/V/O from layer 15 on (`visual_expert.layers` 0-13)                             |
 
 PORTAL initial weights come from the arm's own model and data stream, on one GPU, before the run:
 

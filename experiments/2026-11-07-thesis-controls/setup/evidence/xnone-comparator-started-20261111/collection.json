@@ -1,0 +1,37 @@
+{
+  "comparator-evaluation-a19-identity.json": {
+    "bytes": 44612,
+    "sha256": "5a3baffc881bbcdff1b771aacf74d3cdfec7d1979c8776d052a9b499aa4ba3db"
+  },
+  "comparator-x-none-s42-a19-submission.json": {
+    "bytes": 757,
+    "sha256": "80dbb0d58e5da948dbd2b56a03c2fc30e65a231d0620e31e8ec3b1c64d04f9df",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/comparator-a19/x-none-s42/submission.json",
+    "stored_name": "comparator-x-none-s42-a19-submission.json",
+    "stored_bytes": 757,
+    "stored_sha256": "80dbb0d58e5da948dbd2b56a03c2fc30e65a231d0620e31e8ec3b1c64d04f9df",
+    "compression": null
+  },
+  "comparator-x-none-s42-a19-nas-budget-release.json": {
+    "bytes": 28325,
+    "sha256": "086de610966a43ca16aae3de89472b1d36c304d3709146e4e6df577db485bc40",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/comparator-a19/x-none-s42/nas-budget-release.json",
+    "stored_name": "comparator-x-none-s42-a19-nas-budget-release.json",
+    "stored_bytes": 28325,
+    "stored_sha256": "086de610966a43ca16aae3de89472b1d36c304d3709146e4e6df577db485bc40",
+    "compression": null
+  },
+  "comparator-a19-deployment.json": {
+    "bytes": 17557,
+    "sha256": "a4b8790b946962b5b39ac039d881e86fe8e9bf3150fa1bf158b1b4ac1d5d28ff",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-comparator-a19.json",
+    "stored_name": "comparator-a19-deployment.json",
+    "stored_bytes": 17557,
+    "stored_sha256": "a4b8790b946962b5b39ac039d881e86fe8e9bf3150fa1bf158b1b4ac1d5d28ff",
+    "compression": null
+  },
+  "record-route-correction.json": {
+    "bytes": 492,
+    "sha256": "66af18c59d4185e0394b547a9a4637ff2aa61ec89b4baaea44fea5dc703050b4"
+  }
+}

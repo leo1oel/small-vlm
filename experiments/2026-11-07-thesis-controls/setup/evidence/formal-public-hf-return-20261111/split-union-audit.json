@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "original_members_preserved": 57,
+  "original_manifest_sha256": "8444e4253da3afab9559d533feacba4a1dd7712e617c0c0e4efe1822d705137a",
+  "split_members": 59,
+  "two_replacement_scope_files": true,
+  "payload_bytes": 9817528,
+  "first_revision": "b336e5e49197092a09d84e65d17c8ab68e7dd944",
+  "final_revision": "0b82bc40cab28aa2a27de4189e3e7f8f189c57a8",
+  "credentials_read": false,
+  "scheduler_mutations": 0,
+  "hub_writes": 0,
+  "note": "The oversized a07 preparation was never uploaded or submitted. Two bounded public-only slices preserve its non-scope members; original failed R-CE receipt remains intact."
+}

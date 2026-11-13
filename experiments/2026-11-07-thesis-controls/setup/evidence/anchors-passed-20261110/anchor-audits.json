@@ -1,0 +1,32 @@
+{
+  "n-reader-sep": {
+    "status": "passed",
+    "job_id": "b7521a129ec47aa1",
+    "completion_at": "2026-11-09T15:44:00.544210+00:00",
+    "anchor": {
+      "actual": 3.469667911529541,
+      "reference": 3.469667911529541,
+      "relative_error": 0.0,
+      "tolerance": 0.0001
+    },
+    "steps": 4,
+    "peak_memory_gib": 33.43936586380005,
+    "original_batch_horizon_precision": true,
+    "formal_allowed": false
+  },
+  "n-twopass": {
+    "status": "passed",
+    "job_id": "2ecf91352bf318e4",
+    "completion_at": "2026-11-09T04:35:24.973626+00:00",
+    "anchor": {
+      "actual": 12.35725212097168,
+      "reference": 12.357720375061035,
+      "relative_error": 3.789162362829043e-05,
+      "tolerance": 0.0001
+    },
+    "steps": 4,
+    "peak_memory_gib": 39.45206832885742,
+    "original_batch_horizon_precision": true,
+    "formal_allowed": false
+  }
+}

@@ -1,0 +1,2 @@
+n-readdepth-tillicum-s42 /gpfs/scrubbed/jiawei/vision-distill-stage1/2026-10-20-readdepth-selfret-2x2-0p6b/n-readdepth/0.6b/s42/cosine/checkpoint-22667 sha256 9ce46a364f386152edfb2c536bdb57c8791b6b286abfc363e4e85e771615ab30 commit a145b40c5ca4b7eef792934689e6f767e3032bb8 dirty 0
+NVIDIA H200, 143771 MiB

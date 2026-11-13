@@ -1,0 +1,10 @@
+CPU job 430148 (Tillicum gpu-h200, no GPU), base a238283e against branch fm/svlm-thesis-arms
+== bit-identity, base tree (a238283e)
+637 tensors -> /gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-thesis-arms/bitident/before.pt
+== bit-identity, this branch
+637 tensors -> /gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-thesis-arms/bitident/after.pt
+637 tensors compared, 0 differ
+== statistics, base tree and this branch
+wrote /gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-thesis-arms/bitident/stats-before.json
+wrote /gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-thesis-arms/bitident/stats-after.json
+statistics identical
