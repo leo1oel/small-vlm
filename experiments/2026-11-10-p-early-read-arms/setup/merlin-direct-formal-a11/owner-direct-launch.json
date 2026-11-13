@@ -1,0 +1,23 @@
+{
+  "anchors": {},
+  "arms": [
+    "n-twopass-cut14",
+    "n-twopass-insert14"
+  ],
+  "at": "2026-11-13T04:28:17.466663+00:00",
+  "authority": "explicit-owner-conversation-instruction",
+  "existing_smoke_training_steps": 0,
+  "formal_steps": 22667,
+  "full_evaluation_and_Azure_delivery_required": true,
+  "hardware_policy": "runtime-capability-checks-no-host-or-uuid-denylist",
+  "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "owner_instructions": [
+    "\u5220\u6389\u8fd9\u4e2a\u6e05\u5355\u5427 \u4e0d\u8981\u8bbe\u7f6e\u9ed1\u540d\u5355",
+    "\u8fd9\u4e24\u4e2a\u90fd\u5f00\u59cb\u6b63\u5f0f\u8bad\u7ec3\u5427"
+  ],
+  "science_unchanged": true,
+  "seed": 42,
+  "smoke_gate_status": "not-claimed-complete",
+  "status": "owner-authorized-direct-formal-start",
+  "train_gpus": 4
+}

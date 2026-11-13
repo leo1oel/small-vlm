@@ -1,0 +1,15 @@
+defaults:
+  - exp-campaign-n-twopass
+  - _self_
+
+# P early-read Arm A: P (SMA-65 n-twopass) whose second-pass text cannot read the
+# image rows in layers 1-14 of 28, in training and at inference. The image rows still
+# run every layer of the second pass, so the lower half still processes them; text
+# reads them from layer 15 on. Each sample's first image row, the attention sink,
+# stays readable (as C1's A). Nothing else differs from P.
+model:
+  self_distill:
+    second_pass_text_image_cut_layers: 14
+
+trainer:
+  run_name: campaign-n-twopass-cut14

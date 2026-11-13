@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "cases": 6,
+  "old67_omission_reproduced": true,
+  "old68_omission_reproduced": true,
+  "new67_ten_original_files": true,
+  "new68_ten_original_files": true,
+  "missing_sidecar_rejected": true,
+  "mismatched_parameters_rejected": true,
+  "real_copy_full_sha_atomic_publish": true,
+  "model_or_gpu_work": false
+}

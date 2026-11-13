@@ -1,0 +1,285 @@
+{
+  "checkpoints": {
+    "checkpoint-1000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-1000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-1000/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "ab52d7c09ab6a43cc2d93e5ca70492c32fb8ccdca077fe9c18aa279024589ba5"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-1000/config.json",
+          "bytes": 17645,
+          "sha256": "d319f89a551db9fb3f2f042df76fe07b2a2f3b6bdf63253c5c5c673d1c8385bc"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-1000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-1000/model.safetensors",
+          "bytes": 3100715080,
+          "sha256": "a78e973b1efa67252addc4b62384d7479c84c2b8ce0668db5ba7039e9e6ffd06"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-1000/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-1000/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-1000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-1000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-1000/trainer_state.json",
+          "bytes": 644158,
+          "sha256": "a58ded71934cb41e18a87b0533f3c422b0822e9e42387bc7cc47c535e5ebb8d1"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-10000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-10000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-10000/checkpoint_complete.json",
+          "bytes": 39,
+          "sha256": "b50afcb2ce15c5ce7b50e3b15e8a836bab1f5c7b765f8b6f8205664dacb98517"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-10000/config.json",
+          "bytes": 17645,
+          "sha256": "d319f89a551db9fb3f2f042df76fe07b2a2f3b6bdf63253c5c5c673d1c8385bc"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-10000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-10000/model.safetensors",
+          "bytes": 3100715080,
+          "sha256": "ea453161aae51a57923bf200a0f19630e1bf4c215fe9aeb30a44ba87742240ad"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-10000/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-10000/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-10000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-10000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-10000/trainer_state.json",
+          "bytes": 6484722,
+          "sha256": "51d701b1c01a64b2177ea4444a1aed873d3907380de82ea6b22e4d074b286cda"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-22667": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-22667/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-22667/checkpoint_complete.json",
+          "bytes": 39,
+          "sha256": "36be82d9daba693e55c6f528218f5e2196324e2d4666222b524fc36a65b16b11"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-22667/config.json",
+          "bytes": 17645,
+          "sha256": "d319f89a551db9fb3f2f042df76fe07b2a2f3b6bdf63253c5c5c673d1c8385bc"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-22667/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-22667/model.safetensors",
+          "bytes": 3100715080,
+          "sha256": "ca4a57f3dc981296b47bc56dbd0b595c261ad5a49a5fa1054933b8e3e70a97c8"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-22667/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-22667/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-22667/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-22667/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-22667/trainer_state.json",
+          "bytes": 14737933,
+          "sha256": "4cec69694c2621d528f8af18273e079377502f2a4f42a2c5b8c77737cb6b13c9"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-2500": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-2500/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-2500/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "b13b8e0888c050046604a919e12babe88d315318a82249adc147bae994701da4"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-2500/config.json",
+          "bytes": 17645,
+          "sha256": "d319f89a551db9fb3f2f042df76fe07b2a2f3b6bdf63253c5c5c673d1c8385bc"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-2500/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-2500/model.safetensors",
+          "bytes": 3100715080,
+          "sha256": "23ec8c527b689efee7807a631a1d162924c84863c54d5da098d6123e1384842d"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-2500/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-2500/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-2500/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-2500/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-2500/trainer_state.json",
+          "bytes": 1615660,
+          "sha256": "d62a827b1f82933a51483ff35a7b0fb41f1ff1b50fa6bcbd29bb0ae7d10d4689"
+        }
+      },
+      "optimizer": false
+    },
+    "checkpoint-5000": {
+      "files": {
+        "chat_template.jinja": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-5000/chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        "checkpoint_complete.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-5000/checkpoint_complete.json",
+          "bytes": 38,
+          "sha256": "90e518efea3dab6e44ebaab4add232640b75f8cb60b0eceb373f1ef2a02fcac0"
+        },
+        "config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-5000/config.json",
+          "bytes": 17645,
+          "sha256": "d319f89a551db9fb3f2f042df76fe07b2a2f3b6bdf63253c5c5c673d1c8385bc"
+        },
+        "generation_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-5000/generation_config.json",
+          "bytes": 214,
+          "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+        },
+        "model.safetensors": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-5000/model.safetensors",
+          "bytes": 3100715080,
+          "sha256": "c2ce9167bf7a8d99788566d001d12a9bc13669231f9ff3a7c719094c15e5b21e"
+        },
+        "preprocessor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-5000/preprocessor_config.json",
+          "bytes": 341,
+          "sha256": "a9d15f5faaa5a2c281d85131a3fa91b2ddfb92b1d11e70421af71fb1aa9b0289"
+        },
+        "processor_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-5000/processor_config.json",
+          "bytes": 437,
+          "sha256": "a7e338488b88c899b4100ccfdde01f2cf8a74e024d4b375f784f719d289232ba"
+        },
+        "tokenizer.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-5000/tokenizer.json",
+          "bytes": 11422650,
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+        },
+        "tokenizer_config.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-5000/tokenizer_config.json",
+          "bytes": 754,
+          "sha256": "6e726ff032c4a3c123755ee133d2c093a68fa626219737df4f4af89dd2e62bf5"
+        },
+        "trainer_state.json": {
+          "blob": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14/checkpoint-5000/trainer_state.json",
+          "bytes": 3237936,
+          "sha256": "18ac04b42a131b1d770834d37687d0f3f45ea2c8fc087a647623d53973b2fbe6"
+        }
+      },
+      "optimizer": false
+    }
+  },
+  "container": "data",
+  "experiment": "2026-11-10-p-early-read-arms",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-10-p-early-read-arms/n-twopass-cut14",
+  "run": "n-twopass-cut14",
+  "runner": "seed",
+  "source": "/tmp/small-vlm-jobs/return-33fe86bafaec9cfb"
+}

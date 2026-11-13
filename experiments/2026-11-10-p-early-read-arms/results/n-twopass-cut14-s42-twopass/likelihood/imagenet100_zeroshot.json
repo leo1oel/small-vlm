@@ -1,0 +1,59 @@
+{
+  "task": "imagenet100_zeroshot",
+  "template": "A photo of {article} {name}.",
+  "primary": "top-1 accuracy of the total caption log-likelihood over 100 class prompts",
+  "classes": "every tenth of the sorted 1000 ImageNet-1k synsets",
+  "selection_sha256": "e993563efd25c8c3b3c80e1a9b07cdcbccf88cf93c27d85d747a82d8a4d70e1f",
+  "n_items": 1000,
+  "summary": {
+    "top1": {
+      "value": 0.235,
+      "ci95": [
+        0.209,
+        0.261
+      ],
+      "n": 1000
+    },
+    "top1_debiased": {
+      "value": 0.041,
+      "ci95": [
+        0.029,
+        0.054
+      ],
+      "n": 1000
+    },
+    "top1_text_debiased": {
+      "value": 0.191,
+      "ci95": [
+        0.167,
+        0.216
+      ],
+      "n": 1000
+    },
+    "top1_no_period": {
+      "value": 0.284,
+      "ci95": [
+        0.255,
+        0.312
+      ],
+      "n": 1000
+    },
+    "top5": 0.497,
+    "chance": 0.01
+  },
+  "scorer": {
+    "checkpoint": "/gpfs/scrubbed/jiawei/svlm-p-early-read-arms/ckpt/n-twopass-cut14/checkpoint-22667",
+    "config_sha256": "d319f89a551db9fb3f2f042df76fe07b2a2f3b6bdf63253c5c5c673d1c8385bc",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "self_distill_path": "two_pass",
+    "validation": {
+      "text": "A photo of a buckeye.",
+      "model_loss": 4.603509426116943,
+      "scorer_mean_nll": 4.603509630475726
+    }
+  },
+  "limit": 0,
+  "seconds": 2918.0
+}

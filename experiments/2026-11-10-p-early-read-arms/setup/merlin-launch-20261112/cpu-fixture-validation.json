@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "copy_fixture_tests": 11,
+  "negative_contract_and_metric_cases": 29,
+  "composition": "compose-validation.json",
+  "source_sha256": {
+    "README.md": "512a34237bbce69dbb18f074ca875a6a4010685f45a650ab005f6cfa7b4077ac",
+    "all-inputs.json": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+    "cache_stage.py": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "checkpoint_stage.py": "9a09a5d8ce012dc23aaf922219950fe67a8372eccfb324d025c44da543ff6d05",
+    "compose_validate.py": "4dfa7d020d6354d149285ea81401a28058bfc8c4b4b7eba2ad4cdda5c9608670",
+    "contract.py": "03e9b45bf3c9cc3fa38b4d504238a490648344a6b706a883936d38d07045747b",
+    "eval_gate.py": "2b5c45c4234bceda9d333350faaa44b81e38d41d963417d7597f78c0b7657af3",
+    "hardware.py": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "input_cache.py": "c1f177a43ed01126b0872f56a40c30a8a29e0d574937243be46ee24be541b6d7",
+    "metric_guard.py": "51305baad5856770f8113739a1812f4fc231ed76985d076d9e7059af7e949a09",
+    "models-eval-inputs.json": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "protocol_fixture.py": "c729af4b7f99e30ff0d1e19c444aa7cdc0c8f0989fadfebd078617fac89e9b58",
+    "ranged_copy.py": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "runtime_stage.py": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "scores-inputs.json": "82d6c61f31347c3dfecd497219d9026d6f4b3c986b9b9931e647b622c88a74ee",
+    "shared_cache.py": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c",
+    "submit.py": "58ce5d86a6b7224cc52e7f77e32a5a5480b781c438600fb5d18632d28dadc1da",
+    "worker.py": "3c1cad2933a29040a03d84e856e29170988255bd1d1020c838e6e173e872505b"
+  }
+}

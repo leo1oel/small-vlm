@@ -484,6 +484,32 @@ def test_sma65_arms_differ_by_the_objective_and_the_reader_alone(arm):
     assert recipe["model.self_distill.enabled"] and recipe["model.self_distill.teacher_norms"]
 
 
+# The P early-read arms and the only Hydra keys each changes from the arm it is compared with.
+EARLY_READ_ARMS = {
+    "n-twopass-cut14": ("n-twopass", {"self_distill.second_pass_text_image_cut_layers": 14}),
+    "n-twopass-insert14": (
+        "n-twopass-cut14",
+        {"self_distill.second_pass_image_insert_layer": 14},
+    ),
+}
+
+
+@pytest.mark.parametrize("arm", EARLY_READ_ARMS)
+def test_early_read_arms_differ_from_p_by_the_split_alone(arm):
+    # A is P's recipe (objective, teacher norms and connector, init, data order, slice,
+    # schedule, seed) with the second pass's text->image cut in layers 1-14; M is A with
+    # the second pass's image rows inserted at layer 15 instead.
+    assert campaign.ARMS[arm].experiment == "P-early"
+    reference, keys = EARLY_READ_ARMS[arm]
+    base, recipe = _recipe(reference, "0.6b"), _recipe(arm, "0.6b")
+    assert set(recipe) == set(base)
+    changed = {key: value for key, value in recipe.items() if value != base[key]}
+    assert changed == {f"model.{key}": value for key, value in keys.items()}
+    assert not recipe["model.self_distill.single_pass_ce"]
+    assert recipe["model.self_distill.kl_weight"] == 0.0
+    assert not recipe["model.self_distill.second_pass_image_reader"]
+
+
 def test_midswitch_differs_from_n_dist_by_the_visual_attention_layers_alone():
     # The section 6 2x2's mid-switch arm is N-dist's recipe (Stage-1 transplant, data
     # order, slice, schedule, CE only) with ARM-E's visual Q/K/V/O kept in layers 1-14

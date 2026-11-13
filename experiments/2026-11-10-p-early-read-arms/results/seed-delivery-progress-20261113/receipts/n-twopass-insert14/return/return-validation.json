@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "arm": "n-twopass-insert14",
+  "steps": [
+    1000,
+    2500,
+    5000,
+    10000,
+    22667
+  ],
+  "optimizer": false,
+  "record": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-10-p-early-read-arms/a09-return-n-twopass-insert14/jobs/return-n-twopass-insert14-a01/worker/return-record/experiments/2026-11-10-p-early-read-arms/results/n-twopass-insert14/checkpoints.json",
+  "record_sha256": "ea13215f638d1abfbd9f6893ee81c8817937b6315f6706175ecc1dc39b0f109b",
+  "source_manifests": [
+    {
+      "manifest": "inputs/n-twopass-insert14-1000.json",
+      "manifest_sha256": "e97aa57be46e72097e313d4c5c677ee43e9d1916a48ad0c02aaeff15d77a3361",
+      "step": 1000
+    },
+    {
+      "manifest": "inputs/n-twopass-insert14-2500.json",
+      "manifest_sha256": "2a9803b09c3e1dc8c2020d2b217d13bf6052985c5511a601da705c3e9bc8dc41",
+      "step": 2500
+    },
+    {
+      "manifest": "inputs/n-twopass-insert14-5000.json",
+      "manifest_sha256": "7d75f99bc8998bd64c7fd9d46ecbcf8c97903f641f70b275e7f3edfb8670d284",
+      "step": 5000
+    },
+    {
+      "manifest": "inputs/n-twopass-insert14-10000.json",
+      "manifest_sha256": "ff49e7303bed8ebbf4aea617ada2451866651037941e188582f256a67cf12176",
+      "step": 10000
+    },
+    {
+      "manifest": "inputs/n-twopass-insert14-22667.json",
+      "manifest_sha256": "98a3c32609f2a073cb0c585c6f511343206076e81021483416c5c9328773e0e3",
+      "step": 22667
+    }
+  ],
+  "azure_verification": "approved uploader verifies byte counts and full downloaded SHA; verified existing blobs follow its recorded SHA reuse protocol",
+  "files": 50
+}
