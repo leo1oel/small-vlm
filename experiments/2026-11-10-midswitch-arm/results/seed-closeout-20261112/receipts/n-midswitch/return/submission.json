@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-13T12:48:39.777869+00:00",
+  "job_id": "55c3c5e8d5c25dd0",
+  "cli_exit_code": 0,
+  "config_sha256": "9e8833991cc8ad7004bdcc537108224a9f92e558a03d801e318aea701183e174",
+  "manifest_sha256": "d1d9d8f8de56181e7526eb505442bc24e76a4a5173312e66678c2fa8388a51ae",
+  "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+  "arm": "n-midswitch",
+  "kind": "checkpoint-return",
+  "gpus": 0,
+  "cpus": 4
+}

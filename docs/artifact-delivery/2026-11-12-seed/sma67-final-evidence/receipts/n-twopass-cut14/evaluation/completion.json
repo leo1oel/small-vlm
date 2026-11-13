@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-13T11:41:08.670981+00:00",
+  "status": "passed",
+  "phase": "completed",
+  "exit_code": 0,
+  "child_exit_code": 0,
+  "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "arm": "n-twopass-cut14",
+  "kind": "posttrain-eval",
+  "elapsed_seconds": 3433.477144757053,
+  "scientific_acceptance": false
+}

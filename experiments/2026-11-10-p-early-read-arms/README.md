@@ -26,7 +26,7 @@ output_root: $VLM_RUNS_ROOT/2026-11-10-p-early-read-arms
 gpu_budget: 2 jobs x 4 GPUs x about 5-6 h on seed, about 40-48 GPU-h for training (one seed per arm; P's own merlin step time was 0.84 s), plus seed's smoke and two tier-A evaluations (about 3-5 GPU-h) and 2 CAPEval judge passes as CPU jobs; on Tillicum afterwards about 1.5 full-H200 hours of MIG-slice scoring and the sink check. Tillicum already spent 0.2 H200-hours of smoke and 0.06 H200-hours of sink-check harness time. In the end seed trained 5.74 h (A) and 5.79 h (M) on 4 H100 each, about 46 GPU-h, plus two tier-A evaluations of about an hour each and two judge passes; Tillicum's scoring took 6 MIG-slice jobs, 3.3 MIG-h (about 0.5 full-H200 hours), and the readout one CPU job.
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 # Seed's launch ids (off Slurm); seed's smoke and Tillicum's smoke, scoring and cancelled jobs are in the Log and Run.
-jobs: [{"id": "96dc31716e3c3943", "arm": "n-twopass-cut14", "kind": "train"}, {"id": "4666837941191c93", "arm": "n-twopass-insert14", "kind": "train"}, {"id": "f513972aff8fdd57", "arm": "n-twopass-cut14", "kind": "eval"}, {"id": "01891ff5260bb46c", "arm": "n-twopass-insert14", "kind": "eval"}, {"id": "e4aa8b1f0881959f", "arm": "n-twopass-cut14", "kind": "judge"}, {"id": "3310861f2163c8df", "arm": "n-twopass-insert14", "kind": "judge"}]
+jobs: [{"id": "96dc31716e3c3943", "kind": "train", "arm": "n-twopass-cut14"}, {"id": "f513972aff8fdd57", "kind": "evaluation", "arm": "n-twopass-cut14"}, {"id": "e4aa8b1f0881959f", "kind": "judge", "arm": "n-twopass-cut14"}, {"id": "33fe86bafaec9cfb", "kind": "return", "arm": "n-twopass-cut14"}, {"id": "4666837941191c93", "kind": "train", "arm": "n-twopass-insert14"}, {"id": "01891ff5260bb46c", "kind": "evaluation", "arm": "n-twopass-insert14"}, {"id": "3310861f2163c8df", "kind": "judge", "arm": "n-twopass-insert14"}, {"id": "f521f5ff81f3acb8", "kind": "return", "arm": "n-twopass-insert14"}, {"id": "6aee4ebb808a6f4a", "kind": "artifact-return", "arm": "all-approved-arms"}]
 result: "A and M are both worse than P on COCO-1000 content-token NLL, +0.141 [+0.115, +0.167] and +0.258 [+0.229, +0.287] nats, so the owner's table reads 'early reading is needed'; A keeps 0.53 [0.48, 0.59] of G and M 0.19 [0.12, 0.25], against P's 0.945."
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 # question defaults to the question above; fill answer and meaning with the results; needs_decision names the decision the captain must make (sync labels the issue needs-decision while it is set) and is emptied once decided.
@@ -36,7 +36,7 @@ tldr:
   answer: "Mostly the early reading. Trained the same way, a copy whose caption text cannot read the image in the lower half closes 53% [48, 59] of the gap instead of 94.5%, 0.14 nats per content token worse than the full model. A copy that also skips the lower half's processing of the image closes 19% [12, 25], 0.26 nats worse. Both differences are far outside the 0.012-nat margin."
   meaning: "Of the owner's table, the row 'early reading is needed' holds: most of the two-pass model's caption gain needs text to read the encoded image from the first layers, and the lower layers' processing of the image adds a further part when text cannot read early. The choice benchmarks disagree: both copies match or beat the full model on POPE yes/no questions and ImageNet zero-shot, so the early reading pays off in caption likelihood, not in those choices. The paired CAPEval comparison waits on the two per-image judge files from the runner."
   needs_decision:
-  progress:
+  progress: "Seed delivery complete: 2 approved arms at 22,667 steps, one final evaluation and one 300-image CAPEval judge pass each; all model and recovery data delivered to Azure with full SHA verification."
   eta:
   # Training: arms and what differs, model, data, steps x batch, LR schedule, precision, seeds, compute. Analysis: checkpoints, eval sets, sample counts, compute.
   setup:
@@ -452,3 +452,16 @@ Both prescribed arms completed training, the final GPU evaluation and one 300-im
 - 2026-11-13: seed's smoke `57ade2be3b0d0f7d` moved here from `jobs:`; the formal runs started without its complete gate (above), and `jobs:` now lists seed's two trainings, two evaluations and two judge passes.
 
 - 2026-11-13: on Tillicum, both final checkpoints fetched and sha256-verified from seed's return records (`fetch_final.py`), scored on MIG slices (jobs 463179-463181 for A, 463185-463187 for M, all completed, 3.3 MIG-h), collected into `results/<arm>-s42-twopass/` (`collect.sh`, restored from `3805b474`, and `experiments.py collect --into sink`), and read out by CPU job 463274 (`readout.py`, extended with the sink check, the cluster anchor and seed's unpaired CAPEval summaries); figure from `training_curves.py`. Status moved to `results` by hand, since the runner is off Slurm. Seed's per-image CAPEval verdicts were requested for the paired CAPEval comparison.
+
+## Seed delivery completed
+
+All prescribed Seed arms reached 22,667 steps at the approved commit, seed 42 and four H100s per arm. Each final checkpoint passed the complete Tier-A checks and one 300-image CAPEval judge pass.
+
+| Arm | COCO content-token NLL | COCO caption-token NLL | CAPEval C | CAPEval P |
+| --- | ---: | ---: | ---: | ---: |
+| n-twopass-cut14 | 4.493702 | 4.697886 | 45.933800 | 45.490300 |
+| n-twopass-insert14 | 4.610229 | 4.808441 | 45.232200 | 44.570800 |
+
+All five retained checkpoints per arm are available through the standard `checkpoints.json` records. Recovery/optimizer state, smoke outputs, training metrics and public evaluation records are covered by the immutable Azure manifest. The manifest accounts for every eligible file in the terminal output census; private diagnostics, credentials, runtime caches, external links and preparation partials are explicitly excluded.
+
+[Exact results, sample-level outputs and bound delivery receipts](../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/audit.json). [Azure delivery index](results/azure-delivery.json). The superseded smoke-only task entry and the prior scientific result text are preserved in [the dated metadata snapshot](../../docs/artifact-delivery/2026-11-12-seed/sma67-final-evidence/previous-frontmatter.json). The Seed handoff is complete under the owner's Azure-plus-PR criterion. This does not assert the separate Tillicum readout, sink checks or scientific decision rule has been accepted.

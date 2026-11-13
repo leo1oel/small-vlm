@@ -1,0 +1,265 @@
+{
+  "at": "2026-11-13T08:17:00.467822+00:00",
+  "jobs": [
+    {
+      "name": "67/n-twopass-cut14",
+      "job_id": "96dc31716e3c3943",
+      "all-local-cache.json": {
+        "status": "passed",
+        "files": null,
+        "bytes": 10478577497,
+        "local_root": "/tmp/small-vlm-inputs/7e007997c86d36a9ba8ad24bce6add1b9fbcdc7b8c0a29f13f6a39aecd1ad407"
+      },
+      "runtime.json": {
+        "archive": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+        "manifest": {
+          "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+          "checks": "metadata only; no torch, flash-attn, deepspeed or model imports; no GPU submission",
+          "created_utc": "2026-10-15T04:55:24.801781+00:00",
+          "external_symlinks": [],
+          "packages": {
+            "deepspeed": "0.19.7",
+            "flash-attn": "2.8.3+cu130torch2.14",
+            "megatron-energon": "7.3.3.dev86+g4a1d360dc",
+            "multi-storage-client": "0.49.0",
+            "small-vlm": "0.9.3.dev302+54d535b",
+            "torch": "2.14.1",
+            "transformers": "5.19.0",
+            "triton": "3.8.0"
+          },
+          "paths": {
+            "bin": "/tmp/small-vlm-seed-runtime/bin",
+            "cuda_compat_dir": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat",
+            "cuda_home": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0",
+            "editable_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-pr-40",
+            "python_base_prefix": "/tmp/small-vlm-seed-runtime/python/cpython-3.13.16-linux-x86_64-gnu",
+            "python_root": "/tmp/small-vlm-seed-runtime/python",
+            "venv": "/tmp/small-vlm-seed-runtime/venvs/small-vlm"
+          },
+          "pyproject_sha256": "8582f59ba5c7e2e1ae3109008b7e8a9e2d58d11138f7c889b69692b2202dd9ea",
+          "python_version": "3.13.16",
+          "symlink_count": 1065,
+          "torch_build_metadata": {
+            "__version__": "2.14.1+cu130",
+            "cuda": "13.0"
+          },
+          "uv": {
+            "bytes": 39437000,
+            "sha256": "d600a831d3e35128156b89786b0a2d1088cb77c2078d16457f6187e78ba1f085",
+            "version": "uv 0.12.24 (x86_64-unknown-linux-gnu)"
+          },
+          "uv_lock_sha256": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+        },
+        "reused": false,
+        "sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+        "staging": {
+          "bytes": 8320860160,
+          "extract_seconds": 9.635,
+          "method": "hdfs_cli_parallel_get_full_local_sha256",
+          "readers": 8,
+          "seconds": 21.103573882952332,
+          "sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+          "source_identity": [
+            2097373,
+            7,
+            8320860160,
+            1794498438062000000,
+            0,
+            33060
+          ],
+          "total_seconds": 36.878
+        }
+      },
+      "train-n-twopass-cut14-step1.json": {
+        "anchor": null,
+        "row": {
+          "caption_two_pass_ce": 8.34577465057373,
+          "caption_valid_tokens": 35142.0,
+          "epoch": 1.1353340947640662e-06,
+          "grad_norm": 338.5751953125,
+          "learning_rate": 0.0,
+          "loss": 8.346627235412598,
+          "num_input_tokens_seen": 35202,
+          "peak_memory_allocated_gib": 33.917770862579346,
+          "samples_seen": 60.0,
+          "samples_seen_session": 60.0,
+          "step": 1,
+          "total_flos": 152974403829760.0,
+          "train_runtime": 52.7212,
+          "train_tokens_per_second": 667.702
+        }
+      },
+      "phases.jsonl": {
+        "at": "2026-11-13T04:48:20.679564+00:00",
+        "phase": "train-n-twopass-cut14",
+        "event": "start"
+      },
+      "train-n-twopass-cut14-observed-metrics.jsonl": {
+        "at": "2026-11-13T08:16:57.147803+00:00",
+        "metrics": {
+          "loss": 1.366623878479004,
+          "grad_norm": 1.6823408603668213,
+          "learning_rate": 7.4659083054858826e-06,
+          "step_time_s": 0.7895044840406626,
+          "peak_memory_allocated_gib": 36.02893829345703,
+          "total_flos": 2.0317126745716163e+18,
+          "samples_seen_session": 760439.0,
+          "samples_seen": 760439.0,
+          "caption_valid_tokens": 33862.0,
+          "caption_two_pass_ce": 1.3655837774276733,
+          "tflops_per_gpu": 41.33788441602378,
+          "epoch": 0.015290679588282443,
+          "num_input_tokens_seen": 465633894,
+          "train_runtime": 12339.0278,
+          "train_tokens_per_second": 37736.676,
+          "step": 13468
+        },
+        "nonfinite_fields": []
+      },
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "304509268"
+      }
+    },
+    {
+      "name": "67/n-twopass-insert14",
+      "job_id": "4666837941191c93",
+      "all-local-cache.json": {
+        "status": "passed",
+        "files": null,
+        "bytes": 10478577497,
+        "local_root": "/tmp/small-vlm-inputs/7e007997c86d36a9ba8ad24bce6add1b9fbcdc7b8c0a29f13f6a39aecd1ad407"
+      },
+      "runtime.json": {
+        "archive": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runtime/smoke1-54d535b-runtime.tar",
+        "manifest": {
+          "approved_commit": "54d535b3f5d681fca4a3f1bf1d1cf635cd5a42b1",
+          "checks": "metadata only; no torch, flash-attn, deepspeed or model imports; no GPU submission",
+          "created_utc": "2026-10-15T04:55:24.801781+00:00",
+          "external_symlinks": [],
+          "packages": {
+            "deepspeed": "0.19.7",
+            "flash-attn": "2.8.3+cu130torch2.14",
+            "megatron-energon": "7.3.3.dev86+g4a1d360dc",
+            "multi-storage-client": "0.49.0",
+            "small-vlm": "0.9.3.dev302+54d535b",
+            "torch": "2.14.1",
+            "transformers": "5.19.0",
+            "triton": "3.8.0"
+          },
+          "paths": {
+            "bin": "/tmp/small-vlm-seed-runtime/bin",
+            "cuda_compat_dir": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0/compat",
+            "cuda_home": "/tmp/small-vlm-seed-runtime/cuda13/usr/local/cuda-13.0",
+            "editable_source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-pr-40",
+            "python_base_prefix": "/tmp/small-vlm-seed-runtime/python/cpython-3.13.16-linux-x86_64-gnu",
+            "python_root": "/tmp/small-vlm-seed-runtime/python",
+            "venv": "/tmp/small-vlm-seed-runtime/venvs/small-vlm"
+          },
+          "pyproject_sha256": "8582f59ba5c7e2e1ae3109008b7e8a9e2d58d11138f7c889b69692b2202dd9ea",
+          "python_version": "3.13.16",
+          "symlink_count": 1065,
+          "torch_build_metadata": {
+            "__version__": "2.14.1+cu130",
+            "cuda": "13.0"
+          },
+          "uv": {
+            "bytes": 39437000,
+            "sha256": "d600a831d3e35128156b89786b0a2d1088cb77c2078d16457f6187e78ba1f085",
+            "version": "uv 0.12.24 (x86_64-unknown-linux-gnu)"
+          },
+          "uv_lock_sha256": "47ff0edbb50daa66a22acdee78d6277319700a2b5bf7734b63512d870b9d7560"
+        },
+        "reused": false,
+        "sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+        "staging": {
+          "bytes": 8320860160,
+          "extract_seconds": 9.134,
+          "method": "hdfs_cli_parallel_get_full_local_sha256",
+          "readers": 8,
+          "seconds": 14.49086032109335,
+          "sha256": "b655560cb0c67a52669c86782fdb0695417872b68c1a9b26f88049607e1b5180",
+          "source_identity": [
+            2097385,
+            7,
+            8320860160,
+            1794498438062000000,
+            0,
+            33060
+          ],
+          "total_seconds": 29.719
+        }
+      },
+      "train-n-twopass-insert14-step1.json": {
+        "anchor": null,
+        "row": {
+          "caption_two_pass_ce": 8.214509010314941,
+          "caption_valid_tokens": 35142.0,
+          "epoch": 1.1353340947640662e-06,
+          "grad_norm": 398.634765625,
+          "learning_rate": 0.0,
+          "loss": 8.214006423950195,
+          "num_input_tokens_seen": 35202,
+          "peak_memory_allocated_gib": 33.92739534378052,
+          "samples_seen": 60.0,
+          "samples_seen_session": 60.0,
+          "step": 1,
+          "total_flos": 152974403829760.0,
+          "train_runtime": 51.3017,
+          "train_tokens_per_second": 686.176
+        }
+      },
+      "phases.jsonl": {
+        "at": "2026-11-13T04:50:40.289242+00:00",
+        "phase": "train-n-twopass-insert14",
+        "event": "start"
+      },
+      "train-n-twopass-insert14-observed-metrics.jsonl": {
+        "at": "2026-11-13T08:16:57.128602+00:00",
+        "metrics": {
+          "loss": 1.4229533672332764,
+          "grad_norm": 1.7605854272842407,
+          "learning_rate": 7.898153118659836e-06,
+          "step_time_s": 0.7920902669429779,
+          "peak_memory_allocated_gib": 40.32480335235596,
+          "total_flos": 1.9848851385126748e+18,
+          "samples_seen_session": 742770.0,
+          "samples_seen": 742770.0,
+          "caption_valid_tokens": 34358.0,
+          "caption_two_pass_ce": 1.428982138633728,
+          "tflops_per_gpu": 40.75438644872723,
+          "epoch": 0.01493759068481082,
+          "num_input_tokens_seen": 454899745,
+          "train_runtime": 12226.2621,
+          "train_tokens_per_second": 37206.772,
+          "step": 13157
+        },
+        "nonfinite_fields": []
+      },
+      "native": {
+        "status": 8,
+        "arnold_trial_status": "running",
+        "arnold_trial_id": "304509286"
+      }
+    },
+    {
+      "name": "68/n-midswitch",
+      "job_id": "77ec73d30bd8e670",
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "304515017"
+      }
+    },
+    {
+      "name": "66/last-milestone",
+      "job_id": "d4bc16d6b2f88397",
+      "native": {
+        "status": 3,
+        "arnold_trial_status": "queued",
+        "arnold_trial_id": "304515009"
+      }
+    }
+  ]
+}

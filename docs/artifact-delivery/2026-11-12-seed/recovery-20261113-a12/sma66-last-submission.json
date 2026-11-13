@@ -1,0 +1,16 @@
+{
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a20-eval-observer/jobs/eval-n-none-twopass-milestone-10000-a20",
+  "receipt": {
+    "arm": "n-none-twopass",
+    "at": "2026-11-13T08:15:47.220275+00:00",
+    "cli_exit_code": 0,
+    "config_sha256": "af333a18632a838bd92a6a1638c3d095c6da1ebb4549ca3f63da9ea44ad91e1d",
+    "cpus": 8,
+    "gpus": 1,
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "job_id": "d4bc16d6b2f88397",
+    "kind": "posttrain-eval",
+    "manifest_sha256": "8505261efd70c56cfad7cca6b40380854f02c62cbd61f758c9ab5800696c1fec"
+  },
+  "status": "submitted"
+}

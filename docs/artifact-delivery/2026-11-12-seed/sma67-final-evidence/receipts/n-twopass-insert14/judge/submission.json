@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-13T12:52:29.319435+00:00",
+  "job_id": "3310861f2163c8df",
+  "cli_exit_code": 0,
+  "config_sha256": "f9d5ed998c948a14aa6ec4e92544592b84fd7409937c4e163621bff9fa748f9a",
+  "manifest_sha256": "08d4874b7b473293291ca5cf385b92e182de9d81bfa0166e785d9b6ca48b614a",
+  "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "kind": "tier-a-judge",
+  "arm": "n-twopass-insert14-s42-twopass",
+  "gpus": 0,
+  "cpus": 4
+}

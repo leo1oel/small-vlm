@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "full_sha256_verified": true,
+  "source_reads_finished": true,
+  "files": 2452,
+  "eligible_files": 2552,
+  "model_files": 100,
+  "bytes": 119885741373,
+  "manifest_sha256": "99e2f9b55cc4994571265789970363169764e79c8eb5f9bf6b0d590519b7ede6"
+}

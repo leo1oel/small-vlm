@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-13T17:09:55.849056+00:00",
+  "status": "passed",
+  "exit_code": 0,
+  "phase": "completed",
+  "elapsed_seconds": 8672.64807100501,
+  "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+  "kind": "all-artifact-return",
+  "gpus": 0
+}

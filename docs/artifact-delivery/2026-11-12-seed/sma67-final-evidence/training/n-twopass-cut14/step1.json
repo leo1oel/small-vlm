@@ -1,0 +1,19 @@
+{
+  "anchor": null,
+  "row": {
+    "caption_two_pass_ce": 8.34577465057373,
+    "caption_valid_tokens": 35142.0,
+    "epoch": 1.1353340947640662e-06,
+    "grad_norm": 338.5751953125,
+    "learning_rate": 0.0,
+    "loss": 8.346627235412598,
+    "num_input_tokens_seen": 35202,
+    "peak_memory_allocated_gib": 33.917770862579346,
+    "samples_seen": 60.0,
+    "samples_seen_session": 60.0,
+    "step": 1,
+    "total_flos": 152974403829760.0,
+    "train_runtime": 52.7212,
+    "train_tokens_per_second": 667.702
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "jobs": "[{\"id\": \"b828112a1e115a05\", \"kind\": \"smoke\", \"arm\": \"n-midswitch\"}]",
+  "result": "\"M closes -0.195 [-0.253, -0.144] of G on COCO-1000 content-token NLL, 0.066 [0.051, 0.082] nats worse than N-dist, against P's 0.945: A and B are both needed, the single pass itself is the limit; CAPEval coverage level with N-dist and precision 3-5 pp lower (one judge pass; the paired test waits for the per-image verdicts)\""
+}

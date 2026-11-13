@@ -1,0 +1,54 @@
+{
+  "at": "2026-11-13T08:13:28.915248+00:00",
+  "local_invocation_exists": false,
+  "preflight_result": {
+    "at": "2026-11-13T05:59:22.638730+00:00",
+    "result": {
+      "error_class": "TimeoutExpired",
+      "frames": [
+        {
+          "file": "<string>",
+          "function": "<module>",
+          "line": 11
+        },
+        {
+          "file": "submit.py",
+          "function": "validate",
+          "line": 15
+        },
+        {
+          "file": "hdfs_inputs.py",
+          "function": "mapping",
+          "line": 25
+        },
+        {
+          "file": "subprocess.py",
+          "function": "run",
+          "line": 550
+        },
+        {
+          "file": "subprocess.py",
+          "function": "communicate",
+          "line": 1207
+        },
+        {
+          "file": "subprocess.py",
+          "function": "_communicate",
+          "line": 2060
+        },
+        {
+          "file": "subprocess.py",
+          "function": "_check_timeout",
+          "line": 1251
+        }
+      ],
+      "phase": "validate",
+      "status": "failed"
+    }
+  },
+  "remote": {
+    "control_exists": false,
+    "invocation_exists": false,
+    "submission_exists": false
+  }
+}

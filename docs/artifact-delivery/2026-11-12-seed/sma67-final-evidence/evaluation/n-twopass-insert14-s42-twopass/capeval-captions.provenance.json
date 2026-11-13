@@ -1,0 +1,50 @@
+{
+  "checkpoint": "/tmp/small-vlm-checkpoints/98a3c32609f2a073cb0c585c6f511343206076e81021483416c5c9328773e0e3",
+  "files": {
+    "cache-complete.json": [
+      5310,
+      1794567546922495232
+    ],
+    "checkpoint_complete.json": [
+      39,
+      1794567363909361150
+    ],
+    "config.json": [
+      17646,
+      1794567364143363878
+    ],
+    "generation_config.json": [
+      214,
+      1794567365113375190
+    ],
+    "model.safetensors": [
+      3100715080,
+      1794567529323290011
+    ],
+    "preprocessor_config.json": [
+      341,
+      1794567533635340293
+    ],
+    "processor_config.json": [
+      437,
+      1794567534222347138
+    ],
+    "tokenizer.json": [
+      11422650,
+      1794567540567421126
+    ],
+    "tokenizer_config.json": [
+      754,
+      1794567541472431679
+    ],
+    "trainer_state.json": [
+      14738804,
+      1794567546419489366
+    ]
+  },
+  "settings": {
+    "disabled_reader_layers": [],
+    "max_new_tokens": 2048,
+    "self_distill_path": "two_pass"
+  }
+}

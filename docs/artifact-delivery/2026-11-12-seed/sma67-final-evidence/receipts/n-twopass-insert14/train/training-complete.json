@@ -1,0 +1,26 @@
+{
+  "arm": "n-twopass-insert14",
+  "at": "2026-11-13T10:43:45.396962+00:00",
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-p-early-read-arms/n-twopass-insert14/0.6b/s42/cosine/checkpoint-22667",
+  "full_evaluation_and_checkpoint_return_required": true,
+  "global_step": 22667,
+  "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+  "status": "passed",
+  "step1": {
+    "caption_two_pass_ce": 8.214509010314941,
+    "caption_valid_tokens": 35142.0,
+    "epoch": 1.1353340947640662e-06,
+    "grad_norm": 398.634765625,
+    "learning_rate": 0.0,
+    "loss": 8.214006423950195,
+    "num_input_tokens_seen": 35202,
+    "peak_memory_allocated_gib": 33.92739534378052,
+    "samples_seen": 60.0,
+    "samples_seen_session": 60.0,
+    "step": 1,
+    "total_flos": 152974403829760.0,
+    "train_runtime": 51.3017,
+    "train_tokens_per_second": 686.176
+  },
+  "train_gpus": 4
+}
