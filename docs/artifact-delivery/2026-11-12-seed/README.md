@@ -31,3 +31,7 @@ Latest: [Complete HDFS inputs and resumed original smoke/evaluation queue](hdfs-
 ## 2026-11-13 direct formal launch
 
 The owner requested immediate formal training for SMA67/68 and removal of historical host/GPU UUID blacklists. All three prescribed formal arms are submitted; training data is read directly from HDFS. The complete smoke gate is not claimed as passed. Final evaluation, retained outputs and full Azure readback remain in the delivery queue. [Bound launch publications](direct-formal-20261113/).
+
+## Recovery status, 2026-11-13
+
+SMA67's two formal arms are running. SMA68 a11 stopped at a finite first-step loss difference; a12 preserves the original science and records the own-smoke comparison diagnostically. SMA66 has 15/16 closeout parts verified on Azure, and its final milestone evaluation has a native submission receipt after a read-only HDFS metadata timeout was reconciled. Overall delivery remains incomplete. [Bound recovery receipts](recovery-20261113-a12/).

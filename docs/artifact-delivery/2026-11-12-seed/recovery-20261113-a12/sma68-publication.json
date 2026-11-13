@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-13T08:18:25.492674+00:00",
+  "azure_delivery_complete": false,
+  "exact_body_readback": true,
+  "exact_remote_commit_readback": true,
+  "head": "eae66b911e6684b5e7a525072f002f902cb3cb35",
+  "pr": 114,
+  "status": "published",
+  "training_complete": false
+}

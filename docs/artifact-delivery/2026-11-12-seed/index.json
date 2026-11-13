@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-13T04:35:40.733565+00:00",
-  "status": "formal-training-submitted-delivery-pending",
+  "at": "2026-11-13T08:19:11.496542+00:00",
+  "status": "training-and-final-evaluation-in-progress",
   "all_requested_artifacts_verified": false,
   "acceptance": "All requested experiment artifacts verified on Azure and GitHub PR submitted; no merge, W&B sync or additional scientific acceptance required.",
   "historical_models": {
@@ -22,13 +22,7 @@
     "accepted_model_files": 100,
     "required_model_checkpoints": 15,
     "paired_readout": "delivered",
-    "remaining": [
-      "5 P-none model checkpoints",
-      "12 milestone evaluations",
-      "2 single-pass diagnostics",
-      "inference cost",
-      "recovery-state delivery"
-    ],
+    "remaining": 1,
     "accepted_model_bytes": 33476929624,
     "records_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
     "inference_cost_current": {
@@ -38,7 +32,9 @@
       "total_checkpoints": 6,
       "low_utilization_warning": true,
       "observation": "closeout-continuation-a01/sma66-cost-live-1506.json.gz"
-    }
+    },
+    "status": "15-of-16-closeout-parts-Azure-verified",
+    "current_phase": "last milestone evaluation submitted after read-only HDFS metadata timeout"
   },
   "sma67": {
     "pr": 115,
@@ -63,18 +59,18 @@
     "smoke": "b828112a1e115a05",
     "formal_runs_submitted": 1,
     "formal_runs_required": 1,
-    "attempt": "a11",
+    "attempt": "a12",
     "original_smoke": "ddfdf3c16094ea18",
     "original_smoke_status": "stopped during input preparation before training; native terminal failed",
     "repair_records_commit": "d1f96f503b20e221662dfa0535857d7f5ce54cdb",
-    "current_phase": "owner-authorized direct formal training; HDFS dataset reads",
+    "current_phase": "own-smoke cutoff corrected; awaiting recovery training progress",
     "native_terminal": "worker interruption; failed completion before training",
     "prepared_attempt": "a07",
     "hdfs_route_observed_at": "2026-11-12T15:07:56.306052+00:00",
-    "status": "formal-jobs-submitted",
+    "status": "formal-recovery-submitted",
     "formal_runs_complete": 0,
     "host_or_gpu_uuid_blacklist": false,
-    "records_commit": "c49e8387e0806a8925670b437a4c7c655c16dec3"
+    "records_commit": "eae66b911e6684b5e7a525072f002f902cb3cb35"
   },
   "recovery": {
     "artifact_files": 1129,
@@ -793,6 +789,31 @@
       "path": "direct-formal-20261113/sma68-publication.json",
       "bytes": 296,
       "sha256": "7aa48d193971af02c9dcf7e4fcf9eda0e716098cb49600fa4addeb357b5c26bf"
+    },
+    {
+      "path": "recovery-20261113-a12/observation.json",
+      "bytes": 10074,
+      "sha256": "c1e34398b2ee19fcee934345bc42df6f851ffce3b1dafdd8ef2b2457d5b95b2e"
+    },
+    {
+      "path": "recovery-20261113-a12/sma68-publication.json",
+      "bytes": 276,
+      "sha256": "0c2573a692f97eae15f24cf8afbb463314bc40886db2b64b2094fc1fa2d4b658"
+    },
+    {
+      "path": "recovery-20261113-a12/sma68-submission.json",
+      "bytes": 629,
+      "sha256": "a180cdb71252e9782881a147f5ccecfdf31015621c93c65db08e6795851a821d"
+    },
+    {
+      "path": "recovery-20261113-a12/sma66-last-submission.json",
+      "bytes": 643,
+      "sha256": "701752adf06824b9ac35bcbbfb94c0539cc8edc160a2ca30871e02a3ce0083bf"
+    },
+    {
+      "path": "recovery-20261113-a12/sma66-preflight-reconciliation.json",
+      "bytes": 1191,
+      "sha256": "2f892a4d6ec7cc2510a36e3f4b392ab91c3556175d8a1e292bedf439dad8f734"
     }
   ],
   "coordinator": {
