@@ -1,0 +1,2 @@
+n-midswitch-s42 /gpfs/scrubbed/jiawei/svlm-midswitch-arm/returned/seed/2026-11-10-midswitch-arm/n-midswitch/checkpoint-22667 sha256 1ed4168244bab3c73a7271ff3152bfb583dfb899aa00393f059d72da8ace85bf commit 593e13e28fba4ba0df1160b989eec8437256c7c2 dirty 0
+NVIDIA H200, 143771 MiB

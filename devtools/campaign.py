@@ -789,6 +789,18 @@ def _arms() -> list[Arm]:
             ("0.6b",),
             stage1="transplant",
         ),
+        # The section 6 2x2's missing cell: one pass, image rows on the language weights
+        # after layer 14 (visual Q/K/V/O only in layers 1-14), otherwise N-dist.
+        Arm(
+            "n-midswitch",
+            "exp-campaign-n-midswitch",
+            "midswitch",
+            "1b",
+            "n-dist whose image rows use the text Q/K/V/O from layer 15 on (visual siblings in 1-14 only)",
+            NATIVE_DIST,
+            ("0.6b",),
+            stage1="transplant",
+        ),
         # SMA-66: the thesis controls. P+SEP is the two-pass cell of the {one pass, two
         # passes} x {shared, separate softmax} factorial (R-SEP proper in the second
         # pass), R-JOINT is R-SEP with the joint softmax mass, and P-none is P without

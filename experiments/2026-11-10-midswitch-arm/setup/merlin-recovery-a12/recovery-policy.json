@@ -1,0 +1,38 @@
+{
+  "actual": 11.260964393615723,
+  "at": "2026-11-13T05:44:04.206117+00:00",
+  "failed_job": "5582be57b86fb56d",
+  "failed_output_preserved": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-10-midswitch-arm/n-midswitch/0.6b/s42/cosine",
+  "formal_checkpoint_0_has_no_optimizer_rng_trainer_state": true,
+  "guards_retained": [
+    "finite-all-metrics",
+    "sequential-steps",
+    "first-batch-token-sample-counts",
+    "approved-source-and-input-identities",
+    "precision-and-startup-contracts",
+    "final-checkpoint-and-full-Azure-verification"
+  ],
+  "numerical_cause": "not-proven",
+  "old_gate_passed": false,
+  "owner_instruction": "\u8fd9\u4e2a\u4fee\u590d\u4e00\u4e0b\u7ee7\u7eed 68\u548c66\u90fd\u4fee\u590d",
+  "policy": "Own-smoke first-step comparison is diagnostic only for this owner-authorized SMA-68 direct formal recovery; strict default remains unchanged.",
+  "previous_tolerance": 0.0001,
+  "reference": 11.258867263793945,
+  "reference_job": "466bc26922478deb",
+  "relative_error": 0.00018626472562841687,
+  "restart_from_original_initialization": true,
+  "resume_available": false,
+  "same_first_batch_counts": true,
+  "same_precision": true,
+  "same_scientific_identity": [
+    "head",
+    "arm",
+    "seed",
+    "gpus",
+    "code_sources",
+    "dataset_manifest_sha256",
+    "input_transport_revision"
+  ],
+  "same_startup": true,
+  "status": "operational-anchor-policy-corrected"
+}

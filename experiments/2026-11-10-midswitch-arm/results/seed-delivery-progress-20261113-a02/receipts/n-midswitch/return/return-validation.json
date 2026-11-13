@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+  "arm": "n-midswitch",
+  "steps": [
+    1000,
+    2500,
+    5000,
+    10000,
+    22667
+  ],
+  "optimizer": false,
+  "record": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-10-midswitch-arm/a09-return-n-midswitch/jobs/return-n-midswitch-a01/worker/return-record/experiments/2026-11-10-midswitch-arm/results/n-midswitch/checkpoints.json",
+  "record_sha256": "edb094965bd7bab292d1e8b2518cbc5fe427616a7ab7d969398f3690931a4e2d",
+  "source_manifests": [
+    {
+      "manifest": "inputs/n-midswitch-1000.json",
+      "manifest_sha256": "0a1d776f846df952becd9a4502cf62ea828cb7b7e0543b42997183e4c9fc82ee",
+      "step": 1000
+    },
+    {
+      "manifest": "inputs/n-midswitch-2500.json",
+      "manifest_sha256": "bb0b11cc65b9df4800e03d09e813396467defe0ef8ab619ba4e1c46db853f8a8",
+      "step": 2500
+    },
+    {
+      "manifest": "inputs/n-midswitch-5000.json",
+      "manifest_sha256": "ae0366b345ad74dceec27c081adaeb2fccbad27db2c228f2abd0ea8cbdbfb95a",
+      "step": 5000
+    },
+    {
+      "manifest": "inputs/n-midswitch-10000.json",
+      "manifest_sha256": "8df8f7f0dae60cae338dcf57ebcc25d0875bd3e8793dcaa4ca6453637d97edbb",
+      "step": 10000
+    },
+    {
+      "manifest": "inputs/n-midswitch-22667.json",
+      "manifest_sha256": "4b5373d2b1260496ba128016279cf8982a64132ed48cb154e0237a82028d94a7",
+      "step": 22667
+    }
+  ],
+  "azure_verification": "approved uploader verifies byte counts and full downloaded SHA; verified existing blobs follow its recorded SHA reuse protocol",
+  "files": 50
+}

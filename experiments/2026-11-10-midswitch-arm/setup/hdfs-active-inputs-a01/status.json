@@ -1,0 +1,364 @@
+{
+  "at": "2026-11-12T15:53:58.067562+00:00",
+  "status": "HDFS-migration-running",
+  "mirror_job": "devbox-63662-active-inputs-a01",
+  "configured_source_readers": 16,
+  "temporary_global_source_limit": 32,
+  "gpus": 0,
+  "CPU_tests": 13,
+  "GPU_mount_and_throughput_verified": false,
+  "all_requested_artifacts_verified": false,
+  "live": {
+    "active_inputs": {
+      "progress": {
+        "at": "2026-11-12T15:50:51.980396+00:00",
+        "elapsed_seconds": 672.1823348887265,
+        "files": 0,
+        "max_rss_kib": 648784,
+        "phase": "nas-to-hdfs",
+        "readers": 16,
+        "source_bytes": 8320860160,
+        "source_mib_s": 11.805413818727667,
+        "total_bytes": 78387067380,
+        "total_files": 13711,
+        "verified_bytes": 0
+      },
+      "start.json": {
+        "at": "2026-11-12T15:39:39.825192+00:00",
+        "gpus": 0,
+        "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+        "manifest_sha256": "436297afdcdfafbc45c04556703ccba478448a550e19fb2096b46c5a76eae37f",
+        "pid": 1317510,
+        "readers": 16
+      }
+    },
+    "at": "2026-11-12T15:51:21.778077+00:00",
+    "controllers": {
+      "at": "2026-11-12T15:49:51.819839+00:00",
+      "automatic_retries": 0,
+      "finite_hours": 96,
+      "new": [
+        {
+          "pid": 65538,
+          "script": "launch_coordinator_a03.py",
+          "source_sha256": "5334ecca6bc6cb023991bfe99e5b8f341c9d017e94d41267362473ca2ab92d06"
+        },
+        {
+          "pid": 65539,
+          "script": "finish_coordinator_a02.py",
+          "source_sha256": "ed014dc4ecf1460e7b99d8238ed05beba4315549918130f7f367ed76e13df3c5"
+        },
+        {
+          "pid": 65540,
+          "script": "await_formal_publications_a03_once.py",
+          "source_sha256": "30f8753d64a210476379ffc965053f7071d8dc352ec7c90f82206ddb0f35e7a3"
+        }
+      ],
+      "prior_STOPs_preserved": true
+    },
+    "corpus": {
+      "heartbeat.jsonl": {
+        "at": "2026-11-12T15:51:19.712152+00:00",
+        "elapsed_seconds": 7724.2282685004175,
+        "files": 1239,
+        "max_rss_kib": 77040,
+        "phase": "azure-to-hdfs",
+        "readers": 4,
+        "source_bytes": 219542761793,
+        "source_mib_s": 27.10591738060157,
+        "total_bytes": 575135408302,
+        "total_files": 2116,
+        "verified_bytes": 217454066070
+      },
+      "process": {
+        "alive": true,
+        "identity_matches": true,
+        "state": "S"
+      },
+      "progress.jsonl": {
+        "at": "2026-11-12T15:50:48.340172+00:00",
+        "elapsed_seconds": 7692.856291644275,
+        "files": 1238,
+        "phase": "azure-to-hdfs",
+        "readers": 4,
+        "source_bytes": 218675167417,
+        "source_mib_s": 27.10890245381865,
+        "total_bytes": 575135408302,
+        "total_files": 2116,
+        "verified_bytes": 217453986062
+      },
+      "submission.json": {
+        "arm": "shared-original-corpus",
+        "at": "2026-11-12T13:42:35.182282+00:00",
+        "backend": "existing-cpu-devbox-process",
+        "boot_id": "88536bd6-1329-4b40-8a49-5ede36d04cd4",
+        "bulk_local_staging": false,
+        "config_sha256": "9af224bb7053317fa771b203af754724455d97fca3c30599c4cbcf537de172e4",
+        "gpus": 0,
+        "head": "79a9203da45b1bfd79bf597c1824634413a5477f",
+        "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+        "job_id": "devbox-63662-mirror-devbox-a06",
+        "kind": "hdfs-mirror",
+        "pid": 1205502,
+        "proc_start_ticks": "2186867102",
+        "readers": 4
+      },
+      "worker/hdfs-mount.json": {
+        "current_marker_full_sha256_verified": true,
+        "filesystem": {
+          "exit_code": 0,
+          "filesystems": [
+            {
+              "fstype": "pfuse_010305.hdfs-fuse.bin",
+              "source": "hdfs-fuse.bin",
+              "target": "/mnt/hdfs/liushuai"
+            }
+          ],
+          "path_exists": true
+        },
+        "independent_cli_preflight_reused": true,
+        "namespace": "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai",
+        "proof": {
+          "at": "2026-11-12T13:35:15.331394+00:00",
+          "bytes": 2752,
+          "cli_cwd": "/tmp",
+          "cli_exit_code": 0,
+          "elapsed_seconds": 2.4311478175222874,
+          "expected_sha256": "d1565be72c33263a17c4a6691f8468a13ea1a95d6b42e3305c590923124064df",
+          "mount": "/mnt/hdfs/liushuai",
+          "readback_bytes": 2752,
+          "readback_sha256": "d1565be72c33263a17c4a6691f8468a13ea1a95d6b42e3305c590923124064df",
+          "relative": "small-vlm/route-receipts/aaec3348a7fd051ff2139e92823b626d0321e66fe2dae54c83b5aa53c84bd7de.bin",
+          "status": "passed",
+          "strict_identity": [
+            2752,
+            1794489981348000000,
+            0,
+            216166,
+            5243102
+          ],
+          "uri": "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/route-receipts/aaec3348a7fd051ff2139e92823b626d0321e66fe2dae54c83b5aa53c84bd7de.bin"
+        },
+        "status": "passed"
+      },
+      "worker/hdfs-route-proof.json": {
+        "at": "2026-11-12T13:35:15.331394+00:00",
+        "bytes": 2752,
+        "cli_cwd": "/tmp",
+        "cli_exit_code": 0,
+        "elapsed_seconds": 2.4311478175222874,
+        "expected_sha256": "d1565be72c33263a17c4a6691f8468a13ea1a95d6b42e3305c590923124064df",
+        "mount": "/mnt/hdfs/liushuai",
+        "readback_bytes": 2752,
+        "readback_sha256": "d1565be72c33263a17c4a6691f8468a13ea1a95d6b42e3305c590923124064df",
+        "relative": "small-vlm/route-receipts/aaec3348a7fd051ff2139e92823b626d0321e66fe2dae54c83b5aa53c84bd7de.bin",
+        "status": "passed",
+        "strict_identity": [
+          2752,
+          1794489981348000000,
+          0,
+          216166,
+          5243102
+        ],
+        "uri": "hdfs://harunava/home/byte_malia_gcp_aiic/liushuai/small-vlm/route-receipts/aaec3348a7fd051ff2139e92823b626d0321e66fe2dae54c83b5aa53c84bd7de.bin"
+      },
+      "worker/start.json": {
+        "at": "2026-11-12T13:42:35.565103+00:00",
+        "backend": "existing-cpu-devbox-process",
+        "gpus": 0,
+        "host": "mlxlab05k2u5yt6a97deec-20260902083141-fa7z6x-master",
+        "job_id": "devbox-63662-mirror-devbox-a06",
+        "pid": 1205502,
+        "readers": 4
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "cpu-preflight-fix.json.gz",
+      "bytes": 2410,
+      "sha256": "7234d69f989bc4317afdde5a5a4bced99a7dd947646bac5958a8feaf08917643",
+      "original_bytes": 17507,
+      "original_sha256": "699661e71c188f838aeb6850a215d1b80bdbc0e600c4c678b4e8fba497675aff"
+    },
+    {
+      "path": "scope.json.gz",
+      "bytes": 389,
+      "sha256": "adae6a8343163eb213aa6fee1a004fcf4c99124ae3fda4a70ffe3deb70efcf39",
+      "original_bytes": 612,
+      "original_sha256": "afbfdc0521c53104ee6b435b911dd525b9308b7bb8b38291f35f80e08a63832d"
+    },
+    {
+      "path": "input-plan.json.gz",
+      "bytes": 2517088,
+      "sha256": "695a3daf4cddb243c05aa66b637d0892587aaf6ec6320ababb0e2ddb91c5679b",
+      "original_bytes": 25699133,
+      "original_sha256": "436297afdcdfafbc45c04556703ccba478448a550e19fb2096b46c5a76eae37f"
+    },
+    {
+      "path": "config.json.gz",
+      "bytes": 489,
+      "sha256": "ea35a69936b0f2018b5d5a66062858b107253b94e0c593e043ad0e297352c729",
+      "original_bytes": 1068,
+      "original_sha256": "decb4bcff63729057dda2d7c3c54d3f064ed09ae9757936ed4ca9095dab124e2"
+    },
+    {
+      "path": "submission.json.gz",
+      "bytes": 360,
+      "sha256": "47e7ebf32942aec3e71114e56a985f9cc61b0afb59cba218013b77d7778121b9",
+      "original_bytes": 563,
+      "original_sha256": "ac48174b8d3635f8f40110ab800fe82f22a211df08333d0af783ee0ebb3a5dd5"
+    },
+    {
+      "path": "mirror_core.py.gz",
+      "bytes": 2001,
+      "sha256": "54412a9a049e5645debef80c71f172e074e5dbf860241e00aec7bf580ca02748",
+      "original_bytes": 6085,
+      "original_sha256": "9d4749ef0ad79b7eb73d35ffb48dd542f46aafce9d9fe74fce252daa3719cde5"
+    },
+    {
+      "path": "mirror_worker.py.gz",
+      "bytes": 2145,
+      "sha256": "0fba161d2f4996af59570f19f3c33aea67d783fce8f3c88ba6c525517d7bb3b4",
+      "original_bytes": 5454,
+      "original_sha256": "44aa89931033c08eeb2c9c63c768718e1b47356016f4025e63f4bc01b323be4c"
+    },
+    {
+      "path": "hdfs_inputs.py.gz",
+      "bytes": 1849,
+      "sha256": "668d415705d0c4a67d243ab2f1620585f9bc98c82f5c28a70613dcc01b0e34ab",
+      "original_bytes": 4694,
+      "original_sha256": "85a5a2cb394bc060bdf1321e59b90369b794852f1ed6f5b721cf5c5672caccee"
+    },
+    {
+      "path": "checkpoint_hdfs_stage.py.gz",
+      "bytes": 959,
+      "sha256": "ef69339cab42038b27ad67504586b499e76ba94325dce88eac99886515d89ca0",
+      "original_bytes": 2174,
+      "original_sha256": "0287d1142ce2b32e87ca62704eb1e5016a60b543224b4f28cd4219e991577f53"
+    },
+    {
+      "path": "test_mirror_core.py.gz",
+      "bytes": 1184,
+      "sha256": "8e6a3a191bebfdad34734a4c1235c79387f8cc00873429330ccec835c80e8c46",
+      "original_bytes": 3584,
+      "original_sha256": "d07a729ff611de17416fbc4bbcff6e73fec33386a1faef990f611ad002f5acbb"
+    },
+    {
+      "path": "test_hdfs_inputs.py.gz",
+      "bytes": 704,
+      "sha256": "f7de4eff974f043d224ebbe6fe29ef73dcd15902bc6f376166a97c8c2b8c7bf2",
+      "original_bytes": 1888,
+      "original_sha256": "a1227f3d01c0c0aa7672a0fa900fa623b1b3bb7001c23259a24eda0142d32a90"
+    },
+    {
+      "path": "test_checkpoint_route.py.gz",
+      "bytes": 996,
+      "sha256": "e1b5dd6c2e5bd0364b0ce585d66127ee601865767197f9c38e4c8f6bb7d2512c",
+      "original_bytes": 2639,
+      "original_sha256": "7b447d69b0c832ac7c619ccb0258f7a67bd2c4fe10f7400a06dd7165419bc946"
+    },
+    {
+      "path": "route-validation.json.gz",
+      "bytes": 694,
+      "sha256": "ab3e57de83d8d0ebd3fbf1b7332691e967a2883e768c0096676af7d880a181e8",
+      "original_bytes": 1200,
+      "original_sha256": "ef838bcc34cb767a969201123ec2cb12929ffe5c6cf1b9fe2d7c746d7f40a259"
+    },
+    {
+      "path": "cli-get-fixture.json.gz",
+      "bytes": 373,
+      "sha256": "5e3a43a0826000356845e85087d802c9fef1fa81521d206ad97452d47977cd67",
+      "original_bytes": 604,
+      "original_sha256": "791839707d1bf702df7bb92bfae746dde5df03d3e708ca3f0c33cf53245e620a"
+    },
+    {
+      "path": "parallel-fixture/public-output.jsonl.gz",
+      "bytes": 178,
+      "sha256": "8e257bc9c3086cd4002fcab283d06979efb0294cef332ccdea0d78401c7e9d1c",
+      "original_bytes": 282,
+      "original_sha256": "8e1bf06484c07f34ae4d8c81578059b35892d632a8bbcabfc7908428120b8a59"
+    },
+    {
+      "path": "parallel-fixture/transport.json.gz",
+      "bytes": 39,
+      "sha256": "539843ba68b1d6cd27a9cadf487e4ce920d3d6e8aa2577b92e5a7df874109fa8",
+      "original_bytes": 19,
+      "original_sha256": "c2d865c578f8c617406167c8f365d8d96f3bf3ac204b78e60527c6aabed7e2a1"
+    },
+    {
+      "path": "budget-after.py.gz",
+      "bytes": 5637,
+      "sha256": "0a3efd2426e1c5e3c7247f0606e5bda529834eac974fc4dbebff632479d06b40",
+      "original_bytes": 16931,
+      "original_sha256": "f1f9072e212d167ef2e45333aa810b6f1dd34733c9d039e075ee6703abe2ec89"
+    },
+    {
+      "path": "gpu-routes-ready.json.gz",
+      "bytes": 215,
+      "sha256": "91a3c72c40d3ee75d41f1e071ac8e85812bdde18be291646241c370ea1e82767",
+      "original_bytes": 282,
+      "original_sha256": "959bcc327f5fb4b5a1bf5146ce29938892bcb2035f01e052b0222d9e12a88480"
+    },
+    {
+      "path": "sma66-routes-ready.json.gz",
+      "bytes": 363,
+      "sha256": "3b103b33827c8299fba77cffda9e1f2b6a7e344f8f17919d75e4c2cce7f27673",
+      "original_bytes": 1479,
+      "original_sha256": "112f6dc00c598bd8b6cde6336c9d8ef8d858c26073d031019f28bc10868d7680"
+    },
+    {
+      "path": "controller-handoff.json.gz",
+      "bytes": 376,
+      "sha256": "103a7ec850d5d0ca2cb7de8950b9b73215aef1d6f2486b4f05f4c54bec457ed8",
+      "original_bytes": 659,
+      "original_sha256": "2d309b5219649453347c95d7eb497d6bf3108b28de860058ed57bb04a8b7c6ec"
+    },
+    {
+      "path": "live-final.json.gz",
+      "bytes": 1742,
+      "sha256": "deb7a06068201a96fcd146a34ffbbe8358244bd1d67de485f8368616d418c728",
+      "original_bytes": 5618,
+      "original_sha256": "720cc7b8009196077b1c1478998f543520483dda3f64508e88a255ff81f5e6a0"
+    },
+    {
+      "path": "submit_hdfs_sma66_once.py.gz",
+      "bytes": 1704,
+      "sha256": "57d64b0c462551fcd052462de22d061b515cb22ee91d513e87504929809c1919",
+      "original_bytes": 4473,
+      "original_sha256": "65589fa3b794cb973ff611da8bf2ee6c8361030a11c7dd71993bb11c6a2ad9fa"
+    },
+    {
+      "path": "prepare_gpu_routes_once.py.gz",
+      "bytes": 1752,
+      "sha256": "8ec7579d1dfc81f43a69ad32b56f10047d222930e997fb243e27e13b5c24b9f4",
+      "original_bytes": 4287,
+      "original_sha256": "353494ab9311735fa72cfa946ee25a59485d3440d54e6d443ad3b8f720afe760"
+    },
+    {
+      "path": "prepare_sma66_routes_once.py.gz",
+      "bytes": 2421,
+      "sha256": "8490e9e415d8a1f064bbabc16bc8d4998638e9ddd51960472247ab7475c7eafe",
+      "original_bytes": 6607,
+      "original_sha256": "20ad49648201760811b90c9bb4638e82a4bcdda8bbd4bc79edf77beeca018b30"
+    },
+    {
+      "path": "launch_coordinator_a03.py.gz",
+      "bytes": 3511,
+      "sha256": "1a86d00e16dea0c7c4e0ee6b5210d20b57ad1964742c572af1c19f73bc1b0496",
+      "original_sha256": "5334ecca6bc6cb023991bfe99e5b8f341c9d017e94d41267362473ca2ab92d06"
+    },
+    {
+      "path": "finish_coordinator_a02.py.gz",
+      "bytes": 2018,
+      "sha256": "4bd13953ba800b0fc3262cbc5b9c776864e24125d44a41a60de326f9e6c6b67c",
+      "original_sha256": "ed014dc4ecf1460e7b99d8238ed05beba4315549918130f7f367ed76e13df3c5"
+    },
+    {
+      "path": "await_formal_publications_a03_once.py.gz",
+      "bytes": 962,
+      "sha256": "85aa345d50feeef6a66279aac5427bc36126e35b61d6d6e4a1ee2740ab78fea3",
+      "original_sha256": "30f8753d64a210476379ffc965053f7071d8dc352ec7c90f82206ddb0f35e7a3"
+    }
+  ]
+}

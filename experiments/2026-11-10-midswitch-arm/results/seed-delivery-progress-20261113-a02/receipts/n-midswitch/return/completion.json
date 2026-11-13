@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-13T13:28:45.719955+00:00",
+  "status": "passed",
+  "exit_code": 0,
+  "phase": "completed",
+  "child_exit_code": 0,
+  "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+  "arm": "n-midswitch",
+  "kind": "checkpoint-return",
+  "elapsed_seconds": 2101.2737504732795
+}

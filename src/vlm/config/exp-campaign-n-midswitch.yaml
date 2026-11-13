@@ -1,0 +1,20 @@
+defaults:
+  - exp-campaign-n-dist
+  - _self_
+
+# Mid-switch arm of the paper's section 6 2x2 (image rows on the language weights
+# without a fully encoded image): N-dist exactly, except that image rows switch from
+# the image-specific attention projections to the text ones after layer 14 of 28.
+# Layers 1-14 (0-based 0-13) keep the ARM-E visual Q/K/V/O siblings, transplanted
+# from the Stage-1 checkpoint as in N-dist; layers 15-28 build none, so every row
+# there, image or text, runs the text Q/K/V/O. Norms and FFN are shared in N-dist
+# already, and the image_encoder mask (image rows attend only within their own image)
+# and the 2D image RoPE stay as N-dist has them at every layer. The transplant drops
+# the Stage-1 visual projections of layers 15-28, so the arm adds no parameters and
+# has 14 layers' worth of visual Q/K/V/O fewer than N-dist.
+model:
+  visual_expert:
+    layers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+
+trainer:
+  run_name: campaign-n-midswitch
