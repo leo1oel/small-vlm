@@ -2,7 +2,7 @@
 id: 2026-11-10-midswitch-arm
 title: "Mid-switch arm: N-dist whose image rows run on the language weights after layer 14, the missing cell of the section 6 2x2"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: approved
+status: running
 owner: firstmate (svlm-midswitch-arm)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: seed
@@ -29,7 +29,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "HDFS inputs complete; original four-H100 a08 smoke submitted after the prior runtime readiness timeout. Original smoke-to-formal and Azure delivery continuations resumed. Training results and complete delivery remain pending."
+  progress: "Owner-authorized direct formal runs submitted with HDFS dataset reads and no host/UUID blacklist; training, evaluation and Azure delivery pending."
   eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
@@ -308,3 +308,5 @@ The [a07 direct-read handoff](setup/merlin-hdfs-direct-a07/README.md) is deploye
 - 2026-11-13: [Metadata-only HDFS startup and original GPU smoke submission](setup/hdfs-fast-start-20261113/README.md); original science unchanged.
 
 - 2026-11-13: [Complete HDFS input readiness and a08 continuation](setup/hdfs-ready-resume-20261113/README.md), with original scope and per-job GPU allocation preserved.
+
+- 2026-11-13: the owner explicitly requested direct formal training and removal of the historical host/GPU UUID blacklist. 1 original formal arm(s) are submitted at the approved science commit, seed 42, four H100s each and 22,667 steps. The complete smoke gate is not claimed as passed; the observed SMA68 step-1 loss 11.258867263793945 is retained as an anchor. Runtime hardware capability and finite-metric checks remain. [Exact launch policy, configs and native receipts](setup/merlin-direct-formal-a11/launch-status.json). Evaluation and full Azure delivery remain required.

@@ -1,0 +1,17 @@
+{
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-10-midswitch-arm/a11-direct-formal/jobs/train-n-midswitch-a11",
+  "receipt": {
+    "arm": "n-midswitch",
+    "at": "2026-11-13T04:33:03.457273+00:00",
+    "cli_exit_code": 0,
+    "config_sha256": "891ac9d9a6712bf83573b5dae355ccfea2f9dd9e8a6e62aac1b9b3380e079fa9",
+    "cpus": 32,
+    "gpus": 4,
+    "head": "15b043a2c4a936b1ca3f25e2a4040485caf46239",
+    "job_id": "5582be57b86fb56d",
+    "kind": "train",
+    "manifest_sha256": "5376ae70cba651530f52a28b7761b393cb693118ec3409698f8f239d4a075868",
+    "seed": 42
+  },
+  "status": "submitted"
+}
