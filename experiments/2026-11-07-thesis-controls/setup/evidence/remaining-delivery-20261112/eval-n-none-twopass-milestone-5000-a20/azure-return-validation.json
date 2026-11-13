@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "at": "2026-11-13T06:04:02.207940+00:00",
+  "experiment": "2026-11-07-thesis-controls",
+  "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "source_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "remaining-eval-n-none-twopass-milestone-5000-a20",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+    "native_jobs": [
+      "5b534ce3ddceb72e"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-13T06:03:30.845432+00:00"
+  },
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-none-twopass-milestone-5000-a20/fb50ae9f0019807b95c41823fdf7c00d0951d622254a483c628a06efd508b1e9",
+  "manifest_sha256": "fb50ae9f0019807b95c41823fdf7c00d0951d622254a483c628a06efd508b1e9",
+  "objects": [
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-none-twopass-milestone-5000-a20/fb50ae9f0019807b95c41823fdf7c00d0951d622254a483c628a06efd508b1e9/evidence.tar.gz",
+      "bytes": 163380,
+      "sha256": "b6c6fb032409e61dba76bc494db1af7c9188bbbf2591fbab417496be9b6f5d6a",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-none-twopass-milestone-5000-a20/fb50ae9f0019807b95c41823fdf7c00d0951d622254a483c628a06efd508b1e9/evidence.tar.gz",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF414BE994E9CD\"",
+      "version_id": null
+    },
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-none-twopass-milestone-5000-a20/fb50ae9f0019807b95c41823fdf7c00d0951d622254a483c628a06efd508b1e9/MANIFEST.json",
+      "bytes": 3782,
+      "sha256": "fb50ae9f0019807b95c41823fdf7c00d0951d622254a483c628a06efd508b1e9",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-eval-n-none-twopass-milestone-5000-a20/fb50ae9f0019807b95c41823fdf7c00d0951d622254a483c628a06efd508b1e9/MANIFEST.json",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF414BEA08E799\"",
+      "version_id": null
+    }
+  ],
+  "archive_reopen": {
+    "files": 9,
+    "bytes": 765015,
+    "per_member_sha256_verified": true
+  },
+  "checkpoint_payloads_reuploaded": false,
+  "hf_uploaded": false,
+  "scientific_acceptance": "pending prescribed paired comparison and owner review",
+  "all_experiment_closeout_complete": false
+}

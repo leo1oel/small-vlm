@@ -1,0 +1,33 @@
+{
+  "new-arm-training-a02-identity.json": {
+    "bytes": 10652,
+    "sha256": "8001c0142308c8f73a40cfa1c901c08345c2089abd349f92e34fc4990fb37e83"
+  },
+  "smoke-n-twopass-rsep-a02-submission.json": {
+    "bytes": 763,
+    "sha256": "a745fa986eea3def25eb0e8de98efaab13067e748eab604206a80b82ded60615",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/training-a02/n-twopass-rsep/submission.json",
+    "stored_name": "smoke-n-twopass-rsep-a02-submission.json",
+    "stored_bytes": 763,
+    "stored_sha256": "a745fa986eea3def25eb0e8de98efaab13067e748eab604206a80b82ded60615",
+    "compression": null
+  },
+  "smoke-n-twopass-rsep-a02-nas-budget-release.json": {
+    "bytes": 12246,
+    "sha256": "faf3088d39210b442eaa041ae1dbb7ed6e26e0496326e6e09665de7997157a2f",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/submissions/training-a02/n-twopass-rsep/nas-budget-release.json",
+    "stored_name": "smoke-n-twopass-rsep-a02-nas-budget-release.json",
+    "stored_bytes": 12246,
+    "stored_sha256": "faf3088d39210b442eaa041ae1dbb7ed6e26e0496326e6e09665de7997157a2f",
+    "compression": null
+  },
+  "training-a02-deployment.json": {
+    "bytes": 3309,
+    "sha256": "2aac345008130174b9ffb6510e8249955121b298e415888e565983834421982c",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/deployment-training-a02.json",
+    "stored_name": "training-a02-deployment.json",
+    "stored_bytes": 3309,
+    "stored_sha256": "2aac345008130174b9ffb6510e8249955121b298e415888e565983834421982c",
+    "compression": null
+  }
+}

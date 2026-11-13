@@ -1,0 +1,470 @@
+{
+  "at": "2026-11-11T09:12:22.675934+00:00",
+  "status": "passed",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "kind": "comparator",
+  "arm": "x-none-s42",
+  "job_id": "0080b78f132af0fb",
+  "files": [
+    {
+      "name": "centroid_probe.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/centroid_probe.json",
+      "bytes": 1754,
+      "sha256": "6b3db66795c79e9911f1177224fdb920c4a89d6dcb9af7184dac039b21fdc9cf",
+      "source_stat": [
+        10485933,
+        5348026377521664,
+        1754,
+        1794388227589263000,
+        1794388227684381453,
+        33152
+      ],
+      "transport_bytes": 673,
+      "transport_sha256": "0c314a75384614396ba8db31a6d03cdbf331f7270922eccffda49a82e27d1f69"
+    },
+    {
+      "name": "coco1000.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/coco1000.json",
+      "bytes": 673851,
+      "sha256": "7b1a35a52a187332d23b5a9c997af76edfc60dedf5d0acb6aad37bb626fe0e1d",
+      "source_stat": [
+        10485933,
+        5348026377503453,
+        673851,
+        1794387408564850000,
+        1794387408564850000,
+        33152
+      ],
+      "transport_bytes": 186435,
+      "transport_sha256": "9fc7e8040ec18844461e91fff489d7e16d6640b7f0fc5a835b4b23e6d204e23c"
+    },
+    {
+      "name": "geometry.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/geometry.json",
+      "bytes": 62262,
+      "sha256": "03f6d4cbfe92f2a4896a2620fbc4a0dc1d8b6008f852400c63092112a3593f01",
+      "source_stat": [
+        10485933,
+        5348026377521101,
+        62262,
+        1794388178623505000,
+        1794388178666348101,
+        33152
+      ],
+      "transport_bytes": 17052,
+      "transport_sha256": "1b17bfdf81bb4da0de302f615a910610306ce3285d102458a3c782671b9cd397"
+    },
+    {
+      "name": "judge/pass-1/2026-10-14-p1a-e11-factorial-0p6b-x-none-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-1/2026-10-14-p1a-e11-factorial-0p6b-x-none-s42.json",
+      "bytes": 923,
+      "sha256": "bc6789b3c227bdfdd05012f6f7473717d0c708268bea0a4327190359368396c3",
+      "source_stat": [
+        10485933,
+        5348026377521688,
+        923,
+        1794374420365705000,
+        1794388231832405295,
+        33188
+      ],
+      "transport_bytes": 391,
+      "transport_sha256": "b629ffe0f5e6f7472195f6753360f25544810de58e196d33035581a17feed6e9"
+    },
+    {
+      "name": "judge/pass-1/judge_metadata.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-1/judge_metadata.json",
+      "bytes": 674,
+      "sha256": "2bd663023ef4f4e24c03de59cfadf8905cc3e38955b31a8bb3b675617f70928f",
+      "source_stat": [
+        10485933,
+        5348026377521691,
+        674,
+        1794374420383640000,
+        1794388231948590099,
+        33188
+      ],
+      "transport_bytes": 447,
+      "transport_sha256": "551bab2a37e6bb30a267f74b676b318449954ad57a022ab633104a756582dcd3"
+    },
+    {
+      "name": "judge/pass-1/metrics.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-1/metrics.json",
+      "bytes": 7627,
+      "sha256": "cadfdd47b533f07e820355d91aa85141a7481a94567f242f512b2e9f844e695a",
+      "source_stat": [
+        10485933,
+        5348026377521693,
+        7627,
+        1794374420448703000,
+        1794388232114105829,
+        33188
+      ],
+      "transport_bytes": 1636,
+      "transport_sha256": "bb771550172d8b35bf6c765ca5f4902bf92359bcadb17b624b5966f439f4c2e8"
+    },
+    {
+      "name": "judge/pass-1/results_summary.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-1/results_summary.json",
+      "bytes": 1053,
+      "sha256": "288842e961107da0d789815a1cea68723ec5c673202f4d0f7ae87c4c53d13562",
+      "source_stat": [
+        10485933,
+        5348026377521697,
+        1053,
+        1794374420480120000,
+        1794388232223099903,
+        33188
+      ],
+      "transport_bytes": 498,
+      "transport_sha256": "48558791934a2a337f298e966c30f54c00304a7b5733cafdf7e78c5fb5dfd621"
+    },
+    {
+      "name": "judge/pass-1/verdicts.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-1/verdicts.jsonl",
+      "bytes": 54524,
+      "sha256": "29dabb6870dab225d1d8e07ad499a7443144d9d06b52330b4a3ad6ba8e1691c0",
+      "source_stat": [
+        10485933,
+        5348026377521699,
+        54524,
+        1794374420496059000,
+        1794388232351669404,
+        33188
+      ],
+      "transport_bytes": 9323,
+      "transport_sha256": "d28b1a81ec6832096a8a281c0808ae35b56e82eae9833bf0f2602a66c6d92bf5"
+    },
+    {
+      "name": "judge/pass-2/2026-10-14-p1a-e11-factorial-0p6b-x-none-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-2/2026-10-14-p1a-e11-factorial-0p6b-x-none-s42.json",
+      "bytes": 921,
+      "sha256": "9493757c3271ea6fbe55c46138b9b6de0d3b5a85853f1b250b378b6e0e88f02a",
+      "source_stat": [
+        10485933,
+        5348026377521704,
+        921,
+        1794374420517461000,
+        1794388232558066601,
+        33188
+      ],
+      "transport_bytes": 391,
+      "transport_sha256": "b9789d491d8b425d5e904e5ecd26092fddaf8b45e427f7040432af5cbda5e3b7"
+    },
+    {
+      "name": "judge/pass-2/judge_metadata.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-2/judge_metadata.json",
+      "bytes": 674,
+      "sha256": "2bd663023ef4f4e24c03de59cfadf8905cc3e38955b31a8bb3b675617f70928f",
+      "source_stat": [
+        10485933,
+        5348026377521710,
+        674,
+        1794374420556781000,
+        1794388232663585872,
+        33188
+      ],
+      "transport_bytes": 447,
+      "transport_sha256": "551bab2a37e6bb30a267f74b676b318449954ad57a022ab633104a756582dcd3"
+    },
+    {
+      "name": "judge/pass-2/metrics.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-2/metrics.json",
+      "bytes": 7624,
+      "sha256": "7ec567f84366a07bd0645a2a8f58e8cb9cca73c80e20f1b98ba079232b67ae81",
+      "source_stat": [
+        10485933,
+        5348026377521716,
+        7624,
+        1794374420572789000,
+        1794388232763198659,
+        33188
+      ],
+      "transport_bytes": 1640,
+      "transport_sha256": "0bffdbdf70a94a68736156c0898710de16acb218c8562c630f6f8280e2271134"
+    },
+    {
+      "name": "judge/pass-2/results_summary.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-2/results_summary.json",
+      "bytes": 1051,
+      "sha256": "cf289213dec41f2dd36281dfd4d99438218d630811ed88a136dfceecccf1bf32",
+      "source_stat": [
+        10485933,
+        5348026377521721,
+        1051,
+        1794374420590579000,
+        1794388232877963816,
+        33188
+      ],
+      "transport_bytes": 493,
+      "transport_sha256": "07ac13e0d3137270baa2ed3b8d07aa998d418ef0041e67168b0d85092bf840a7"
+    },
+    {
+      "name": "judge/pass-2/verdicts.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-2/verdicts.jsonl",
+      "bytes": 54527,
+      "sha256": "c3e7cd6758b2ec68c2fca02328aea223936eec3e66b3c98f5ae54fb7915603d5",
+      "source_stat": [
+        10485933,
+        5348026377521729,
+        54527,
+        1794374420614195000,
+        1794388233007831120,
+        33188
+      ],
+      "transport_bytes": 9366,
+      "transport_sha256": "e3cd9202e83c8f7e2cbcb2c97303fb3e06d1ae7f8919bd5c697a7fd9d789858a"
+    },
+    {
+      "name": "judge/pass-3/2026-10-14-p1a-e11-factorial-0p6b-x-none-s42.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-3/2026-10-14-p1a-e11-factorial-0p6b-x-none-s42.json",
+      "bytes": 920,
+      "sha256": "da6402c9724007258166fb04834222f3d973e9325986cc0b4ec27e181d94ac77",
+      "source_stat": [
+        10485933,
+        5348026377521737,
+        920,
+        1794374420632746000,
+        1794388233173009795,
+        33188
+      ],
+      "transport_bytes": 397,
+      "transport_sha256": "948b8fc2582df1451c83a434236096bf1cbb513479117c514de1582ee2524f9a"
+    },
+    {
+      "name": "judge/pass-3/judge_metadata.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-3/judge_metadata.json",
+      "bytes": 674,
+      "sha256": "2bd663023ef4f4e24c03de59cfadf8905cc3e38955b31a8bb3b675617f70928f",
+      "source_stat": [
+        10485933,
+        5348026377521740,
+        674,
+        1794374420647826000,
+        1794388233270678785,
+        33188
+      ],
+      "transport_bytes": 447,
+      "transport_sha256": "551bab2a37e6bb30a267f74b676b318449954ad57a022ab633104a756582dcd3"
+    },
+    {
+      "name": "judge/pass-3/metrics.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-3/metrics.json",
+      "bytes": 7623,
+      "sha256": "e0fe41fac3121d9842a01ef3d9f6546920563a212d14df50a4652a2aa17eb68f",
+      "source_stat": [
+        10485933,
+        5348026377521745,
+        7623,
+        1794374420663153000,
+        1794388233379962607,
+        33188
+      ],
+      "transport_bytes": 1643,
+      "transport_sha256": "d0fd2dfdafdeaf28a3523f5c8e64996f457ec21938469782a42ac70f88f77d0b"
+    },
+    {
+      "name": "judge/pass-3/results_summary.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-3/results_summary.json",
+      "bytes": 1050,
+      "sha256": "c0abb813c4af60dabd5b15b4e4d87d1648a77988c4ee335996fbc7096b7b5601",
+      "source_stat": [
+        10485933,
+        5348026377521747,
+        1050,
+        1794374420681124000,
+        1794388233537328583,
+        33188
+      ],
+      "transport_bytes": 498,
+      "transport_sha256": "9b7d8afebec1ce9856209ea197d102b3e908dc90fe5737144f2a8ef2b0984b21"
+    },
+    {
+      "name": "judge/pass-3/verdicts.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/judge/pass-3/verdicts.jsonl",
+      "bytes": 54522,
+      "sha256": "4f45e85e73a1aec0d232ec0873743311955fdcfa7732646e1621696ba4019c22",
+      "source_stat": [
+        10485933,
+        5348026377521752,
+        54522,
+        1794374420699272000,
+        1794388233861768679,
+        33188
+      ],
+      "transport_bytes": 9376,
+      "transport_sha256": "2dbaee00d2cd293bb889051e2fa470232c9f7ea6ef737ab2f41bda1c79c590e9"
+    },
+    {
+      "name": "likelihood/imagenet100_zeroshot.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/likelihood/imagenet100_zeroshot.json",
+      "bytes": 1429,
+      "sha256": "1532a006fe416639a3412568e8992c624d6d189d788ae48ea38f30c9900b89a8",
+      "source_stat": [
+        10485933,
+        5348026377516608,
+        1429,
+        1794387980084696000,
+        1794387980112315247,
+        33152
+      ],
+      "transport_bytes": 699,
+      "transport_sha256": "063292dcbf8dd7a21cac198f0d0d35b64eff563472e30abb2a0b825772447eb6"
+    },
+    {
+      "name": "likelihood/imagenet100_zeroshot.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/likelihood/imagenet100_zeroshot.jsonl",
+      "bytes": 261323,
+      "sha256": "d826b7171f0bd68ef2e3628605cada30939441e33446dd5fdee565dae1e046f0",
+      "source_stat": [
+        10485933,
+        5348026377513912,
+        261323,
+        1794387979684906000,
+        1794387979684906000,
+        33152
+      ],
+      "transport_bytes": 21213,
+      "transport_sha256": "7ea0066482104d2d27ba08606ffaba1ef047a59018c8fc7feff291e5f8c5060d"
+    },
+    {
+      "name": "likelihood/pope.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/likelihood/pope.json",
+      "bytes": 3580,
+      "sha256": "4337fb83b98c8542d48d92f38cbbcdc0eceabee43a4963dbcc02fff10970710c",
+      "source_stat": [
+        10485933,
+        5348026377510061,
+        3580,
+        1794387646514858000,
+        1794387646542219730,
+        33152
+      ],
+      "transport_bytes": 1115,
+      "transport_sha256": "38eec880108a80be35a12f60297a86c75101e57b5aa00073cdc6ceb58b6eec71"
+    },
+    {
+      "name": "likelihood/pope.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/likelihood/pope.jsonl",
+      "bytes": 3141009,
+      "sha256": "bff6fefd06766dc3ea41c517b70aa63844f1227401d8869e9680bb3c41d1ceeb",
+      "source_stat": [
+        10485933,
+        5348026377506538,
+        3141009,
+        1794387543693105000,
+        1794387543693105000,
+        33152
+      ],
+      "transport_bytes": 496147,
+      "transport_sha256": "1798b97d5364ce29b0445a2469029fce272dd4455d816c6e009601cb8a4fb9c0"
+    },
+    {
+      "name": "likelihood/sugarcrepe.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/likelihood/sugarcrepe.json",
+      "bytes": 5457,
+      "sha256": "032c64eeb69b394402abe0bf1a4fd2ce009ccae976d128e828d50fa30c88a677",
+      "source_stat": [
+        10485933,
+        5348026377513889,
+        5457,
+        1794387830529579000,
+        1794387830561375790,
+        33152
+      ],
+      "transport_bytes": 1634,
+      "transport_sha256": "459e15308f107c5d9ec60f69f978e9d18eceb458f735dc9dd8ce0c3863b06c39"
+    },
+    {
+      "name": "likelihood/sugarcrepe.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/likelihood/sugarcrepe.jsonl",
+      "bytes": 3426474,
+      "sha256": "b4c52a6fcb6dd5d0a5c34925605dc945dfbb9166a296061e83e7a2c99cf698df",
+      "source_stat": [
+        10485933,
+        5348026377510071,
+        3426474,
+        1794387826845920000,
+        1794387826845920000,
+        33152
+      ],
+      "transport_bytes": 871056,
+      "transport_sha256": "d4adfe6bb41d3df59ef688dde596803c5cf5b75b7958fcec0e033db074d7d3fd"
+    },
+    {
+      "name": "recap256.header.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/recap256.header.json",
+      "bytes": 417,
+      "sha256": "b687c749a239ee25e4c904dc75addb754e652558af2d1af893f83a3eb779b8ea",
+      "source_stat": [
+        10485933,
+        5348026377504462,
+        417,
+        1794387448477830000,
+        1794387448477830000,
+        33152
+      ],
+      "transport_bytes": 279,
+      "transport_sha256": "93cf2ab545d00129e9df98a25ae11a289cee3a77d9f73bc754ffb6d1f26d2f5d"
+    },
+    {
+      "name": "recap256.jsonl",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/recap256.jsonl",
+      "bytes": 81743,
+      "sha256": "5682d6349881e4566b7c5d66a1427e3d89c4fe0a1593a4342074ff1ee405d783",
+      "source_stat": [
+        10485933,
+        5348026377504466,
+        81743,
+        1794387485479254000,
+        1794387485479254000,
+        33152
+      ],
+      "transport_bytes": 23054,
+      "transport_sha256": "c24f3d9e811298c4abf165f22ec0d1cb4903be446cf348e19e7f47612e1c12ed"
+    },
+    {
+      "name": "tier_a.json",
+      "source": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/eval/x-none-s42/tier_a.json",
+      "bytes": 16191,
+      "sha256": "5aaa2b870e55e1264eca54797429ef78d2d454bfa9b9a6d092c571767c03d8ac",
+      "source_stat": [
+        10485933,
+        5348026377521800,
+        16191,
+        1794388238161098000,
+        1794388238194749778,
+        33152
+      ],
+      "transport_bytes": 4612,
+      "transport_sha256": "4f4d1066a6f260a1333f83fcc5bb8b01b486ac236e2cc8f682d6108bafa70459"
+    }
+  ],
+  "evidence_sha256": {
+    "completion.json": "9a8c942a642b27058af8eee97333b501ba32123004d2c3ae17be57d6c1797158",
+    "evaluation-validation.json": "55cb629b50966847747ca504ef79a0c103e3144a171965026a52e584bbea4373",
+    "processor-validation.json": "a2e499790520a0359000824e97bdca0fd3c2d0d86701abd00e4f3fec3572163c"
+  },
+  "caption_anchor": {
+    "status": "passed",
+    "tolerance_nats_per_image": 0.0001,
+    "max_abs": {
+      "correct": 0.0,
+      "shuffled": 0.0,
+      "blank": 0.0
+    }
+  },
+  "scoring_anchor": {
+    "status": "passed",
+    "tolerance_nats": 0.001,
+    "absolute_difference": 0.0
+  },
+  "needs_anchor_report": false,
+  "period_free_top1": 0.059,
+  "saved_judge_passes_preserved": 3,
+  "primary_judge_pass": 1,
+  "new_judge_calls": 0,
+  "native_queries": 0,
+  "scheduler_mutations": 0,
+  "worker_mutations": 0,
+  "scientific_acceptance": false
+}

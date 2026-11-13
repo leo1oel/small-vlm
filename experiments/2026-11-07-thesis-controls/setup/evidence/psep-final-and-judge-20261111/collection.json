@@ -1,0 +1,78 @@
+{
+  "final-judge-a15-identity.json": {
+    "bytes": 7360,
+    "sha256": "eb70e11be836e58d12747a3d2871976dbc6787e6fd1b4c220e7ff02caaf1e835"
+  },
+  "judge-n-twopass-rsep-s42-twopass-a15-submission.json": {
+    "bytes": 779,
+    "sha256": "75bf8c9ce396c9ee22a8fce53e2e1063bb0d1992bb04d7bbd60d29dccefcd635",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/submissions/final-judge-a15/judge-n-twopass-rsep-s42-twopass-a15/submission.json",
+    "stored_name": "judge-n-twopass-rsep-s42-twopass-a15-submission.json",
+    "stored_bytes": 779,
+    "stored_sha256": "75bf8c9ce396c9ee22a8fce53e2e1063bb0d1992bb04d7bbd60d29dccefcd635",
+    "compression": null
+  },
+  "judge-n-twopass-rsep-s42-twopass-a15-nas-budget-release.json": {
+    "bytes": 26598,
+    "sha256": "80576a35d45ecb29ff7b56f4e6774a6fdaa214c7ba2a36be916f36aedc473011",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/submissions/final-judge-a15/judge-n-twopass-rsep-s42-twopass-a15/nas-budget-release.json",
+    "stored_name": "judge-n-twopass-rsep-s42-twopass-a15-nas-budget-release.json",
+    "stored_bytes": 26598,
+    "stored_sha256": "80576a35d45ecb29ff7b56f4e6774a6fdaa214c7ba2a36be916f36aedc473011",
+    "compression": null
+  },
+  "final-judge-a15-deployment.json": {
+    "bytes": 2705,
+    "sha256": "630f32678cb7ab024f60ccd2aa0a8ee4340fb37fbce77ad480667f84ea5f3eed",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/deployment-final-judge-a15.json",
+    "stored_name": "final-judge-a15-deployment.json",
+    "stored_bytes": 2705,
+    "stored_sha256": "630f32678cb7ab024f60ccd2aa0a8ee4340fb37fbce77ad480667f84ea5f3eed",
+    "compression": null
+  },
+  "result-files.json": {
+    "bytes": 6313,
+    "sha256": "afd7fdb73dcc2ff01ae971a63538dfa78994f986a0f258756cfc87820dbd9c34",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/status-records/psep-final-and-judge-20261111/result-files.json",
+    "stored_name": "result-files.json",
+    "stored_bytes": 6313,
+    "stored_sha256": "afd7fdb73dcc2ff01ae971a63538dfa78994f986a0f258756cfc87820dbd9c34",
+    "compression": null
+  },
+  "completed-collection.json": {
+    "bytes": 8627,
+    "sha256": "f1c02f12d9c1e70c2f4a307a087061350ca5a220922680c3808501a27fff5d96",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-twopass-rsep-final-22667-a20/collection.json",
+    "stored_name": "completed-collection.json",
+    "stored_bytes": 8627,
+    "stored_sha256": "f1c02f12d9c1e70c2f4a307a087061350ca5a220922680c3808501a27fff5d96",
+    "compression": null
+  },
+  "completed-completion.json": {
+    "bytes": 319,
+    "sha256": "a646ac462057ba714c9f786fb53d0bccc3a6938ec4173f8639049de74ca56d43",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-twopass-rsep-final-22667-a20/completion.json",
+    "stored_name": "completed-completion.json",
+    "stored_bytes": 319,
+    "stored_sha256": "a646ac462057ba714c9f786fb53d0bccc3a6938ec4173f8639049de74ca56d43",
+    "compression": null
+  },
+  "completed-evaluation-validation.json": {
+    "bytes": 4309,
+    "sha256": "99674392fe85e5c3e153e4cd46383fbb6ef2c3253a2ce73508c48a1f764ef612",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-twopass-rsep-final-22667-a20/evaluation-validation.json",
+    "stored_name": "completed-evaluation-validation.json",
+    "stored_bytes": 4309,
+    "stored_sha256": "99674392fe85e5c3e153e4cd46383fbb6ef2c3253a2ce73508c48a1f764ef612",
+    "compression": null
+  },
+  "completed-processor-validation.json": {
+    "bytes": 276,
+    "sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/completed-evaluations/eval-n-twopass-rsep-final-22667-a20/processor-validation.json",
+    "stored_name": "completed-processor-validation.json",
+    "stored_bytes": 276,
+    "stored_sha256": "682b5671df09635396ad02aa6a9751789a48254cab5b480f889943f59d38edfb",
+    "compression": null
+  }
+}

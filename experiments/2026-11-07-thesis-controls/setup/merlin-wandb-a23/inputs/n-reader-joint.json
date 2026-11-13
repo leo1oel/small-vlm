@@ -1,0 +1,16 @@
+{
+  "checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/n-reader-joint/0.6b/s42/cosine/wandb/offline-run-20261110_072454-n3odnymx",
+  "files": [
+    {
+      "name": "run-n3odnymx.wandb",
+      "bytes": 58978526,
+      "identity": [
+        5348026374256958,
+        58978526,
+        1794312990577414000,
+        1794312990577414000,
+        33152
+      ]
+    }
+  ]
+}

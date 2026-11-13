@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "at": "2026-11-12T14:56:46.093167+00:00",
+  "experiment": "2026-11-07-thesis-controls",
+  "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "source_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "remaining-return-n-none-twopass-a10",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "8933b4019e71f701f4b36cfcb7573af6de11373a",
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Full P-none five-checkpoint Azure return receipts. Model payloads are already verified and are not uploaded again.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-12T14:55:41.553961+00:00"
+  },
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-return-n-none-twopass-a10/8d3e25f34734bacde2b704705fbd6c5c42a7b8b5f8a06314b6a9a9d29808ceeb",
+  "manifest_sha256": "8d3e25f34734bacde2b704705fbd6c5c42a7b8b5f8a06314b6a9a9d29808ceeb",
+  "objects": [
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-return-n-none-twopass-a10/8d3e25f34734bacde2b704705fbd6c5c42a7b8b5f8a06314b6a9a9d29808ceeb/evidence.tar.gz",
+      "bytes": 6175,
+      "sha256": "5f0808e42d5cf2fbaa68936006dd24020420da49b0630df0ff034fe5246b3c3b",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-return-n-none-twopass-a10/8d3e25f34734bacde2b704705fbd6c5c42a7b8b5f8a06314b6a9a9d29808ceeb/evidence.tar.gz",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF40CD2B6C80F5\"",
+      "version_id": null
+    },
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-return-n-none-twopass-a10/8d3e25f34734bacde2b704705fbd6c5c42a7b8b5f8a06314b6a9a9d29808ceeb/MANIFEST.json",
+      "bytes": 2575,
+      "sha256": "8d3e25f34734bacde2b704705fbd6c5c42a7b8b5f8a06314b6a9a9d29808ceeb",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/remaining-return-n-none-twopass-a10/8d3e25f34734bacde2b704705fbd6c5c42a7b8b5f8a06314b6a9a9d29808ceeb/MANIFEST.json",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF40CD2BD363BA\"",
+      "version_id": null
+    }
+  ],
+  "archive_reopen": {
+    "files": 6,
+    "bytes": 47316,
+    "per_member_sha256_verified": true
+  },
+  "checkpoint_payloads_reuploaded": false,
+  "hf_uploaded": false,
+  "scientific_acceptance": "pending prescribed paired comparison and owner review",
+  "all_experiment_closeout_complete": false
+}

@@ -1,0 +1,215 @@
+[
+  {
+    "at": "2026-11-09T04:36:13.781390+00:00",
+    "arm": "n-reader-sep",
+    "job_id": "b7521a129ec47aa1",
+    "native": {
+      "status": 3,
+      "arnold_trial_status": "queued",
+      "arnold_trial_id": "304371537"
+    },
+    "start": null,
+    "phase": null,
+    "last_metric": null,
+    "completion": null,
+    "error": null,
+    "evaluation": null,
+    "step1": null,
+    "anchor_gate": null,
+    "files": {}
+  },
+  {
+    "at": "2026-11-09T04:36:14.079546+00:00",
+    "arm": "n-twopass",
+    "job_id": "2ecf91352bf318e4",
+    "native": null,
+    "start": {
+      "at": "2026-11-09T04:21:13.761229+00:00",
+      "config_sha256": "33b7da3e4467bcc327935174e963fb3617ba2c00007aba5ec3eac13f8e4e38e6",
+      "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+      "host": "n124-173-169",
+      "job_id": "2ecf91352bf318e4",
+      "kind": "smoke"
+    },
+    "phase": {
+      "at": "2026-11-09T04:35:11.910408+00:00",
+      "phase": "train-n-twopass",
+      "event": "exit",
+      "exit_code": 0
+    },
+    "last_metric": {
+      "at": "2026-11-09T04:34:46.385915+00:00",
+      "loss": 11.94161605834961,
+      "grad_norm": 394.563232421875,
+      "learning_rate": 8.810572687224672e-08,
+      "step_time_s": 0.7788048159563914,
+      "peak_memory_allocated_gib": 39.15292024612427,
+      "total_flos": 625183895322624.0,
+      "samples_seen_session": 216.0,
+      "samples_seen": 216.0,
+      "caption_valid_tokens": 35844.0,
+      "caption_two_pass_ce": 11.939568519592285,
+      "tflops_per_gpu": 22.83127261042081,
+      "epoch": 4.541336379056265e-06,
+      "num_input_tokens_seen": 143043,
+      "train_runtime": 79.075,
+      "train_tokens_per_second": 1808.953,
+      "step": 4
+    },
+    "completion": {
+      "at": "2026-11-09T04:35:24.973626+00:00",
+      "child_exit_code": 0,
+      "elapsed_seconds": 877.2591434490168,
+      "error_class": null,
+      "exit_code": 0,
+      "failed_arms": [],
+      "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+      "passed_arms": [
+        "n-twopass"
+      ],
+      "phase": "completed",
+      "status": "passed"
+    },
+    "error": null,
+    "evaluation": null,
+    "step1": {
+      "anchor": {
+        "loss": {
+          "actual": 12.35725212097168,
+          "reference": 12.357720375061035,
+          "relative_error": 3.789162362829043e-05,
+          "tolerance": 0.0001
+        }
+      },
+      "row": {
+        "caption_two_pass_ce": 12.357720375061035,
+        "caption_valid_tokens": 35142.0,
+        "epoch": 1.1353340947640662e-06,
+        "grad_norm": 393.17510986328125,
+        "learning_rate": 0.0,
+        "loss": 12.35725212097168,
+        "num_input_tokens_seen": 35202,
+        "peak_memory_allocated_gib": 33.91776371002197,
+        "samples_seen": 60.0,
+        "samples_seen_session": 60.0,
+        "step": 1,
+        "total_flos": 152974403829760.0,
+        "train_runtime": 73.9044,
+        "train_tokens_per_second": 476.318
+      }
+    },
+    "anchor_gate": {
+      "anchor": {
+        "loss": {
+          "actual": 12.35725212097168,
+          "reference": 12.357720375061035,
+          "relative_error": 3.789162362829043e-05,
+          "tolerance": 0.0001
+        }
+      },
+      "arm": "n-twopass",
+      "at": "2026-11-09T04:35:12.193682+00:00",
+      "formal_allowed": false,
+      "full_new_arm_smokes_and_judges_required": true,
+      "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+      "status": "passed",
+      "step1": {
+        "caption_two_pass_ce": 12.357720375061035,
+        "caption_valid_tokens": 35142.0,
+        "epoch": 1.1353340947640662e-06,
+        "grad_norm": 393.17510986328125,
+        "learning_rate": 0.0,
+        "loss": 12.35725212097168,
+        "num_input_tokens_seen": 35202,
+        "peak_memory_allocated_gib": 33.91776371002197,
+        "samples_seen": 60.0,
+        "samples_seen_session": 60.0,
+        "step": 1,
+        "total_flos": 152974403829760.0,
+        "train_runtime": 73.9044,
+        "train_tokens_per_second": 476.318
+      },
+      "train_gpus": 4,
+      "train_steps": 4,
+      "training_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a01/n-twopass/0.6b/s42/cosine-smoke/checkpoint-4"
+    },
+    "files": {
+      "runtime.json": {
+        "bytes": 2307,
+        "sha256": "0d1f2effd64c0001e812339dc21bded7f7b364f4ff3fd4295125194c72103974"
+      },
+      "runtime.log": {
+        "bytes": 5017,
+        "sha256": "960a8ddabda4568d11724df4b25254ffcb5baf068d987a4d952623e627bc32b0"
+      },
+      "models-eval-cache.log": {
+        "bytes": 2194,
+        "sha256": "bc3fd413ce1135f9c61a4d8add2a0315ad264a46a6988c7526ae91469e05435a"
+      },
+      "start.json": {
+        "bytes": 265,
+        "sha256": "15c9b5e4de4a6d480160a048a2f11fd9768e3a2e262f2ba6b7a9e61593305c99"
+      },
+      "phases.jsonl": {
+        "bytes": 1357,
+        "sha256": "7a422eb11a04f3bf0d6901e861b6da58ec9b3cff7f7498b4b7bfe2b2817ac926"
+      },
+      "completion.json": {
+        "bytes": 313,
+        "sha256": "dd379b45fb0aeea2fef8760bdf58ac5a312f24139f507978a6dcb7a340762fa1"
+      },
+      "worker-preflight.json": {
+        "bytes": 4083,
+        "sha256": "8d27d35be1296ba30e5bbab93eaddb64b4dd9d3ad4b5458b0fff4920c51a14a6"
+      },
+      "hardware.json": {
+        "bytes": 744,
+        "sha256": "932972fd6d505cb6866fb74a71e155ee9a947aea424f2ce992b43a3f6bb77bc7"
+      },
+      "shared-input-verification.json": {
+        "bytes": 720,
+        "sha256": "e90074953f65cc8e701593412e8ba7a8733df4851043e2c1137856c8f3b32a75"
+      },
+      "public-protocol-fixture.json": {
+        "bytes": 125,
+        "sha256": "1be5414c2f3554eca11ff940e247824f74b901146464813d68e157833d0ee442"
+      },
+      "config-load-validation.json": {
+        "bytes": 150,
+        "sha256": "c5b80f3174c8e976916fb47ea3cacad707ab0154d60bdd36bffad8e720c708f2"
+      },
+      "anchor-gate.json": {
+        "bytes": 1120,
+        "sha256": "d5f31c6cbedde030af225617cd5486d80a7e295c9bd626154ae1406bea827ae5"
+      },
+      "checkpoint-inventory.json": {
+        "bytes": 360,
+        "sha256": "28aa55e81046101ede37513bbad47b48b805edf8ace9a2ce2ddbd7fa88ac0484"
+      },
+      "models-cache.json": {
+        "bytes": 545,
+        "sha256": "4094fbc3636e6033747b5de81fa42cde77f88b8d8f3a9497b8ed032277338408"
+      },
+      "train-n-twopass-startup.jsonl": {
+        "bytes": 455,
+        "sha256": "8539ef61092796701fc146bc392d3991859d0ab1a621bdd3dda739ba0502e58f"
+      },
+      "train-n-twopass-step1.json": {
+        "bytes": 689,
+        "sha256": "920ee6dec4bca31f6e9b515386a17578718a09cd9e8d2de12669f9fd9f6cf2ee"
+      },
+      "train-n-twopass-observed-metrics.jsonl": {
+        "bytes": 2314,
+        "sha256": "97fb261be8773c232f712882f9d48956a2955d248ca0f79f695cdbc44992a735"
+      },
+      "train-n-twopass-metrics.jsonl": {
+        "bytes": 2166,
+        "sha256": "51a47ffc5f9ff235507073d93c6ad6ec5f61b89380aebee42cc238033255fb6e"
+      },
+      "n-twopass-training-verification.json": {
+        "bytes": 5965,
+        "sha256": "cbbe303c4b2c9d0b3a0fb0192b52b1a230e2a0b4a3786b06be4158325707af55"
+      }
+    }
+  }
+]

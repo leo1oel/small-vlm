@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "files": {
+    "processor_config.json": "db4e163ddb5692af723a9bf4e077178dd9df34a719b8b96d2ce79e5e8d23da1d"
+  },
+  "original_parameters_equal": true,
+  "external_encoder": true
+}

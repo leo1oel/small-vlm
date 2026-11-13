@@ -1,0 +1,46 @@
+{
+  "a08-delivery.json": {
+    "bytes": 2261,
+    "sha256": "14b2ef9b08ae6490dc5896a401705ef92efdfc5acf1064e1ce15a7528b489839"
+  },
+  "a08-MANIFEST.json": {
+    "bytes": 6463,
+    "sha256": "4b37bcdcd748908933c194eeca604e6586316d44d3c4ec96a4726ea1cb6e59a5"
+  },
+  "a08-deployment-preparation.json": {
+    "bytes": 1874,
+    "sha256": "02b4665a87e887761ba27174c45629e6373d7539c9f17d2761b94384d5e37c42"
+  },
+  "a08-transport.json": {
+    "bytes": 187,
+    "sha256": "58048588ca11a99e7283d6a200dc4866a38dfd2f2fa04e3e79b0f8c2394b3797"
+  },
+  "a08-validation.json": {
+    "bytes": 435,
+    "sha256": "d25a20e18026fa9d5d3311fc9976ed6ef32087690d4d1fc00fd66cf947e8f734"
+  },
+  "a09-delivery.json": {
+    "bytes": 2374,
+    "sha256": "251afd6977d0c607243e4c792f69d58a1b2bb48aad3b325b53c81186cb642869"
+  },
+  "a09-MANIFEST.json": {
+    "bytes": 13878,
+    "sha256": "4125d234b63d3eaac377922a9032c69b72494c5f0b0a5f74c434bdf369998f3d"
+  },
+  "a09-deployment-preparation.json": {
+    "bytes": 1887,
+    "sha256": "e0c5e3ab5d59e6037c9a9fdd56a03d65e4011d8f802ab3ddc5ebc62e6b916b64"
+  },
+  "a09-transport.json": {
+    "bytes": 187,
+    "sha256": "b6edaeb64208218bc4526db78524ac1c9c2e0ced6206ffc03aee0f62d1dada84"
+  },
+  "a09-validation.json": {
+    "bytes": 435,
+    "sha256": "4a0c5f9c463a7047c8e611c6192afedc16d97efa04d96d37a5da213c490d6b88"
+  },
+  "split-union-audit.json": {
+    "bytes": 637,
+    "sha256": "48232ef43903fb281f2caab1cba642e66671ce09f60818fdd0e41e56e0654d7f"
+  }
+}

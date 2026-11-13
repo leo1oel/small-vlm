@@ -1,0 +1,33 @@
+{
+  "anchor": {
+    "loss": {
+      "actual": 3.469667911529541,
+      "reference": 3.469667911529541,
+      "relative_error": 0.0,
+      "tolerance": 0.0001
+    }
+  },
+  "arm": "n-reader-sep",
+  "at": "2026-11-09T15:43:47.435255+00:00",
+  "formal_allowed": false,
+  "full_new_arm_smokes_and_judges_required": true,
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "status": "passed",
+  "step1": {
+    "epoch": 1.1353340947640662e-06,
+    "grad_norm": 20.05010223388672,
+    "learning_rate": 0.0,
+    "loss": 3.469667911529541,
+    "num_input_tokens_seen": 35202,
+    "peak_memory_allocated_gib": 26.905502796173096,
+    "samples_seen": 60.0,
+    "samples_seen_session": 60.0,
+    "step": 1,
+    "total_flos": 166937963266048.0,
+    "train_runtime": 120.5819,
+    "train_tokens_per_second": 291.934
+  },
+  "train_gpus": 4,
+  "train_steps": 4,
+  "training_checkpoint": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a01/n-reader-sep/0.6b/s42/cosine-smoke/checkpoint-4"
+}

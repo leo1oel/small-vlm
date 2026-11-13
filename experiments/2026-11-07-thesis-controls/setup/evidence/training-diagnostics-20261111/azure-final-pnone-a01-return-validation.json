@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "at": "2026-11-11T09:21:36.312467+00:00",
+  "experiment": "2026-11-07-thesis-controls",
+  "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "source_commit": "32ab03a4f980e81024ee735f8cc27c1c53a55b60",
+  "scope": {
+    "experiment": "2026-11-07-thesis-controls",
+    "kind": "final-results",
+    "part": "final-pnone-a01",
+    "scientific_commit": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "record_commit": "32ab03a4f980e81024ee735f8cc27c1c53a55b60",
+    "native_jobs": [
+      "551b2066976e2b75"
+    ],
+    "optimizer": false,
+    "model_payloads": false,
+    "scientific_acceptance": "pending prescribed paired comparison and owner review",
+    "all_experiment_closeout_complete": false,
+    "included": "Exact accepted public evaluation/analysis outputs and full byte/SHA capture receipts.",
+    "retained": "Original NAS, local, Git and existing HF archives preserved.",
+    "at": "2026-11-11T09:20:05.833659+00:00"
+  },
+  "account_url": "https://vigstandard.blob.core.windows.net",
+  "container": "data",
+  "prefix": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-pnone-a01/e0c2a87610f72a3cf8e2d1d2e00fda12322fa42728bc42d4021b01ab8bf88225",
+  "manifest_sha256": "e0c2a87610f72a3cf8e2d1d2e00fda12322fa42728bc42d4021b01ab8bf88225",
+  "objects": [
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-pnone-a01/e0c2a87610f72a3cf8e2d1d2e00fda12322fa42728bc42d4021b01ab8bf88225/evidence.tar.gz",
+      "bytes": 1519580,
+      "sha256": "99d5a2bff426c46e25266435b3399a46b58c3911fb14c5b5719c2931564abef2",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-pnone-a01/e0c2a87610f72a3cf8e2d1d2e00fda12322fa42728bc42d4021b01ab8bf88225/evidence.tar.gz",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF3FD52E570F78\"",
+      "version_id": null
+    },
+    {
+      "blob": "yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-pnone-a01/e0c2a87610f72a3cf8e2d1d2e00fda12322fa42728bc42d4021b01ab8bf88225/MANIFEST.json",
+      "bytes": 7905,
+      "sha256": "e0c2a87610f72a3cf8e2d1d2e00fda12322fa42728bc42d4021b01ab8bf88225",
+      "reused": false,
+      "url_without_credentials": "https://vigstandard.blob.core.windows.net/data/yiming/small-vlm/runs/seed/2026-11-07-thesis-controls/artifact-returns/closeout-20261111/final-pnone-a01/e0c2a87610f72a3cf8e2d1d2e00fda12322fa42728bc42d4021b01ab8bf88225/MANIFEST.json",
+      "full_remote_sha_readback": true,
+      "etag": "\"0x8DF3FD52EEF4931\"",
+      "version_id": null
+    }
+  ],
+  "archive_reopen": {
+    "files": 21,
+    "bytes": 8629535,
+    "per_member_sha256_verified": true
+  },
+  "checkpoint_payloads_reuploaded": false,
+  "hf_uploaded": false,
+  "scientific_acceptance": "pending prescribed paired comparison and owner review",
+  "all_experiment_closeout_complete": false
+}

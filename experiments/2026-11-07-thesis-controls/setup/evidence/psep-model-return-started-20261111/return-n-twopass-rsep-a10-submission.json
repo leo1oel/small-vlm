@@ -1,0 +1,22 @@
+{
+  "status": "submitted",
+  "receipt": {
+    "at": "2026-11-11T10:07:35.878140+00:00",
+    "job_id": "713332cf2057c1a0",
+    "cli_exit_code": 0,
+    "config_sha256": "fefa80c098b455eda973c290ff1fcb8a3b38a85939bfdfce19ccfe425f6c609b",
+    "manifest_sha256": "f4deea5f533bfaad8799a1001f52d5954a9c4cfd3a760829deb3e226c6d4d0c5",
+    "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+    "arm": "n-twopass-rsep",
+    "kind": "checkpoint-return",
+    "gpus": 0,
+    "cpus": 4
+  },
+  "native": {
+    "status": 3,
+    "arnold_trial_status": "queued",
+    "arnold_trial_id": "304452514"
+  },
+  "control": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/setup/2026-11-07-thesis-controls/a10-return/jobs/return-n-twopass-rsep-a10",
+  "completion": null
+}

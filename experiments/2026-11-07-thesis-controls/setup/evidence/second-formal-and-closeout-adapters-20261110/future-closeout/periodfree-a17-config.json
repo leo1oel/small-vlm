@@ -1,0 +1,65 @@
+{
+  "status": "fresh-validated-not-submitted",
+  "files": [
+    {
+      "name": "inputs/n-twopass-s42-twopass.json",
+      "bytes": 2465,
+      "sha256": "234917470c49a6f3bc9fcdeef4f3c492296c4ec57ddabda590cfa9dcd07f5e8c"
+    },
+    {
+      "name": "inputs/n-twopass-sep-s42-twopass.json",
+      "bytes": 2469,
+      "sha256": "95b1a5411c38ca20ff1e65e80304330b4bd8ce9155d731064239842c17542a76"
+    },
+    {
+      "name": "inputs/n-dist-s42.json",
+      "bytes": 3249,
+      "sha256": "10644f43c644e3726c32f0f8935ea3547e6221cea1d175dfbae4870449ca2a9a"
+    },
+    {
+      "name": "inputs/x-dist-s42.json",
+      "bytes": 2951,
+      "sha256": "d509a8fa329433631b5474d073565a6af577e8ce35e022c834bf1f403d0f0472"
+    },
+    {
+      "name": "inputs/n-reader-sep-s42.json",
+      "bytes": 3253,
+      "sha256": "aa10f3ef302eab2d2e429386429dfdf675065369774b0969346ee366dc5938b9"
+    },
+    {
+      "name": "inputs/n-twopass-s42-twopass-copy.json",
+      "bytes": 17883,
+      "sha256": "3a00b9093fbdaa1a4a011ebab4df3b2b12137e5ffe09b8ff83e731dfd6467904"
+    },
+    {
+      "name": "inputs/n-twopass-sep-s42-twopass-copy.json",
+      "bytes": 17905,
+      "sha256": "c8e43fba53c1daeef9d5d0b9b28bb6db0731bd0a83cfacc732a90e0dfcbf438d"
+    },
+    {
+      "name": "inputs/n-dist-s42-copy.json",
+      "bytes": 8125,
+      "sha256": "729d25e6a38608238b9b2c42414e3e912bcbba7a647aff1eb956a61075ced127"
+    },
+    {
+      "name": "inputs/x-dist-s42-copy.json",
+      "bytes": 8121,
+      "sha256": "e17d1668ff105002360e3a8c977657f08964bfeb2657200df72d380c35a66f18"
+    },
+    {
+      "name": "inputs/n-reader-sep-s42-copy.json",
+      "bytes": 10100,
+      "sha256": "2c4b178dbf5d799ed323ddbc8706738e4a7d9fa54c654bc998f1ac8a427a0a75"
+    },
+    {
+      "name": "configs/imagenet65-a17.json",
+      "bytes": 14245,
+      "sha256": "124597c2736e16205a4911176477b5efa32cd99197a9dd6e38ed5b962589b399"
+    },
+    {
+      "name": "manifests/imagenet65-a17.yaml",
+      "bytes": 2157,
+      "sha256": "6f85109e19603f8df95cbaf2ff7ca41be6cc77cf9bd2a683a1dc707fc8daff25"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "smoke-evaluation-a03-identity.json": {
+    "bytes": 11889,
+    "sha256": "803cc1aa17b0fe064bd6253bea65f074b04ce396d38c34a324b66db130a9e71d"
+  },
+  "smoke-eval-n-none-twopass-a03-submission.json": {
+    "bytes": 762,
+    "sha256": "1036a68634061fb984660f5b0d5a681c50c4a1aa1ed26c68939930ad70f22a8a",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/submissions/smoke-eval-a03/n-none-twopass/submission.json",
+    "stored_name": "smoke-eval-n-none-twopass-a03-submission.json",
+    "stored_bytes": 762,
+    "stored_sha256": "1036a68634061fb984660f5b0d5a681c50c4a1aa1ed26c68939930ad70f22a8a",
+    "compression": null
+  },
+  "smoke-eval-n-none-twopass-a03-nas-budget-release.json": {
+    "bytes": 17406,
+    "sha256": "4f6838c033fee4b302c88b51f0d6e41a226ef25a6356cb01b4bd7d3d5cd2b7c1",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/submissions/smoke-eval-a03/n-none-twopass/nas-budget-release.json",
+    "stored_name": "smoke-eval-n-none-twopass-a03-nas-budget-release.json",
+    "stored_bytes": 17406,
+    "stored_sha256": "4f6838c033fee4b302c88b51f0d6e41a226ef25a6356cb01b4bd7d3d5cd2b7c1",
+    "compression": null
+  },
+  "smoke-eval-a03-deployment.json": {
+    "bytes": 3173,
+    "sha256": "347e607c84805a368d8eaade9e298fd72091152ae3464edb0f4488c298c75a9c",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/deployment-smoke-eval-a03.json",
+    "stored_name": "smoke-eval-a03-deployment.json",
+    "stored_bytes": 3173,
+    "stored_sha256": "347e607c84805a368d8eaade9e298fd72091152ae3464edb0f4488c298c75a9c",
+    "compression": null
+  }
+}

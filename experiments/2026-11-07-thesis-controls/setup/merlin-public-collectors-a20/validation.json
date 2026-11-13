@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "at": "2026-11-11T05:51:59.067006+00:00",
+  "posteval_tests": 7,
+  "posteval_configs_covered": 17,
+  "comparator_accept_reject_checks": 8,
+  "transport_tests": 2,
+  "explicit_deployment_map_checked": true,
+  "scheduler_calls": 0,
+  "worker_writes": 0,
+  "credentials_read": false,
+  "sources": {
+    "collect_completed_eval_a20_once.py": "1eadc691f09ef22986617bf19c9a3acb252837fd0d01b916ea5e366daf8669c2",
+    "test_completed_eval_a20_capture.py": "de6b3f37012c51a4be53a2df99debe7a07a91de9504b4798293e6d5d9a8354ef",
+    "collect_comparator_a19_once.py": "31b42f90c7e47d8cc777f5cddcae795aeb4e19af5f418ce321fb8f7019308e54",
+    "submit_closeout_a20_once.py": "cd52db85362477fa71fadd435be010ec76051ee24db9e61ce3a7a8d4c491fe70"
+  },
+  "fixture_output_sha256": "3e8885c2191e100a95012e7ef9c958920511e38c165021e8ec4046395f70b70b",
+  "fixture_correction": "Load SMA66 selection by exact path to avoid SMA65 helper import precedence; no submission attempted."
+}

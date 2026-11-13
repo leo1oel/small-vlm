@@ -1,0 +1,158 @@
+{
+  "results/paired-a22/interaction-separate-softmax-x-two-passes.json": {
+    "bytes": 5563,
+    "sha256": "f10afb5f325d54354d8d8f83809a208910d63169d96f9f8b028d4f53c1ccf144",
+    "original_bytes": 5563,
+    "original_sha256": "f10afb5f325d54354d8d8f83809a208910d63169d96f9f8b028d4f53c1ccf144"
+  },
+  "results/paired-a22/interaction-two-passes-x-visual-prior.json": {
+    "bytes": 5509,
+    "sha256": "58dd669de6475d541d2c8121140d8f559a03ba95eab3ecb86ee9d327beea77f1",
+    "original_bytes": 5509,
+    "original_sha256": "58dd669de6475d541d2c8121140d8f559a03ba95eab3ecb86ee9d327beea77f1"
+  },
+  "results/paired-a22/interaction-visual-prior-x-native-two-pass-vs-tower.json": {
+    "bytes": 5574,
+    "sha256": "7b642bf4a20c7d1f18c5da8b58bff0fb74f86135eedacfa714cc4db18c0ba649",
+    "original_bytes": 5574,
+    "original_sha256": "7b642bf4a20c7d1f18c5da8b58bff0fb74f86135eedacfa714cc4db18c0ba649"
+  },
+  "results/paired-a22/n-none-twopass-s42-twopass-vs-n-none-s42.json": {
+    "bytes": 5155,
+    "sha256": "394a411ad3082ff038df7e4598bf0ca20ae8d00d86a47ce6d389c47584041533",
+    "original_bytes": 5155,
+    "original_sha256": "394a411ad3082ff038df7e4598bf0ca20ae8d00d86a47ce6d389c47584041533"
+  },
+  "results/paired-a22/n-none-twopass-s42-twopass-vs-x-none-s42.json": {
+    "bytes": 5141,
+    "sha256": "91ba08003498c06c0d838e32c561b5bf6d58551e1293816dbd9fbcc35f503117",
+    "original_bytes": 5141,
+    "original_sha256": "91ba08003498c06c0d838e32c561b5bf6d58551e1293816dbd9fbcc35f503117"
+  },
+  "results/paired-a22/n-reader-joint-s42-vs-n-dist-s42.json": {
+    "bytes": 5126,
+    "sha256": "eb197fddbb18230d078b0f688ef3cd4eb1e82a15e6e6047137ec0e7342c83e5a",
+    "original_bytes": 5126,
+    "original_sha256": "eb197fddbb18230d078b0f688ef3cd4eb1e82a15e6e6047137ec0e7342c83e5a"
+  },
+  "results/paired-a22/n-reader-joint-s42-vs-n-reader-s42.json": {
+    "bytes": 5183,
+    "sha256": "bc8baf38fc5b8c11bb8eafb1505e564c216d90401552eaa94dafb58004254969",
+    "original_bytes": 5183,
+    "original_sha256": "bc8baf38fc5b8c11bb8eafb1505e564c216d90401552eaa94dafb58004254969"
+  },
+  "results/paired-a22/n-reader-sep-s42-vs-n-dist-s42.json": {
+    "bytes": 5103,
+    "sha256": "41f25ed35f2cafc05451cfe62ed3e2824ca384a3d4bb6bcf500c5688381f6baa",
+    "original_bytes": 5103,
+    "original_sha256": "41f25ed35f2cafc05451cfe62ed3e2824ca384a3d4bb6bcf500c5688381f6baa"
+  },
+  "results/paired-a22/n-reader-sep-s42-vs-n-reader-joint-s42.json": {
+    "bytes": 5154,
+    "sha256": "6a97fff79e34c5028d20517cd7bf10979da8f20916acb4decbb6ee4602a13eb3",
+    "original_bytes": 5154,
+    "original_sha256": "6a97fff79e34c5028d20517cd7bf10979da8f20916acb4decbb6ee4602a13eb3"
+  },
+  "results/paired-a22/n-twopass-rsep-s42-twopass-vs-n-reader-sep-s42.json": {
+    "bytes": 5186,
+    "sha256": "67255c177a16d9ad078a2e53dd15a0d0e171bf34b3d8017ebae02766deb1d0b7",
+    "original_bytes": 5186,
+    "original_sha256": "67255c177a16d9ad078a2e53dd15a0d0e171bf34b3d8017ebae02766deb1d0b7"
+  },
+  "results/paired-a22/n-twopass-rsep-s42-twopass-vs-n-twopass-s42-twopass.json": {
+    "bytes": 5151,
+    "sha256": "cbcb1edaa461cc844e00c2d07425ac1e7c0699e266a8e5496cb53039d75bb9d9",
+    "original_bytes": 5151,
+    "original_sha256": "cbcb1edaa461cc844e00c2d07425ac1e7c0699e266a8e5496cb53039d75bb9d9"
+  },
+  "results/paired-a22/n-twopass-rsep-s42-twopass-vs-n-twopass-sep-s42-twopass.json": {
+    "bytes": 5158,
+    "sha256": "4d6ed442d6a8a8b9bdc9dc88e96b31dbe373f275187a25c4636854e4d35610fd",
+    "original_bytes": 5158,
+    "original_sha256": "4d6ed442d6a8a8b9bdc9dc88e96b31dbe373f275187a25c4636854e4d35610fd"
+  },
+  "results/paired-a22/n-twopass-rsep-s42-twopass-vs-x-dist-s42.json": {
+    "bytes": 5151,
+    "sha256": "548d857eb60e4a71386bf21245178dd1e8d87b00de36114c5dc7119e65137f6a",
+    "original_bytes": 5151,
+    "original_sha256": "548d857eb60e4a71386bf21245178dd1e8d87b00de36114c5dc7119e65137f6a"
+  },
+  "results/paired-a22/n-twopass-s42-twopass-vs-n-dist-s42.json": {
+    "bytes": 5112,
+    "sha256": "3903a75008625ae045daf9d1c1c7db4fff0977bb282d88b65715d2b34458b0fe",
+    "original_bytes": 5112,
+    "original_sha256": "3903a75008625ae045daf9d1c1c7db4fff0977bb282d88b65715d2b34458b0fe"
+  },
+  "results/paired-a22/n-twopass-s42-twopass-vs-n-none-twopass-s42-twopass.json": {
+    "bytes": 5108,
+    "sha256": "8a400e96df6c0fa9f786d8fee0be7fd32dbb31cb6190d2b43ec40101054a63ec",
+    "original_bytes": 5108,
+    "original_sha256": "8a400e96df6c0fa9f786d8fee0be7fd32dbb31cb6190d2b43ec40101054a63ec"
+  },
+  "results/paired-a22/readout.json": {
+    "bytes": 82774,
+    "sha256": "361d92a34d3d167a243eff8ba25b41fe11a97434ac3b60f3a23b5652bec8c93e",
+    "original_bytes": 82774,
+    "original_sha256": "361d92a34d3d167a243eff8ba25b41fe11a97434ac3b60f3a23b5652bec8c93e"
+  },
+  "results/paired-a22/readout.md": {
+    "bytes": 11149,
+    "sha256": "ded3f248babd00db2c4f8101a526afe5335d19dc9d946ba5ce65d2fd961115e5",
+    "original_bytes": 11149,
+    "original_sha256": "ded3f248babd00db2c4f8101a526afe5335d19dc9d946ba5ce65d2fd961115e5"
+  },
+  "results/paired-a22/single-pass-provenance.json": {
+    "bytes": 15948,
+    "sha256": "4c36b505b187dca98112dde067334dfd09ed1ef7492ce4531f0dc7d5cc65ea57",
+    "original_bytes": 15948,
+    "original_sha256": "4c36b505b187dca98112dde067334dfd09ed1ef7492ce4531f0dc7d5cc65ea57"
+  },
+  "results/paired-a22/single-pass-summaries.json": {
+    "bytes": 188006,
+    "sha256": "17c7781ae90a4d4f4e63bf0bfcce9208e5d2714701100c7be176fb6eaaa064ee",
+    "original_bytes": 188006,
+    "original_sha256": "17c7781ae90a4d4f4e63bf0bfcce9208e5d2714701100c7be176fb6eaaa064ee"
+  },
+  "results/paired-a22/x-dist-s42-vs-x-none-s42.json": {
+    "bytes": 5078,
+    "sha256": "cee2f1ceeaaa81c1cc9b80514f6b5064496628598ab8aec94ba03db69299c402",
+    "original_bytes": 5078,
+    "original_sha256": "cee2f1ceeaaa81c1cc9b80514f6b5064496628598ab8aec94ba03db69299c402"
+  },
+  "setup/evidence/paired-20261112-a22/collection.json": {
+    "bytes": 12972,
+    "sha256": "212ae7126fad2edaac4c00236a59b4535cfdb56a3ed2507e00a1b723b9c748b7",
+    "original_bytes": 12972,
+    "original_sha256": "212ae7126fad2edaac4c00236a59b4535cfdb56a3ed2507e00a1b723b9c748b7"
+  },
+  "setup/evidence/paired-20261112-a22/completion.json": {
+    "bytes": 251,
+    "sha256": "b75513b01b57c3ed9b07426be90cfa3b36fb767b5df9a40c8686af1f166bf8c5",
+    "original_bytes": 251,
+    "original_sha256": "b75513b01b57c3ed9b07426be90cfa3b36fb767b5df9a40c8686af1f166bf8c5"
+  },
+  "setup/evidence/paired-20261112-a22/compare-validation.json": {
+    "bytes": 5795,
+    "sha256": "95780d89a4ab088d9012b32edb40d14a62bba4657f1ee32d8c28e95b89a67163",
+    "original_bytes": 5795,
+    "original_sha256": "95780d89a4ab088d9012b32edb40d14a62bba4657f1ee32d8c28e95b89a67163"
+  },
+  "setup/evidence/paired-20261112-a22/azure-MANIFEST.json": {
+    "bytes": 8457,
+    "sha256": "9be7fc70fff1a1ca358654c88746829019496e5511d11d5e5b6735ce25f7f2a6",
+    "original_bytes": 8457,
+    "original_sha256": "9be7fc70fff1a1ca358654c88746829019496e5511d11d5e5b6735ce25f7f2a6"
+  },
+  "setup/evidence/paired-20261112-a22/azure-return-validation.json": {
+    "bytes": 3107,
+    "sha256": "0db2083429ac4a84fee350cb591074fa83ff26fa0614300ead6b5f21e85694e0",
+    "original_bytes": 3107,
+    "original_sha256": "0db2083429ac4a84fee350cb591074fa83ff26fa0614300ead6b5f21e85694e0"
+  },
+  "setup/evidence/paired-20261112-a22/azure-return-identity.json": {
+    "bytes": 100,
+    "sha256": "f2d89dab4ca481fc145fe740e2f8a0b1e3b4e0c4ebe769149e981c6f28874b9e",
+    "original_bytes": 100,
+    "original_sha256": "f2d89dab4ca481fc145fe740e2f8a0b1e3b4e0c4ebe769149e981c6f28874b9e"
+  }
+}

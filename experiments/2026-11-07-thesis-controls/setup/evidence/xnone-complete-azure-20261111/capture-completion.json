@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-11T09:10:55.303745+00:00",
+  "status": "passed",
+  "phase": "completed",
+  "exit_code": 0,
+  "child_exit_code": 0,
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "arm": "x-none-s42",
+  "kind": "comparator",
+  "elapsed_seconds": 2448.7523098951206,
+  "scientific_acceptance": false
+}

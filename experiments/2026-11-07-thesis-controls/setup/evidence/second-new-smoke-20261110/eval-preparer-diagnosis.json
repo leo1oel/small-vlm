@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-10T04:21:36.270500+00:00",
+  "scope": "local future configuration preparer only",
+  "error": "A stale recap_likelihood.py dependency name does not exist at approved head; the launcher actually uses read_shock_score.py.",
+  "before_sha256": "269fa779801fab0220214a36f6eaa1ebab0ce5dfd0c873121abd8e5d4e80a6d5",
+  "failed_before_invocation_marker": true,
+  "remote_writes": 0,
+  "scheduler_calls": 0,
+  "approved_head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538"
+}

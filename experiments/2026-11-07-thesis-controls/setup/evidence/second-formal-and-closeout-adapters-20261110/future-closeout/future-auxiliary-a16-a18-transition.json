@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-10T06:58:36.278784+00:00",
+  "old_jobs_submitted": 0,
+  "configs_old_uninvoked": true,
+  "replacements": {
+    "cost-a11": "cost-a16",
+    "periodfree-a12": "periodfree-a17",
+    "compare-a14": "compare-a18"
+  },
+  "source_settings_unchanged": true,
+  "superseded_preserved": true,
+  "files": {
+    "closeout_selection.py": "c1ca37770835ab4ba3a1138054683ad3cb6a1686b83f6f8b5332bf6041d139c0",
+    "test_closeout_selection.py": "8ba20693ad5ea928064288875617b5739ede34cbeed0bba01c5e883342079c98"
+  },
+  "old_preparation_invocation_markers": {
+    "prepare-cost-a11.invoked": false,
+    "prepare-periodfree-a12.invoked": false,
+    "prepare-compare-a14.invoked": false
+  },
+  "entrypoint_cpu_tests": 9
+}

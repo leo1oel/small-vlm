@@ -789,6 +789,41 @@ def _arms() -> list[Arm]:
             ("0.6b",),
             stage1="transplant",
         ),
+        # SMA-66: the thesis controls. P+SEP is the two-pass cell of the {one pass, two
+        # passes} x {shared, separate softmax} factorial (R-SEP proper in the second
+        # pass), R-JOINT is R-SEP with the joint softmax mass, and P-none is P without
+        # the visual prior.
+        Arm(
+            "n-twopass-rsep",
+            "exp-campaign-n-twopass-rsep",
+            "SMA-66",
+            "1b",
+            "n-twopass with R-SEP proper in the second pass: text over text keys, the image "
+            "in its own softmax through a zero-init W_O, no mixed read",
+            NATIVE_DIST,
+            ("0.6b",),
+            stage1="transplant",
+        ),
+        Arm(
+            "n-reader-joint",
+            "exp-campaign-n-reader-joint",
+            "SMA-66",
+            "1b",
+            "n-reader-sep's two paths under the joint softmax: text part through the native O, "
+            "image part through the reader W_O",
+            CONDITIONAL,
+            ("0.6b",),
+            stage1="transplant",
+        ),
+        Arm(
+            "n-none-twopass",
+            "exp-campaign-n-none-twopass",
+            "SMA-66",
+            "1b",
+            "n-twopass on N-none's init (language-copy visual Q/K/V/O, fresh stem, no Stage-1)",
+            NATIVE,
+            ("0.6b",),
+        ),
         # SMA-60: the reader family on N-dist's CE-only recipe; each arm differs from
         # n-dist by how text reads the image rows alone.
         *(

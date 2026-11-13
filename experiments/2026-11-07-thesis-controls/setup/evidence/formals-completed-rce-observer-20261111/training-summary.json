@@ -1,0 +1,38 @@
+[
+  {
+    "job_id": "74962fe4d3b7caed",
+    "arm": "n-twopass-rsep",
+    "completed_at": "2026-11-10T13:25:36.374588+00:00",
+    "step": 22667,
+    "final_loss": 1.331247091293335,
+    "final_grad_norm": 1.7744477987289429,
+    "peak_memory_gib": 45.96110677719116,
+    "post_warmup_guard": "passed",
+    "step1_relative_error": 0.0,
+    "accepted_science": false
+  },
+  {
+    "job_id": "009a9f2f9c26a93f",
+    "arm": "n-reader-joint",
+    "completed_at": "2026-11-10T12:16:57.045480+00:00",
+    "step": 22667,
+    "final_loss": 1.3465898036956787,
+    "final_grad_norm": 1.7564740180969238,
+    "peak_memory_gib": 35.987788677215576,
+    "post_warmup_guard": "passed",
+    "step1_relative_error": 0.0,
+    "accepted_science": false
+  },
+  {
+    "job_id": "0fc42bc741299b61",
+    "arm": "n-none-twopass",
+    "completed_at": "2026-11-10T12:58:19.253508+00:00",
+    "step": 22667,
+    "final_loss": 1.4218887090682983,
+    "final_grad_norm": 1.7053442001342773,
+    "peak_memory_gib": 40.848432540893555,
+    "post_warmup_guard": "passed",
+    "step1_relative_error": 0.0,
+    "accepted_science": false
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "smoke-judge-a04-identity.json": {
+    "bytes": 6069,
+    "sha256": "eae729d3800e47e63867fb867b374c962ec1a619ef60a194584aee40411c18d4"
+  },
+  "judge-n-twopass-rsep-a04-submission.json": {
+    "bytes": 753,
+    "sha256": "5540512fc988830a38f2269be6305fcff935bb2d7ed8007c78bea4fecba090ab",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/submissions/smoke-judge-a04/n-twopass-rsep/submission.json",
+    "stored_name": "judge-n-twopass-rsep-a04-submission.json",
+    "stored_bytes": 753,
+    "stored_sha256": "5540512fc988830a38f2269be6305fcff935bb2d7ed8007c78bea4fecba090ab",
+    "compression": null
+  },
+  "judge-n-twopass-rsep-a04-nas-budget-release.json": {
+    "bytes": 16930,
+    "sha256": "e4c0347f0dc729f62e4ca45450687df1785909e5e1c0e17c35e153d8d73594ab",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/submissions/smoke-judge-a04/n-twopass-rsep/nas-budget-release.json",
+    "stored_name": "judge-n-twopass-rsep-a04-nas-budget-release.json",
+    "stored_bytes": 16930,
+    "stored_sha256": "e4c0347f0dc729f62e4ca45450687df1785909e5e1c0e17c35e153d8d73594ab",
+    "compression": null
+  },
+  "smoke-judge-a04-deployment.json": {
+    "bytes": 2245,
+    "sha256": "08550f9d6d0542f584bee74e4a0bb1ea1278677727f4d53b7148591fc005d9a4",
+    "source": "/private/tmp/small-vlm-sma66-20261109/a01/deployment-smoke-judge-a04.json",
+    "stored_name": "smoke-judge-a04-deployment.json",
+    "stored_bytes": 2245,
+    "stored_sha256": "08550f9d6d0542f584bee74e4a0bb1ea1278677727f4d53b7148591fc005d9a4",
+    "compression": null
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "checkpoints": [
+    {
+      "completion_sha256": "24027e31454327ae2d2377d112ad5260f5c2e4deee2830be50b2f6b61f0bfb93",
+      "path": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls-smoke-a02/n-twopass-rsep/0.6b/s42/cosine-smoke/checkpoint-4",
+      "step": 4
+    }
+  ],
+  "optimizer_return": false,
+  "status": "passed"
+}

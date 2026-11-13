@@ -1,0 +1,3 @@
+# Remaining SMA-66 comparator scores, corrected public validation
+
+Only the unsubmitted n-none-s42 and x-none-s42 prescribed comparator jobs are configured. R-CE is already captured and passed a separate post-hoc audit; this package cannot submit it. The original scientific head, checkpoints, seed, scoring settings, item sets, resource shape and retained judge archives are unchanged. The observer recognizes the native omitted single-path ReCap header and checks the native three-pass judge archive shape. No Azure input download occurs: original fully SHA-verified retained caches and checkpoints are used. Source-copy budget stays eight streams, admitted within the existing two-pool/sixteen-reader ceiling. No existing worker is edited.

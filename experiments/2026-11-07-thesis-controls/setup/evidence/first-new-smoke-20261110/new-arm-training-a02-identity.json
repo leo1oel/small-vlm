@@ -1,0 +1,236 @@
+{
+  "README.md": {
+    "bytes": 976,
+    "sha256": "a3222a0b8247684af2c0da7e6b5810166f7b213304f0a0798a5fc8233cc3fca2",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/README.md",
+    "stored_name": "README.md",
+    "stored_bytes": 976,
+    "stored_sha256": "a3222a0b8247684af2c0da7e6b5810166f7b213304f0a0798a5fc8233cc3fca2",
+    "compression": null
+  },
+  "all-inputs.json": {
+    "bytes": 5609421,
+    "sha256": "9321fec2670e7ced65e3e47f5e1e0a455bb4c19a3006bc293de9c141285c4315",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/all-inputs.json",
+    "stored_name": "all-inputs.json.gz",
+    "stored_bytes": 833118,
+    "stored_sha256": "51bcaa403085e7a879ed8095c2023bfeac922608469f0fbec1d37513edb9a691",
+    "compression": "gzip"
+  },
+  "cache_stage.py": {
+    "bytes": 722,
+    "sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/cache_stage.py",
+    "stored_name": "cache_stage.py",
+    "stored_bytes": 722,
+    "stored_sha256": "ae5be17763c860f8e919d081e5d24858980fea839b9a4de247e2d29b835cbf91",
+    "compression": null
+  },
+  "compose-all-five.json": {
+    "bytes": 238906,
+    "sha256": "70911ce22c5d433655447ffd0d08707899c3fe679d897aa335824c5647aa8bb7",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/compose-all-five.json",
+    "stored_name": "compose-all-five.json",
+    "stored_bytes": 238906,
+    "stored_sha256": "70911ce22c5d433655447ffd0d08707899c3fe679d897aa335824c5647aa8bb7",
+    "compression": null
+  },
+  "compose_validate.py": {
+    "bytes": 3387,
+    "sha256": "1ec383e379f40f0599512a9bdf62170523ad2ee8d8249add583ea0e4b0cb62d9",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/compose_validate.py",
+    "stored_name": "compose_validate.py",
+    "stored_bytes": 3387,
+    "stored_sha256": "1ec383e379f40f0599512a9bdf62170523ad2ee8d8249add583ea0e4b0cb62d9",
+    "compression": null
+  },
+  "configs/smoke-n-none-twopass-a02.json": {
+    "bytes": 7709,
+    "sha256": "84e3cddc4e622e9f61811c15f75412a1112563239c9875005e14542e2ef5c4b3",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/configs/smoke-n-none-twopass-a02.json",
+    "stored_name": "smoke-n-none-twopass-a02.json",
+    "stored_bytes": 7709,
+    "stored_sha256": "84e3cddc4e622e9f61811c15f75412a1112563239c9875005e14542e2ef5c4b3",
+    "compression": null
+  },
+  "configs/smoke-n-reader-joint-a02.json": {
+    "bytes": 7709,
+    "sha256": "dc8b1b764dde20b826c8aae285893a4140f49583fd16ced67115d7abf623c3e1",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/configs/smoke-n-reader-joint-a02.json",
+    "stored_name": "smoke-n-reader-joint-a02.json",
+    "stored_bytes": 7709,
+    "stored_sha256": "dc8b1b764dde20b826c8aae285893a4140f49583fd16ced67115d7abf623c3e1",
+    "compression": null
+  },
+  "configs/smoke-n-twopass-rsep-a02.json": {
+    "bytes": 7709,
+    "sha256": "f33b84843527ce694dbe4c09cd7034c2477c1784799f876dc74e14abddd04241",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/configs/smoke-n-twopass-rsep-a02.json",
+    "stored_name": "smoke-n-twopass-rsep-a02.json",
+    "stored_bytes": 7709,
+    "stored_sha256": "f33b84843527ce694dbe4c09cd7034c2477c1784799f876dc74e14abddd04241",
+    "compression": null
+  },
+  "contract.py": {
+    "bytes": 4775,
+    "sha256": "31a947b1e2e29f90b0f20a618c843fdf834cb08d98ffc578a9ba5dec9b163559",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/contract.py",
+    "stored_name": "contract.py",
+    "stored_bytes": 4775,
+    "stored_sha256": "31a947b1e2e29f90b0f20a618c843fdf834cb08d98ffc578a9ba5dec9b163559",
+    "compression": null
+  },
+  "hardware.py": {
+    "bytes": 985,
+    "sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/hardware.py",
+    "stored_name": "hardware.py",
+    "stored_bytes": 985,
+    "stored_sha256": "f379eb98264703ccebd9e690197dd2a2c3bad725351b7ad9d0c9de72a080edf5",
+    "compression": null
+  },
+  "input_cache.py": {
+    "bytes": 6201,
+    "sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/input_cache.py",
+    "stored_name": "input_cache.py",
+    "stored_bytes": 6201,
+    "stored_sha256": "c61e5988e01b4260f85d9038976799ae35c38cf01a1c3adf56953704165521c1",
+    "compression": null
+  },
+  "manifests/smoke-n-none-twopass-a02.yaml": {
+    "bytes": 2140,
+    "sha256": "42fb9372ff3db656619a99f682509b90a53daf841a849b5ccb763c7eb5a3a15b",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/manifests/smoke-n-none-twopass-a02.yaml",
+    "stored_name": "smoke-n-none-twopass-a02.yaml",
+    "stored_bytes": 2140,
+    "stored_sha256": "42fb9372ff3db656619a99f682509b90a53daf841a849b5ccb763c7eb5a3a15b",
+    "compression": null
+  },
+  "manifests/smoke-n-reader-joint-a02.yaml": {
+    "bytes": 2140,
+    "sha256": "af3b2e59f9d73a5116607a88f8b5ffa3d54f0783c6ebd0b5eac02a00050607fd",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/manifests/smoke-n-reader-joint-a02.yaml",
+    "stored_name": "smoke-n-reader-joint-a02.yaml",
+    "stored_bytes": 2140,
+    "stored_sha256": "af3b2e59f9d73a5116607a88f8b5ffa3d54f0783c6ebd0b5eac02a00050607fd",
+    "compression": null
+  },
+  "manifests/smoke-n-twopass-rsep-a02.yaml": {
+    "bytes": 2144,
+    "sha256": "e6f5f8dd40cf0821ff88fa1295b41d0d3e1ce2754f8ad13e27ee19ad7719e33f",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/manifests/smoke-n-twopass-rsep-a02.yaml",
+    "stored_name": "smoke-n-twopass-rsep-a02.yaml",
+    "stored_bytes": 2144,
+    "stored_sha256": "e6f5f8dd40cf0821ff88fa1295b41d0d3e1ce2754f8ad13e27ee19ad7719e33f",
+    "compression": null
+  },
+  "metric_guard.py": {
+    "bytes": 7552,
+    "sha256": "f4f0cf20f2465ca41d38b2fcac13b28f27cda3b8e273bc5498518ede8f400527",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/metric_guard.py",
+    "stored_name": "metric_guard.py",
+    "stored_bytes": 7552,
+    "stored_sha256": "f4f0cf20f2465ca41d38b2fcac13b28f27cda3b8e273bc5498518ede8f400527",
+    "compression": null
+  },
+  "models-eval-inputs.json": {
+    "bytes": 561927,
+    "sha256": "6e7f5ecb40b0da58e8934e96f7ab0714ff86ebaccf4c95ed18a4061f6ad1822f",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/models-eval-inputs.json",
+    "stored_name": "models-eval-inputs.json.gz",
+    "stored_bytes": 87371,
+    "stored_sha256": "8b01ced47da1231f9499918e5dbee3ee3d25741eb2ff40fdffa54eca48587bd0",
+    "compression": "gzip"
+  },
+  "protocol_fixture.py": {
+    "bytes": 1400,
+    "sha256": "c729af4b7f99e30ff0d1e19c444aa7cdc0c8f0989fadfebd078617fac89e9b58",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/protocol_fixture.py",
+    "stored_name": "protocol_fixture.py",
+    "stored_bytes": 1400,
+    "stored_sha256": "c729af4b7f99e30ff0d1e19c444aa7cdc0c8f0989fadfebd078617fac89e9b58",
+    "compression": null
+  },
+  "ranged_copy.py": {
+    "bytes": 7347,
+    "sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/ranged_copy.py",
+    "stored_name": "ranged_copy.py",
+    "stored_bytes": 7347,
+    "stored_sha256": "65223156665777d7c9f4c63e01cfcb645d6d142c6eea728c7f89abd0236d2c12",
+    "compression": null
+  },
+  "runtime-cap-validation.json": {
+    "bytes": 299,
+    "sha256": "3c2eb38f7aa81b90a87dede38d10da7b0b9c874751e06b53905cfb4360079979",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/runtime-cap-validation.json",
+    "stored_name": "runtime-cap-validation.json",
+    "stored_bytes": 299,
+    "stored_sha256": "3c2eb38f7aa81b90a87dede38d10da7b0b9c874751e06b53905cfb4360079979",
+    "compression": null
+  },
+  "runtime_stage.py": {
+    "bytes": 11377,
+    "sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/runtime_stage.py",
+    "stored_name": "runtime_stage.py",
+    "stored_bytes": 11377,
+    "stored_sha256": "08c6078c21583c171e6091acae885a2bf35dbf257a809fbc0683cdee0cbff2c9",
+    "compression": null
+  },
+  "shared_cache.py": {
+    "bytes": 6262,
+    "sha256": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/shared_cache.py",
+    "stored_name": "shared_cache.py",
+    "stored_bytes": 6262,
+    "stored_sha256": "a1b54fdefb419bcd7f1098a2e7505deed1cc0816793feb41f7f3b30181fad50c",
+    "compression": null
+  },
+  "submit.py": {
+    "bytes": 3221,
+    "sha256": "5817102d206fa057e8583e879bb5d1f2d323f68c15bf2c7e7685f20abede802d",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/submit.py",
+    "stored_name": "submit.py",
+    "stored_bytes": 3221,
+    "stored_sha256": "5817102d206fa057e8583e879bb5d1f2d323f68c15bf2c7e7685f20abede802d",
+    "compression": null
+  },
+  "test_guards.py": {
+    "bytes": 5991,
+    "sha256": "a55000985509b4243f4e4200a1e6806b8e7d0e5a5a147d3c8ba1d98924df8283",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/test_guards.py",
+    "stored_name": "test_guards.py",
+    "stored_bytes": 5991,
+    "stored_sha256": "a55000985509b4243f4e4200a1e6806b8e7d0e5a5a147d3c8ba1d98924df8283",
+    "compression": null
+  },
+  "test_runtime_cap.py": {
+    "bytes": 1721,
+    "sha256": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/test_runtime_cap.py",
+    "stored_name": "test_runtime_cap.py",
+    "stored_bytes": 1721,
+    "stored_sha256": "d3474c6276ed5fa6200098b2547c50c08806eab7eaf3181699033e55cb23f34b",
+    "compression": null
+  },
+  "validation.json": {
+    "bytes": 2027,
+    "sha256": "7bf397d62f6b25547f4a35c275e6fa4723e8f8f8b896c144086a7dcae6b83baf",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/validation.json",
+    "stored_name": "validation.json",
+    "stored_bytes": 2027,
+    "stored_sha256": "7bf397d62f6b25547f4a35c275e6fa4723e8f8f8b896c144086a7dcae6b83baf",
+    "compression": null
+  },
+  "worker.py": {
+    "bytes": 14492,
+    "sha256": "482b110d0088d77508a4ce582e987426f8feadd505cccd7672d07f29d8c9cddf",
+    "source": "/tmp/small-vlm-sma66-20261109/a01/new-arm-training-a02/worker.py",
+    "stored_name": "worker.py",
+    "stored_bytes": 14492,
+    "stored_sha256": "482b110d0088d77508a4ce582e987426f8feadd505cccd7672d07f29d8c9cddf",
+    "compression": null
+  }
+}

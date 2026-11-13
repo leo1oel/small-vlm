@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-12T22:29:12.861766+00:00",
+  "head": "9acf895ea5568ef2976b2d59b98e28cb93f0d538",
+  "status": "passed",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "images": 100,
+  "paths": [
+    "x-dist",
+    "p+r-two-pass",
+    "p+sep-two-pass",
+    "p-none-two-pass",
+    "r-sep",
+    "r-joint"
+  ],
+  "output": "/mnt/bn/tiktok-mm-5/aiic/users/liushuai/small-vlm-seed/runs/2026-11-07-thesis-controls/cost/inference-cost.json",
+  "sha256": "6a4c52762d4cd6b98ec55309dda4a493b8d3ab233f88f1f14e099ebb98192530",
+  "scientific_acceptance": false
+}
