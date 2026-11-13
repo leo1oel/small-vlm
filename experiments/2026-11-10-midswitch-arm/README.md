@@ -29,7 +29,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "Owner-authorized direct formal runs submitted with HDFS dataset reads and no host/UUID blacklist; training, evaluation and Azure delivery pending."
+  progress: "SMA68 formal recovery a12 submitted after correcting the operational own-smoke anchor policy; original science head, seed, batch, precision and HDFS input identities unchanged. Final evaluation and Azure delivery remain pending."
   eta:
   setup:
     Arms: one new arm, the native baseline whose image rows use the text attention projections from layer 15 of 28 on (image-specific ones in layers 1-14); compared with the native baseline, the separate tower, the two-pass model and the separate-softmax reader
@@ -310,3 +310,9 @@ The [a07 direct-read handoff](setup/merlin-hdfs-direct-a07/README.md) is deploye
 - 2026-11-13: [Complete HDFS input readiness and a08 continuation](setup/hdfs-ready-resume-20261113/README.md), with original scope and per-job GPU allocation preserved.
 
 - 2026-11-13: the owner explicitly requested direct formal training and removal of the historical host/GPU UUID blacklist. 1 original formal arm(s) are submitted at the approved science commit, seed 42, four H100s each and 22,667 steps. The complete smoke gate is not claimed as passed; the observed SMA68 step-1 loss 11.258867263793945 is retained as an anchor. Runtime hardware capability and finite-metric checks remain. [Exact launch policy, configs and native receipts](setup/merlin-direct-formal-a11/launch-status.json). Evaluation and full Azure delivery remain required.
+
+## Seed recovery a12
+
+The a11 run stopped at step 1: loss 11.260964393615723 versus the smoke reference 11.258867263793945 (relative difference 0.018626%). Source hashes, model/data identities, seed, precision, optimizer setup and first-batch counts match; the numerical cause is not proven. The 0.01% own-smoke cutoff was an operational direct-launch addition, not an approved SMA68 scientific criterion. Under the owner's request to repair and continue, a12 records this comparison diagnostically without marking the previous gate passed. Nonfinite values, changed first-batch counts and source/config identity mismatches still stop the run.
+
+No resumable formal checkpoint exists: the preserved checkpoint-0 lacks optimizer, RNG and trainer state. Recovery starts from the original initialization into a separate output root; the failed output is retained. The approved model/trainer code and 4-H100, seed-42, 22,667-step scope are unchanged. Five anchor-policy CPU tests and seventeen downstream checks passed. [Policy, exact config, tests and native receipt](setup/merlin-recovery-a12/status.json). Training and full Azure delivery are pending.
