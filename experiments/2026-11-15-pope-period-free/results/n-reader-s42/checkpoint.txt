@@ -1,0 +1,2 @@
+n-reader-s42 /gpfs/scrubbed/jiawei/svlm-paper-remeasure/returned/seed/2026-11-03-reader-variants/n-reader-s42/checkpoint-22667 single sha256 dbf816a532b45f96c5d881681f2057c02574908f0dffcd9a5cab2101c5cd3d5c commit 6502258aacc65704272cbcae2bcefcdd99795cf3
+n-reader-s42 /gpfs/scrubbed/jiawei/svlm-paper-remeasure/returned/seed/2026-11-03-reader-variants/n-reader-s42/checkpoint-22667 single sha256 dbf816a532b45f96c5d881681f2057c02574908f0dffcd9a5cab2101c5cd3d5c commit 6dd9644787b55f77da260e0d930f3508166fd4ed
