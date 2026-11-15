@@ -8,7 +8,10 @@
 #     experiments/2026-11-15-pope-period-free/score.sh <arm> <checkpoint> <single|two_pass> <sha256>
 # The same likelihood_suite.py call as experiments/2026-11-10-sma65-tillicum-readout/score.sh's
 # pope_sc part, restricted to POPE. The checkpoint's model.safetensors must have <sha256>;
-# the job stops before scoring otherwise.
+# the job stops before scoring otherwise. A <checkpoint> of the form azure:<run> fetches that
+# thesis-controls run's checkpoint-22667 from Azure into the job's node-local $TMPDIR first
+# (fetch_final.py, every file checked against the committed return record), so no copy
+# lands on GPFS.
 # Outputs go to $OUT_ROOT/<arm>/likelihood (default /gpfs/scrubbed/jiawei/svlm-pope-period-free/eval).
 set -euo pipefail
 ARM=${1:?arm}
@@ -24,6 +27,16 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=disabled
 export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1} TOKENIZERS_PARALLELISM=false VLM_EVAL_WORKERS=1
 OUT=${OUT_ROOT:-/gpfs/scrubbed/jiawei/svlm-pope-period-free/eval}/$ARM
 mkdir -p "$OUT"
+if [[ "$CHECKPOINT" == azure:* ]]; then
+  RUN=${CHECKPOINT#azure:}
+  LOCAL=${TMPDIR:-/tmp}/pope-period-free-$SLURM_JOB_ID
+  df -h "${TMPDIR:-/tmp}"
+  vlm_load_secrets AZURE_SAS_TOKEN
+  trap 'rm -rf "$LOCAL"' EXIT
+  python -u experiments/2026-11-15-pope-period-free/fetch_final.py devtools \
+    experiments/2026-11-07-thesis-controls/results "$LOCAL" "$RUN"
+  CHECKPOINT=$LOCAL/$RUN/checkpoint-22667
+fi
 actual=$(sha256sum "$CHECKPOINT/model.safetensors" | cut -d' ' -f1)
 if [[ "$actual" != "$SHA" ]]; then
   echo "[score] $CHECKPOINT/model.safetensors sha256 $actual, expected $SHA" >&2
