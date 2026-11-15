@@ -1,0 +1,252 @@
+{
+  "task": "pope",
+  "template": "The image shows {article} {object}.",
+  "primary": "auroc_llr per split (adversarial is the hardest)",
+  "co_primary": "auroc_logp_image and auroc_llr_text (no gray reference) per split",
+  "set": {
+    "dir": "/gpfs/scrubbed/jiawei/benchmarks/pope-statements",
+    "manifest_sha256": "93c84216ea9a38a5aa072c74ae7cbf2ca65fbef2d21ef268db2a63ea47576a7c"
+  },
+  "n_items": 9000,
+  "summary": {
+    "adversarial": {
+      "auroc_llr": {
+        "value": 0.5286728888888889,
+        "ci95": [
+          0.5129605333333334,
+          0.5438205777777778
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.5259973333333333,
+        "ci95": [
+          0.5104345777777778,
+          0.5414872444444444
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_text": {
+        "value": 0.6232815555555555,
+        "ci95": [
+          0.6064751944444444,
+          0.6397134666666666
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_no_period": {
+        "value": 0.5365406666666667,
+        "ci95": [
+          0.5207525722222223,
+          0.5516657777777777
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image_no_period": {
+        "value": 0.5751188888888888,
+        "ci95": [
+          0.5575647111111112,
+          0.5926161777777778
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_text_no_period": {
+        "value": 0.6212904444444445,
+        "ci95": [
+          0.60495215,
+          0.6362449277777777
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "popular": {
+      "auroc_llr": {
+        "value": 0.6340942222222222,
+        "ci95": [
+          0.6139892111111112,
+          0.6551488
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.5762795555555555,
+        "ci95": [
+          0.557001,
+          0.5967584333333333
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_text": {
+        "value": 0.7618671111111112,
+        "ci95": [
+          0.7432059444444444,
+          0.7805133666666666
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_no_period": {
+        "value": 0.6225271111111111,
+        "ci95": [
+          0.5998499111111112,
+          0.6462797888888889
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image_no_period": {
+        "value": 0.6189882222222223,
+        "ci95": [
+          0.5980214777777777,
+          0.6411037333333333
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_text_no_period": {
+        "value": 0.7590928888888889,
+        "ci95": [
+          0.7409948166666667,
+          0.7771968277777778
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "random": {
+      "auroc_llr": {
+        "value": 0.6625615555555555,
+        "ci95": [
+          0.6446886166666667,
+          0.6803871
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.7013791111111111,
+        "ci95": [
+          0.6850779777777778,
+          0.7173606333333332
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_text": {
+        "value": 0.6735426666666666,
+        "ci95": [
+          0.6559497888888889,
+          0.6911302
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_no_period": {
+        "value": 0.6972211111111111,
+        "ci95": [
+          0.6791060333333333,
+          0.7157015444444444
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_logp_image_no_period": {
+        "value": 0.7467331111111111,
+        "ci95": [
+          0.7315459944444445,
+          0.7628712666666667
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      },
+      "auroc_llr_text_no_period": {
+        "value": 0.686904,
+        "ci95": [
+          0.6693148666666667,
+          0.7042979277777778
+        ],
+        "n_items": 3000,
+        "n_images": 500
+      }
+    },
+    "all": {
+      "auroc_llr": {
+        "value": 0.6084428888888889,
+        "ci95": [
+          0.5937506777777778,
+          0.6242587185185186
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      },
+      "auroc_logp_image": {
+        "value": 0.6012186666666667,
+        "ci95": [
+          0.5872441777777777,
+          0.6157531222222222
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      },
+      "auroc_llr_text": {
+        "value": 0.6862304444444445,
+        "ci95": [
+          0.6715347481481482,
+          0.7008037814814815
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      },
+      "auroc_llr_no_period": {
+        "value": 0.618762962962963,
+        "ci95": [
+          0.6031797814814814,
+          0.6354488722222222
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      },
+      "auroc_logp_image_no_period": {
+        "value": 0.6469467407407408,
+        "ci95": [
+          0.630829774074074,
+          0.6629365907407407
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      },
+      "auroc_llr_text_no_period": {
+        "value": 0.6890957777777778,
+        "ci95": [
+          0.6746050888888888,
+          0.7036003833333333
+        ],
+        "n_items": 9000,
+        "n_images": 500
+      }
+    }
+  },
+  "scorer": {
+    "checkpoint": "/gpfs/scrubbed/jiawei/svlm-paper-remeasure/returned/seed/2026-10-14-p1a-e11-factorial-0p6b/x-none-s42/checkpoint-22667",
+    "config_sha256": "1aa4cdbbc825931d97d25e3b0c1c51455948f309ef0b685e95176365157cd2a9",
+    "dtype": "bf16",
+    "plain_caption_terminal": "eos",
+    "plain_caption_read_token": false,
+    "self_distill_path": "single",
+    "validation": {
+      "text": "The image shows a truck.",
+      "model_loss": 4.949222087860107,
+      "scorer_mean_nll": 4.949221928914388
+    }
+  },
+  "limit": 0,
+  "seconds": 325.8
+}
