@@ -7,7 +7,7 @@ owner: firstmate (svlm-pope-period-free)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: Which of the paper's POPE (image only) and SugarCrepe comparisons change verdict when the closing period is dropped from the scored text, and what are the period-free numbers for every model the paper cites?
-pr:
+pr: https://github.com/leo1oel/small-vlm/pull/121
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear:
 branch: fm/svlm-pope-period-free
