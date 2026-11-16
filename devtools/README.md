@@ -78,4 +78,5 @@ Each one names its Hydra config with `-cn`, so `grep -l <config> devtools/*.slur
     `attention_bridge_common.py` and `caption_gradient_geometry.py` hold the shared backbone-replay helpers they import.
     `handoff_protocol.py` holds E5's ImageNet handoff protocol (the 100 x 20 images, the shared NaFlex preprocessing, the held-out centroid probe) that `reader_handoff_audit.py` runs.
     `caption_attention_cuts.py` applies E6's text-to-image attention cuts (prefix, suffix, sliding windows, single layers) to any image set with caption-token NLL, and `cuts_stats.py` gives their intervals and N4's encoding-vs-reading overlay.
+    `caption_position_signature.py` measures how far each model's image message decays across caption position (the appendix's 7.9x for the native single pass against 1.5x for the separate-softmax reader); `position_signature_reference/` holds the committed eight-model table it checks a rerun against.
 - `lint.py` is the CI lint gate (`make lint`).

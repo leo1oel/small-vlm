@@ -4,7 +4,7 @@ A runner uploads the checkpoints an experiment needs after its jobs finish, and 
 captain fetches them on Tillicum (docs/onboarding-external-agent.md, step 12):
 
   upload <id> <run> <run dir>   on the runner's cluster, from a node with outbound bandwidth
-  fetch <id> [--run <run>]      on Tillicum, from the spec's committed record
+  fetch <id> [--run <run>] [--step <n>]   on Tillicum, from the spec's committed record
 
 `upload` takes the newest complete checkpoint of the run directory (the one with
 checkpoint_complete.json, else the highest step) plus every step in the spec's
@@ -200,9 +200,13 @@ def fetch_returned(
     dest_root: Path,
     runs: Iterable[str] = (),
     only: Iterable[str] = (),
+    steps: Iterable[int] = (),
 ) -> list[Path]:
-    """Download every recorded checkpoint of the experiment (or of `runs`), verified."""
-    wanted, names = set(runs), set(only)
+    """Download every recorded checkpoint of the experiment (or of `runs`), verified.
+
+    `steps` keeps only those training steps, for an analysis that needs the final
+    checkpoint on a disk that has no room for every milestone the run returned."""
+    wanted, names, picked = set(runs), set(only), {int(step) for step in steps}
     records = sorted((root / "experiments" / exp_id / "results").glob(f"*/{RECORD}"))
     records = [r for r in records if not wanted or r.parent.name in wanted]
     if not records:
@@ -212,6 +216,8 @@ def fetch_returned(
         record = json.loads(record_file.read_text())
         base = dest_root / record["runner"] / exp_id / record["run"]
         for checkpoint, entry in sorted(record["checkpoints"].items()):
+            if picked and int(STEP_RE.match(checkpoint).group(1)) not in picked:
+                continue
             dest = base / checkpoint
             got = 0
             for name, info in sorted(entry["files"].items()):
@@ -221,6 +227,8 @@ def fetch_returned(
                 got += 1
             print(f"{dest}: {got} files verified", flush=True)
             landed.append(dest)
+    if not landed:
+        raise ValueError(f"no returned checkpoint for steps {sorted(picked)}")
     return landed
 
 
@@ -245,6 +253,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("id", help="experiment id (directory name)")
     p.add_argument("--run", action="append", default=[], help="only this run (repeat)")
     p.add_argument("--file", action="append", default=[], help="only this file name (repeat)")
+    p.add_argument("--step", type=int, action="append", default=[], help="only this step (repeat)")
     default_dest = os.environ.get("VLM_RUNS_ROOT")
     p.add_argument(
         "--dest",
@@ -271,7 +280,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             if args.dest is None:
                 parser.error("set VLM_RUNS_ROOT (source devtools/cluster_env.sh) or --dest")
-            fetch_returned(container_from_env(), REPO, args.id, args.dest, args.run, args.file)
+            fetch_returned(
+                container_from_env(), REPO, args.id, args.dest, args.run, args.file, args.step
+            )
     except Exception as error:  # noqa: BLE001  # report without a traceback that could quote the SAS
         print(f"{type(error).__name__}: {redact(str(error))}", file=sys.stderr)
         # The receipt to quote on a PR: status and classes, none of the SDK's text.
