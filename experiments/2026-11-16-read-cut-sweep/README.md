@@ -7,7 +7,7 @@ owner: firstmate (svlm-e1-cut-sweep)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: "Measured the same way on all three, does the native single-pass model read the image at a different decoder depth than the external tower and the shared-weight two-pass model, or is the all-28-layer reading an artefact of where Stage-1 puts its distillation target?"
-pr:
+pr: https://github.com/leo1oel/small-vlm/pull/122
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear:
 branch: fm/svlm-e1-cut-sweep
