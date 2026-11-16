@@ -12,7 +12,7 @@ pr:
 linear:
 branch: fm/svlm-e1-cut-sweep
 # Full SHA the jobs run, recorded at approval. Later commits may only touch experiments/.
-commit:
+commit: 6587fcb8bdb4a194939c1f558542205e36cea22d
 config: "none (evaluation only; the committed final checkpoints of N-dist, X-dist and P)"
 launcher: "experiments/2026-11-16-read-cut-sweep/sweep.sh per arm and cut, then readout.py"
 # The cluster profile the jobs run on (docs/clusters/<name>.md); required once launched.
