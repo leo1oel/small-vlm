@@ -1,0 +1,107 @@
+{
+  "arm": "p",
+  "checkpoint": "/gpfs/scrubbed/jiawei/svlm-sma65-tillicum-score/ckpt/n-twopass-s42/checkpoint-22667",
+  "images": [
+    "DK001.jpg",
+    "DK002.jpeg",
+    "DK003.jpeg",
+    "DK004.jpeg"
+  ],
+  "cut": {
+    "spec": "prefix:14",
+    "depth": 28,
+    "cut_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "pass": "reading",
+    "edge": "text-query -> image-key only; image rows unchanged",
+    "sink": "cut (no image key is exempt), as E6"
+  },
+  "committed": null,
+  "bites": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "blind": {
+    "captions": 4,
+    "distinct": 2,
+    "has_identical_pair": true,
+    "longest_shared_prefix": 0,
+    "shared_prefix_limit": 40,
+    "diverge_at_the_first_token": true,
+    "previews": [
+      "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "ThisA A4 sheet-music page is shown, with the page number \"1\" at the upper left and the title \"The King of the Night\" cen"
+    ]
+  },
+  "forced": {
+    "prompt": "the image rows plus the trained read token, so the prompt ends in text",
+    "note": "the read token is not how these checkpoints were trained to caption, so the text itself may be degenerate; this check is about whether it depends on the image",
+    "probe_size": 448,
+    "cut_captions_identical": true,
+    "distinct_under_the_cut": 1,
+    "distinct_intact": 4,
+    "preview": "A small, low-resolution image shows a single sheet of paper or a scanned document page, photographed or rendered against a plain light background. The page is c"
+  },
+  "reading": {
+    "pass": "reading",
+    "encoding_pass_unchanged": true
+  },
+  "caption_words": {
+    "intact": [
+      1029,
+      823,
+      999,
+      498
+    ],
+    "cut": [
+      304,
+      1,
+      652,
+      1
+    ],
+    "blind": [
+      353,
+      1,
+      1,
+      1
+    ],
+    "forced_cut": [
+      304,
+      304,
+      304,
+      304
+    ]
+  },
+  "failures": [],
+  "ok": true,
+  "recap_off_path": {
+    "reference": "experiments/2026-11-10-sma65-tillicum-readout/results/n-twopass-s42-twopass/recap256.jsonl",
+    "caveat": "scored on Tillicum by the same launcher",
+    "samples": 7,
+    "skipped_for_a_different_shuffled_donor": [
+      "000004535126"
+    ],
+    "max_nats_per_token": {
+      "image": 0.0,
+      "shuffled": 0.0
+    },
+    "tolerance": 0.002,
+    "agrees": true
+  }
+}

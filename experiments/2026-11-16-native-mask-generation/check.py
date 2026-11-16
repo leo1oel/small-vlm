@@ -58,6 +58,15 @@ def main() -> None:
     shared = sorted(set(mine) & set(committed))
     if not shared:
         raise SystemExit("the uncut ReCap-256 run shares no sample with the committed rows")
+    # The shuffled condition borrows the NEXT manifest sample's image, so a short run
+    # wraps its last sample's donor back to the first instead of to the sample after it.
+    # Compare only the rows whose donor is the one the committed run used.
+    donor_mismatch = [
+        key for key in shared if mine[key]["donor_key"] != committed[key]["donor_key"]
+    ]
+    shared = [key for key in shared if key not in set(donor_mismatch)]
+    if not shared:
+        raise SystemExit("every shared ReCap-256 sample had a different shuffled donor")
     differences = {}
     for condition in ("image", "shuffled"):
         worst = 0.0
@@ -71,6 +80,7 @@ def main() -> None:
         "reference": reference_path,
         "caveat": caveat,
         "samples": len(shared),
+        "skipped_for_a_different_shuffled_donor": sorted(donor_mismatch),
         "max_nats_per_token": differences,
         "tolerance": args.tolerance,
         "agrees": all(value <= args.tolerance for value in differences.values()),

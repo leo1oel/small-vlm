@@ -1,0 +1,126 @@
+{
+  "arm": "n-dist",
+  "checkpoint": "/gpfs/scrubbed/jiawei/svlm-twopass-bench/returned/seed/2026-10-24-route-selfdistill/n-dist-s42/checkpoint-22667",
+  "images": [
+    "DK001.jpg",
+    "DK002.jpeg",
+    "DK003.jpeg",
+    "DK004.jpeg"
+  ],
+  "cut": {
+    "spec": "prefix:14",
+    "depth": 28,
+    "cut_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "pass": "single",
+    "edge": "text-query -> image-key only; image rows unchanged",
+    "sink": "cut (no image key is exempt), as E6"
+  },
+  "committed": {
+    "file": "experiments/2026-11-06-twopass-benchmarks/results/n-dist-s42/capeval-captions.json.gz",
+    "agrees": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "bites": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "blind": {
+    "captions": 4,
+    "distinct": 2,
+    "has_identical_pair": true,
+    "longest_shared_prefix": 0,
+    "shared_prefix_limit": 40,
+    "diverge_at_the_first_token": true,
+    "previews": [
+      "A 3D-rendered medical illustration shows a human brain in side view, with a small white mouse placed on top of the brain",
+      "This is a small, low-resolution image of a book cover for \"The Art of the Modernist Novel,\" shown straight-on as a flat "
+    ]
+  },
+  "forced": {
+    "prompt": "the image rows plus the trained read token, so the prompt ends in text",
+    "note": "the read token is not how these checkpoints were trained to caption, so the text itself may be degenerate; this check is about whether it depends on the image",
+    "probe_size": 448,
+    "cut_captions_identical": true,
+    "distinct_under_the_cut": 1,
+    "distinct_intact": 4,
+    "preview": "- \"1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "delayed": {
+    "fusion_start_layer": 15,
+    "agrees": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "gate_zero_agrees": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "caption_words": {
+    "intact": [
+      1005,
+      1515,
+      680,
+      1037
+    ],
+    "cut": [
+      600,
+      605,
+      294,
+      551
+    ],
+    "blind": [
+      188,
+      342,
+      342,
+      342
+    ],
+    "forced_cut": [
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "failures": [],
+  "ok": true,
+  "recap_off_path": {
+    "reference": "experiments/2026-10-24-route-selfdistill/results/n-dist-s42/recap256.jsonl",
+    "caveat": "scored on the seed cluster, so it agrees to hardware tolerance, not bit for bit",
+    "samples": 7,
+    "skipped_for_a_different_shuffled_donor": [
+      "000004535126"
+    ],
+    "max_nats_per_token": {
+      "image": 5.94739646772229e-07,
+      "shuffled": 7.72596914556962e-07
+    },
+    "tolerance": 0.002,
+    "agrees": true
+  }
+}
