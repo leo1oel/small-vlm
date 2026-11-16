@@ -23,6 +23,8 @@ from extra_passes import add_arguments as add_extra_pass_arguments
 from extra_passes import install_from_args as install_extra_passes
 from paper_heldout_eval import aggregate, checkpoint_reader_scalars, scored_row
 from PIL import Image
+from read_cut import add_arguments as add_read_cut_arguments
+from read_cut import install_from_args as install_read_cut
 from two_pass_split import add_arguments as add_split_arguments
 from two_pass_split import install_from_args as install_split
 
@@ -56,6 +58,7 @@ def setup_scorer(
     split: tuple[str, int, Path | None] | None = None,
     extra: tuple[str, Path | None] | None = None,
     recursive_iterations: int = 0,
+    read_cut: str | None = None,
 ) -> dict[str, Any]:
     model, processor, info = load_model(str(checkpoint), bf16=True)
     mode = resolve_conv_mode(model.config, pretrained=str(checkpoint))
@@ -73,6 +76,9 @@ def setup_scorer(
     passes = None if extra is None else install_extra_passes(model, *extra)
     if passes is not None:
         info = {**info, "extra_passes": passes.describe()}
+    cut = install_read_cut(model, read_cut)
+    if cut is not None:
+        info = {**info, "read_cut": cut.describe()}
     # Image-row router (routed X-dist): record its keep decisions on the correct images.
     router = getattr(model.model, "image_depth_router", None)
     return {"model": model, "processor": processor, "info": info, "router": router}
@@ -111,26 +117,43 @@ def score_sample(state: dict[str, Any], item: dict[str, Any]) -> dict[str, Any]:
         raise RuntimeError("target IDs changed across image conditions")
     forward_validation = None
     if item["validate"]:
-        media = prepare_media_inputs(model, processor, [image], [], data_args)
-        with (
-            paused(router),
-            torch.inference_mode(),
-            torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH),
-        ):
-            direct = model(
-                input_ids=input_ids,
-                labels=labels,
-                attention_mask=torch.ones_like(input_ids),
-                use_cache=False,
-                return_dict=True,
-                **media,
-            ).loss.float()
-        measured = torch.tensor(float(np.mean(scored[0][1])), device=direct.device)
-        torch.testing.assert_close(direct, measured, atol=1e-3, rtol=1e-3)
+        # The scorer must equal the model's own forward. A read cut reaches the two
+        # sides unevenly -- a single-pass cut lives in the prepared-batch helper, a
+        # reading-pass cut inside the model's forward -- so the check runs with the
+        # cut disarmed, on the committed path, and rescores the sample to do it.
+        cut = getattr(model, "_read_cut", None)
+        with contextlib.nullcontext() if cut is None else cut.disarmed():
+            media = prepare_media_inputs(model, processor, [image], [], data_args)
+            with (
+                paused(router),
+                torch.inference_mode(),
+                torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH),
+            ):
+                direct = model(
+                    input_ids=input_ids,
+                    labels=labels,
+                    attention_mask=torch.ones_like(input_ids),
+                    use_cache=False,
+                    return_dict=True,
+                    **media,
+                ).loss.float()
+            if cut is None:
+                plain = scored[0][1]
+            else:
+                with (
+                    paused(router),
+                    torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH),
+                ):
+                    plain = score_condition(
+                        model, processor, image, input_ids, labels, data_args, 128
+                    )[1]
+            measured = torch.tensor(float(np.mean(plain)), device=direct.device)
+            torch.testing.assert_close(direct, measured, atol=1e-3, rtol=1e-3)
         forward_validation = {
             "key": item["key"],
             "full_vlm_ce": direct.item(),
             "scorer_ce": measured.item(),
+            "read_cut_disarmed": cut is not None,
         }
     record = None if router is None else router.record
     return {"scored": scored, "forward_validation": forward_validation, "router": record}
@@ -170,6 +193,7 @@ def main() -> None:
     )
     add_split_arguments(parser)
     add_extra_pass_arguments(parser)
+    add_read_cut_arguments(parser)
     parser.add_argument(
         "--recursive-iterations",
         type=int,
@@ -204,19 +228,18 @@ def main() -> None:
     rows = []
     forward_validation = None
     router_record: dict[str, list[int]] | None = None
-    setup: tuple[Any, ...] = (args.checkpoint, args.self_distill_path)
     split = None
     if args.two_pass_split is not None:
         split = (args.two_pass_split, args.two_pass_split_boundary, args.two_pass_split_maps)
-        setup = (*setup, split)
-    if args.extra_passes is not None:
-        setup = (args.checkpoint, args.self_distill_path, split)
-        setup = (*setup, (args.extra_passes, args.extra_passes_maps))
-    if args.recursive_iterations:
-        extra = (
-            (args.extra_passes, args.extra_passes_maps) if args.extra_passes is not None else None
-        )
-        setup = (args.checkpoint, args.self_distill_path, split, extra, args.recursive_iterations)
+    extra = (args.extra_passes, args.extra_passes_maps) if args.extra_passes is not None else None
+    setup: tuple[Any, ...] = (
+        args.checkpoint,
+        args.self_distill_path,
+        split,
+        extra,
+        args.recursive_iterations,
+        args.read_cut,
+    )
     with ItemPool(setup_scorer, setup, args.workers) as pool:
         ((_, (info, eos_token_id)),) = pool.map(scorer_info, [None])
         results = pool.map(score_sample, work, load_sample)
