@@ -88,6 +88,28 @@ class Benchmark:
     def ci(self, label: str) -> list[float]:
         return [float(x) for x in np.quantile(self.sampled[label], [0.025, 0.975])]
 
+    def against_intact(self, label: str) -> dict[str, Any]:
+        """Paired difference cut minus intact on the shared draws, and its verdict.
+
+        The marginal CI of a cut's own value is dominated by image-to-image variance;
+        what the sweep asks is whether the cut moved *this* model, which is the paired
+        contrast on the same resampled items.
+        """
+        difference = self.sampled[label] - self.sampled[INTACT]
+        low, high = (float(x) for x in np.quantile(difference, [0.025, 0.975]))
+        point = self.point[label] - self.point[INTACT]
+        better = point < 0 if not self.higher_is_better else point > 0
+        return {
+            "difference": point,
+            "ci95": [low, high],
+            "excludes_zero": bool(low > 0 or high < 0),
+            "direction": (
+                "unresolved"
+                if not (low > 0 or high < 0)
+                else ("better than intact" if better else "worse than intact")
+            ),
+        }
+
     def retained(self, label: str) -> dict[str, Any]:
         span = self.point[INTACT] - self.point[FULL]
         sampled_span = self.sampled[INTACT] - self.sampled[FULL]
@@ -102,12 +124,29 @@ class Benchmark:
             else [math.nan, math.nan],
         }
 
-    def crossings(self) -> dict[str, Any]:
-        """D20/D50/D80 of the suffix curve, the way the MMVP window tool reads them."""
+    def crossings(self, regime: str = "suffix") -> dict[str, Any]:
+        """Where the retained curve crosses 0.2/0.5/0.8, the way the MMVP window tool
+        reads its D20/D50/D80: an isotonic fit over normalised decoder depth.
+
+        ``suffix``: reading is kept in layers [0,d) and cut above, so retained rises
+        from 0 at the full cut to 1 intact, and the crossing is Section 3's statistic.
+        ``prefix``: reading is cut in layers [0,d) and kept above, so retained falls
+        from 1 intact to 0 at the full cut and the share taken below d is 1 minus it.
+        Both regimes therefore report the same quantity: the depth by which that
+        fraction of the image benefit has been taken. The prefix curve is the readable one here,
+        because the suffix curve is not monotone for a model that reads late: giving
+        it the image only in its early layers is worse than giving it no image at all.
+        """
         depths = [0, *BOUNDARIES, DEPTH]
         normalized = [d / DEPTH for d in depths]
-        names = [FULL, *(f"s{d:02d}" for d in BOUNDARIES), INTACT]
-        fit = pava([self.retained(name)["value"] for name in names], increasing=True)
+        if regime == "suffix":
+            names = [FULL, *(f"s{d:02d}" for d in BOUNDARIES), INTACT]
+            increasing = True
+        else:
+            names = [INTACT, *(f"p{d:02d}" for d in BOUNDARIES), FULL]
+            increasing = False
+        raw_curve = [self.retained(name)["value"] for name in names]
+        fit = pava(raw_curve, increasing=increasing)
         per_draw: dict[float, list[float]] = {0.2: [], 0.5: [], 0.8: []}
         span = self.sampled[INTACT] - self.sampled[FULL]
         for draw in range(len(self.draws)):
@@ -118,22 +157,30 @@ class Benchmark:
                     float((self.sampled[name][draw] - self.sampled[FULL][draw]) / span[draw])
                     for name in names
                 ],
-                increasing=True,
+                increasing=increasing,
             )
             for threshold, values in per_draw.items():
-                crossing = threshold_crossing(normalized, curve, threshold)
+                taken = curve if increasing else [1.0 - x for x in curve]
+                crossing = threshold_crossing(normalized, taken, threshold)
                 if math.isfinite(crossing):
                     values.append(crossing)
         out: dict[str, Any] = {
+            "regime": regime,
             "definition": (
-                "isotonic fit of the suffix retained curve over normalised decoder "
+                f"isotonic fit of the {regime} retained curve over normalised decoder "
                 "depth, anchored 0 at the full cut and 1 intact"
             ),
+            "monotone": all(a <= b + 1e-9 for a, b in zip(raw_curve, raw_curve[1:], strict=False))
+            if increasing
+            else all(a >= b - 1e-9 for a, b in zip(raw_curve, raw_curve[1:], strict=False)),
+            "retained_curve": dict(zip(names, raw_curve, strict=True)),
             "fit": dict(zip(names, fit, strict=True)),
         }
         for threshold, values in per_draw.items():
             key = f"d{int(threshold * 100)}"
-            out[key] = threshold_crossing(normalized, fit, threshold)
+            out[key] = threshold_crossing(
+                normalized, fit if increasing else [1.0 - x for x in fit], threshold
+            )
             out[f"{key}_layer"] = out[key] * DEPTH
             out[f"{key}_ci95"] = (
                 [float(x) for x in np.quantile(values, [0.025, 0.975])]
@@ -233,10 +280,12 @@ def arm_report(sweep: Path, arm: str, seed: int, n_draws: int) -> dict[str, Any]
                     "value": bench.point[label],
                     "ci95": bench.ci(label),
                     "retained": bench.retained(label),
+                    "against_intact": bench.against_intact(label),
                 }
                 for label in labels()
             },
-            "read_depth": bench.crossings(),
+            "read_depth": bench.crossings("prefix"),
+            "read_depth_suffix": bench.crossings("suffix"),
         }
     return report
 
@@ -246,8 +295,8 @@ def table(report: dict[str, Any], bench_name: str) -> str:
     lines = [
         f"#### {bench_name}",
         "",
-        "| cut | layers cut | value | 95% CI | retained | retained 95% CI |",
-        "| --- | --- | ---: | ---: | ---: | ---: |",
+        "| cut | layers cut | value | vs intact (paired) | verdict | retained |",
+        "| --- | --- | ---: | ---: | --- | ---: |",
     ]
     for label in labels():
         entry = bench["by_cut"][label]
@@ -262,21 +311,25 @@ def table(report: dict[str, Any], bench_name: str) -> str:
             span = f"[{boundary}, 28)"
         name = {INTACT: "intact", FULL: "full cut"}.get(label, f"{regime}({boundary})")
         retained = entry["retained"]
+        versus = entry["against_intact"]
         lines.append(
             f"| {name} | {span} | {entry['value']:.4f} | "
-            f"[{entry['ci95'][0]:.4f}, {entry['ci95'][1]:.4f}] | "
-            f"{retained['value']:.3f} | "
-            f"[{retained['ci95'][0]:.3f}, {retained['ci95'][1]:.3f}] |"
+            f"{versus['difference']:+.4f} "
+            f"[{versus['ci95'][0]:+.4f}, {versus['ci95'][1]:+.4f}] | "
+            f"{versus['direction']} | "
+            f"{retained['value']:.3f} [{retained['ci95'][0]:.3f}, {retained['ci95'][1]:.3f}] |"
         )
-    depth = bench["read_depth"]
-    lines += [
-        "",
-        f"Read depth (suffix curve): D20 {depth['d20_layer']:.1f}, "
-        f"D50 {depth['d50_layer']:.1f} "
-        f"[{depth['d50_ci95'][0] * DEPTH:.1f}, {depth['d50_ci95'][1] * DEPTH:.1f}], "
-        f"D80 {depth['d80_layer']:.1f} of {DEPTH} layers.",
-        "",
-    ]
+    lines.append("")
+    for key, name in (("read_depth", "prefix"), ("read_depth_suffix", "suffix")):
+        depth = bench[key]
+        note = "" if depth["monotone"] else "  (curve is NOT monotone; read with care)"
+        lines.append(
+            f"Read depth, {name} curve: D20 {depth['d20_layer']:.1f}, "
+            f"D50 {depth['d50_layer']:.1f} "
+            f"[{depth['d50_ci95'][0] * DEPTH:.1f}, {depth['d50_ci95'][1] * DEPTH:.1f}], "
+            f"D80 {depth['d80_layer']:.1f} of {DEPTH} layers.{note}"
+        )
+    lines.append("")
     return "\n".join(lines)
 
 
@@ -302,7 +355,14 @@ def main() -> None:
 
     lines = ["# E1 read-cut sweep readout", ""]
     names = list(reports[ARMS[0]]["benchmarks"])
-    lines += ["## Read depth (D50 of the suffix curve), in layers of 28", ""]
+    lines += [
+        "## Read depth: the layer by which half the image benefit is taken, of 28",
+        "",
+        "From the prefix curve (reading cut below the layer), which is the readable one:",
+        "the suffix curve is not monotone for a model that reads late, because giving it",
+        "the image only in its early layers is worse than giving it no image at all.",
+        "",
+    ]
     lines += ["| benchmark | " + " | ".join(ARM_TITLE[a] for a in ARMS) + " |"]
     lines += ["| --- | " + " | ".join("---:" for _ in ARMS) + " |"]
     for name in names:
