@@ -4,11 +4,18 @@
 path (vlm.inference.eval.set_self_distill_eval_path): the prefill runs the single pass,
 then the second pass over its final image rows, and every decode step reads that
 second pass's cache.
+
+--read-cut captions under E1's prefix/suffix text-query -> image-key cut
+(devtools/read_cut.py), armed on generate with ReadCut.model_forward so the cut holds
+over the prefill and every cached decode step. Unset, the committed path runs bit for
+bit. A cut's captions get their own output path: the cut is part of the output's
+provenance binding, so they cannot be appended to an intact run's file.
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import re
 import statistics
@@ -18,6 +25,8 @@ from typing import Any
 from caption_output_provenance import bind_caption_output
 from eval_workers import ItemPool, default_workers
 from PIL import Image
+from read_cut import add_arguments as add_read_cut_arguments
+from read_cut import install_from_args as install_read_cut
 
 from vlm.inference.eval import (
     SELF_DISTILL_PATHS,
@@ -56,6 +65,7 @@ def parse_args() -> argparse.Namespace:
         default="",
         help="Comma-separated 1-based reader O layers; diagnostic only",
     )
+    add_read_cut_arguments(parser)
     return parser.parse_args()
 
 
@@ -82,11 +92,24 @@ def load_filenames(path: Path) -> list[str]:
 
 
 def setup_captioner(
-    checkpoint: Path, disabled: tuple[int, ...], self_distill_path: str = "single"
+    checkpoint: Path,
+    disabled: tuple[int, ...],
+    self_distill_path: str = "single",
+    read_cut: str = "none",
 ) -> dict[str, Any]:
-    """One process's model, with the diagnostic reader-layer ablation hooks installed."""
+    """One process's model, with the diagnostic reader-layer ablation hooks installed.
+
+    A read cut is armed for the life of this process (one model, one condition), so
+    every caption it generates is cut on its prefill and on each decode step.
+    """
     model, processor, model_info = load_model(str(checkpoint), bf16=True)
     set_self_distill_eval_path(model, self_distill_path)
+    cut = install_read_cut(model, read_cut)
+    cut_description = None
+    if cut is not None:
+        cut_description = cut.describe()
+        # Held open deliberately: the process captions one condition and then exits.
+        contextlib.ExitStack().enter_context(cut.model_forward())
     conv_mode = resolve_conv_mode(model.config, pretrained=str(checkpoint))
     plain_caption_terminal = str(getattr(model.config, "plain_caption_terminal", "newline"))
     if conv_mode == "plain" and plain_caption_terminal not in ("eos", "newline"):
@@ -111,11 +134,20 @@ def setup_captioner(
         # All current caption checkpoints use the plain template, which discards
         # human query text. Preserve that native image-only inference protocol.
         "query": "" if conv_mode == "plain" else DEFAULT_QUERY,
+        "read_cut": cut_description,
     }
 
 
-def captioner_info(state: dict[str, Any], _item: None) -> tuple[str, str, str, dict[str, Any]]:
-    return state["conv_mode"], state["plain_caption_terminal"], state["query"], state["model_info"]
+def captioner_info(
+    state: dict[str, Any], _item: None
+) -> tuple[str, str, str, dict[str, Any], dict[str, Any] | None]:
+    return (
+        state["conv_mode"],
+        state["plain_caption_terminal"],
+        state["query"],
+        state["model_info"],
+        state["read_cut"],
+    )
 
 
 def caption_image(state: dict[str, Any], item: tuple[Path, int]) -> str:
@@ -189,6 +221,8 @@ def main() -> None:
     }
     if args.self_distill_path != "single":
         binding["self_distill_path"] = args.self_distill_path
+    if args.read_cut != "none":
+        binding["read_cut"] = args.read_cut
     bind_caption_output(args.output, args.checkpoint, binding)
     captions: dict[str, str] = {}
     if args.output.is_file():
@@ -200,10 +234,10 @@ def main() -> None:
             raise ValueError("existing output contains an empty or non-string caption")
 
     pending = [name for name in filenames if name not in captions]
-    setup = (args.checkpoint, tuple(disabled), args.self_distill_path)
+    setup = (args.checkpoint, tuple(disabled), args.self_distill_path, args.read_cut)
     with ItemPool(setup_captioner, setup, args.workers) as pool:
         ((_, info),) = pool.map(captioner_info, [None])
-        conv_mode, plain_caption_terminal, query, model_info = info
+        conv_mode, plain_caption_terminal, query, model_info, read_cut = info
         legacy_plain_terminal = conv_mode == "plain" and plain_caption_terminal == "newline"
         try:
             work = [(args.images_dir / name, args.max_new_tokens) for name in pending]
@@ -226,6 +260,7 @@ def main() -> None:
         "num_images": len(captions),
         "disabled_reader_layers": disabled,
         "self_distill_path": args.self_distill_path,
+        "read_cut": read_cut,
         "conversation_mode": conv_mode,
         "plain_caption_terminal": plain_caption_terminal if conv_mode == "plain" else None,
         "requested_query": DEFAULT_QUERY,

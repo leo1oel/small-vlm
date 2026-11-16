@@ -24,7 +24,11 @@ they would equal the image condition by construction. --two-pass-split NAME scor
 of C1's second-pass conditions instead (devtools/two_pass_split.py); text_only is the
 second pass alone and is the same under every condition. --extra-passes SCHEDULE runs
 extra passes before the two-pass path's reading pass (devtools/extra_passes.py); text_only
-has no image rows and is again unchanged.
+has no image rows and is again unchanged. --read-cut scores under E1's prefix/suffix
+text-query -> image-key cut (devtools/read_cut.py), armed on the model's own forward with
+ReadCut.model_forward since this scorer does not go through run_prepared_backbone;
+text_blocked and the gates are dropped under a cut, because the gate and the cut act on
+the same edges.
 
 Writes one JSON line per sample with per-condition NLL sums and the shared
 target-token count. --workers runs that many scorer processes on the GPU
@@ -34,6 +38,7 @@ target-token count. --workers runs that many scorer processes on the GPU
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import time
 from pathlib import Path
@@ -45,6 +50,8 @@ from eval_workers import ItemPool, default_workers
 from extra_passes import add_arguments as add_extra_pass_arguments
 from extra_passes import install_from_args as install_extra_passes
 from PIL import Image
+from read_cut import add_arguments as add_read_cut_arguments
+from read_cut import install_from_args as install_read_cut
 from two_pass_split import add_arguments as add_split_arguments
 from two_pass_split import install_from_args as install_split
 
@@ -85,6 +92,7 @@ def parse_args() -> argparse.Namespace:
     )
     add_split_arguments(parser)
     add_extra_pass_arguments(parser)
+    add_read_cut_arguments(parser)
     parser.add_argument(
         "--recursive-iterations",
         type=int,
@@ -152,13 +160,22 @@ def setup_scorer(
     split: tuple[str, int, Path | None] | None = None,
     extra: tuple[str, Path | None] | None = None,
     recursive_iterations: int = 0,
+    read_cut: str = "none",
 ) -> dict[str, Any]:
-    """One process's model and the conditions and gates it can score."""
+    """One process's model and the conditions and gates it can score.
+
+    A read cut is armed for the life of this process, which scores one condition set,
+    so every image-bearing forward below is cut on the checkpoint's own masks.
+    """
     model, processor, _ = load_model(str(checkpoint), bf16=bf16)
     model.eval()
     set_self_distill_eval_path(model, self_distill_path)
     if recursive_iterations:
         set_recursive_encode_iterations(model, recursive_iterations)
+    cut = install_read_cut(model, read_cut)
+    if cut is not None:
+        # Held open deliberately: the process scores one condition and then exits.
+        contextlib.ExitStack().enter_context(cut.model_forward())
     probe = None if split is None else install_split(model, *split)
     passes = None if extra is None else install_extra_passes(model, *extra)
     mode = resolve_conv_mode(model.config, pretrained=str(checkpoint))
@@ -169,7 +186,12 @@ def setup_scorer(
     xmodal = str(getattr(model.config, "cross_modal_mask_mode", "none") or "none")
     source_routed = str(getattr(model.config, "source_routed_attention_mode", "none") or "none")
     can_gate = (
-        xmodal == "image_encoder" and source_routed == "none" and self_distill_path == "single"
+        xmodal == "image_encoder"
+        and source_routed == "none"
+        and self_distill_path == "single"
+        # The gate rebuilds the cut's own edges as an additive log(g) bias, so the two
+        # would compound; a full cut is what text_blocked already means.
+        and cut is None
     )
     dropped: list[str] = []
     if not can_gate:
@@ -192,6 +214,7 @@ def setup_scorer(
         "self_distill_path": self_distill_path,
         "two_pass_split": None if probe is None else probe.describe(),
         "extra_passes": None if passes is None else passes.describe(),
+        "read_cut": None if cut is None else cut.describe(),
     }
 
 
@@ -207,6 +230,7 @@ def scorer_plan(state: dict[str, Any], _item: None) -> dict[str, Any]:
         "self_distill_path",
         "two_pass_split",
         "extra_passes",
+        "read_cut",
     )
     return {key: state[key] for key in keys}
 
@@ -321,6 +345,7 @@ def main() -> None:
     split = None
     if args.two_pass_split is not None:
         split = (args.two_pass_split, args.two_pass_split_boundary, args.two_pass_split_maps)
+    extra = (args.extra_passes, args.extra_passes_maps) if args.extra_passes is not None else None
     setup = (
         args.checkpoint,
         args.bf16,
@@ -329,14 +354,10 @@ def main() -> None:
         args.base_gate,
         args.self_distill_path,
         split,
+        extra,
+        args.recursive_iterations,
+        args.read_cut,
     )
-    if args.extra_passes is not None or args.recursive_iterations:
-        extra = (
-            (args.extra_passes, args.extra_passes_maps) if args.extra_passes is not None else None
-        )
-        setup = (*setup, extra)
-    if args.recursive_iterations:
-        setup = (*setup, args.recursive_iterations)
     with ItemPool(setup_scorer, setup, args.workers) as pool:
         ((_, plan),) = pool.map(scorer_plan, [None])
         if plan["dropped"]:
@@ -361,6 +382,8 @@ def main() -> None:
             header["two_pass_split"] = plan["two_pass_split"]
             if args.two_pass_split_maps is not None:
                 header["two_pass_split"]["maps"] = str(args.two_pass_split_maps.resolve())
+        if plan["read_cut"] is not None:
+            header["read_cut"] = plan["read_cut"]
         if plan["extra_passes"] is not None:
             header["extra_passes"] = plan["extra_passes"]
             if args.extra_passes_maps is not None:
