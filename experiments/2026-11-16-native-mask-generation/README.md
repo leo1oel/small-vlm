@@ -22,8 +22,18 @@ output_root: /gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-native-mask-cap
 gpu_budget: no training; 2 preflight jobs and 4 caption-plus-ReCap jobs on H200 MIG 1g.18gb slices, plus 4 judge jobs and the readout, which bill no GPU
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 484837, arm: n-dist, kind: preflight}
-  - {id: 484838, arm: p, kind: preflight}
+  - {id: 484976, arm: n-dist, kind: preflight}
+  - {id: 484886, arm: p, kind: preflight}
+  - {id: 484997, arm: n-dist, cut: none, kind: captions+recap}
+  - {id: 484998, arm: n-dist, cut: none, kind: judge}
+  - {id: 484999, arm: n-dist, cut: "prefix:14", kind: captions+recap}
+  - {id: 485000, arm: n-dist, cut: "prefix:14", kind: judge}
+  - {id: 485001, arm: p, cut: none, kind: captions+recap}
+  - {id: 485002, arm: p, cut: none, kind: judge}
+  - {id: 485003, arm: p, cut: "prefix:14", kind: captions+recap}
+  - {id: 485004, arm: p, cut: "prefix:14", kind: judge}
+# Superseded: 484837/484838 and 484860/484862/484885 preflights, whose checks were
+# wrong rather than whose cut was (results/preflight and the test commit say how).
 result:
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 tldr:
@@ -31,7 +41,7 @@ tldr:
   answer:
   meaning:
   needs_decision:
-  progress: "preflight running"
+  progress: "preflight passed on both arms; the four arms and their judges are running"
   eta:
   setup:
     Arms: "N-dist (native, single pass) and P (two-pass shared weights, captioned and scored on its two-pass path), each intact and under prefix(14)"
