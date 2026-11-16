@@ -151,6 +151,19 @@ def test_fetch_lands_every_recorded_file_verified(tmp_path):
         checkpoint_return.fetch_returned(container, root, EXP, tmp_path / "again")
 
 
+def test_fetch_takes_only_the_requested_steps(tmp_path):
+    """An analysis that needs one checkpoint does not pull every returned milestone."""
+    root = _repo(tmp_path, "return_checkpoints: {steps: [2]}")
+    run, container = _run(tmp_path), FakeContainer()
+    checkpoint_return.upload(container, root, EXP, "control", run, "delta")
+    dest = tmp_path / "returned"
+    landed = checkpoint_return.fetch_returned(container, root, EXP, dest, steps=[4])
+    assert landed == [dest / "delta" / EXP / "control" / "checkpoint-4"]
+    assert not (dest / "delta" / EXP / "control" / "checkpoint-2").exists()
+    with pytest.raises(ValueError, match=r"no returned checkpoint for steps \[3\]"):
+        checkpoint_return.fetch_returned(container, root, EXP, tmp_path / "none", steps=[3])
+
+
 def test_names_are_checked_and_sas_queries_redacted(tmp_path):
     root, run = _repo(tmp_path), _run(tmp_path)
     with pytest.raises(ValueError, match="lowercase"):
