@@ -9,6 +9,7 @@ memory-efficient ``sdpa_xmodal`` implementation, which does not return weights.
 
 from __future__ import annotations
 
+import contextlib
 import math
 from dataclasses import dataclass
 from typing import Any
@@ -116,10 +117,22 @@ def run_prepared_backbone(
     batch: PreparedBackboneBatch,
     capture: AttentionBridgeCapture | None = None,
 ) -> Any:
-    """Run the prepared batch with the checkpoint's real routing/mask/RoPE."""
+    """Run the prepared batch with the checkpoint's real routing/mask/RoPE.
+
+    A read cut armed on the model (devtools/read_cut.py, E1) removes text-query ->
+    image-key edges over its layer set: in the single pass here, through E6's own
+    installer, and in the two-pass path through the reading pass's intervention
+    below, so the encoding pass stays committed. Unarmed, every line is the
+    committed path.
+    """
     xmodal_mode = str(getattr(model.config, "cross_modal_mask_mode", "none") or "none")
+    read_cut = getattr(model, "_read_cut", None)
+    two_pass = str(getattr(model.config, "self_distill_eval_path", "single")) == "two_pass"
+    stack = contextlib.ExitStack()
     backbone_mask: Tensor = batch.attention_mask
-    if xmodal_mode != "none":
+    if read_cut is not None and not two_pass:
+        backbone_mask = stack.enter_context(read_cut.single_pass(batch))
+    elif xmodal_mode != "none":
         backbone_mask = model.install_xmodal_masks(
             batch.attention_mask,
             batch.image_block_ids,
@@ -172,7 +185,7 @@ def run_prepared_backbone(
         finally:
             for handle in tap_handles:
                 handle.remove()
-        if str(getattr(model.config, "self_distill_eval_path", "single")) == "two_pass":
+        if two_pass:
             # Self-distilled native model: read its weight-shared two-pass path.
             encoded = outputs.last_hidden_state
             if getattr(model.model, "recursive_encoder", None) is not None:
@@ -206,6 +219,7 @@ def run_prepared_backbone(
                 )
         return outputs
     finally:
+        stack.close()
         if router is not None:
             router.begin(None)
         model._set_visual_mask(None)

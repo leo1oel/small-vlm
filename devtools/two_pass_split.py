@@ -115,6 +115,34 @@ def load_maps(path: Path | None, device: torch.device) -> dict[str, Any] | None:
     }
 
 
+def mask_hook(layer: Any, edit: Callable[[Tensor], Tensor]) -> Any:
+    """Edit one attention call's allowed (query, key) edges, whatever carries them.
+
+    Registered prepended on ``layer.self_attn``, so a probe hooked there earlier
+    reads the edited mask. The call's mask (a 4D mask, or None where SDPA runs
+    causal) becomes a 4D bool mask with ``edit`` applied. Shared with E1's
+    reading-pass cut (devtools/read_cut.py).
+    """
+
+    def hook(_module: Any, args: tuple, kwargs: dict) -> tuple[tuple, dict]:
+        hidden = kwargs.get("hidden_states", args[0] if args else None)
+        if hidden is None:
+            raise RuntimeError("attention call without hidden states")
+        batch, length = int(hidden.shape[0]), int(hidden.shape[1])
+        if "attention_mask" in kwargs or len(args) < 3:
+            mask = kwargs.get("attention_mask")
+            kwargs["attention_mask"] = edit(_bool_mask(mask, batch, length, hidden.device))
+        else:
+            args = (
+                *args[:2],
+                edit(_bool_mask(args[2], batch, length, hidden.device)),
+                *args[3:],
+            )
+        return args, kwargs
+
+    return layer.self_attn.register_forward_pre_hook(hook, with_kwargs=True, prepend=True)
+
+
 def _bool_mask(mask: Tensor | None, batch: int, length: int, device: torch.device) -> Tensor:
     """The allowed (query, key) edges of one attention call as a [B or 1, 1, L, L] bool."""
     if mask is None:
@@ -246,12 +274,12 @@ class SecondPassSplit:
                 if split.keep_sink:
                     edges[..., SINK] = False
                 for index in self.cut_layers:
-                    handles.append(self._mask_hook(layers[index], lambda m, e=edges: m & ~e))
+                    handles.append(mask_hook(layers[index], lambda m, e=edges: m & ~e))
             if split.image_handling:
                 same = image_block_ids[:, :, None].eq(image_block_ids[:, None, :])
                 block = (image[:, :, None] & image[:, None, :] & same)[:, None]
                 for layer in layers:
-                    handles.append(self._mask_hook(layer, lambda m, b=block: m | b))
+                    handles.append(mask_hook(layer, lambda m, b=block: m | b))
                 dtype = next(model.parameters()).dtype
                 model._set_visual_mask(image.unsqueeze(-1).to(dtype))
                 if split.image_rope:
@@ -272,26 +300,6 @@ class SecondPassSplit:
                 model._set_visual_mask(None)
                 model._set_mrope_positions(None)
             self.active = False
-
-    @staticmethod
-    def _mask_hook(layer: Any, edit: Callable[[Tensor], Tensor]) -> Any:
-        def hook(_module: Any, args: tuple, kwargs: dict) -> tuple[tuple, dict]:
-            hidden = kwargs.get("hidden_states", args[0] if args else None)
-            if hidden is None:
-                raise RuntimeError("attention call without hidden states")
-            batch, length = int(hidden.shape[0]), int(hidden.shape[1])
-            if "attention_mask" in kwargs or len(args) < 3:
-                mask = kwargs.get("attention_mask")
-                kwargs["attention_mask"] = edit(_bool_mask(mask, batch, length, hidden.device))
-            else:
-                args = (
-                    *args[:2],
-                    edit(_bool_mask(args[2], batch, length, hidden.device)),
-                    *args[3:],
-                )
-            return args, kwargs
-
-        return layer.self_attn.register_forward_pre_hook(hook, with_kwargs=True, prepend=True)
 
     def _insert_hook(self, pass1: Tensor, replace: Tensor) -> Any:
         def hook(_module: Any, args: tuple, kwargs: dict) -> tuple[tuple, dict]:

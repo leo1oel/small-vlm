@@ -52,6 +52,12 @@ $VLM_BENCHMARKS; ImageNet-100 is selected from $VLM_IMAGENET at run time.
 included, reads the single pass's final image rows with a second pass, and the
 text-only twin runs the second pass alone.
 
+--read-cut prefix:<d> or suffix:<d> (E1, devtools/read_cut.py) removes text-query ->
+image-key attention edges over layers [0,d) or [d,D) while every image score runs, so a
+task's accuracy can be read against the depth at which text reads the image. On the
+two-pass path the cut lands in the reading pass alone. The committed parity check still
+runs against the model's own uncut forward. Unset, the scores are the committed ones.
+
 --workers runs that many scorer processes on the GPU (eval_workers.ItemPool); each item is
 still scored alone, with the same batches of texts as a single process uses.
 """
@@ -73,6 +79,7 @@ import torch
 import torch.nn.functional as F
 from eval_workers import ItemPool, default_workers
 from PIL import Image
+from read_cut import add_arguments as add_read_cut_arguments
 
 GRAY = (128, 128, 128)  # the COCO-1000 blank image
 POPE_TEMPLATE = "The image shows {article} {object}."
@@ -126,7 +133,10 @@ class CaptionScorer:
         max_batch_tokens: int = MAX_BATCH_TOKENS,
         failure_dir: Path | None = None,
         self_distill_path: str = "single",
+        read_cut: str | None = None,
     ):
+        from read_cut import install_from_args as install_read_cut
+
         from vlm.inference.eval import (
             _data_args_from_config,
             load_model,
@@ -140,6 +150,10 @@ class CaptionScorer:
         self.model.eval()
         set_self_distill_eval_path(self.model, self_distill_path)
         self.self_distill_path = self_distill_path
+        # E1 (devtools/read_cut.py): removes text-query -> image-key edges over a
+        # prefix or suffix of layers, in the single pass or, on the two-pass path,
+        # in the reading pass alone. None leaves every forward committed.
+        self.read_cut = install_read_cut(self.model, read_cut)
         mode = resolve_conv_mode(self.model.config, pretrained=str(checkpoint))
         if mode != "plain":
             raise ValueError(f"likelihood scoring expects a plain caption checkpoint, got {mode}")
@@ -323,7 +337,16 @@ class CaptionScorer:
                 sums[rows], counts[rows], firsts[rows], lasts[rows] = s, c, f, z
         result = sums, counts, firsts, lasts
         if self.validation is None:
-            self._validate(image, texts[-1], result[0][-1], int(result[1][-1]))
+            if self.read_cut is None:
+                self._validate(image, texts[-1], result[0][-1], int(result[1][-1]))
+            else:
+                # A read cut reaches the two sides of the check unevenly: a
+                # single-pass cut lives in the prepared-batch helper, a reading-pass
+                # cut inside the model's own forward. Both sides therefore run with
+                # the cut disarmed, on the committed path.
+                with self.read_cut.disarmed():
+                    plain, count, _, _ = self._score_batch(features, positions, [texts[-1]])
+                    self._validate(image, texts[-1], float(plain[-1]), int(count[-1]))
         return result
 
     @torch.inference_mode()
@@ -419,6 +442,7 @@ class CaptionScorer:
             "plain_caption_terminal": str(self.data_args.plain_caption_terminal),
             "plain_caption_read_token": bool(self.data_args.plain_caption_read_token),
             "self_distill_path": self.self_distill_path,
+            "read_cut": None if self.read_cut is None else self.read_cut.describe(),
             "validation": self.validation,
         }
 
@@ -561,10 +585,11 @@ class ScorerPool(ItemPool):
         workers: int,
         failure_dir: Path | None = None,
         self_distill_path: str = "single",
+        read_cut: str | None = None,
     ):
         super().__init__(
             CaptionScorer,
-            (checkpoint, bf16, MAX_BATCH_TOKENS, failure_dir, self_distill_path),
+            (checkpoint, bf16, MAX_BATCH_TOKENS, failure_dir, self_distill_path, read_cut),
             workers,
         )
         self.validation: dict[str, Any] | None = None
@@ -984,6 +1009,7 @@ def main(argv: Iterable[str] | None = None) -> None:
         default="single",
         help="score a self-distilled model's single pass (inference) or two-pass path",
     )
+    add_read_cut_arguments(parser)
     parser.add_argument(
         "--period-free",
         action="store_true",
@@ -1000,7 +1026,12 @@ def main(argv: Iterable[str] | None = None) -> None:
     tasks = parse_tasks(args.tasks)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with ScorerPool(
-        args.checkpoint, not args.fp32, args.workers, args.output_dir, args.self_distill_path
+        args.checkpoint,
+        not args.fp32,
+        args.workers,
+        args.output_dir,
+        args.self_distill_path,
+        args.read_cut,
     ) as scorer:
         run_tasks(scorer, tasks, args)
 

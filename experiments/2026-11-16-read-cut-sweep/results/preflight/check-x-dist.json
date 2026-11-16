@@ -1,0 +1,134 @@
+{
+  "arm": "x-dist",
+  "checks": [
+    {
+      "label": "coco committed == prefix0",
+      "n": 24,
+      "max_abs_difference": 0.0,
+      "at": "",
+      "ok": true,
+      "requirement": "bit-identical"
+    },
+    {
+      "label": "coco prefix0 == suffix28",
+      "n": 24,
+      "max_abs_difference": 0.0,
+      "at": "",
+      "ok": true,
+      "requirement": "bit-identical"
+    },
+    {
+      "label": "coco prefix28 == suffix0",
+      "n": 24,
+      "max_abs_difference": 0.0,
+      "at": "",
+      "ok": true,
+      "requirement": "bit-identical"
+    },
+    {
+      "label": "coco committed vs prefix14",
+      "n": 24,
+      "max_abs_difference": 19.808692932128906,
+      "at": "1647.shuffled_nll_sum",
+      "ok": true,
+      "requirement": "the cut must move the scores"
+    },
+    {
+      "label": "coco committed vs suffix14",
+      "n": 24,
+      "max_abs_difference": 51.618675231933594,
+      "at": "1369.blank_nll_sum",
+      "ok": true,
+      "requirement": "the cut must move the scores"
+    },
+    {
+      "label": "coco committed vs prefix28",
+      "n": 24,
+      "max_abs_difference": 20.514171600341797,
+      "at": "1799.correct_content_nll_sum",
+      "ok": true,
+      "requirement": "the cut must move the scores"
+    },
+    {
+      "label": "full cut removes the image",
+      "mean_abs_correct_minus_shuffled_per_token_intact": 1.3120257042425296,
+      "mean_abs_correct_minus_shuffled_per_token_full_cut": 0.07275246752924099,
+      "ratio": 0.055450489494215424,
+      "ok": true,
+      "requirement": "the full cut must leave under a fifth of the intact image dependence"
+    },
+    {
+      "label": "cut placement",
+      "read_cut": {
+        "spec": "prefix:14",
+        "depth": 28,
+        "cut_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "pass": "single",
+        "edge": "text-query -> image-key only; image rows unchanged",
+        "sink": "cut (no image key is exempt), as E6"
+      },
+      "ok": true,
+      "requirement": "the cut lands on the reading pass for P and the single pass otherwise"
+    },
+    {
+      "label": "sugarcrepe committed == prefix0",
+      "n": 63,
+      "max_abs_difference": 0.5356369018554688,
+      "at": "add_obj-8.logp_positive",
+      "pooled_accuracy_committed": 0.7777777777777778,
+      "pooled_accuracy_prefix0": 0.7777777777777778,
+      "ok": true,
+      "requirement": "the same period-free pooled accuracy"
+    },
+    {
+      "label": "sugarcrepe committed vs prefix14",
+      "n": 63,
+      "max_abs_difference": 20.920450687408447,
+      "at": "replace_att-1.logp_positive_no_period",
+      "ok": true,
+      "requirement": "the cut must move the scores"
+    },
+    {
+      "label": "sugarcrepe committed vs prefix28",
+      "n": 63,
+      "max_abs_difference": 33.975446701049805,
+      "at": "replace_att-1.logp_positive_no_period",
+      "ok": true,
+      "requirement": "the cut must move the scores"
+    },
+    {
+      "label": "coco anchor",
+      "n": 24,
+      "max_abs_difference": 0.0,
+      "at": "",
+      "ok": true,
+      "requirement": "reproduces the committed rows"
+    },
+    {
+      "label": "sugarcrepe anchor",
+      "n": 63,
+      "max_abs_difference": 0.35285186767578125,
+      "at": "replace_obj-4.logp_positive",
+      "pooled_accuracy_here": 0.7777777777777778,
+      "pooled_accuracy_committed": 0.7777777777777778,
+      "ok": true,
+      "requirement": "the committed rows agree on all but at most one of the sampled pairs"
+    }
+  ],
+  "failures": []
+}
