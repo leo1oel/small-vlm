@@ -1,0 +1,499 @@
+{
+  "run": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-native-mask-capeval/run",
+  "e1_sweep": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-e1-cut-sweep/sweep",
+  "draws": 10000,
+  "margins": {
+    "capeval_pp": 2.0,
+    "recap_nll": 0.003
+  },
+  "arms": {
+    "n-dist": {
+      "intact": {
+        "dir": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-native-mask-capeval/run/n-dist/intact",
+        "capeval": {
+          "n_images": 300,
+          "n_passes": 3,
+          "draws": 10000,
+          "C": {
+            "mean_over_passes": 41.55696625459405,
+            "per_pass": [
+              42.6796,
+              41.0825,
+              40.9088
+            ],
+            "pass_spread": 1.7707985299031037,
+            "ci95_two_level": [
+              39.11851917320417,
+              44.002223734096624
+            ]
+          },
+          "P": {
+            "mean_over_passes": 40.784937263079314,
+            "per_pass": [
+              39.5178,
+              41.2167,
+              41.6204
+            ],
+            "pass_spread": 2.10261502366653,
+            "ci95_two_level": [
+              37.796114856823586,
+              43.70725541614065
+            ]
+          },
+          "yes_rate": {
+            "mean_over_passes": 16.94175297917363,
+            "per_pass": [
+              16.866,
+              16.9328,
+              17.0264
+            ],
+            "pass_spread": 0.1603742064817908,
+            "ci95_two_level": [
+              15.706722164195343,
+              18.158744773861777
+            ]
+          }
+        },
+        "recap256": {
+          "n_images": 256,
+          "nll_image": {
+            "value": 1.3944225331585074,
+            "ci95": [
+              1.3607477433906214,
+              1.4281595416314377
+            ]
+          },
+          "gap_shuffled": {
+            "value": 0.25118328960682873,
+            "ci95": [
+              0.23979359702376152,
+              0.2630036865160049
+            ]
+          }
+        },
+        "caption_stats": {
+          "n_captions": 300,
+          "max_new_tokens": 2048,
+          "looping": 46,
+          "looping_rule": "a word 12-gram occurs >= 5 times",
+          "mean_words": 638.78,
+          "at_cap": 29,
+          "at_cap_rule": "re-tokenized caption has >= 2037 tokens",
+          "mean_tokens": 866.62
+        }
+      },
+      "p14": {
+        "dir": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-native-mask-capeval/run/n-dist/p14",
+        "capeval": {
+          "n_images": 300,
+          "n_passes": 3,
+          "draws": 10000,
+          "C": {
+            "mean_over_passes": 38.329435349148014,
+            "per_pass": [
+              38.1156,
+              38.2025,
+              38.6702
+            ],
+            "pass_spread": 0.5546274640828628,
+            "ci95_two_level": [
+              35.72462471269872,
+              40.955217199224855
+            ]
+          },
+          "P": {
+            "mean_over_passes": 34.72357721473828,
+            "per_pass": [
+              34.8001,
+              34.9659,
+              34.4047
+            ],
+            "pass_spread": 0.561191011597991,
+            "ci95_two_level": [
+              31.81175004297748,
+              37.6403713083481
+            ]
+          },
+          "yes_rate": {
+            "mean_over_passes": 13.30883171845417,
+            "per_pass": [
+              13.2643,
+              13.3578,
+              13.3044
+            ],
+            "pass_spread": 0.0935516204477107,
+            "ci95_two_level": [
+              12.329035750889915,
+              14.312808958349612
+            ]
+          }
+        },
+        "recap256": {
+          "n_images": 256,
+          "nll_image": {
+            "value": 1.4251109605761318,
+            "ci95": [
+              1.3915560501359596,
+              1.4587859324121095
+            ]
+          },
+          "gap_shuffled": {
+            "value": 0.18189322251667933,
+            "ci95": [
+              0.1733080801301057,
+              0.19074026174075062
+            ]
+          }
+        },
+        "caption_stats": {
+          "n_captions": 300,
+          "max_new_tokens": 2048,
+          "looping": 12,
+          "looping_rule": "a word 12-gram occurs >= 5 times",
+          "mean_words": 483.26666666666665,
+          "at_cap": 16,
+          "at_cap_rule": "re-tokenized caption has >= 2037 tokens",
+          "mean_tokens": 630.44
+        }
+      }
+    },
+    "p": {
+      "intact": {
+        "dir": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-native-mask-capeval/run/p/intact",
+        "capeval": {
+          "n_images": 300,
+          "n_passes": 3,
+          "draws": 10000,
+          "C": {
+            "mean_over_passes": 47.35271188328321,
+            "per_pass": [
+              47.8851,
+              47.1968,
+              46.9763
+            ],
+            "pass_spread": 0.9087871700634835,
+            "ci95_two_level": [
+              45.02696085823952,
+              49.6759209351422
+            ]
+          },
+          "P": {
+            "mean_over_passes": 45.90879217500551,
+            "per_pass": [
+              45.2972,
+              46.156,
+              46.2731
+            ],
+            "pass_spread": 0.9758782682090086,
+            "ci95_two_level": [
+              43.15642819955495,
+              48.677109391504565
+            ]
+          },
+          "yes_rate": {
+            "mean_over_passes": 21.737387236886068,
+            "per_pass": [
+              21.6906,
+              21.7842,
+              21.7374
+            ],
+            "pass_spread": 0.09355162044771248,
+            "ci95_two_level": [
+              20.413814139067863,
+              23.07377649694381
+            ]
+          }
+        },
+        "recap256": {
+          "n_images": 256,
+          "nll_image": {
+            "value": 1.3637910929525339,
+            "ci95": [
+              1.3302564065668276,
+              1.3979607744483522
+            ]
+          },
+          "gap_shuffled": {
+            "value": 0.3027458053425834,
+            "ci95": [
+              0.2896471300275231,
+              0.31624097487450453
+            ]
+          }
+        },
+        "caption_stats": {
+          "n_captions": 300,
+          "max_new_tokens": 2048,
+          "looping": 48,
+          "looping_rule": "a word 12-gram occurs >= 5 times",
+          "mean_words": 655.5366666666666,
+          "at_cap": 24,
+          "at_cap_rule": "re-tokenized caption has >= 2037 tokens",
+          "mean_tokens": 869.1833333333333
+        }
+      },
+      "p14": {
+        "dir": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-native-mask-capeval/run/p/p14",
+        "capeval": {
+          "n_images": 300,
+          "n_passes": 3,
+          "draws": 10000,
+          "C": {
+            "mean_over_passes": 32.91457846085311,
+            "per_pass": [
+              32.5292,
+              32.9636,
+              33.2509
+            ],
+            "pass_spread": 0.7216839291680586,
+            "ci95_two_level": [
+              30.07435439296807,
+              35.89771723796634
+            ]
+          },
+          "P": {
+            "mean_over_passes": 36.532636715185554,
+            "per_pass": [
+              37.0994,
+              36.1038,
+              36.3947
+            ],
+            "pass_spread": 0.9956340184436883,
+            "ci95_two_level": [
+              33.35958802305796,
+              39.87843614080245
+            ]
+          },
+          "yes_rate": {
+            "mean_over_passes": 12.023610647065375,
+            "per_pass": [
+              12.0682,
+              11.9011,
+              12.1016
+            ],
+            "pass_spread": 0.2004677581022385,
+            "ci95_two_level": [
+              10.722670182186624,
+              13.380195663493378
+            ]
+          }
+        },
+        "recap256": {
+          "n_images": 256,
+          "nll_image": {
+            "value": 1.4667245320208484,
+            "ci95": [
+              1.4340226591569476,
+              1.4997291173668015
+            ]
+          },
+          "gap_shuffled": {
+            "value": 0.17320198542604193,
+            "ci95": [
+              0.16514706005924384,
+              0.18157535916959863
+            ]
+          }
+        },
+        "caption_stats": {
+          "n_captions": 300,
+          "max_new_tokens": 2048,
+          "looping": 21,
+          "looping_rule": "a word 12-gram occurs >= 5 times",
+          "mean_words": 499.7966666666667,
+          "at_cap": 12,
+          "at_cap_rule": "re-tokenized caption has >= 2037 tokens",
+          "mean_tokens": 683.03
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "n-dist": {
+      "a": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-native-mask-capeval/run/n-dist/intact",
+      "b": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-native-mask-capeval/run/n-dist/p14",
+      "recap256": {
+        "nll_image": {
+          "difference": 0.030688427417624453,
+          "ci95": [
+            0.02880817565557141,
+            0.03261755283583056
+          ],
+          "excludes_zero": true,
+          "n": 256,
+          "draws": 10000
+        },
+        "gap_shuffled": {
+          "difference": -0.0692900670901494,
+          "ci95": [
+            -0.07323666124967043,
+            -0.06562983086041836
+          ],
+          "excludes_zero": true,
+          "n": 256,
+          "draws": 10000
+        }
+      },
+      "capeval": {
+        "C": {
+          "difference": -3.227530905446038,
+          "ci95": [
+            -6.065914082441582,
+            -0.3278374999213544
+          ],
+          "excludes_zero": true
+        },
+        "P": {
+          "difference": -6.061360048341037,
+          "ci95": [
+            -9.080983979497367,
+            -2.930999240104684
+          ],
+          "excludes_zero": true
+        },
+        "yes_rate": {
+          "difference": -3.632921260719458,
+          "ci95": [
+            -4.489309262134356,
+            -2.7475676041007535
+          ],
+          "excludes_zero": true
+        },
+        "n_images": 300,
+        "passes": [
+          3,
+          3
+        ],
+        "draws": 10000
+      },
+      "coco1000": {
+        "source": {
+          "intact": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-e1-cut-sweep/sweep/n-dist/intact/coco1000.json.gz",
+          "p14": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-e1-cut-sweep/sweep/n-dist/p14/coco1000.json.gz"
+        },
+        "n_images": 1000,
+        "content_token": {
+          "intact": 4.674314942244442,
+          "p14": 4.475063612457329,
+          "difference": {
+            "difference": -0.19925132978711346,
+            "ci95": [
+              -0.21786513550087785,
+              -0.18105646478920753
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          }
+        },
+        "caption_token": {
+          "intact": 4.86273657871728,
+          "p14": 4.625458500042546,
+          "difference": {
+            "difference": -0.23727807867473416,
+            "ci95": [
+              -0.2547735421869686,
+              -0.2201699956264521
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          }
+        }
+      }
+    },
+    "p": {
+      "a": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-native-mask-capeval/run/p/intact",
+      "b": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-native-mask-capeval/run/p/p14",
+      "recap256": {
+        "nll_image": {
+          "difference": 0.10293343906831454,
+          "ci95": [
+            0.09879182874620482,
+            0.10716599651706964
+          ],
+          "excludes_zero": true,
+          "n": 256,
+          "draws": 10000
+        },
+        "gap_shuffled": {
+          "difference": -0.12954381991654146,
+          "ci95": [
+            -0.13571756199731524,
+            -0.12361628710762321
+          ],
+          "excludes_zero": true,
+          "n": 256,
+          "draws": 10000
+        }
+      },
+      "capeval": {
+        "C": {
+          "difference": -14.438133422430106,
+          "ci95": [
+            -17.331291006519262,
+            -11.471618589643077
+          ],
+          "excludes_zero": true
+        },
+        "P": {
+          "difference": -9.376155459819955,
+          "ci95": [
+            -12.535677306483674,
+            -6.218266739343702
+          ],
+          "excludes_zero": true
+        },
+        "yes_rate": {
+          "difference": -9.713776589820693,
+          "ci95": [
+            -10.829769922724568,
+            -8.594886162292175
+          ],
+          "excludes_zero": true
+        },
+        "n_images": 300,
+        "passes": [
+          3,
+          3
+        ],
+        "draws": 10000
+      },
+      "coco1000": {
+        "source": {
+          "intact": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-e1-cut-sweep/sweep/p/intact/coco1000.json.gz",
+          "p14": "/gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-e1-cut-sweep/sweep/p/p14/coco1000.json.gz"
+        },
+        "n_images": 1000,
+        "content_token": {
+          "intact": 4.352684714416521,
+          "p14": 4.487403196384571,
+          "difference": {
+            "difference": 0.1347184819680507,
+            "ci95": [
+              0.10257966121355411,
+              0.16639066398014404
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          }
+        },
+        "caption_token": {
+          "intact": 4.573053384400127,
+          "p14": 4.441075181641198,
+          "difference": {
+            "difference": -0.1319782027589289,
+            "ci95": [
+              -0.16568408916996394,
+              -0.09798831749659394
+            ],
+            "excludes_zero": true,
+            "n": 1000,
+            "draws": 10000
+          }
+        }
+      }
+    }
+  }
+}
