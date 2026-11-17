@@ -38,7 +38,6 @@ target-token count. --workers runs that many scorer processes on the GPU
 from __future__ import annotations
 
 import argparse
-import contextlib
 import json
 import time
 from pathlib import Path
@@ -174,8 +173,10 @@ def setup_scorer(
         set_recursive_encode_iterations(model, recursive_iterations)
     cut = install_read_cut(model, read_cut)
     if cut is not None:
-        # Held open deliberately: the process scores one condition and then exits.
-        contextlib.ExitStack().enter_context(cut.model_forward())
+        # Armed for the life of this process, which scores one condition and exits.
+        cut.arm_model_forward()
+        if not cut.armed_on_forward:
+            raise RuntimeError("the read cut did not stay armed on the model's forward")
     probe = None if split is None else install_split(model, *split)
     passes = None if extra is None else install_extra_passes(model, *extra)
     mode = resolve_conv_mode(model.config, pretrained=str(checkpoint))

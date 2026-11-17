@@ -85,6 +85,7 @@ class ReadCut:
         # The cut pass's image rows ([B, L] bool), kept for its cached decode steps,
         # which no longer carry them. Set at each prefill, cleared at each generate.
         self.image_keys: Tensor | None = None
+        self._forward_scope: Any = None
 
     def describe(self) -> dict[str, Any]:
         return {
@@ -124,6 +125,7 @@ class ReadCut:
                 self.model._second_pass_intervention = intervention
 
     def remove(self) -> None:
+        self.disarm_model_forward()
         if getattr(self.model, "_read_cut", None) is self:
             self.model._read_cut = None
         if getattr(self.model, "_second_pass_intervention", None) == self._reading_pass_scope:
@@ -266,6 +268,39 @@ class ReadCut:
                 yield
             finally:
                 self.image_keys = None
+
+    @property
+    def armed_on_forward(self) -> bool:
+        """Whether ``model_forward`` is currently arming this cut."""
+        return self._forward_scope is not None
+
+    def arm_model_forward(self) -> ReadCut:
+        """Arm ``model_forward`` for the rest of the process. The scripts' entry point.
+
+        ``eval_capeval_caption.py`` and ``read_shock_score.py`` load one model per
+        worker process, run one condition on it and exit, so there is nothing to
+        unwind and no natural ``with`` block to hold.
+
+        This exists because the obvious way to write that is a trap, and it cost this
+        experiment a full run: ``contextlib.ExitStack().enter_context(cut.model_forward())``
+        reads as "arm it and leave it armed", but the stack is a temporary with no
+        reference, so it is collected on the spot, the generator is finalised, its
+        ``finally`` runs, and the cut is silently disarmed. The captions come out
+        uncut while the metadata still records the cut, which is the worst possible
+        failure for a measurement. Holding the scope on the instance removes the
+        footgun; ``armed_on_forward`` lets a caller assert it.
+        """
+        if self.armed_on_forward:
+            raise RuntimeError("the cut is already armed on the model's forward")
+        scope = self.model_forward()
+        scope.__enter__()
+        self._forward_scope = scope
+        return self
+
+    def disarm_model_forward(self) -> None:
+        scope, self._forward_scope = self._forward_scope, None
+        if scope is not None:
+            scope.__exit__(None, None, None)
 
     @contextlib.contextmanager
     def _clear_record_each_generate(self) -> Iterator[None]:

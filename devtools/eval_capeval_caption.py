@@ -15,7 +15,6 @@ provenance binding, so they cannot be appended to an intact run's file.
 from __future__ import annotations
 
 import argparse
-import contextlib
 import json
 import re
 import statistics
@@ -107,9 +106,11 @@ def setup_captioner(
     cut = install_read_cut(model, read_cut)
     cut_description = None
     if cut is not None:
+        # Armed for the life of this process, which captions one condition and exits.
+        cut.arm_model_forward()
+        if not cut.armed_on_forward:
+            raise RuntimeError("the read cut did not stay armed on the model's forward")
         cut_description = cut.describe()
-        # Held open deliberately: the process captions one condition and then exits.
-        contextlib.ExitStack().enter_context(cut.model_forward())
     conv_mode = resolve_conv_mode(model.config, pretrained=str(checkpoint))
     plain_caption_terminal = str(getattr(model.config, "plain_caption_terminal", "newline"))
     if conv_mode == "plain" and plain_caption_terminal not in ("eos", "newline"):

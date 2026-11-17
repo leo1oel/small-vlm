@@ -50,4 +50,27 @@ VLM_DISABLE_CUDNN_SDPA=1 python -u devtools/read_shock_score.py \
   --checkpoint "$CKPT" --eval-dir "$VLM_BENCHMARKS/evalset-recap256" \
   --output "$OUT/recap256-uncut.jsonl" --conditions image,shuffled --workers 1 \
   --limit "${RECAP_LIMIT:-8}" "${PATH_ARGS[@]}" --read-cut none
+
+# The scripts the sweep actually runs, not the library they call. A run was lost to a
+# cut that was armed inside the library and disarmed again before the script used it,
+# which left the captions uncut while their metadata still recorded the cut. These two
+# conditions must therefore DIFFER, through the same entry points launch.sh uses.
+echo "[preflight] $ARM script path $(date --iso-8601=seconds)"
+for ENTRY in "uncut none" "cut prefix:14"; do
+  read -r NAME CUT <<< "$ENTRY"
+  rm -rf "$OUT/script-$NAME"
+  mkdir -p "$OUT/script-$NAME"
+  python -u -c 'import runpy, torch
+with torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH):
+    runpy.run_path("devtools/eval_capeval_caption.py", run_name="__main__")' \
+    --checkpoint "$CKPT" \
+    --images-dir "$VLM_BENCHMARKS/CAPEval/data/image" \
+    --checklist-jsonl "$VLM_BENCHMARKS/CAPEval/data/checklist.jsonl" \
+    --output "$OUT/script-$NAME/capeval-captions.json" --max-new-tokens 256 \
+    --limit 2 --workers 1 "${PATH_ARGS[@]}" --read-cut "$CUT"
+done
+VLM_DISABLE_CUDNN_SDPA=1 python -u devtools/read_shock_score.py \
+  --checkpoint "$CKPT" --eval-dir "$VLM_BENCHMARKS/evalset-recap256" \
+  --output "$OUT/recap256-cut.jsonl" --conditions image,shuffled --workers 1 \
+  --limit "${RECAP_LIMIT:-8}" "${PATH_ARGS[@]}" --read-cut prefix:14
 echo "[preflight] $ARM finished $(date --iso-8601=seconds)"

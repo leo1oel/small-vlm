@@ -187,6 +187,40 @@ def test_the_run_leaves_no_state_behind():
     torch.testing.assert_close(caption(model, prompt(0)), plain, rtol=0, atol=0)
 
 
+def test_arming_for_the_process_survives_a_dropped_reference():
+    """The scripts' entry point must stay armed with no context manager held.
+
+    This is a regression test for a run that was lost to
+    ``contextlib.ExitStack().enter_context(cut.model_forward())``: the stack is a
+    temporary, so it is collected immediately, the generator is finalised, its
+    ``finally`` disarms the cut, and the captions come out uncut while the metadata
+    still records the cut. ``arm_model_forward`` holds the scope on the instance.
+    """
+    import gc
+
+    model = native().eval()
+    call = prompt(0)
+    plain = caption(model, call)
+    cut = ReadCut(model, "prefix:2").install().arm_model_forward()
+    try:
+        gc.collect()  # the dropped-reference failure happened exactly here
+        assert cut.armed_on_forward
+        with torch.no_grad():
+            armed = model.generate(
+                max_new_tokens=NEW_TOKENS,
+                min_new_tokens=NEW_TOKENS,
+                do_sample=False,
+                num_beams=1,
+                use_cache=True,
+                **call,
+            )
+        assert not torch.equal(armed, plain)
+    finally:
+        cut.remove()
+    assert not cut.armed_on_forward
+    torch.testing.assert_close(caption(model, call), plain, rtol=0, atol=0)
+
+
 def test_an_external_tower_is_refused_rather_than_half_cut():
     """A `none`-mode checkpoint has no per-layer override to cut, so say so."""
     model = tower().eval()

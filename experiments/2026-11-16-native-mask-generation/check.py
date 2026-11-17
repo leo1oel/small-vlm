@@ -85,9 +85,37 @@ def main() -> None:
         "tolerance": args.tolerance,
         "agrees": all(value <= args.tolerance for value in differences.values()),
     }
+    # The entry points launch.sh calls, not the library they call: a cut armed inside
+    # the library and disarmed before the script used it cost this experiment a run.
+    captions = {
+        name: json.loads((directory / f"script-{name}" / "capeval-captions.json").read_text())
+        for name in ("uncut", "cut")
+    }
+    cut_rows = rows(directory / "recap256-cut.jsonl")
+    moved = {
+        key: abs(cut_rows[key]["image"] - mine[key]["image"]) / mine[key]["target_tokens"]
+        for key in sorted(set(cut_rows) & set(mine))
+    }
+    verdict["script_path"] = {
+        "captions_differ": captions["uncut"] != captions["cut"],
+        "images": len(captions["uncut"]),
+        "recap_image_nll_moved": max(moved.values()) if moved else 0.0,
+        "recap_moved": bool(moved) and max(moved.values()) > 0.0,
+    }
+
     failures = list(verdict.get("failures", []))
     if not verdict["recap_off_path"]["agrees"]:
         failures.append("the uncut ReCap-256 run does not reproduce the committed rows")
+    if not verdict["script_path"]["captions_differ"]:
+        failures.append(
+            "the caption script produced the same captions with and without the cut, so "
+            "--read-cut is recorded but not applied"
+        )
+    if not verdict["script_path"]["recap_moved"]:
+        failures.append(
+            "the ReCap scorer produced the same rows with and without the cut, so "
+            "--read-cut is recorded but not applied"
+        )
     verdict["failures"] = failures
     verdict["ok"] = not failures
 
