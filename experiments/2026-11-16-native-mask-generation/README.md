@@ -7,7 +7,7 @@ owner: firstmate (svlm-native-mask-capeval)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
 question: "When N-dist's layers 1-14 text-query -> image-key reading is cut at evaluation time, do its GENERATED captions get better on CAPEval coverage and precision, and does its NLL on the long training-distribution captions of ReCap-256 improve too, or is E1's 0.199-nat gain confined to COCO's short references?"
-pr:
+pr: https://github.com/leo1oel/small-vlm/pull/124
 # Linear issue (e.g. SMA-12) where the captain discusses and approves; `new --from-linear`, `new --create-linear` or `link` fills it.
 linear:
 branch: fm/svlm-native-mask-capeval
