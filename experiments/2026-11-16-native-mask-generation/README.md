@@ -2,7 +2,7 @@
 id: 2026-11-16-native-mask-generation
 title: "Native with its early read cut: do the captions get better, or only the COCO likelihood?"
 # proposed -> approved -> running -> results -> done, or abandoned (docs/experiment-workflow.md)
-status: running
+status: results
 owner: firstmate (svlm-native-mask-capeval)
 # The agent that launches it once approved. The runner:<name> label on the Linear issue wins over this field; empty means tillicum, the captain's own agent (docs/experiment-workflow.md#runners).
 runner: tillicum
@@ -22,26 +22,32 @@ output_root: /gpfs/projects/krishna/jiaweigu/firstmate/data/svlm-native-mask-cap
 gpu_budget: no training; 2 preflight jobs and 4 caption-plus-ReCap jobs on H200 MIG 1g.18gb slices, plus 4 judge jobs and the readout, which bill no GPU
 # The Slurm jobs (or, off Slurm, launch ids) whose completion finishes the run; move superseded jobs to the Log.
 jobs:
-  - {id: 484976, arm: n-dist, kind: preflight}
-  - {id: 484886, arm: p, kind: preflight}
-  - {id: 484997, arm: n-dist, cut: none, kind: captions+recap}
-  - {id: 484998, arm: n-dist, cut: none, kind: judge}
-  - {id: 484999, arm: n-dist, cut: "prefix:14", kind: captions+recap}
-  - {id: 485000, arm: n-dist, cut: "prefix:14", kind: judge}
-  - {id: 485001, arm: p, cut: none, kind: captions+recap}
-  - {id: 485002, arm: p, cut: none, kind: judge}
-  - {id: 485003, arm: p, cut: "prefix:14", kind: captions+recap}
-  - {id: 485004, arm: p, cut: "prefix:14", kind: judge}
-# Superseded: 484837/484838 and 484860/484862/484885 preflights, whose checks were
-# wrong rather than whose cut was (results/preflight and the test commit say how).
-result:
+  - {id: 485497, arm: n-dist, kind: preflight}
+  - {id: 485498, arm: p, kind: preflight}
+  - {id: 485509, arm: n-dist, cut: none, kind: captions+recap}
+  - {id: 485510, arm: n-dist, cut: none, kind: judge}
+  - {id: 485511, arm: n-dist, cut: "prefix:14", kind: captions+recap}
+  - {id: 485512, arm: n-dist, cut: "prefix:14", kind: judge}
+  - {id: 485513, arm: p, cut: none, kind: captions+recap}
+  - {id: 485514, arm: p, cut: none, kind: judge}
+  - {id: 485515, arm: p, cut: "prefix:14", kind: captions+recap}
+  - {id: 485516, arm: p, cut: "prefix:14", kind: judge}
+# Log. Superseded, and why, so the record is not just a list of ids:
+# 484837/484838, 484860/484862, 484885 preflights: the CHECK was wrong, not the cut
+#   (the first generated token is predicted by the last image row; cross-image
+#   comparisons were confounded by patch counts moving RoPE positions).
+# 484997-485004, the first full run: INVALID. The cut was armed through a temporary
+#   contextlib.ExitStack, which was garbage collected and disarmed it before any
+#   caption was generated, so both arms captioned uncut while their metadata recorded
+#   the cut. The fix commit and preflight.sh's script-path check cover it.
+result: "No: the cut makes native's generation WORSE. Cutting layers 1-14 reading costs N-dist 3.23 pp [0.33, 6.07] of CAPEval coverage and 6.06 pp [2.93, 9.08] of precision, and costs it 0.0307 [0.0288, 0.0326] nats of ReCap-256 NLL on the long training-distribution captions, while E1's COCO-1000 content NLL improves by 0.199. The captions get 25% shorter (639 -> 483 mean words, 46 -> 12 looping) and the image/shuffled gap falls 0.2512 -> 0.1819, so the COCO gain is a caption-style match, not better image use. P degrades the same way, only more (-14.44 pp C, +0.103 nats ReCap). Native's early reading is less load-bearing than P's, but it is not useless, and the COCO improvement should not be the paper's core evidence."
 # The TL;DR `sync` keeps at the top of the Linear issue, in plain words a researcher reads in 15 seconds: numbers with their interval, no job ids or internal arm names (docs/experiment-workflow.md#the-tldr).
 tldr:
   question: "E1 found that stopping the native model from reading the image in its first 14 layers makes its COCO caption likelihood 0.199 nats better. COCO's reference captions are short and we trained on long ones, so that could be a style match rather than better use of the image. Do the captions the model actually writes get better too?"
-  answer:
-  meaning:
+  answer: "No. The captions get worse: the native model loses 3.2 pp [0.3, 6.1] of CAPEval coverage and 6.1 pp [2.9, 9.1] of precision when its early reading is cut, and its likelihood on the long captions it was trained on gets 0.031 [0.029, 0.033] nats per token worse. Only COCO's short references improve. The captions also get about a quarter shorter and loop a third as often, and the model's measured dependence on the image falls from 0.251 to 0.182 nats, so the COCO gain is a style match."
+  meaning: "The COCO likelihood improvement should not be the evidence that native's early reading is useless or harmful; every other measurement of the same cut on the same checkpoint goes the other way. What the evidence does support is the comparative claim: native's early reading matters less than the two-pass model's, which loses 14.4 pp of coverage and 0.103 nats to the same cut. That is a difference of degree, and it holds on generation as well as on likelihood."
   needs_decision:
-  progress: "preflight passed on both arms; the four arms and their judges are running"
+  progress: "finished; four arms, three judge passes each, after a first run was discarded to a silently disarmed cut"
   eta:
   setup:
     Arms: "N-dist (native, single pass) and P (two-pass shared weights, captioned and scored on its two-pass path), each intact and under prefix(14)"
@@ -165,7 +171,41 @@ PYTHONPATH=$PWD/src:$PWD/devtools uv run --no-sync python \
 
 ## Results
 
-_Pending; the jobs are running._
+**The captions get worse, and so does the likelihood on the training caption distribution. Only COCO improves.** `results/readout.md` holds every contrast; each row below is that arm with `prefix:14` minus the same arm intact, paired, 10,000 draws.
+
+| Arm | CAPEval C | CAPEval P | ReCap-256 NLL | COCO-1000 content NLL (E1's rows) |
+| --- | ---: | ---: | ---: | ---: |
+| **N-dist** | **-3.23 [-6.07, -0.33]** | **-6.06 [-9.08, -2.93]** | **+0.0307 [0.0288, 0.0326]** | **-0.1993 [-0.2179, -0.1811]** |
+| P | -14.44 [-17.33, -11.47] | -9.38 [-12.54, -6.22] | +0.1029 [0.0988, 0.1072] | +0.1347 [0.1026, 0.1664] |
+
+Higher is better for C and P; lower is better for both NLLs. All eight contrasts exclude zero, and all eight point estimates clear their committed margin (2.0 pp on CAPEval, 0.003 nats on ReCap NLL). N-dist's coverage is the only one whose interval reaches back inside the margin (-0.33 pp at the near end); see Caveats.
+
+The native row is the answer. **N-dist's COCO likelihood improves and everything else about it degrades.** Its generated captions lose 3.2 pp of coverage and 6.1 pp of precision, and its likelihood on ReCap-256 — the distribution it was actually trained on — gets 0.031 nats per token *worse*, ten times the margin. The 0.199-nat COCO gain is not a general improvement that COCO happens to see; it is specific to COCO.
+
+### Each arm's own numbers
+
+| Arm | Cut | C | P | yes-rate | ReCap NLL | image/shuffled gap | mean words | at the 2048 cap | looping |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| N-dist | intact | 41.56 | 40.78 | 16.94 | 1.3944 | 0.2512 | 639 | 29 | 46 |
+| N-dist | prefix(14) | 38.33 | 34.72 | 13.31 | 1.4251 | 0.1819 | 483 | 16 | 12 |
+| P | intact | 47.35 | 45.91 | 21.74 | 1.3638 | 0.3027 | 656 | 24 | 48 |
+| P | prefix(14) | 32.91 | 36.53 | 12.02 | 1.4667 | 0.1732 | 500 | 12 | 21 |
+
+### The mechanism is visible, not inferred
+
+The cut makes the captions **shorter**: N-dist drops from 639 to 483 mean words, from 29 captions at the 2048-token cap to 16, and from 46 looping captions to 12. P moves the same way (656 -> 500 words, 24 -> 12 at the cap, 48 -> 21 looping). This is exactly the confound the captain named. COCO's references are short; a model that writes 25% less and loops a third as often will score better against them whether or not it understands the image any better — and the per-token likelihood of a shorter, blander continuation improves on a short reference for reasons that have nothing to do with vision.
+
+The direct test settles it. On **ReCap-256**, the long training-distribution captions, the same cut makes N-dist *worse*. If the early reading were useless, removing it should not cost anything on the distribution the model was trained to model. It costs 0.031 nats per token.
+
+The read-shock gap says the same thing in the model's own terms: N-dist's image-versus-shuffled gap falls from 0.2512 to 0.1819 nats (-0.0693 [-0.0732, -0.0656]). The cut model is still using the image, but **less**. "The model depends on the image less, and writes shorter captions" is a description of a model that reads worse, not one that was being held back by its early reading.
+
+### N-dist and P differ in degree, not in direction
+
+P was the contrast expected to get worse, and it does: -14.44 pp of coverage, +0.103 nats of ReCap NLL, +0.135 on COCO. N-dist is less damaged than P on every axis — the asymmetry E1 found is real, and native's early reading is evidently **less load-bearing** than the two-pass model's. But "less load-bearing" is a much weaker claim than "useless or harmful", and on generation the two arms point the same way. The sign flip E1 reports exists on COCO's likelihood alone.
+
+### What this means for the paper
+
+E1's native COCO improvement should **not** carry the claim that early reading is useless or harmful. On every other measurement of the same intervention on the same checkpoint — generated-caption coverage, precision, yes-rate, training-distribution likelihood, and the model's own dependence on the image — the cut hurts N-dist. The defensible version of the finding is the comparative one: native's early reading matters *less* than the two-pass model's (-3.2 vs -14.4 pp of coverage; +0.031 vs +0.103 nats of ReCap NLL), which is a statement about degree that all the evidence supports, rather than a sign flip that only one short-reference benchmark shows.
 
 ## Caveats
 
@@ -174,3 +214,5 @@ _Pending; the jobs are running._
 - CAPEval here is the repo's CAPEval-**style** protocol: the official prompt, parser and aggregation at commit `4097b9c8`, with the official Qwen2.5-72B text judge replaced by an Azure OpenAI GPT deployment.
 - X-dist is not in this experiment (see "What the cut does not cover"), so the generation comparison is native against the shared-weight two-pass model, not against the external tower.
 - The COCO-1000 column is E1's measurement re-paired, not an independent one; it is here so the three likelihoods can be read side by side.
+- **Coverage is length-sensitive and the cut shortens captions**, so part of N-dist's -3.23 pp of C is mechanical: a caption that says less covers fewer checklist items. Precision is the contrast that does not have this problem — it asks what fraction of the items the caption *did* address were right — and it falls further (-6.06 pp). The captions are not merely shorter; the claims they do make are more often wrong.
+- The N-dist CAPEval interval is the widest number here (-3.23 [-6.07, -0.33]) because the three intact judge passes spread 1.77 pp on C, and the two-level bootstrap carries that. It excludes zero and its point estimate clears the 2.0 pp margin, but the near end of the interval (-0.33 pp) does not, so the honest reading of N-dist's coverage alone is "worse, by somewhere between a little and a lot". It is the one contrast where a fourth judge pass would meaningfully narrow the answer. N-dist's precision contrast does not have this problem — its whole interval is past the margin — and neither do ReCap or COCO, which have no judge in them. 

@@ -82,12 +82,20 @@ def arm_summary(directory: Path) -> dict[str, Any]:
     return out
 
 
-def resolved(entry: dict[str, Any], margin: float) -> str:
-    """How the committed margin reads this contrast."""
+def resolved(entry: dict[str, Any], margin: float, higher_is_better: bool) -> str:
+    """How the committed margin reads this contrast, with the direction named.
+
+    The margin only says whether the move is large enough to report; which way it went
+    is the metric's own convention, so both go in the sentence.
+    """
     low, high = entry["ci95"]
-    if low > 0 or high < 0:
-        return "better than the margin" if abs(entry["difference"]) >= margin else "small"
-    return "unresolved"
+    if not (low > 0 or high < 0):
+        return "unresolved (the interval covers zero)"
+    improved = (entry["difference"] > 0) == higher_is_better
+    way = "better" if improved else "worse"
+    if abs(entry["difference"]) >= margin:
+        return f"{way} by more than the margin"
+    return f"{way}, but inside the margin"
 
 
 def fmt(entry: dict[str, Any], digits: int = 2, sign: bool = True) -> str:
@@ -153,9 +161,17 @@ def render(result: dict[str, Any]) -> str:
         recap = (contrast.get("recap256") or {}).get("nll_image")
         for field, margin in (("C", MARGIN["capeval_pp"]), ("P", MARGIN["capeval_pp"])):
             if field in capeval:
-                lines.append(f"- {arm} CAPEval {field}: {resolved(capeval[field], margin)}")
+                verdict = resolved(capeval[field], margin, higher_is_better=True)
+                lines.append(f"- {arm} CAPEval {field}: {verdict}")
         if recap:
-            lines.append(f"- {arm} ReCap NLL: {resolved(recap, MARGIN['recap_nll'])}")
+            verdict = resolved(recap, MARGIN["recap_nll"], higher_is_better=False)
+            lines.append(f"- {arm} ReCap NLL: {verdict}")
+        # E1's own number, on the same scale, so the two caption distributions can be
+        # read against each other rather than one at a time.
+        coco = (contrast.get("coco1000") or {}).get("content_token", {}).get("difference")
+        if coco:
+            verdict = resolved(coco, MARGIN["recap_nll"], higher_is_better=False)
+            lines.append(f"- {arm} COCO-1000 content NLL (E1's rows): {verdict}")
     return "\n".join(lines) + "\n"
 
 

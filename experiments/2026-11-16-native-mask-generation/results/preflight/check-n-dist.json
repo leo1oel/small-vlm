@@ -122,5 +122,11 @@
     },
     "tolerance": 0.002,
     "agrees": true
+  },
+  "script_path": {
+    "captions_differ": true,
+    "images": 2,
+    "recap_image_nll_moved": 0.07807452058138913,
+    "recap_moved": true
   }
 }
